@@ -1,0 +1,105 @@
+{
+  "id": "sc-fam-urgency-01",
+  "isScam": true,
+  "trigger": "urgency",
+  "world": "family",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "bet"
+  ],
+  "flagZoneIds": [
+    "famstr-z2",
+    "famstr-z4",
+    "famstr-z5",
+    "famstr-z6"
+  ],
+  "options": [
+    {
+      "optionId": "famstr-o1",
+      "text": "Zaplatím, strejdu tam přece nenechám."
+    },
+    {
+      "optionId": "famstr-o2",
+      "text": "Zavolám strejdovi nebo mámě na číslo, které znám."
+    },
+    {
+      "optionId": "famstr-o3",
+      "text": "Pošlu mu aspoň půlku, ať riskuju míň."
+    }
+  ],
+  "correctOptionId": "famstr-o2",
+  "breakdown": {
+    "trick": "urgency",
+    "lines": [
+      "Poslední autobus za 40 minut je tlak na spěch.",
+      "Píše z cizího čísla a posílá odkaz revoluto-secure.net.",
+      "Zavolej strejdovi nebo mámě na známé číslo."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-fam-urgency-01",
+    "world": "family",
+    "channel": "sms",
+    "sender": {
+      "name": "Neznámé číslo",
+      "handle": "+420 7XX XXX 653"
+    },
+    "items": [
+      {
+        "itemId": "famstr-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famstr-z1",
+            "text": "Ahoj jsi doma? Potreboval bych pomoct 🙏"
+          }
+        ]
+      },
+      {
+        "itemId": "famstr-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famstr-z2",
+            "text": "tady strejda Petr, pisu z pujcenyho mobilu. jsem ve Vidni a ukradli mi batoh i s penezenkou"
+          }
+        ],
+        "delayMs": 2400
+      },
+      {
+        "itemId": "famstr-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famstr-z3",
+            "text": "za 40 min mi jede posledni autobus domu a nemam na listek, mamu nemuzu sehnat"
+          },
+          {
+            "zoneId": "famstr-z4",
+            "text": "zaplat mi ho prosim kartou tady, je to 1 450 Kč, doma ti to hned vratim"
+          },
+          {
+            "zoneId": "famstr-z5",
+            "text": "revoluto-secure.net/platba-7731",
+            "kind": "link"
+          }
+        ],
+        "delayMs": 5000
+      },
+      {
+        "itemId": "famstr-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famstr-z6",
+            "text": "rychle prosim, jinak tu budu trcet do rana 😰"
+          }
+        ],
+        "delayMs": 7800
+      }
+    ]
+  },
+  "approved": true
+}

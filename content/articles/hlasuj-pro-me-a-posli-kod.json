@@ -1,0 +1,80 @@
+{
+  "slug": "hlasuj-pro-me-a-posli-kod",
+  "world": "social",
+  "title": "Hlasování v soutěži a kód z SMS",
+  "lead": "Kamarádka tě prosí, abys na stránce zadal své číslo a poslal jí kód z SMS, prý jako hlas v soutěži. Její účet ale ovládá někdo cizí a s tím kódem se dostane i do tvého účtu ChatApp.",
+  "trick": "friend",
+  "example": {
+    "scenarioId": "ex-soc-friend-01",
+    "world": "social",
+    "channel": "chat",
+    "brand": "ChatApp",
+    "sender": {
+      "name": "Natka 🌸"
+    },
+    "items": [
+      {
+        "itemId": "art-3-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "art-3-z1",
+            "text": "ahojj prosim te muzes mi s necim pomoct? 🙏"
+          }
+        ]
+      },
+      {
+        "itemId": "art-3-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "art-3-z2",
+            "text": "segra je ve finale tanecni souteze a chybi ji par hlasu"
+          },
+          {
+            "zoneId": "art-3-z3",
+            "text": "chatapp-vote.cz/finale",
+            "kind": "link"
+          }
+        ],
+        "delayMs": 1800
+      },
+      {
+        "itemId": "art-3-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "art-3-z4",
+            "text": "das tam svoje cislo, prijde ti sms s kodem a ten mi posli at vim ze to proslo"
+          },
+          {
+            "zoneId": "art-3-z5",
+            "text": "pls rychle, hlasovani konci v 8 😬"
+          }
+        ],
+        "delayMs": 3600
+      }
+    ]
+  },
+  "flagZoneIds": [
+    "art-3-z3",
+    "art-3-z4",
+    "art-3-z5"
+  ],
+  "whyItWorks": [
+    "Zpráva přijde z účtu kamarádky, tak podvod nečekáš.",
+    "Poslat kód z SMS vypadá jako potvrzení hlasu.",
+    "Z tvého účtu pak stejnou zprávu dostanou tvoji kamarádi."
+  ],
+  "whatToDo": [
+    "Na stránce z odkazu nezadávej své číslo a kód z SMS nikomu neposílej, ani kamarádce.",
+    "Zavolej jí nebo se jí zeptej ve škole, jestli to psala ona.",
+    "Pokud jsi kód už poslal, řekni to dospělému, změň heslo, zapni dvoufázové ověření a dej vědět kamarádům.",
+    "Poradit ti můžou na Lince bezpečí 116 111. Volat můžeš nonstop, zdarma a anonymně."
+  ],
+  "realCase": {
+    "text": "V Kybertestu České bankovní asociace dopadají dospívající ve věku 12–17 let nejhůř ze všech skupin.",
+    "sourceUrl": "https://ct24.ceskatelevize.cz/clanek/domaci/kyberutoky-na-klienty-bank-loni-vzrostly-o-ctvrtinu-357557"
+  },
+  "approved": true
+}

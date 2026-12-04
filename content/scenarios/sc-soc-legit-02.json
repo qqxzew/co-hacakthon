@@ -1,0 +1,42 @@
+{
+  "id": "sc-soc-legit-02",
+  "isScam": false,
+  "trigger": null,
+  "world": "social",
+  "level": 1,
+  "kinds": [
+    "blitz"
+  ],
+  "flagZoneIds": [],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": null,
+  "scenario": {
+    "scenarioId": "sc-soc-legit-02",
+    "world": "social",
+    "channel": "chat",
+    "brand": "Disko",
+    "sender": {
+      "name": "Ondra_8B",
+      "handle": "@ondra.8b",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "socanketa-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "socanketa-z1",
+            "text": "cuuus 🙏🙏 hlasnes pls za nasi tridu?? konci to DNESKA v 8!!!"
+          },
+          {
+            "zoneId": "socanketa-z2",
+            "text": "staci dat 👍 pod fotku 8.B tady v #anketa, zadnej odkaz nic"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

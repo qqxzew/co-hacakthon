@@ -1,0 +1,84 @@
+{
+  "id": "sc-mkt-authority-01",
+  "isScam": true,
+  "trigger": "authority",
+  "world": "marketplace",
+  "level": 3,
+  "kinds": [
+    "tapFlag",
+    "team"
+  ],
+  "flagZoneIds": [
+    "mkt-aut1-z2",
+    "mkt-aut1-z3",
+    "mkt-aut1-z5"
+  ],
+  "options": [
+    {
+      "optionId": "mkt-aut1-o1",
+      "text": "Kliknu, píše to podpora a vypadá to oficiálně"
+    },
+    {
+      "optionId": "mkt-aut1-o2",
+      "text": "Otevřu appku Wearly a kouknu do oznámení"
+    },
+    {
+      "optionId": "mkt-aut1-o3",
+      "text": "Odpovím na e-mail a zeptám se, jestli je pravý"
+    }
+  ],
+  "correctOptionId": "mkt-aut1-o2",
+  "breakdown": {
+    "trick": "authority",
+    "lines": [
+      "„Směrnice EU“ a úřední tón mají působit důvěryhodně.",
+      "Odkaz vede na wearly-pay.com, ne na wearly.cz.",
+      "Jestli ověření potřebuješ, uvidíš to v appce Wearly."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-mkt-authority-01",
+    "world": "marketplace",
+    "channel": "email",
+    "brand": "Wearly",
+    "sender": {
+      "name": "Wearly Podpora",
+      "handle": "podpora@wearly-pay.com",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "mkt-aut1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-aut1-z1",
+            "text": "Předmět: Ověření prodejního účtu"
+          },
+          {
+            "zoneId": "mkt-aut1-z2",
+            "text": "Vážený uživateli, v souladu s novou směrnicí EU pro online tržiště jsme povinni ověřit totožnost všech prodejců."
+          },
+          {
+            "zoneId": "mkt-aut1-z3",
+            "text": "Do dokončení ověření budou výplaty z Vašich prodejů pozastaveny."
+          },
+          {
+            "zoneId": "mkt-aut1-z4",
+            "text": "Ověření trvá cca 2 minuty:"
+          },
+          {
+            "zoneId": "mkt-aut1-z5",
+            "text": "wearly-pay.com/overeni-prodejce",
+            "kind": "link"
+          },
+          {
+            "zoneId": "mkt-aut1-z6",
+            "text": "Děkujeme za pochopení, Váš tým Wearly"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

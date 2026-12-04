@@ -1,0 +1,105 @@
+{
+  "id": "sc-soc-friend-02",
+  "isScam": true,
+  "trigger": "friend",
+  "world": "social",
+  "level": 3,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "liveChat"
+  ],
+  "flagZoneIds": [
+    "socverca-z4",
+    "socverca-z5"
+  ],
+  "options": [
+    {
+      "optionId": "socverca-o1",
+      "text": "jasně, tady je: 418 552"
+    },
+    {
+      "optionId": "socverca-o2",
+      "text": "zavolám ti, ať slyším, že jsi to ty"
+    },
+    {
+      "optionId": "socverca-o3",
+      "text": "pošlu ti aspoň první tři čísla"
+    }
+  ],
+  "correctOptionId": "socverca-o2",
+  "breakdown": {
+    "trick": "friend",
+    "lines": [
+      "Verčin účet teď může ovládat někdo cizí.",
+      "S kódem 418 552 se přihlásí do ChatAppu jako ty.",
+      "Zavolej Verče nebo se jí zeptej osobně."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-soc-friend-02",
+    "world": "social",
+    "channel": "chat",
+    "brand": "ChatApp",
+    "sender": {
+      "name": "Verča Malá"
+    },
+    "items": [
+      {
+        "itemId": "socverca-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "socverca-z1",
+            "text": "Ahoj, promiň že otravuju, máš minutku?"
+          }
+        ]
+      },
+      {
+        "itemId": "socverca-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "socverca-z2",
+            "text": "Přišlo mi od ChatAppu upozornění, že se mi někdo snažil dostat do účtu přes tvoje číslo"
+          }
+        ],
+        "delayMs": 2500
+      },
+      {
+        "itemId": "socverca-i3",
+        "from": "system",
+        "parts": [
+          {
+            "zoneId": "socverca-z3",
+            "text": "ChatApp: Váš ověřovací kód je 418 552. Kód nikomu nesdělujte, ani pracovníkům ChatApp."
+          }
+        ],
+        "delayMs": 5500
+      },
+      {
+        "itemId": "socverca-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "socverca-z4",
+            "text": "Teď ti přišla sms s kódem ne? Pošli mi ho prosím, ať to můžu nahlásit a zablokovat"
+          }
+        ],
+        "delayMs": 7500
+      },
+      {
+        "itemId": "socverca-i5",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "socverca-z5",
+            "text": "Musí to být do pár minut, pak kód propadne 🙏"
+          }
+        ],
+        "delayMs": 10000
+      }
+    ]
+  },
+  "approved": true
+}

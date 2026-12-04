@@ -1,0 +1,114 @@
+{
+  "id": "sc-easy-friend-01",
+  "isScam": true,
+  "trigger": "friend",
+  "world": "easyMoney",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "liveChat"
+  ],
+  "flagZoneIds": [
+    "easy-kub-z3",
+    "easy-kub-z4",
+    "easy-kub-z5",
+    "easy-kub-z6"
+  ],
+  "options": [
+    {
+      "optionId": "easy-kub-o1",
+      "text": "ok, dej vědět, až to přijde, hned ti to pošlu 👍"
+    },
+    {
+      "optionId": "easy-kub-o2",
+      "text": "účet nepůjčuju. zavolám ti na tvý starý číslo 📞"
+    },
+    {
+      "optionId": "easy-kub-o3",
+      "text": "jo, ale chci 500, ne 300 😏"
+    }
+  ],
+  "correctOptionId": "easy-kub-o2",
+  "breakdown": {
+    "trick": "friend",
+    "lines": [
+      "„Kámoš“ z nového čísla chce půjčit tvůj účet.",
+      "Přeposílání cizích peněz přes tvůj účet je bílý kůň.",
+      "Zavolej mu na staré číslo nebo se zeptej osobně."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-easy-friend-01",
+    "world": "easyMoney",
+    "channel": "chat",
+    "brand": "ChatApp",
+    "sender": {
+      "name": "Kuba B. 🏀",
+      "handle": "+420 7XX XXX 532",
+      "verified": false,
+      "looksLikeClassmate": true
+    },
+    "items": [
+      {
+        "itemId": "easy-kub-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-kub-z1",
+            "text": "čauu máš chvilku? 😅"
+          }
+        ]
+      },
+      {
+        "itemId": "easy-kub-i2",
+        "from": "me",
+        "parts": [
+          {
+            "zoneId": "easy-kub-z2",
+            "text": "jj co je"
+          }
+        ],
+        "delayMs": 1500
+      },
+      {
+        "itemId": "easy-kub-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-kub-z3",
+            "text": "píšu z novýho čísla, starej mobil mi spadl do vany lol"
+          },
+          {
+            "zoneId": "easy-kub-z4",
+            "text": "potřeboval bych na chvilku tvůj účet 🙏 pošle ti tam 3 000 jeden týpek z brigády, ty mi to hned přepošleš a 300 si necháš"
+          }
+        ],
+        "delayMs": 3500
+      },
+      {
+        "itemId": "easy-kub-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-kub-z5",
+            "text": "ale neříkej to nikomu jo, hlavně ne našim 🤐"
+          }
+        ],
+        "delayMs": 6500
+      },
+      {
+        "itemId": "easy-kub-i5",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-kub-z6",
+            "text": "pls rychle, týpek to posílá za 10 min"
+          }
+        ],
+        "delayMs": 8500
+      }
+    ]
+  },
+  "approved": true
+}

@@ -1,0 +1,57 @@
+{
+  "id": "sc-gam-crowd-01",
+  "isScam": true,
+  "trigger": "crowd",
+  "world": "gaming",
+  "level": 1,
+  "kinds": [
+    "tapFlag",
+    "blitz"
+  ],
+  "flagZoneIds": [
+    "gam-cr1-z1",
+    "gam-cr1-z2",
+    "gam-cr1-z3"
+  ],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": {
+    "trick": "crowd",
+    "lines": [
+      "Číslo 12 847 si stránka může napsat jakékoli.",
+      "Přihlášením na cs-free-case.com dáš cizím heslo od Vaporu.",
+      "Bedny otevírej jen ve hře."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-gam-crowd-01",
+    "world": "gaming",
+    "channel": "web",
+    "brand": "Counter-Shot",
+    "sender": {
+      "name": "CS FREE CASE 🔥"
+    },
+    "items": [
+      {
+        "itemId": "gam-cr1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-cr1-z1",
+            "text": "🔥🔥 UZ 12 847 HRACU OTEVRELO CASE ZDARMA!!! zbyva uz jen 23 🔥🔥"
+          },
+          {
+            "zoneId": "gam-cr1-z2",
+            "text": "prihlas se pres Vapor a ber svuj nuz 🔪👇"
+          },
+          {
+            "zoneId": "gam-cr1-z3",
+            "text": "cs-free-case.com/open",
+            "kind": "link"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

@@ -1,0 +1,81 @@
+{
+  "id": "sc-soc-crowd-01",
+  "isScam": true,
+  "trigger": "crowd",
+  "world": "social",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "blitz",
+    "bet"
+  ],
+  "flagZoneIds": [
+    "socpoll-z1",
+    "socpoll-z3",
+    "socpoll-z4"
+  ],
+  "options": [
+    {
+      "optionId": "socpoll-o1",
+      "text": "Hlasuju, když už to dalo tolik lidí"
+    },
+    {
+      "optionId": "socpoll-o2",
+      "text": "Zavřu to, kód z SMS na cizí web nezadávám"
+    },
+    {
+      "optionId": "socpoll-o3",
+      "text": "Zadám jen číslo, kód už ne"
+    }
+  ],
+  "correctOptionId": "socpoll-o2",
+  "breakdown": {
+    "trick": "crowd",
+    "lines": [
+      "12 408 hlasů je jen číslo na stránce.",
+      "Kód z SMS na chatapp-vote.cz přihlásí cizího do tvého ChatAppu.",
+      "Anketa kód z SMS nepotřebuje. Zavři ji."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-soc-crowd-01",
+    "world": "social",
+    "channel": "web",
+    "brand": "ChatApp",
+    "sender": {
+      "name": "Nejlepší třída Česka 2026",
+      "handle": "chatapp-vote.cz"
+    },
+    "items": [
+      {
+        "itemId": "socpoll-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "socpoll-z1",
+            "text": "chatapp-vote.cz/nejlepsi-trida",
+            "kind": "link"
+          },
+          {
+            "zoneId": "socpoll-z2",
+            "text": "🏆 Hlasování: Nejlepší třída Česka 2026"
+          },
+          {
+            "zoneId": "socpoll-z3",
+            "text": "🔥 Už hlasovalo 12 408 lidí · z tvé školy 23"
+          },
+          {
+            "zoneId": "socpoll-z4",
+            "text": "Hlasovat lze pouze přes ChatApp. Zadej své číslo a potvrď kódem z SMS."
+          },
+          {
+            "zoneId": "socpoll-z5",
+            "text": "Přihlásit přes ChatApp",
+            "kind": "button"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

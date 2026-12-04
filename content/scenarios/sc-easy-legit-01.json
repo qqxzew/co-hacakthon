@@ -1,0 +1,45 @@
+{
+  "id": "sc-easy-legit-01",
+  "isScam": false,
+  "trigger": null,
+  "world": "easyMoney",
+  "level": 2,
+  "kinds": [
+    "blitz"
+  ],
+  "flagZoneIds": [],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": null,
+  "scenario": {
+    "scenarioId": "sc-easy-legit-01",
+    "world": "easyMoney",
+    "channel": "notification",
+    "brand": "Revoluto",
+    "sender": {
+      "name": "Revoluto",
+      "verified": true
+    },
+    "items": [
+      {
+        "itemId": "easy-ok1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-ok1-z1",
+            "text": "Revoluto: Ema si přes tvoji pozvánku založila účet 🎉"
+          },
+          {
+            "zoneId": "easy-ok1-z2",
+            "text": "Připsali jsme ti odměnu 100 Kč 💸"
+          },
+          {
+            "zoneId": "easy-ok1-z3",
+            "text": "Přehled odměn najdeš v aplikaci v sekci Pozvi kamaráda."
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

@@ -1,0 +1,114 @@
+{
+  "id": "sc-gam-reward-02",
+  "isScam": true,
+  "trigger": "reward",
+  "world": "gaming",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "liveChat",
+    "team"
+  ],
+  "flagZoneIds": [
+    "gam-rw2-z4",
+    "gam-rw2-z5",
+    "gam-rw2-z6"
+  ],
+  "options": [
+    {
+      "optionId": "gam-rw2-o1",
+      "text": "ok, jdu se tam přihlásit"
+    },
+    {
+      "optionId": "gam-rw2-o2",
+      "text": "trade jen ve Vaporu, jinak ne"
+    },
+    {
+      "optionId": "gam-rw2-o3",
+      "text": "pošlu ti ten kód, bude to rychlejší"
+    }
+  ],
+  "correctOptionId": "gam-rw2-o2",
+  "breakdown": {
+    "trick": "reward",
+    "lines": [
+      "Odstřelovačka a dvoje rukavice za jeden nůž je moc dobrá nabídka.",
+      "vap0r-trade.com má nulu místo o. Trade dělej jen ve Vaporu.",
+      "Kód z mailu nikam nezadávej a nikomu nepiš."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-gam-reward-02",
+    "world": "gaming",
+    "channel": "chat",
+    "brand": "Vapor",
+    "sender": {
+      "name": "xX_SkinKing_Xx",
+      "handle": "@skinking.trade",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "gam-rw2-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-rw2-z1",
+            "text": "cs, videl jsem v inventari tvuj nuz z Counter-Shotu, menil bys?"
+          }
+        ]
+      },
+      {
+        "itemId": "gam-rw2-i2",
+        "from": "me",
+        "parts": [
+          {
+            "zoneId": "gam-rw2-z2",
+            "text": "za co?"
+          }
+        ],
+        "delayMs": 1500
+      },
+      {
+        "itemId": "gam-rw2-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-rw2-z3",
+            "text": "dam ti odstrelovacku Draci ohen + dvoje rukavice a jeste neco prihodim 😉"
+          }
+        ],
+        "delayMs": 3200
+      },
+      {
+        "itemId": "gam-rw2-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-rw2-z4",
+            "text": "ale trade ve Vaporu mi dneska blbne, udelame to pres tenhle web"
+          },
+          {
+            "zoneId": "gam-rw2-z5",
+            "text": "vap0r-trade.com/offer/88213",
+            "kind": "link"
+          }
+        ],
+        "delayMs": 5400
+      },
+      {
+        "itemId": "gam-rw2-i5",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-rw2-z6",
+            "text": "prihlas se tam pres Vapor a potvrd to kodem z mailu, ja to hned odkliknu"
+          }
+        ],
+        "delayMs": 7600
+      }
+    ]
+  },
+  "approved": true
+}

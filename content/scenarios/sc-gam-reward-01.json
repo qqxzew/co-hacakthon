@@ -1,0 +1,58 @@
+{
+  "id": "sc-gam-reward-01",
+  "isScam": true,
+  "trigger": "reward",
+  "world": "gaming",
+  "level": 1,
+  "kinds": [
+    "tapFlag",
+    "blitz"
+  ],
+  "flagZoneIds": [
+    "gam-rw1-z1",
+    "gam-rw1-z2",
+    "gam-rw1-z3"
+  ],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": {
+    "trick": "reward",
+    "lines": [
+      "5000 Bloxbucks zdarma je návnada.",
+      "Chce heslo od Bloxy na webu bloxy-rewards.xyz.",
+      "Akce najdeš přímo ve hře."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-gam-reward-01",
+    "world": "gaming",
+    "channel": "notification",
+    "brand": "Bloxy",
+    "sender": {
+      "name": "Bl0xy Free Rewardz 🎁🎁",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "gam-rw1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-rw1-z1",
+            "text": "🎁🎁 5000 BLOXBUCKS ZDARMA pro prvnich 100 hracu!!! 💰💰💰"
+          },
+          {
+            "zoneId": "gam-rw1-z2",
+            "text": "staci zadat jmeno a heslo od Bloxy 👇👇"
+          },
+          {
+            "zoneId": "gam-rw1-z3",
+            "text": "bloxy-rewards.xyz/free",
+            "kind": "link"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

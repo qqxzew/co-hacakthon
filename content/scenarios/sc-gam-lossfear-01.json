@@ -1,0 +1,118 @@
+{
+  "id": "sc-gam-lossfear-01",
+  "isScam": true,
+  "trigger": "lossFear",
+  "world": "gaming",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "liveChat",
+    "bet"
+  ],
+  "flagZoneIds": [
+    "gam-lf1-z4",
+    "gam-lf1-z6",
+    "gam-lf1-z7"
+  ],
+  "options": [
+    {
+      "optionId": "gam-lf1-o1",
+      "text": "ok, píšu mu"
+    },
+    {
+      "optionId": "gam-lf1-o2",
+      "text": "otevřu si Fortbite a kouknu, jestli tam něco je"
+    },
+    {
+      "optionId": "gam-lf1-o3",
+      "text": "pošlu ti ten kód, hlavně ať nepřijdu o účet"
+    }
+  ],
+  "correctOptionId": "gam-lf1-o2",
+  "breakdown": {
+    "trick": "lossFear",
+    "lines": [
+      "Lhůta „do hodiny“ tě má popohnat.",
+      "Admin hry po tobě kód nechce.",
+      "Otevři Fortbite sám a podívej se, jestli tam nějaké nahlášení je."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-gam-lossfear-01",
+    "world": "gaming",
+    "channel": "chat",
+    "brand": "Disko",
+    "sender": {
+      "name": "Matěj 🎮",
+      "handle": "@matej_gg",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "gam-lf1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-lf1-z1",
+            "text": "čau, nehráli jsme spolu včera Fortbite? 😅"
+          }
+        ]
+      },
+      {
+        "itemId": "gam-lf1-i2",
+        "from": "me",
+        "parts": [
+          {
+            "zoneId": "gam-lf1-z2",
+            "text": "asi jo, proč"
+          }
+        ],
+        "delayMs": 1400
+      },
+      {
+        "itemId": "gam-lf1-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-lf1-z3",
+            "text": "sorry omylem jsem tě nahlásil za cheaty, kliknul jsem na blbý tlačítko 😬"
+          }
+        ],
+        "delayMs": 3000
+      },
+      {
+        "itemId": "gam-lf1-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-lf1-z4",
+            "text": "když to do hodiny nezrušíš, smažou ti účet i se skinama!!"
+          },
+          {
+            "zoneId": "gam-lf1-z5",
+            "text": "napiš hned adminovi, tady je:"
+          },
+          {
+            "zoneId": "gam-lf1-z6",
+            "text": "dlsko.gg/u/FortbiteAdmin_Petr",
+            "kind": "link"
+          }
+        ],
+        "delayMs": 5000
+      },
+      {
+        "itemId": "gam-lf1-i5",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-lf1-z7",
+            "text": "bude po tobě chtít jen kód co ti přijde a hned to zruší 🙏"
+          }
+        ],
+        "delayMs": 7200
+      }
+    ]
+  },
+  "approved": true
+}

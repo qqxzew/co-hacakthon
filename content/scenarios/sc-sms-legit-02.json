@@ -1,0 +1,49 @@
+{
+  "id": "sc-sms-legit-02",
+  "isScam": false,
+  "trigger": null,
+  "world": "sms",
+  "level": 3,
+  "kinds": [
+    "blitz"
+  ],
+  "flagZoneIds": [],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": null,
+  "scenario": {
+    "scenarioId": "sc-sms-legit-02",
+    "world": "sms",
+    "channel": "sms",
+    "brand": "Národní pošta",
+    "sender": {
+      "name": "NarodniPosta"
+    },
+    "items": [
+      {
+        "itemId": "sms-ok2-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "sms-ok2-z1",
+            "text": "Narodni posta: Zasilka RR 5531 7702 CZ je pripravena k vyzvednuti na poste Brno 2."
+          },
+          {
+            "zoneId": "sms-ok2-z2",
+            "text": "Ulozni doba konci za 3 dny, pote se zasilka vraci odesilateli."
+          },
+          {
+            "zoneId": "sms-ok2-z3",
+            "text": "Stav zasilky:"
+          },
+          {
+            "zoneId": "sms-ok2-z4",
+            "text": "narodniposta.cz",
+            "kind": "link"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

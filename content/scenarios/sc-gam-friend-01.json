@@ -1,0 +1,126 @@
+{
+  "id": "sc-gam-friend-01",
+  "isScam": true,
+  "trigger": "friend",
+  "world": "gaming",
+  "level": 3,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "liveChat",
+    "bet"
+  ],
+  "flagZoneIds": [
+    "gam-fr1-z5",
+    "gam-fr1-z6",
+    "gam-fr1-z7"
+  ],
+  "options": [
+    {
+      "optionId": "gam-fr1-o1",
+      "text": "jasně, stahuju 👍"
+    },
+    {
+      "optionId": "gam-fr1-o2",
+      "text": "ukaž mi to zítra ve škole, pak to zkusím"
+    },
+    {
+      "optionId": "gam-fr1-o3",
+      "text": "pošli to radši jako jinej soubor"
+    }
+  ],
+  "correctOptionId": "gam-fr1-o2",
+  "breakdown": {
+    "trick": "friend",
+    "lines": [
+      "Kubův účet může ovládat někdo cizí.",
+      "Chce, abys spustil soubor z dlsko.gg i přes varování.",
+      "Zeptej se Kuby ve škole nebo mu zavolej."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-gam-friend-01",
+    "world": "gaming",
+    "channel": "chat",
+    "brand": "Disko",
+    "sender": {
+      "name": "kuba_dvorak",
+      "handle": "@kuba.dvorak_",
+      "verified": false,
+      "looksLikeClassmate": true
+    },
+    "items": [
+      {
+        "itemId": "gam-fr1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-fr1-z1",
+            "text": "čau máš chvilku? 🙂"
+          }
+        ]
+      },
+      {
+        "itemId": "gam-fr1-i2",
+        "from": "me",
+        "parts": [
+          {
+            "zoneId": "gam-fr1-z2",
+            "text": "jo, co je"
+          }
+        ],
+        "delayMs": 1400
+      },
+      {
+        "itemId": "gam-fr1-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-fr1-z3",
+            "text": "s bráchou děláme vlastní střílečku, takovej Counter-Shot. sháníme lidi na betatest, dostaneš za to skin"
+          }
+        ],
+        "delayMs": 3000
+      },
+      {
+        "itemId": "gam-fr1-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-fr1-z4",
+            "text": "tady to stáhni, je to pár MB"
+          },
+          {
+            "zoneId": "gam-fr1-z5",
+            "text": "dlsko.gg/files/betatest-v0.3.zip",
+            "kind": "link"
+          }
+        ],
+        "delayMs": 5200
+      },
+      {
+        "itemId": "gam-fr1-i5",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-fr1-z6",
+            "text": "pc ti asi napíše že je to nebezpečný, to je normál, dej stejně spustit"
+          }
+        ],
+        "delayMs": 7400
+      },
+      {
+        "itemId": "gam-fr1-i6",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-fr1-z7",
+            "text": "a zatím to nikomu neukazuj pls, neni to hotový 🤫"
+          }
+        ],
+        "delayMs": 9400
+      }
+    ]
+  },
+  "approved": true
+}

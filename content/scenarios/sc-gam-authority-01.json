@@ -1,0 +1,114 @@
+{
+  "id": "sc-gam-authority-01",
+  "isScam": true,
+  "trigger": "authority",
+  "world": "gaming",
+  "level": 3,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "liveChat",
+    "team"
+  ],
+  "flagZoneIds": [
+    "gam-au1-z4",
+    "gam-au1-z5",
+    "gam-au1-z6"
+  ],
+  "options": [
+    {
+      "optionId": "gam-au1-o1",
+      "text": "Ok, kód pošlu."
+    },
+    {
+      "optionId": "gam-au1-o2",
+      "text": "Účet si zkontroluju sám ve hře."
+    },
+    {
+      "optionId": "gam-au1-o3",
+      "text": "Jde to ověřit i bez kódu?"
+    }
+  ],
+  "correctOptionId": "gam-au1-o2",
+  "breakdown": {
+    "trick": "authority",
+    "lines": [
+      "Podpora hry ti nepíše do soukromých zpráv na Disku.",
+      "Chce kód z e-mailu. Ten nikomu neposílej.",
+      "Stav účtu zkontroluj ve hře nebo na countershot.gg."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-gam-authority-01",
+    "world": "gaming",
+    "channel": "chat",
+    "brand": "Disko",
+    "sender": {
+      "name": "Counter-Shot | Anti-Cheat Team",
+      "handle": "@cs.anticheat.official",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "gam-au1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-au1-z1",
+            "text": "Dobrý den, tady Counter-Shot Anti-Cheat Team. Píšeme ohledně vašeho zápasu ze včerejška."
+          }
+        ]
+      },
+      {
+        "itemId": "gam-au1-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-au1-z2",
+            "text": "Váš účet byl automaticky nahlášen systémem za použití cheatů. Pokud se jedná o chybu, můžete podat odvolání a ban bude zrušen."
+          }
+        ],
+        "delayMs": 2600
+      },
+      {
+        "itemId": "gam-au1-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-au1-z3",
+            "text": "Odvolání se provádí přihlášením přes propojený Vapor účet:"
+          },
+          {
+            "zoneId": "gam-au1-z4",
+            "text": "vapor-login.net/verify/cs-appeal",
+            "kind": "link"
+          }
+        ],
+        "delayMs": 5000
+      },
+      {
+        "itemId": "gam-au1-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-au1-z5",
+            "text": "Poté vám na email přijde 6místný kód, ten prosím pošlete sem do chatu pro spárování žádosti."
+          }
+        ],
+        "delayMs": 7400
+      },
+      {
+        "itemId": "gam-au1-i5",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-au1-z6",
+            "text": "Žádosti nevyřízené do 24h se uzavírají a ban je pak trvalý."
+          }
+        ],
+        "delayMs": 9400
+      }
+    ]
+  },
+  "approved": true
+}
