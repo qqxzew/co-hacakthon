@@ -3,21 +3,21 @@
 #   docker build -f infra/api.Dockerfile .
 
 # ---------------------------------------------------------------------------
-# engine: Rust cdylib (libhacek_engine.so) for P/Invoke.
-# engine/ does not exist yet, so this stage only produces an empty /engine-out
-# (scratch + WORKDIR: no image pull, no RUN).
-# To enable: delete the placeholder stage and uncomment the real one.
-# Without the .so, Engine__Native=true is harmless: EngineSelector falls back
-# to the managed policy when libhacek_engine cannot be loaded.
+# engine: Rust cdylib (libhacek_engine.so) for P/Invoke. Lib target only
+# (the sim binary and its chart feature are not needed in the image).
+# If the .so fails to load at runtime, EngineSelector falls back to the
+# managed policy, so the API never depends on it.
 # ---------------------------------------------------------------------------
-# FROM rust:1-bookworm AS engine
-# WORKDIR /src/engine
-# COPY engine/ .
-# RUN cargo build --release --features ffi \
-#  && mkdir -p /engine-out \
-#  && cp target/release/libhacek_engine.so /engine-out/
-FROM scratch AS engine
-WORKDIR /engine-out
+FROM rust:1-bookworm AS engine
+WORKDIR /src/engine
+COPY engine/Cargo.toml engine/Cargo.lock* ./
+COPY engine/src/ src/
+COPY engine/tests/ tests/
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    --mount=type=cache,target=/src/engine/target \
+    cargo build --release --locked --lib --features ffi \
+ && mkdir -p /engine-out \
+ && cp target/release/libhacek_engine.so /engine-out/
 
 # ---------------------------------------------------------------------------
 # restore-inputs: only the files restore depends on, so the restore layer is
