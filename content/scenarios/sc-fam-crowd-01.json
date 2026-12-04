@@ -1,0 +1,117 @@
+{
+  "id": "sc-fam-crowd-01",
+  "isScam": true,
+  "trigger": "crowd",
+  "world": "family",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "liveChat",
+    "team"
+  ],
+  "flagZoneIds": [
+    "famgrp-z4",
+    "famgrp-z5",
+    "famgrp-z6",
+    "famgrp-z7"
+  ],
+  "options": [
+    {
+      "optionId": "famgrp-o1",
+      "text": "Super, jdu se tam hned přihlásit."
+    },
+    {
+      "optionId": "famgrp-o2",
+      "text": "To není stránka Vapor! Radši si změň heslo."
+    },
+    {
+      "optionId": "famgrp-o3",
+      "text": "A fakt ti to přišlo? Tak to zkusím taky."
+    }
+  ],
+  "correctOptionId": "famgrp-o2",
+  "breakdown": {
+    "trick": "crowd",
+    "lines": [
+      "„Celá rodina už to má“ má umlčet pochybnosti.",
+      "vapor-gift.cz není vapor.com.",
+      "Heslo zadávej jen v appce Vapor, ne přes odkaz."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-fam-crowd-01",
+    "world": "family",
+    "channel": "chat",
+    "brand": "Vapor",
+    "sender": {
+      "name": "Bratranec Kuba"
+    },
+    "items": [
+      {
+        "itemId": "famgrp-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famgrp-z1",
+            "text": "Čau, jedete letos na Vánoce k babičce? 🎄"
+          }
+        ]
+      },
+      {
+        "itemId": "famgrp-i2",
+        "from": "me",
+        "parts": [
+          {
+            "zoneId": "famgrp-z2",
+            "text": "jj, asi jo"
+          }
+        ],
+        "delayMs": 2200
+      },
+      {
+        "itemId": "famgrp-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famgrp-z3",
+            "text": "Hele, Vapor rozdává k Vánocům rodinám dárkovou kartu na hry za 500 Kč 🎁"
+          },
+          {
+            "zoneId": "famgrp-z4",
+            "text": "Už ji má přes 23 000 rodin, já i ségra jsme ji dostali!"
+          },
+          {
+            "zoneId": "famgrp-z5",
+            "text": "vapor-gift.cz/vanoce",
+            "kind": "link"
+          }
+        ],
+        "delayMs": 4600
+      },
+      {
+        "itemId": "famgrp-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famgrp-z6",
+            "text": "Stačí se tam přihlásit Vapor jménem a heslem a hned ti to tam naskočí 😄"
+          }
+        ],
+        "delayMs": 7200
+      },
+      {
+        "itemId": "famgrp-i5",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famgrp-z7",
+            "text": "Celá rodina už to má, chybíš jen ty 😅 prý to platí jen do neděle!"
+          }
+        ],
+        "delayMs": 9600
+      }
+    ]
+  },
+  "approved": true
+}

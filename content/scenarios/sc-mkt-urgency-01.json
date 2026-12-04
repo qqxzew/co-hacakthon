@@ -1,0 +1,61 @@
+{
+  "id": "sc-mkt-urgency-01",
+  "isScam": true,
+  "trigger": "urgency",
+  "world": "marketplace",
+  "level": 1,
+  "kinds": [
+    "tapFlag",
+    "blitz"
+  ],
+  "flagZoneIds": [
+    "mkt-urg1-z2",
+    "mkt-urg1-z3",
+    "mkt-urg1-z4"
+  ],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": {
+    "trick": "urgency",
+    "lines": [
+      "Zásilkárna peníze za prodej na Wearly nevyplácí.",
+      "„Propadne za 30 minut“ = tlak, ať nepřemýšlíš.",
+      "Platbu zkontroluj přímo v appce Wearly."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-mkt-urgency-01",
+    "world": "marketplace",
+    "channel": "sms",
+    "brand": "Zásilkárna",
+    "sender": {
+      "name": "+420 7XX XXX 204"
+    },
+    "items": [
+      {
+        "itemId": "mkt-urg1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-urg1-z1",
+            "text": "Zasilkarna: Kupujici z Wearly vam uz zaplatil 650 Kc!!"
+          },
+          {
+            "zoneId": "mkt-urg1-z2",
+            "text": "Platba PROPADNE za 30 minut pokud ji nepotvrdite."
+          },
+          {
+            "zoneId": "mkt-urg1-z3",
+            "text": "Potvrdte prijem penez zde:"
+          },
+          {
+            "zoneId": "mkt-urg1-z4",
+            "text": "zasilkarna-platba.cz/vyplata",
+            "kind": "link"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

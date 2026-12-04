@@ -1,0 +1,77 @@
+{
+  "id": "sc-easy-reward-02",
+  "isScam": true,
+  "trigger": "reward",
+  "world": "easyMoney",
+  "level": 3,
+  "kinds": [
+    "tapFlag",
+    "bet",
+    "team"
+  ],
+  "flagZoneIds": [
+    "easy-job-z2",
+    "easy-job-z4",
+    "easy-job-z5"
+  ],
+  "options": [
+    {
+      "optionId": "easy-job-o1",
+      "text": "Pošlu číslo účtu, je to normální brigáda"
+    },
+    {
+      "optionId": "easy-job-o2",
+      "text": "Účet nepůjčím – to je bílý kůň. Ukážu to doma"
+    },
+    {
+      "optionId": "easy-job-o3",
+      "text": "Pošlu jen číslo účtu, fotku průkazu ne"
+    }
+  ],
+  "correctOptionId": "easy-job-o2",
+  "breakdown": {
+    "trick": "reward",
+    "lines": [
+      "Cizí peníze přes tvůj účet = bílý kůň.",
+      "Když se to vyšetřuje, stopa vede k tobě, ne k nim.",
+      "Účet nikomu nepůjčuj, nabídku ukaž dospělému."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-easy-reward-02",
+    "world": "easyMoney",
+    "channel": "email",
+    "sender": {
+      "name": "Nábor – Platební asistent/ka"
+    },
+    "items": [
+      {
+        "itemId": "easy-job-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-job-z1",
+            "text": "Dobrý den, děkujeme za zájem o brigádu Platební asistent/ka (práce z domova, vhodné od 15 let)."
+          },
+          {
+            "zoneId": "easy-job-z2",
+            "text": "Vaším úkolem bude přijímat platby od našich zahraničních klientů na Váš účet a obratem je převádět na účty, které Vám zašleme."
+          },
+          {
+            "zoneId": "easy-job-z3",
+            "text": "Odměna činí 10 % z každé platby, obvykle 2 000–4 000 Kč týdně."
+          },
+          {
+            "zoneId": "easy-job-z4",
+            "text": "Pro zahájení spolupráce odpovězte číslem svého účtu a fotografií průkazu totožnosti."
+          },
+          {
+            "zoneId": "easy-job-z5",
+            "text": "Prosíme, abyste o nabídce zatím nemluvil/a s nikým dalším."
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

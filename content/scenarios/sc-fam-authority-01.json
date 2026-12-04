@@ -1,0 +1,80 @@
+{
+  "id": "sc-fam-authority-01",
+  "isScam": true,
+  "trigger": "authority",
+  "world": "family",
+  "level": 3,
+  "kinds": [
+    "tapFlag",
+    "bet"
+  ],
+  "flagZoneIds": [
+    "famkpb-z2",
+    "famkpb-z3",
+    "famkpb-z4"
+  ],
+  "options": [
+    {
+      "optionId": "famkpb-o1",
+      "text": "Přepošlu odkaz mámě, ať to vyplní."
+    },
+    {
+      "optionId": "famkpb-o2",
+      "text": "S rodičem otevřeme appku KPB nebo zavoláme na číslo z karty."
+    },
+    {
+      "optionId": "famkpb-o3",
+      "text": "Kliknu a jen se podívám, co tam je."
+    }
+  ],
+  "correctOptionId": "famkpb-o2",
+  "breakdown": {
+    "trick": "authority",
+    "lines": [
+      "Banka nechce údaje ani kód z SMS přes odkaz v e-mailu.",
+      "kpb-overeni.cz není kpb.cz.",
+      "S rodičem otevřete appku banky nebo volejte číslo z karty."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-fam-authority-01",
+    "world": "family",
+    "channel": "email",
+    "brand": "KPB banka",
+    "sender": {
+      "name": "KPB banka",
+      "handle": "info@kpb-overeni.cz",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "famkpb-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famkpb-z1",
+            "text": "Dobrý den, od 1. ledna převádíme dětské účty KPB Junior do nové verze aplikace."
+          },
+          {
+            "zoneId": "famkpb-z2",
+            "text": "Aby účet zůstal aktivní, musí převod potvrdit zákonný zástupce do 7 dnů."
+          },
+          {
+            "zoneId": "famkpb-z3",
+            "text": "Potvrzení zabere asi 2 minuty. Přihlaste se údaji rodiče a opište kód z SMS:"
+          },
+          {
+            "zoneId": "famkpb-z4",
+            "text": "kpb-overeni.cz/junior",
+            "kind": "link"
+          },
+          {
+            "zoneId": "famkpb-z5",
+            "text": "S pozdravem, oddělení péče o klienty, KPB banka"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

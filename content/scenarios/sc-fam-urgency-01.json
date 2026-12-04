@@ -1,0 +1,105 @@
+{
+  "id": "sc-fam-urgency-01",
+  "isScam": true,
+  "trigger": "urgency",
+  "world": "family",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "bet"
+  ],
+  "flagZoneIds": [
+    "famstr-z2",
+    "famstr-z4",
+    "famstr-z5",
+    "famstr-z6"
+  ],
+  "options": [
+    {
+      "optionId": "famstr-o1",
+      "text": "Zaplatím, strejdu tam přece nenechám."
+    },
+    {
+      "optionId": "famstr-o2",
+      "text": "Zavolám strejdovi nebo mámě na číslo, které znám."
+    },
+    {
+      "optionId": "famstr-o3",
+      "text": "Pošlu mu aspoň půlku, ať riskuju míň."
+    }
+  ],
+  "correctOptionId": "famstr-o2",
+  "breakdown": {
+    "trick": "urgency",
+    "lines": [
+      "Ujíždějící autobus = tlak na rychlé rozhodnutí.",
+      "Cizí číslo a cizí platební odkaz.",
+      "Zavolej strejdovi nebo mámě na známé číslo."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-fam-urgency-01",
+    "world": "family",
+    "channel": "sms",
+    "sender": {
+      "name": "Neznámé číslo",
+      "handle": "+420 7XX XXX 653"
+    },
+    "items": [
+      {
+        "itemId": "famstr-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famstr-z1",
+            "text": "Ahoj, jsi doma? Potřeboval bych od tebe jednu věc 🙏"
+          }
+        ]
+      },
+      {
+        "itemId": "famstr-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famstr-z2",
+            "text": "Tady strejda Petr, píšu z půjčenýho mobilu. Jsem ve Vídni a ukradli mi batoh i s peněženkou."
+          }
+        ],
+        "delayMs": 2400
+      },
+      {
+        "itemId": "famstr-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famstr-z3",
+            "text": "Za 40 minut mi jede poslední autobus domů a nemám na lístek. Mámu nemůžu sehnat."
+          },
+          {
+            "zoneId": "famstr-z4",
+            "text": "Zaplať to prosím kartou tady, je to jen 1 450 Kč, doma ti to hned vrátím:"
+          },
+          {
+            "zoneId": "famstr-z5",
+            "text": "revoluto-secure.net/platba-7731",
+            "kind": "link"
+          }
+        ],
+        "delayMs": 5000
+      },
+      {
+        "itemId": "famstr-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famstr-z6",
+            "text": "Rychle prosím, pak už to nestihnu a budu tu trčet do rána 😰"
+          }
+        ],
+        "delayMs": 7800
+      }
+    ]
+  },
+  "approved": true
+}

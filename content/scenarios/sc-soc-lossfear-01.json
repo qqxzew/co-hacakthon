@@ -1,0 +1,77 @@
+{
+  "id": "sc-soc-lossfear-01",
+  "isScam": true,
+  "trigger": "lossFear",
+  "world": "social",
+  "level": 1,
+  "kinds": [
+    "tapFlag",
+    "blitz",
+    "bet"
+  ],
+  "flagZoneIds": [
+    "soccopy-z1",
+    "soccopy-z3",
+    "soccopy-z4"
+  ],
+  "options": [
+    {
+      "optionId": "soccopy-o1",
+      "text": "Odvolám se přes odkaz, ať o účet nepřijdu"
+    },
+    {
+      "optionId": "soccopy-o2",
+      "text": "Otevřu Instaglam sám a mrknu do upozornění"
+    },
+    {
+      "optionId": "soccopy-o3",
+      "text": "Napíšu podpoře heslo, ať to vyřeší rychle"
+    }
+  ],
+  "correctOptionId": "soccopy-o2",
+  "breakdown": {
+    "trick": "lossFear",
+    "lines": [
+      "Výhrůžka smazáním za 24 h tě má vyděsit.",
+      "Odkaz nevede na instaglam.com.",
+      "Stav účtu zkontroluj sám v appce."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-soc-lossfear-01",
+    "world": "social",
+    "channel": "chat",
+    "brand": "Instaglam",
+    "sender": {
+      "name": "Instaglam Support",
+      "handle": "@instaglam.help.center",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "soccopy-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "soccopy-z1",
+            "text": "⚠️ Tvuj ucet porusil autorska prava a do 24 h bude SMAZAN!!!"
+          },
+          {
+            "zoneId": "soccopy-z2",
+            "text": "Pokud nesouhlasis, odvolej se zde:"
+          },
+          {
+            "zoneId": "soccopy-z3",
+            "text": "instaglam-verify.com/appeal",
+            "kind": "link"
+          },
+          {
+            "zoneId": "soccopy-z4",
+            "text": "Jinak prijdes o ucet i vsechny fotky navzdy."
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

@@ -1,0 +1,39 @@
+{
+  "stats": [
+    {
+      "id": "cybercrime-2025",
+      "value": "21 137",
+      "label": "kybernetických trestných činů v ČR v roce 2025",
+      "sourceUrl": "https://policie.gov.cz/clanek/vyvoj-registrovane-kriminality-v-roce-2025.aspx",
+      "approved": true
+    },
+    {
+      "id": "bank-losses-2025",
+      "value": "2,13 mld. Kč",
+      "label": "ukradli podvodníci klientům bank v roce 2025",
+      "sourceUrl": "https://www.ceskenoviny.cz/zpravy/2784382",
+      "approved": true
+    },
+    {
+      "id": "attacks-2026-q1-q3",
+      "value": "přes 75 000",
+      "label": "kybernetických útoků za první tři čtvrtletí 2026, škody přes 2,2 mld. Kč",
+      "sourceUrl": "https://seznamzpravy.cz/clanek/ekonomika-finance-skody-rostou-kybersmejdi-uz-letos-lidem-z-uctu-ukradli-pres-dve-miliardy-320072",
+      "approved": true
+    },
+    {
+      "id": "fake-prizes-students",
+      "value": "cca 40 %",
+      "label": "středoškoláků se už setkalo s falešnou výhrou nebo soutěží",
+      "sourceUrl": "https://www.e15.cz/finexpert/banky-a-ucty/deti-utraceji-na-internetu-bez-dohledu-rodice-podcenuji-rizika-podvodu-ukazal-pruzkum-1437601",
+      "approved": true
+    },
+    {
+      "id": "parents-talked-scams",
+      "value": "26 %",
+      "label": "rodičů mluvilo se svým dítětem o podvodech",
+      "sourceUrl": "https://www.e15.cz/finexpert/banky-a-ucty/deti-utraceji-na-internetu-bez-dohledu-rodice-podcenuji-rizika-podvodu-ukazal-pruzkum-1437601",
+      "approved": true
+    }
+  ]
+}

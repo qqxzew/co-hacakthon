@@ -1,0 +1,62 @@
+{
+  "id": "sc-fam-lossfear-01",
+  "isScam": true,
+  "trigger": "lossFear",
+  "world": "family",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "blitz"
+  ],
+  "flagZoneIds": [
+    "famfb-z2",
+    "famfb-z3",
+    "famfb-z4"
+  ],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": {
+    "trick": "lossFear",
+    "lines": [
+      "Strach ze ztráty skinů tě má popohnat.",
+      "Souhlas rodiče se nedává kartou přes cizí odkaz.",
+      "Otevři si hru přímo a ukaž to rodiči."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-fam-lossfear-01",
+    "world": "family",
+    "channel": "notification",
+    "brand": "Fortbite",
+    "sender": {
+      "name": "Fortbite Rodičovský dohled",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "famfb-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famfb-z1",
+            "text": "⚠️ Tvůj účet nemá platný souhlas rodiče."
+          },
+          {
+            "zoneId": "famfb-z2",
+            "text": "Do 24 hodin bude smazán i se všemi skiny!"
+          },
+          {
+            "zoneId": "famfb-z3",
+            "text": "Rodič potvrdí souhlas kartou (strhne se 0 Kč):"
+          },
+          {
+            "zoneId": "famfb-z4",
+            "text": "fortbite-vbucks.cz/souhlas",
+            "kind": "link"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

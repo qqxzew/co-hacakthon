@@ -1,0 +1,63 @@
+{
+  "id": "sc-gam-urgency-01",
+  "isScam": true,
+  "trigger": "urgency",
+  "world": "gaming",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "blitz"
+  ],
+  "flagZoneIds": [
+    "gam-ur1-z2",
+    "gam-ur1-z3",
+    "gam-ur1-z4"
+  ],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": {
+    "trick": "urgency",
+    "lines": [
+      "Odpočet tě má donutit kliknout bez přemýšlení.",
+      "Nic sis nerezervoval a odkaz nevede na fortbite.com.",
+      "Obchod otevři sám přímo ve hře."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-gam-urgency-01",
+    "world": "gaming",
+    "channel": "email",
+    "brand": "Fortbite",
+    "sender": {
+      "name": "Fortbite Store",
+      "handle": "obchod@fortbite-vbucks.cz",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "gam-ur1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-ur1-z1",
+            "text": "Fortbite: Rezervace balíčku skinů Neon Raven"
+          },
+          {
+            "zoneId": "gam-ur1-z2",
+            "text": "Váš rezervovaný balíček se slevou 80 % propadne za 09:59 min."
+          },
+          {
+            "zoneId": "gam-ur1-z3",
+            "text": "Po vypršení už nabídku nepůjde obnovit. Platbu kartou dokončete zde:"
+          },
+          {
+            "zoneId": "gam-ur1-z4",
+            "text": "fortbite-vbucks.cz/rezervace",
+            "kind": "link"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

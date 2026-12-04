@@ -1,0 +1,82 @@
+{
+  "slug": "vydelek-za-lajky",
+  "world": "easyMoney",
+  "title": "Peníze za lajky? „Všichni ve skupině už berou“",
+  "lead": "Skupina slibuje peníze za lajkování na Instaglamu a ostatní se chlubí výplatami. Pak přijde „VIP úkol“: pošli vlastní peníze a dostaneš trojnásobek. Ty už neuvidíš.",
+  "trick": "crowd",
+  "example": {
+    "scenarioId": "ex-easy-crowd-01",
+    "world": "easyMoney",
+    "channel": "chat",
+    "brand": "ChatApp",
+    "sender": {
+      "name": "Lajkuj & vydělávej 💰 (1 284 členů)"
+    },
+    "items": [
+      {
+        "itemId": "art-5-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "art-5-z1",
+            "text": "Vítej v týmu! 🎉 Za každý lajk na Instaglamu ti pošleme 10 Kč."
+          }
+        ]
+      },
+      {
+        "itemId": "art-5-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "art-5-z2",
+            "text": "Dnes si odměnu vybralo už 312 lidí ze skupiny 🔥🔥"
+          },
+          {
+            "zoneId": "art-5-z3",
+            "text": "kuba_007: dík, zrovna mi přišlo 850 Kč 💸💸"
+          }
+        ],
+        "delayMs": 2000
+      },
+      {
+        "itemId": "art-5-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "art-5-z4",
+            "text": "Teď VIP úkol: pošli 500 Kč na účet koordinátora a do hodiny dostaneš 1 500 Kč zpátky."
+          },
+          {
+            "zoneId": "art-5-z5",
+            "text": "Zbývá posledních 20 míst, ostatní už čekají ⏳"
+          }
+        ],
+        "delayMs": 3800
+      }
+    ]
+  },
+  "flagZoneIds": [
+    "art-5-z2",
+    "art-5-z3",
+    "art-5-z4",
+    "art-5-z5"
+  ],
+  "whyItWorks": [
+    "Když vidíš, že vydělávají ostatní, vypadá to jako jistota.",
+    "Pochvaly a „výplaty“ ve skupině často píšou sami podvodníci.",
+    "První malá výplata vypadá jako důkaz, že to funguje.",
+    "Pak chtějí tvoje peníze a slíbená výplata už nepřijde."
+  ],
+  "whatToDo": [
+    "Kdo chce, abys mu poslal peníze, aby ti mohl zaplatit, je podvodník.",
+    "Neposílej peníze ani číslo svého účtu a ze skupiny odejdi.",
+    "Nikomu nepůjčuj účet na přeposílání cizích plateb. Takový „bílý kůň“ páchá trestný čin.",
+    "Když už jsi zaplatil: řekni to dospělému, nic nemaž a podvod oznamte na policii (158).",
+    "Nevíš si rady? Linka bezpečí 116 111 je zdarma, nonstop a anonymní."
+  ],
+  "realCase": {
+    "text": "Za první tři čtvrtletí roku 2026 ukradli podvodníci lidem z účtů přes 2,2 miliardy korun při více než 75 000 útocích.",
+    "sourceUrl": "https://seznamzpravy.cz/clanek/ekonomika-finance-skody-rostou-kybersmejdi-uz-letos-lidem-z-uctu-ukradli-pres-dve-miliardy-320072"
+  },
+  "approved": true
+}

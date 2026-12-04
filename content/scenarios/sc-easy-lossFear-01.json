@@ -1,0 +1,74 @@
+{
+  "id": "sc-easy-lossFear-01",
+  "isScam": true,
+  "trigger": "lossFear",
+  "world": "easyMoney",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "bet"
+  ],
+  "flagZoneIds": [
+    "easy-kry-z1",
+    "easy-kry-z2",
+    "easy-kry-z3",
+    "easy-kry-z4"
+  ],
+  "options": [
+    {
+      "optionId": "easy-kry-o1",
+      "text": "Zaplatím 390 Kč, jinak přijdu o 4 860 Kč"
+    },
+    {
+      "optionId": "easy-kry-o2",
+      "text": "Nic neplatím a ukážu to doma – zisk je vymyšlený"
+    },
+    {
+      "optionId": "easy-kry-o3",
+      "text": "Vložím ještě víc, ať je výběr větší"
+    }
+  ],
+  "correctOptionId": "easy-kry-o2",
+  "breakdown": {
+    "trick": "lossFear",
+    "lines": [
+      "Strach o „zůstatek“ tě má donutit platit dál.",
+      "Zisk +305 % je jen číslo na obrazovce.",
+      "Nic neplať a řekni to dospělému."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-easy-lossFear-01",
+    "world": "easyMoney",
+    "channel": "web",
+    "sender": {
+      "name": "Krypto investice – můj účet"
+    },
+    "items": [
+      {
+        "itemId": "easy-kry-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-kry-z1",
+            "text": "Váš zůstatek: 4 860 Kč (vklad 1 200 Kč, zhodnocení +305 % 📈)"
+          },
+          {
+            "zoneId": "easy-kry-z2",
+            "text": "⚠️ Neověřený účet bude za 23:59:12 uzavřen a zůstatek propadne."
+          },
+          {
+            "zoneId": "easy-kry-z3",
+            "text": "Pro výběr ověřte totožnost jednorázovým poplatkem 390 Kč."
+          },
+          {
+            "zoneId": "easy-kry-z4",
+            "text": "Zaplatit 390 Kč a vybrat zůstatek",
+            "kind": "button"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

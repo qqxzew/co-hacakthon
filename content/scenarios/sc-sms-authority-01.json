@@ -1,0 +1,102 @@
+{
+  "id": "sc-sms-authority-01",
+  "isScam": true,
+  "trigger": "authority",
+  "world": "sms",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "liveChat"
+  ],
+  "flagZoneIds": [
+    "sms-au1-z3",
+    "sms-au1-z4",
+    "sms-au1-z5"
+  ],
+  "options": [
+    {
+      "optionId": "o1",
+      "text": "731806"
+    },
+    {
+      "optionId": "o2",
+      "text": "Nic neposílám. Řeknu to doma a zavoláme na 158."
+    },
+    {
+      "optionId": "o3",
+      "text": "Jak vím, že jste fakt policie? Pošlete číslo odznaku."
+    }
+  ],
+  "correctOptionId": "o2",
+  "breakdown": {
+    "trick": "authority",
+    "lines": [
+      "Policie nikdy nechce kódy z SMS ani peníze.",
+      "„Nikomu to neříkej“ je past. Řekni to dospělému.",
+      "Policii voláš ty, na 158."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-sms-authority-01",
+    "world": "sms",
+    "channel": "sms",
+    "brand": "KPB banka",
+    "sender": {
+      "name": "+420 2XX XXX 913"
+    },
+    "items": [
+      {
+        "itemId": "sms-au1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "sms-au1-z1",
+            "text": "Dobrý den, tady Policie ČR, oddělení kybernetické kriminality."
+          },
+          {
+            "zoneId": "sms-au1-z2",
+            "text": "Vaše telefonní číslo se objevilo ve vyšetřování podvodu s bankovními účty."
+          }
+        ]
+      },
+      {
+        "itemId": "sms-au1-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "sms-au1-z3",
+            "text": "Musíme ověřit, že s tím nemáte nic společného. Jinak budeme kontaktovat vaši školu."
+          },
+          {
+            "zoneId": "sms-au1-z4",
+            "text": "Nikomu o tom neříkejte, ani rodičům. Ohrozilo by to vyšetřování."
+          }
+        ],
+        "delayMs": 2600
+      },
+      {
+        "itemId": "sms-au1-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "sms-au1-z5",
+            "text": "Teď vám přijde SMS s ověřovacím kódem. Přepište ho sem do 5 minut."
+          }
+        ],
+        "delayMs": 5200
+      },
+      {
+        "itemId": "sms-au1-i4",
+        "from": "system",
+        "parts": [
+          {
+            "zoneId": "sms-au1-z6",
+            "text": "KPB banka: Kód pro přidání nového zařízení do aplikace: 731 806. Kód nikomu nesdělujte."
+          }
+        ],
+        "delayMs": 7400
+      }
+    ]
+  },
+  "approved": true
+}

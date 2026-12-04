@@ -1,0 +1,111 @@
+{
+  "id": "sc-fam-friend-02",
+  "isScam": true,
+  "trigger": "friend",
+  "world": "family",
+  "level": 3,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "liveChat",
+    "team"
+  ],
+  "flagZoneIds": [
+    "famsis-z4",
+    "famsis-z5",
+    "famsis-z6"
+  ],
+  "options": [
+    {
+      "optionId": "famsis-o1",
+      "text": "Jasně, hned to pošlu."
+    },
+    {
+      "optionId": "famsis-o2",
+      "text": "Nejdřív ti zavolám, ať vím, že jsi to ty."
+    },
+    {
+      "optionId": "famsis-o3",
+      "text": "Pošlu jí půlku, víc teď nemám."
+    }
+  ],
+  "correctOptionId": "famsis-o2",
+  "breakdown": {
+    "trick": "friend",
+    "lines": [
+      "I sestřin účet může ovládat někdo cizí.",
+      "Peníze na cizí číslo a „neříkej to mámě“ jsou varování.",
+      "Zavolej ségře nebo se zeptej doma."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-fam-friend-02",
+    "world": "family",
+    "channel": "chat",
+    "brand": "ChatApp",
+    "sender": {
+      "name": "Ségra Klára 🎧"
+    },
+    "items": [
+      {
+        "itemId": "famsis-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famsis-z1",
+            "text": "Čau, říkala ti máma, že v sobotu přijedu domů? 🙂"
+          }
+        ]
+      },
+      {
+        "itemId": "famsis-i2",
+        "from": "me",
+        "parts": [
+          {
+            "zoneId": "famsis-z2",
+            "text": "jj, říkala 👍"
+          }
+        ],
+        "delayMs": 2400
+      },
+      {
+        "itemId": "famsis-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famsis-z3",
+            "text": "Super. Hele, potřebuju malou laskavost. Kamarádka mi koupila lístek na koncert a mně v Brně zrovna zablokovali kartu 🙄"
+          },
+          {
+            "zoneId": "famsis-z4",
+            "text": "Pošleš jí prosím 850 Kč přes Revoluto na její číslo +420 7XX XXX 236? V sobotu ti to vrátím v hotovosti."
+          }
+        ],
+        "delayMs": 4800
+      },
+      {
+        "itemId": "famsis-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famsis-z5",
+            "text": "A mámě nic neříkej, zase by mi kázala, že neumím hospodařit 🙈"
+          }
+        ],
+        "delayMs": 7400
+      },
+      {
+        "itemId": "famsis-i5",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famsis-z6",
+            "text": "Potřebuju to do hodiny, jinak ten lístek prodá někomu jinýmu."
+          }
+        ],
+        "delayMs": 9800
+      }
+    ]
+  },
+  "approved": true
+}

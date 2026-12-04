@@ -1,0 +1,79 @@
+{
+  "id": "sc-sms-lossFear-01",
+  "isScam": true,
+  "trigger": "lossFear",
+  "world": "sms",
+  "level": 3,
+  "kinds": [
+    "tapFlag",
+    "var"
+  ],
+  "flagZoneIds": [
+    "sms-lf1-z2",
+    "sms-lf1-z4",
+    "sms-lf1-z5"
+  ],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": {
+    "trick": "lossFear",
+    "lines": [
+      "Strach ze zablokování tě má donutit jednat hned.",
+      "kpb-bezpecnost.com není kpb.cz. Banka nechce převod na „chráněný účet“.",
+      "Otevři appku banky sám, nebo s rodičem zavolej na číslo z karty."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-sms-lossFear-01",
+    "world": "sms",
+    "channel": "sms",
+    "brand": "KPB banka",
+    "sender": {
+      "name": "KPB banka"
+    },
+    "items": [
+      {
+        "itemId": "sms-lf1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "sms-lf1-z1",
+            "text": "KPB banka: Zaznamenali jsme nové přihlášení do aplikace Smart KPB ze zařízení Android (Ostrava)."
+          }
+        ]
+      },
+      {
+        "itemId": "sms-lf1-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "sms-lf1-z2",
+            "text": "Neprováděli jste ho? Z bezpečnostních důvodů bude váš účet do 60 minut zablokován."
+          },
+          {
+            "zoneId": "sms-lf1-z3",
+            "text": "Přihlášení zrušíte zde:"
+          },
+          {
+            "zoneId": "sms-lf1-z4",
+            "text": "kpb-bezpecnost.com/zruseni",
+            "kind": "link"
+          }
+        ],
+        "delayMs": 3000
+      },
+      {
+        "itemId": "sms-lf1-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "sms-lf1-z5",
+            "text": "Poté vás kontaktuje náš bezpečnostní specialista z čísla +420 2XX XXX 600 a pomůže vám převést zůstatek na chráněný účet."
+          }
+        ],
+        "delayMs": 6000
+      }
+    ]
+  },
+  "approved": true
+}

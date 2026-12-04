@@ -1,0 +1,102 @@
+{
+  "id": "sc-soc-reward-01",
+  "isScam": true,
+  "trigger": "reward",
+  "world": "social",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "liveChat"
+  ],
+  "flagZoneIds": [
+    "soccollab-z3",
+    "soccollab-z4",
+    "soccollab-z5"
+  ],
+  "options": [
+    {
+      "optionId": "soccollab-o1",
+      "text": "super! posílám 89 Kč a jdu se přihlásit 👍"
+    },
+    {
+      "optionId": "soccollab-o2",
+      "text": "díky, ale za dárek platit nebudu a přes odkaz se nepřihlásím"
+    },
+    {
+      "optionId": "soccollab-o3",
+      "text": "pošli ten odkaz znova, nějak mi nejde"
+    }
+  ],
+  "correctOptionId": "soccollab-o2",
+  "breakdown": {
+    "trick": "reward",
+    "lines": [
+      "Dárek zdarma, ale nejdřív platíš ty.",
+      "lnstaglam.com s malým L místo I není Instaglam.",
+      "Nic neplať a profil značky si najdi sám, ne přes odkaz."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-soc-reward-01",
+    "world": "social",
+    "channel": "chat",
+    "brand": "Instaglam",
+    "sender": {
+      "name": "Vlnka Streetwear ✨",
+      "handle": "@vlnka.streetwear",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "soccollab-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "soccollab-z1",
+            "text": "Ahoj! 👋 Narazili jsme na tvůj profil a tvůj styl je fakt 🔥"
+          }
+        ]
+      },
+      {
+        "itemId": "soccollab-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "soccollab-z2",
+            "text": "Hledáme nové ambasadory. Pošleme ti mikinu ZDARMA, stačí ji jednou nafotit 📸"
+          }
+        ],
+        "delayMs": 2200
+      },
+      {
+        "itemId": "soccollab-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "soccollab-z3",
+            "text": "Zaplatíš jen poštovné 89 Kč a přihlásíš se do partnerského programu přes Instaglam tady:"
+          },
+          {
+            "zoneId": "soccollab-z4",
+            "text": "lnstaglam.com/partner",
+            "kind": "link"
+          }
+        ],
+        "delayMs": 4800
+      },
+      {
+        "itemId": "soccollab-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "soccollab-z5",
+            "text": "Zbývají poslední 3 místa, nabídka platí do půlnoci ⏳"
+          }
+        ],
+        "delayMs": 7500
+      }
+    ]
+  },
+  "approved": true
+}

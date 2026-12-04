@@ -1,0 +1,88 @@
+{
+  "id": "sc-soc-authority-01",
+  "isScam": true,
+  "trigger": "authority",
+  "world": "social",
+  "level": 3,
+  "kinds": [
+    "tapFlag",
+    "team"
+  ],
+  "flagZoneIds": [
+    "socsafe-z3",
+    "socsafe-z4",
+    "socsafe-z5"
+  ],
+  "options": [
+    {
+      "optionId": "socsafe-o1",
+      "text": "Přihlásím se přes odkaz a vysvětlím to"
+    },
+    {
+      "optionId": "socsafe-o2",
+      "text": "Otevřu Disko sám a podívám se na stav účtu"
+    },
+    {
+      "optionId": "socsafe-o3",
+      "text": "Odpovím na e-mail a napíšu, že jde o omyl"
+    },
+    {
+      "optionId": "socsafe-o4",
+      "text": "Raději si hned založím nový účet"
+    }
+  ],
+  "correctOptionId": "socsafe-o2",
+  "breakdown": {
+    "trick": "authority",
+    "lines": [
+      "Úřední tón, ale adresa je dlsko.gg, ne disko.gg.",
+      "Lhůta 12 hodin a přihlášení přes odkaz = past na heslo.",
+      "Stav účtu si ověř sám přímo v appce Disko."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-soc-authority-01",
+    "world": "social",
+    "channel": "email",
+    "brand": "Disko",
+    "sender": {
+      "name": "Disko Trust & Safety",
+      "handle": "safety@dlsko.gg",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "socsafe-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "socsafe-z1",
+            "text": "Předmět: Oznámení o porušení Zásad komunity (případ #DS-58217)"
+          },
+          {
+            "zoneId": "socsafe-z2",
+            "text": "Dobrý den, k Vašemu účtu jsme obdrželi několik nahlášení kvůli sdílení nevhodného obsahu na serveru, jehož jste členem."
+          },
+          {
+            "zoneId": "socsafe-z3",
+            "text": "V souladu se Zásadami komunity bude účet do 12 hodin trvale omezen."
+          },
+          {
+            "zoneId": "socsafe-z4",
+            "text": "Pokud jde o omyl, potvrďte prosím svou totožnost přihlášením v Centru bezpečnosti:"
+          },
+          {
+            "zoneId": "socsafe-z5",
+            "text": "dlsko.gg/safety/appeal",
+            "kind": "link"
+          },
+          {
+            "zoneId": "socsafe-z6",
+            "text": "Děkujeme za spolupráci. Tým Disko Trust & Safety"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

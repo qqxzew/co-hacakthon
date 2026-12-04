@@ -1,0 +1,43 @@
+{
+  "id": "sc-easy-legit-02",
+  "isScam": false,
+  "trigger": null,
+  "world": "easyMoney",
+  "level": 1,
+  "kinds": [
+    "blitz"
+  ],
+  "flagZoneIds": [],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": null,
+  "scenario": {
+    "scenarioId": "sc-easy-legit-02",
+    "world": "easyMoney",
+    "channel": "sms",
+    "sender": {
+      "name": "Paní Horáková (3. patro)"
+    },
+    "items": [
+      {
+        "itemId": "easy-ok2-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-ok2-z1",
+            "text": "Ahoj, tady Horakova ze 3. patra 🙂"
+          },
+          {
+            "zoneId": "easy-ok2-z2",
+            "text": "Mas o vikendu cas vencit Bertika? Dam ti 150 Kc za kazdou prochazku, platim hotove."
+          },
+          {
+            "zoneId": "easy-ok2-z3",
+            "text": "Dej mi prosim vedet do zitra, v sobotu rano odjizdime!!"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

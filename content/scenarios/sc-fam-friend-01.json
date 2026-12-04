@@ -1,0 +1,104 @@
+{
+  "id": "sc-fam-friend-01",
+  "isScam": true,
+  "trigger": "friend",
+  "world": "family",
+  "level": 1,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "liveChat"
+  ],
+  "flagZoneIds": [
+    "famnew-z2",
+    "famnew-z3",
+    "famnew-z5",
+    "famnew-z6"
+  ],
+  "options": [
+    {
+      "optionId": "famnew-o1",
+      "text": "Jasně, napiš mi číslo účtu."
+    },
+    {
+      "optionId": "famnew-o2",
+      "text": "Zavolám ti na tvoje staré číslo."
+    },
+    {
+      "optionId": "famnew-o3",
+      "text": "Kolik přesně? Můžu poslat i míň."
+    }
+  ],
+  "correctOptionId": "famnew-o2",
+  "breakdown": {
+    "trick": "friend",
+    "lines": [
+      "Nové číslo + prosba o peníze = podvod „Ahoj mami“.",
+      "„Nevolej mi“ má zabránit ověření.",
+      "Zavolej mámě na staré číslo nebo se zeptej doma."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-fam-friend-01",
+    "world": "family",
+    "channel": "sms",
+    "sender": {
+      "name": "Neznámé číslo",
+      "handle": "+420 7XX XXX 418"
+    },
+    "items": [
+      {
+        "itemId": "famnew-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famnew-z1",
+            "text": "Ahoj zlatíčko, jsi ve škole? 😘"
+          }
+        ]
+      },
+      {
+        "itemId": "famnew-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famnew-z2",
+            "text": "tady mamka, rozbil se mi mobil a tohle je moje nový číslo"
+          },
+          {
+            "zoneId": "famnew-z3",
+            "text": "to starý si smaž, uz nefunguje"
+          }
+        ],
+        "delayMs": 2000
+      },
+      {
+        "itemId": "famnew-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famnew-z4",
+            "text": "potřebuju rychle zaplatit fakturu a bankovnictví mi v novým mobilu nejde 😩"
+          },
+          {
+            "zoneId": "famnew-z5",
+            "text": "pošli mi prosim 3 900 Kč ze svýho účtu, číslo ti hned napíšu, vecer ti to vratim"
+          }
+        ],
+        "delayMs": 4200
+      },
+      {
+        "itemId": "famnew-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famnew-z6",
+            "text": "a nevolej mi, jsem v práci a nemuzu mluvit ❤️"
+          }
+        ],
+        "delayMs": 6800
+      }
+    ]
+  },
+  "approved": true
+}

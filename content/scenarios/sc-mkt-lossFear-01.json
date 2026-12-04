@@ -1,0 +1,63 @@
+{
+  "id": "sc-mkt-lossFear-01",
+  "isScam": true,
+  "trigger": "lossFear",
+  "world": "marketplace",
+  "level": 1,
+  "kinds": [
+    "tapFlag",
+    "blitz"
+  ],
+  "flagZoneIds": [
+    "mkt-los1-z2",
+    "mkt-los1-z3",
+    "mkt-los1-z4"
+  ],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": {
+    "trick": "lossFear",
+    "lines": [
+      "Strach o účet a peníze tě má popohnat.",
+      "Odkaz wearly-platby.cz nepatří Wearly.",
+      "Stav účtu si ověř přímo v appce."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-mkt-lossFear-01",
+    "world": "marketplace",
+    "channel": "email",
+    "brand": "Wearly",
+    "sender": {
+      "name": "Wearly Securty",
+      "handle": "securty@wearly-platby.cz",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "mkt-los1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-los1-z1",
+            "text": "⚠️ VAROVANI!! Vas ucet Wearly byl nahlasen za podvodny prodej"
+          },
+          {
+            "zoneId": "mkt-los1-z2",
+            "text": "Do 24 hodin bude ZABLOKOVAN a zustatek 1 240 Kc propadne."
+          },
+          {
+            "zoneId": "mkt-los1-z3",
+            "text": "Odvolani podejte ihned:"
+          },
+          {
+            "zoneId": "mkt-los1-z4",
+            "text": "wearly-platby.cz/odvolani",
+            "kind": "link"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

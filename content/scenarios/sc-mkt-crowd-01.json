@@ -1,0 +1,112 @@
+{
+  "id": "sc-mkt-crowd-01",
+  "isScam": true,
+  "trigger": "crowd",
+  "world": "marketplace",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "bet"
+  ],
+  "flagZoneIds": [
+    "mkt-cro1-z3",
+    "mkt-cro1-z4",
+    "mkt-cro1-z6"
+  ],
+  "options": [
+    {
+      "optionId": "mkt-cro1-o1",
+      "text": "Pošlu zálohu hned, ať mi je nikdo nevyfoukne"
+    },
+    {
+      "optionId": "mkt-cro1-o2",
+      "text": "Nic předem neposílám, lístky koupím u oficiálního prodejce"
+    },
+    {
+      "optionId": "mkt-cro1-o3",
+      "text": "Ať mi pošle fotku lístků, pak zaplatím"
+    }
+  ],
+  "correctOptionId": "mkt-cro1-o2",
+  "breakdown": {
+    "trick": "crowd",
+    "lines": [
+      "„Ozvalo se 15 lidí“ = tlak, ať nezaváháš.",
+      "Platba předem neznámému: riziko, že nedostaneš nic.",
+      "Lístky kupuj u oficiálního prodejce akce."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-mkt-crowd-01",
+    "world": "marketplace",
+    "channel": "chat",
+    "brand": "Instaglam",
+    "sender": {
+      "name": "lucka.prodava 🎟️",
+      "handle": "@lucka_prodava",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "mkt-cro1-i1",
+        "from": "me",
+        "parts": [
+          {
+            "zoneId": "mkt-cro1-z1",
+            "text": "ahoj, máš ještě ty lístky na festival Hromobití? 😍"
+          }
+        ]
+      },
+      {
+        "itemId": "mkt-cro1-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-cro1-z2",
+            "text": "jj mám poslední 2 kusy, dám ti oba za 1 300 (dala jsem za ně 1 900, ale nemůžu jet 😕)"
+          }
+        ],
+        "delayMs": 1600
+      },
+      {
+        "itemId": "mkt-cro1-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-cro1-z3",
+            "text": "jen ať víš, ozvalo se mi asi 15 lidí, takže kdo pošle zálohu první, ten je má"
+          }
+        ],
+        "delayMs": 3600
+      },
+      {
+        "itemId": "mkt-cro1-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-cro1-z4",
+            "text": "pošli 500 přes Revoluto na +420 7XX XXX 552"
+          },
+          {
+            "zoneId": "mkt-cro1-z5",
+            "text": "a lístky ti hned hodím na mail ✉️"
+          }
+        ],
+        "delayMs": 5600
+      },
+      {
+        "itemId": "mkt-cro1-i5",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-cro1-z6",
+            "text": "dej vědět rychle, další holka se už ptá, jestli může poslat 🙈"
+          }
+        ],
+        "delayMs": 7800
+      }
+    ]
+  },
+  "approved": true
+}

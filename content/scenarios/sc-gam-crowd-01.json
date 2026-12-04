@@ -1,0 +1,57 @@
+{
+  "id": "sc-gam-crowd-01",
+  "isScam": true,
+  "trigger": "crowd",
+  "world": "gaming",
+  "level": 1,
+  "kinds": [
+    "tapFlag",
+    "blitz"
+  ],
+  "flagZoneIds": [
+    "gam-cr1-z1",
+    "gam-cr1-z2",
+    "gam-cr1-z3"
+  ],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": {
+    "trick": "crowd",
+    "lines": [
+      "„Všichni už to mají“ je tlak, ne důkaz.",
+      "Přihlášení přes cizí web = ukradený Vapor účet.",
+      "Bedny otevírej jen přímo ve hře."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-gam-crowd-01",
+    "world": "gaming",
+    "channel": "web",
+    "brand": "Counter-Shot",
+    "sender": {
+      "name": "CS FREE CASE 🔥"
+    },
+    "items": [
+      {
+        "itemId": "gam-cr1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-cr1-z1",
+            "text": "🔥🔥 UZ 12 847 HRACU OTEVRELO CASE ZDARMA!!! zbyva poslednich 23 🔥🔥"
+          },
+          {
+            "zoneId": "gam-cr1-z2",
+            "text": "Prihlas se pres Vapor a otevri si ten svuj 🔪👇"
+          },
+          {
+            "zoneId": "gam-cr1-z3",
+            "text": "cs-free-case.com/open",
+            "kind": "link"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

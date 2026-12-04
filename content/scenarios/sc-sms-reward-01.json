@@ -1,0 +1,86 @@
+{
+  "id": "sc-sms-reward-01",
+  "isScam": true,
+  "trigger": "reward",
+  "world": "sms",
+  "level": 3,
+  "kinds": [
+    "tapFlag",
+    "bet",
+    "team"
+  ],
+  "flagZoneIds": [
+    "sms-rw1-z3",
+    "sms-rw1-z5",
+    "sms-rw1-z6"
+  ],
+  "options": [
+    {
+      "optionId": "o1",
+      "text": "Ověřím kartu, 1 Kč nic není"
+    },
+    {
+      "optionId": "o2",
+      "text": "Otevřu si appku Zásilkárny a podívám se, jestli tam poukaz je"
+    },
+    {
+      "optionId": "o3",
+      "text": "Kliknu a zadám kartu, ale SMS kód z banky už nedám"
+    }
+  ],
+  "correctOptionId": "o2",
+  "breakdown": {
+    "trick": "reward",
+    "lines": [
+      "Dárek za „ověření karty“ = past na údaje z karty.",
+      "Odkaz vede na zasilkarna-platba.cz, ne na zasilkarna.cz.",
+      "Odměny hledej jen přímo v appce Zásilkárny."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-sms-reward-01",
+    "world": "sms",
+    "channel": "email",
+    "brand": "Zásilkárna",
+    "sender": {
+      "name": "Zásilkárna",
+      "handle": "odmeny@zasilkarna-platba.cz",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "sms-rw1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "sms-rw1-z1",
+            "text": "Děkujeme, že s námi posíláte už celý rok!"
+          },
+          {
+            "zoneId": "sms-rw1-z2",
+            "text": "Za věrnost jsme pro vás připravili poukaz v hodnotě 500 Kč na další zásilky."
+          },
+          {
+            "zoneId": "sms-rw1-z3",
+            "text": "Poukaz aktivujete ověřením platební karty symbolickou platbou 1 Kč."
+          },
+          {
+            "zoneId": "sms-rw1-z4",
+            "text": "Aktivovat poukaz",
+            "kind": "button"
+          },
+          {
+            "zoneId": "sms-rw1-z5",
+            "text": "zasilkarna-platba.cz/poukaz",
+            "kind": "link"
+          },
+          {
+            "zoneId": "sms-rw1-z6",
+            "text": "Nabídka platí do neděle 23:59."
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

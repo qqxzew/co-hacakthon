@@ -1,0 +1,63 @@
+{
+  "slug": "sms-banka-zablokuje-ucet",
+  "world": "sms",
+  "title": "„Váš účet bude zablokován“",
+  "lead": "SMS „od banky“ hlásí přihlášení z cizího mobilu a dává ti 30 minut. Odkaz vede na falešnou stránku, která ukradne přístup do bankovnictví.",
+  "trick": "lossFear",
+  "example": {
+    "scenarioId": "ex-sms-lossfear-01",
+    "world": "sms",
+    "channel": "sms",
+    "brand": "KPB banka",
+    "sender": {
+      "name": "KPB banka"
+    },
+    "items": [
+      {
+        "itemId": "art-6-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "art-6-z1",
+            "text": "KPB banka: Zaznamenali jsme přihlášení do Vašeho účtu z nového zařízení (mobilní telefon, Ostrava)."
+          },
+          {
+            "zoneId": "art-6-z2",
+            "text": "Pokud jste to nebyl(a) Vy, ověřte svou totožnost do 30 minut,"
+          },
+          {
+            "zoneId": "art-6-z3",
+            "text": "jinak bude účet z bezpečnostních důvodů zablokován:"
+          },
+          {
+            "zoneId": "art-6-z4",
+            "text": "kpb-bezpecnost.com/overeni",
+            "kind": "link"
+          }
+        ]
+      }
+    ]
+  },
+  "flagZoneIds": [
+    "art-6-z2",
+    "art-6-z3",
+    "art-6-z4"
+  ],
+  "whyItWorks": [
+    "Strach, že přijdeš o peníze, je silnější než opatrnost.",
+    "Jméno odesílatele SMS jde podvrhnout, takže zpráva vypadá jako od banky.",
+    "Krátký termín ti nedá čas zavolat do banky."
+  ],
+  "whatToDo": [
+    "Na odkaz v SMS neklikej, i když vypadá jako od tvé banky.",
+    "Otevři si bankovní aplikaci sám nebo zavolej na číslo ze zadní strany karty.",
+    "Kód z SMS, PIN ani heslo nikdy nikomu neříkej.",
+    "Když už jsi údaje zadal: řekni to dospělému a hned volejte do banky. Rychlá reakce může pomoct.",
+    "Nic nemaž, udělej snímky obrazovky a podvod oznam na policii (158)."
+  ],
+  "realCase": {
+    "text": "Klienti bank v Česku přišli v roce 2025 kvůli podvodníkům o 2,13 miliardy korun, o 53 % víc než rok předtím.",
+    "sourceUrl": "https://www.ceskenoviny.cz/zpravy/2784382"
+  },
+  "approved": true
+}

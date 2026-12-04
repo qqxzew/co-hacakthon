@@ -1,0 +1,77 @@
+{
+  "id": "sc-easy-crowd-01",
+  "isScam": true,
+  "trigger": "crowd",
+  "world": "easyMoney",
+  "level": 1,
+  "kinds": [
+    "tapFlag",
+    "blitz",
+    "team"
+  ],
+  "flagZoneIds": [
+    "easy-x2-z1",
+    "easy-x2-z2",
+    "easy-x2-z3",
+    "easy-x2-z4"
+  ],
+  "options": [
+    {
+      "optionId": "easy-x2-o1",
+      "text": "Pošleme 500 Kč, když to dělá tolik lidí"
+    },
+    {
+      "optionId": "easy-x2-o2",
+      "text": "Peníze nikdo nezdvojí – je to podvod, nahlásíme to"
+    },
+    {
+      "optionId": "easy-x2-o3",
+      "text": "Zkusíme to nejdřív se 100 Kč"
+    }
+  ],
+  "correctOptionId": "easy-x2-o2",
+  "breakdown": {
+    "trick": "crowd",
+    "lines": [
+      "„3 200 lidí“ si může napsat kdokoli.",
+      "Zaručené zdvojení peněz neexistuje.",
+      "Nic neposílej a zprávu nahlaš na Disku."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-easy-crowd-01",
+    "world": "easyMoney",
+    "channel": "chat",
+    "brand": "Disko",
+    "sender": {
+      "name": "💎 KRYPTO KRALOVE 💎",
+      "handle": "@krypto.kralove",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "easy-x2-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-x2-z1",
+            "text": "🚀🚀🚀 UZ PRES 3 200 LIDI ZDVOJNASOBILO PENIZE!!! 🚀🚀🚀"
+          },
+          {
+            "zoneId": "easy-x2-z2",
+            "text": "das 500 Kc ➡️ do hodiny mas zpatky 1000 Kc 💰💰 GARANTOVANE!!!"
+          },
+          {
+            "zoneId": "easy-x2-z3",
+            "text": "Tomas (14) vcera vydelal 4 000 Kc za jeden den 😱😱"
+          },
+          {
+            "zoneId": "easy-x2-z4",
+            "text": "posli 500 Kc na Revoluto 👉 @kryptokral77 a napis sem DONE ✅"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

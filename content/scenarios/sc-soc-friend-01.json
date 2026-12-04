@@ -1,0 +1,114 @@
+{
+  "id": "sc-soc-friend-01",
+  "isScam": true,
+  "trigger": "friend",
+  "world": "social",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "var"
+  ],
+  "flagZoneIds": [
+    "socvote-z3",
+    "socvote-z5",
+    "socvote-z6"
+  ],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": {
+    "trick": "friend",
+    "lines": [
+      "Známá píše z ničeho nic a posílá cizí odkaz.",
+      "Kód z SMS je klíč k tvému účtu, ne hlas.",
+      "Zeptej se jí jinou cestou, jestli píše fakt ona."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-soc-friend-01",
+    "world": "social",
+    "channel": "chat",
+    "brand": "Instaglam",
+    "sender": {
+      "name": "Bára 💃",
+      "handle": "@barca.tanci",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "socvote-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "socvote-z1",
+            "text": "ahojky 🙈 sorry že píšu z ničeho nic, ale jsem ve finále taneční soutěže!!"
+          }
+        ]
+      },
+      {
+        "itemId": "socvote-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "socvote-z2",
+            "text": "chybí mi fakt jen pár hlasů 😭 hlasneš pro mě? trvá to 10 s"
+          },
+          {
+            "zoneId": "socvote-z3",
+            "text": "instaglam-verify.com/hlasovani",
+            "kind": "link"
+          }
+        ],
+        "delayMs": 2500
+      },
+      {
+        "itemId": "socvote-i3",
+        "from": "me",
+        "parts": [
+          {
+            "zoneId": "socvote-z4",
+            "text": "jasně, co mám udělat?"
+          }
+        ],
+        "delayMs": 6000
+      },
+      {
+        "itemId": "socvote-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "socvote-z5",
+            "text": "dík moc ❤️ teď ti přijde SMS s kódem, ten mi sem hoď, já to zadám za tebe"
+          },
+          {
+            "zoneId": "socvote-z6",
+            "text": "fakt rychle, hlasování končí v 18:00!!"
+          }
+        ],
+        "delayMs": 8500
+      },
+      {
+        "itemId": "socvote-i5",
+        "from": "system",
+        "parts": [
+          {
+            "zoneId": "socvote-z7",
+            "text": "Instaglam: Váš přihlašovací kód je 590 274. Nikomu ho nesdělujte."
+          }
+        ],
+        "delayMs": 11000
+      },
+      {
+        "itemId": "socvote-i6",
+        "from": "me",
+        "parts": [
+          {
+            "zoneId": "socvote-z8",
+            "text": "590274"
+          }
+        ],
+        "delayMs": 14000
+      }
+    ]
+  },
+  "approved": true
+}

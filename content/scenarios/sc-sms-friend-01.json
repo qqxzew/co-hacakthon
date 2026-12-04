@@ -1,0 +1,107 @@
+{
+  "id": "sc-sms-friend-01",
+  "isScam": true,
+  "trigger": "friend",
+  "world": "sms",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "liveChat"
+  ],
+  "flagZoneIds": [
+    "sms-fr1-z3",
+    "sms-fr1-z5"
+  ],
+  "options": [
+    {
+      "optionId": "o1",
+      "text": "jasně, 284551"
+    },
+    {
+      "optionId": "o2",
+      "text": "zavolám ti na mobil, ať vím, že jsi to fakt ty"
+    },
+    {
+      "optionId": "o3",
+      "text": "proč by ti chodil kód na moje číslo? pošli screen"
+    }
+  ],
+  "correctOptionId": "o2",
+  "breakdown": {
+    "trick": "friend",
+    "lines": [
+      "Kód z SMS je klíč k TVÉMU účtu, ne ke kamarádovu.",
+      "Kamarádův účet může mít v rukou podvodník.",
+      "Ověř si to jinak: zavolej mu nebo se zeptej ve škole."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-sms-friend-01",
+    "world": "sms",
+    "channel": "chat",
+    "brand": "ChatApp",
+    "sender": {
+      "name": "Kuba 🏀",
+      "handle": "@kuba.basket",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "sms-fr1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "sms-fr1-z1",
+            "text": "čau jsi tu? 😅"
+          }
+        ]
+      },
+      {
+        "itemId": "sms-fr1-i2",
+        "from": "me",
+        "parts": [
+          {
+            "zoneId": "sms-fr1-z2",
+            "text": "jj co je"
+          }
+        ],
+        "delayMs": 1800
+      },
+      {
+        "itemId": "sms-fr1-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "sms-fr1-z3",
+            "text": "omylem jsem dal tvoje číslo místo svýho při přihlašování do ChatAppu 🤦 přijde ti SMS s kódem, hodíš mi ho sem?"
+          }
+        ],
+        "delayMs": 3600
+      },
+      {
+        "itemId": "sms-fr1-i4",
+        "from": "system",
+        "parts": [
+          {
+            "zoneId": "sms-fr1-z4",
+            "text": "ChatApp: Váš ověřovací kód je 284 551. Kód nikomu nesdělujte."
+          }
+        ],
+        "delayMs": 5600
+      },
+      {
+        "itemId": "sms-fr1-i5",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "sms-fr1-z5",
+            "text": "pls rychle, za 2 min to propadne a zablokujou mi účet 🙏🙏"
+          }
+        ],
+        "delayMs": 7600
+      }
+    ]
+  },
+  "approved": true
+}

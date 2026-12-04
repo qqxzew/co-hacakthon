@@ -1,0 +1,111 @@
+{
+  "id": "sc-easy-authority-01",
+  "isScam": true,
+  "trigger": "authority",
+  "world": "easyMoney",
+  "level": 3,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "liveChat"
+  ],
+  "flagZoneIds": [
+    "easy-sup-z3",
+    "easy-sup-z5",
+    "easy-sup-z6",
+    "easy-sup-z7"
+  ],
+  "options": [
+    {
+      "optionId": "easy-sup-o1",
+      "text": "Dobře, kód Vám pošlu, ať je to vyřízené"
+    },
+    {
+      "optionId": "easy-sup-o2",
+      "text": "Napíšu podpoře přímo v aplikaci Revoluto a řeknu to doma"
+    },
+    {
+      "optionId": "easy-sup-o3",
+      "text": "Peníze vrátím sám, pošlete mi číslo účtu"
+    }
+  ],
+  "correctOptionId": "easy-sup-o2",
+  "breakdown": {
+    "trick": "authority",
+    "lines": [
+      "Hrozba „předáme to policii“ = falešná autorita.",
+      "Kód z SMS nikdy nikomu neposílej.",
+      "Ozvi se sám přes appku Revoluto, s dospělým."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-easy-authority-01",
+    "world": "easyMoney",
+    "channel": "chat",
+    "brand": "Revoluto",
+    "sender": {
+      "name": "Revoluto Podpora",
+      "handle": "@revoluto.podpora.cz",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "easy-sup-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-sup-z1",
+            "text": "Dobrý den, tady Martin z bezpečnostního oddělení Revoluto."
+          },
+          {
+            "zoneId": "easy-sup-z2",
+            "text": "Na Váš účet dnes přišla platba 6 500 Kč, kterou odesílatel nahlásil jako omyl."
+          }
+        ]
+      },
+      {
+        "itemId": "easy-sup-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-sup-z3",
+            "text": "Podle zákona ji musíte vrátit do 60 minut, jinak bude účet zablokován a případ předán policii."
+          }
+        ],
+        "delayMs": 3000
+      },
+      {
+        "itemId": "easy-sup-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-sup-z4",
+            "text": "Vrácení proveďte přes náš zabezpečený formulář:"
+          },
+          {
+            "zoneId": "easy-sup-z5",
+            "text": "revoluto-secure.net/vraceni",
+            "kind": "link"
+          },
+          {
+            "zoneId": "easy-sup-z6",
+            "text": "Kód, který Vám přijde v SMS, mi sem prosím opište pro potvrzení."
+          }
+        ],
+        "delayMs": 6000
+      },
+      {
+        "itemId": "easy-sup-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-sup-z7",
+            "text": "Kvůli probíhajícímu šetření o tom zatím nikomu neříkejte."
+          }
+        ],
+        "delayMs": 9000
+      }
+    ]
+  },
+  "approved": true
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "bloxbucks-zdarma-za-prihlaseni",
+  "world": "gaming",
+  "title": "Výhra herní měny, stačí se přihlásit",
+  "lead": "Na herním serveru ti přijde zpráva, že jsi vyhrál tisíce Bloxbucks. Stačí se přihlásit přes odkaz. Kdo to udělá, přijde o účet i se vším, co v něm má.",
+  "trick": "reward",
+  "example": {
+    "scenarioId": "ex-gam-reward-01",
+    "world": "gaming",
+    "channel": "chat",
+    "brand": "Bloxy",
+    "sender": {
+      "name": "Bloxy Odměny CZ 🎁",
+      "handle": "@bloxy.odmeny",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "art-1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "art-1-z1",
+            "text": "🎄🎁 VÁNOČNÍ LOSOVÁNÍ JE TU!! 🎁🎄"
+          },
+          {
+            "zoneId": "art-1-z2",
+            "text": "tvůj nick byl vylosován a čeká na tebe 5 000 Bloxbucks 💸💸💸"
+          }
+        ]
+      },
+      {
+        "itemId": "art-1-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "art-1-z3",
+            "text": "pro vyzvednutí se přihlaš jménem a heslem k Bloxy 👇👇"
+          },
+          {
+            "zoneId": "art-1-z4",
+            "text": "free-bloxbucks.net/vyhra",
+            "kind": "link"
+          }
+        ],
+        "delayMs": 2200
+      },
+      {
+        "itemId": "art-1-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "art-1-z5",
+            "text": "⏰ do 10 minut!!! pak výhra propadne dalšímu v pořadí 😱"
+          }
+        ],
+        "delayMs": 4000
+      }
+    ]
+  },
+  "flagZoneIds": [
+    "art-1-z2",
+    "art-1-z3",
+    "art-1-z4",
+    "art-1-z5"
+  ],
+  "whyItWorks": [
+    "Výhra zdarma láká a nikdo nechce, aby mu utekla.",
+    "Emoji a velká písmena vypadají jako oficiální akce.",
+    "Odpočet 10 minut ti nedá čas si to ověřit."
+  ],
+  "whatToDo": [
+    "Zastav se: do soutěže, do které ses nepřihlásil, jsi vyhrát nemohl.",
+    "Odkaz neotvírej. Akce ověř přímo v aplikaci Bloxy nebo na bloxy.com, kam adresu napíšeš sám.",
+    "Jméno, heslo ani kód z SMS nikdy nezadávej na cizí stránce.",
+    "Když už jsi heslo zadal: řekni to dospělému, hned ho změň a zapni dvoufázové ověření.",
+    "Nahlaš zprávu v aplikaci jako podvod a odesílatele zablokuj."
+  ],
+  "realCase": {
+    "text": "Podle průzkumu se zhruba 40 % středoškoláků už setkalo s falešnými výhrami nebo soutěžemi.",
+    "sourceUrl": "https://www.e15.cz/finexpert/banky-a-ucty/deti-utraceji-na-internetu-bez-dohledu-rodice-podcenuji-rizika-podvodu-ukazal-pruzkum-1437601"
+  },
+  "approved": true
+}

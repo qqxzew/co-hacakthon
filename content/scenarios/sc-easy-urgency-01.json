@@ -1,0 +1,61 @@
+{
+  "id": "sc-easy-urgency-01",
+  "isScam": true,
+  "trigger": "urgency",
+  "world": "easyMoney",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "blitz"
+  ],
+  "flagZoneIds": [
+    "easy-dot-z2",
+    "easy-dot-z3",
+    "easy-dot-z4"
+  ],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": {
+    "trick": "urgency",
+    "lines": [
+      "„Jen do 18:00“ = tlak, ať nepřemýšlíš.",
+      "Kvůli výplatě se nikdy nepřihlašuješ přes odkaz.",
+      "Do banky jen přes appku. Ukaž to doma."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-easy-urgency-01",
+    "world": "easyMoney",
+    "channel": "sms",
+    "brand": "KPB banka",
+    "sender": {
+      "name": "BrigadyCZ"
+    },
+    "items": [
+      {
+        "itemId": "easy-dot-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-dot-z1",
+            "text": "Brigáda pro studenty: 800 Kč za 20 minut vyplňování dotazníku 📋"
+          },
+          {
+            "zoneId": "easy-dot-z2",
+            "text": "Zbývají poslední 3 místa, registrace končí dnes v 18:00!"
+          },
+          {
+            "zoneId": "easy-dot-z3",
+            "text": "Výplata ihned na účet – stačí se přihlásit přes KPB banku:"
+          },
+          {
+            "zoneId": "easy-dot-z4",
+            "text": "kpb-overeni.cz/vyplata",
+            "kind": "link"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}
