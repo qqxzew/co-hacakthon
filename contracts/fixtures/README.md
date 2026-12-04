@@ -62,6 +62,8 @@ A file whose name matches a pattern holds exactly one value of that type. Suffix
 | `admin-article-input.json` | `ArticleInput` |
 | `admin-article.json` | `ArticleRecord` |
 | `admin-stat.json` | `StatRecord` |
+| `news-items.json` | `NewsItem[]` |
+| `faq-items.json` | `FaqItem[]` |
 
 Match the most specific pattern first (`*-input` before `admin-scenario*`, `article-summary` before `article`).
 

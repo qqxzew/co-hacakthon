@@ -101,6 +101,30 @@ paths:
             application/json:
               schema: { type: array, items: { $ref: '#/components/schemas/Stat' } }
 
+  /api/news:
+    get:
+      summary: Approved news (real Czech scam warnings with official sources), newest first.
+      parameters:
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/NewsItem' } }
+
+  /api/faq:
+    get:
+      summary: Approved FAQ items, sorted by audience then order.
+      parameters:
+        - { name: audience, in: query, required: false, schema: { $ref: '#/components/schemas/FaqAudience' } }
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/FaqItem' } }
+
   /api/check:
     post:
       summary: AI check of a screenshot and/or text (both are used if both are sent). Processed in memory, never stored.
@@ -644,6 +668,32 @@ components:
           properties:
             approved: { type: boolean }
             updatedAt: { $ref: '#/components/schemas/Iso' }
+
+    # ───── News + FAQ (v1.1, additive) ─────
+    NewsItem:
+      type: object
+      required: [id, publishedAt, title, summary, world, trick, sourceUrl, sourceName]
+      properties:
+        id: { type: string }
+        publishedAt: { type: string, format: date, description: 'YYYY-MM-DD, the source page date' }
+        title: { type: string, description: 'Czech headline (our wording or the source title)' }
+        summary: { type: string, description: 'Czech, 1–3 sentences, only facts stated by the source' }
+        world: { oneOf: [ { $ref: '#/components/schemas/World' }, { type: 'null' } ] }
+        trick: { oneOf: [ { $ref: '#/components/schemas/Trigger' }, { type: 'null' } ] }
+        sourceUrl: { type: string }
+        sourceName: { type: string, description: 'e.g. "Policie ČR", "ČTK / České noviny"' }
+
+    FaqAudience: { type: string, enum: [teacher, parent, student] }
+
+    FaqItem:
+      type: object
+      required: [id, audience, question, answer, order]
+      properties:
+        id: { type: string }
+        audience: { $ref: '#/components/schemas/FaqAudience' }
+        question: { type: string }
+        answer: { type: string, description: 'Czech, plain text, may contain line breaks' }
+        order: { type: integer }
 
     # ───── AI check ─────
     CheckFinding:

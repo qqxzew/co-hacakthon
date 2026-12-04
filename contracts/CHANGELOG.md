@@ -2,6 +2,12 @@
 
 Newest first. Every contract PR adds an entry: date, what changed, who must act.
 
+## v1.1 — 2026-12-05 (additive)
+- `openapi.yaml`: `GET /api/news` → `NewsItem[]` (real scam warnings, official sources, newest first, `limit`), `GET /api/faq` → `FaqItem[]` (`audience` filter: teacher | parent | student). Free-form questions stay on `/api/check/ask`.
+- Fixtures: `news-items.json` (NewsItem[]), `faq-items.json` (FaqItem[]).
+- Content seed: `content/news.json`, `content/faq.json`. Admin endpoints for them: later, additive.
+- **Frontend B:** build `/novinky` and the FAQ blocks. **Backend:** implement with the content endpoints.
+
 ## v1 — 2026-12-04 (freeze)
 Reviewed against product.md and api/CLAUDE.md. After this, additive changes only (see realtime.ts header).
 
