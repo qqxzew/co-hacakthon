@@ -62,6 +62,8 @@ public static class Fixtures
         ("admin-article-input.json", typeof(ArticleInput)),
         ("admin-article.json", typeof(ArticleRecord)),
         ("admin-stat.json", typeof(StatRecord)),
+        ("news-items.json", typeof(List<Hacek.Api.Features.News.NewsItem>)),
+        ("faq-items.json", typeof(List<Hacek.Api.Features.Faq.FaqItem>)),
     ];
 
     public static IEnumerable<string> AllFiles() =>

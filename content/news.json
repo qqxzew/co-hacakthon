@@ -1,0 +1,59 @@
+{
+  "news": [
+    {
+      "id": "news-2026-11-25-e15-deti-utraceji",
+      "publishedAt": "2026-11-25",
+      "title": "Děti utrácejí na internetu bez dohledu. Rodiče podceňují rizika podvodů, ukázal průzkum",
+      "summary": "Podle průzkumu Ipsos pro platformu Skoala má zkušenost s nákupem dítěte bez vědomí rodičů 23 procent rodičů. Nechtěnou online transakci řešil každý třetí rodič středoškoláka (34 procent).",
+      "world": "family",
+      "trick": null,
+      "sourceUrl": "https://www.e15.cz/finexpert/banky-a-ucty/deti-utraceji-na-internetu-bez-dohledu-rodice-podcenuji-rizika-podvodu-ukazal-pruzkum-1437601",
+      "sourceName": "E15",
+      "approved": true
+    },
+    {
+      "id": "news-2026-11-10-sz-skody-rostou",
+      "publishedAt": "2026-11-10",
+      "title": "Škody rostou. Kyberšmejdi už letos lidem z účtů ukradli přes dvě miliardy",
+      "summary": "Za první tři čtvrtletí roku podnikli e-šmejdi přes 75 tisíc útoků a odcizili přes 2,2 miliardy korun, o 840 milionů více než loni ve stejném období. Banky podle ČBA zachránily 9,3 miliardy korun.",
+      "world": null,
+      "trick": null,
+      "sourceUrl": "https://seznamzpravy.cz/clanek/ekonomika-finance-skody-rostou-kybersmejdi-uz-letos-lidem-z-uctu-ukradli-pres-dve-miliardy-320072",
+      "sourceName": "Seznam Zprávy",
+      "approved": true
+    },
+    {
+      "id": "news-2026-02-10-ctk-kyberutoky-banky",
+      "publishedAt": "2026-02-10",
+      "title": "E-šmejdi loni klientům bank odčerpali 2,13 miliardy korun",
+      "summary": "Počet kybernetických útoků na klienty bank loni stoupl o čtyři procenta na téměř 91 000. Objem peněz odčerpaný e-šmejdy vzrostl o 53 procent na 2,13 miliardy korun.",
+      "world": null,
+      "trick": null,
+      "sourceUrl": "https://www.ceskenoviny.cz/zpravy/2784382",
+      "sourceName": "ČTK / České noviny",
+      "approved": true
+    },
+    {
+      "id": "news-2026-01-21-pcr-kriminalita-2025",
+      "publishedAt": "2026-01-21",
+      "title": "Vývoj registrované kriminality v roce 2025",
+      "summary": "Trestná činnost v kyberprostoru tvořila v roce 2025 12,4 % celkové kriminality: 21 137 skutků, o 14,3 % více než rok předtím. Celkový počet trestných činů přitom klesl o 1,9 %.",
+      "world": null,
+      "trick": null,
+      "sourceUrl": "https://policie.gov.cz/clanek/vyvoj-registrovane-kriminality-v-roce-2025.aspx",
+      "sourceName": "Policie ČR",
+      "approved": true
+    },
+    {
+      "id": "news-2025-01-29-ct24-kyberutoky",
+      "publishedAt": "2025-01-29",
+      "title": "Kyberútoky na klienty bank loni vzrostly o čtvrtinu",
+      "summary": "Počet kybernetických útoků na klienty bank stoupl na 87 407. Škoda vzrostla na 1,39 miliardy korun, banky klientům zachránily 7,95 miliardy korun.",
+      "world": null,
+      "trick": null,
+      "sourceUrl": "https://ct24.ceskatelevize.cz/clanek/domaci/kyberutoky-na-klienty-bank-loni-vzrostly-o-ctvrtinu-357557",
+      "sourceName": "ČT24",
+      "approved": true
+    }
+  ]
+}
