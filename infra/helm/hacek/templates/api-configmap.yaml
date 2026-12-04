@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "hacek.fullname" . }}-api
+  labels:
+    {{- include "hacek.labels" (dict "ctx" $ "component" "api") | nindent 4 }}
+data:
+  {{- range $key, $value := .Values.api.config }}
+  {{ $key }}: {{ $value | toString | quote }}
+  {{- end }}
+  Redis__Connection: {{ include "hacek.redisConnection" . | quote }}
+  Cors__Origins: {{ .Values.api.corsOrigins | default (include "hacek.publicOrigin" .) | quote }}

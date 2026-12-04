@@ -1,0 +1,224 @@
+# Hodina s háčkem. Defaults are production-shaped; values-dev.yaml is for a local kind/k3d cluster.
+# Secrets never go into this file or any committed values file: pass them with --set-string or
+# point secrets.existingSecret at a Secret created out of band.
+
+nameOverride: ""
+fullnameOverride: ""
+
+# Public host of the site. Used for the Ingress, ORIGIN (web) and Cors__Origins (api).
+host: hacek.example.org
+# http or https: only affects the derived public origin (ORIGIN, Cors__Origins). TLS is under ingress.tls.
+scheme: https
+
+global:
+  # Registry for the api and web images unless set per image ("" = none, e.g. images loaded into
+  # kind/k3d). Redis and Postgres pin docker.io.
+  imageRegistry: ""
+  imagePullSecrets: []
+
+# --- secrets -------------------------------------------------------------------------------------
+# Either one Secret created by the chart from these values, or secrets.existingSecret.
+# Keys (the same names whether the chart creates it or you do):
+#   ConnectionStrings__Content  api    (built automatically when postgres.enabled)
+#   Llm__ApiKey                 api
+#   Admin__Token                api + web (PRIVATE_ADMIN_TOKEN)
+#   PRIVATE_ADMIN_PASSWORD      web
+#   POSTGRES_PASSWORD           postgres (only when postgres.enabled)
+# Empty adminToken / adminPassword / postgresPassword: a random value is generated on install and
+# kept on upgrade. Empty llmApiKey: the AI check answers "služba je nedostupná" (documented fallback).
+#   helm install hacek ./hacek --set-string secrets.llmApiKey="$Llm__ApiKey"
+secrets:
+  existingSecret: ""
+  llmApiKey: ""
+  adminToken: ""
+  adminPassword: ""
+  postgresPassword: ""
+
+# --- api (.NET 10: REST + SignalR hub) ------------------------------------------------------------
+api:
+  image:
+    registry: ""          # overrides global.imageRegistry
+    repository: hacek-api
+    tag: ""               # defaults to the chart appVersion
+    pullPolicy: IfNotPresent
+  # Ignored when hpa.enabled (the HPA owns the replica count).
+  replicas: 2
+  port: 8080
+  # Non-secret configuration -> ConfigMap. Redis__Connection and Cors__Origins are derived (see below).
+  config:
+    ASPNETCORE_ENVIRONMENT: Production
+    Llm__BaseUrl: https://ai-api.k8s-dev.plzen.eu/v1
+    Llm__VisionModel: gemma-4-31b
+    Llm__ChatModel: gemma-4-31b
+    Llm__EmbeddingModel: qwen3-embedding-4b
+    Engine__Policy: thompson
+    # true = try libhacek_engine.so first, fall back to the managed policy when it is missing.
+    Engine__Native: "true"
+    Content__Path: /app/content
+    # EF migrations + seed at startup (EF Core takes a migration lock, so parallel replicas are safe).
+    Database__Migrate: "true"
+    # Read-only root filesystem: no diagnostics IPC socket.
+    DOTNET_EnableDiagnostics: "0"
+  # "" = <scheme>://<host>. Comma-separated. Required: the hub's Origin check relies on it.
+  corsOrigins: ""
+  extraEnv: []
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 60
+  pdb:
+    enabled: true
+    minAvailable: 1
+  resources:
+    requests: { cpu: 250m, memory: 256Mi }
+    limits: { cpu: "1", memory: 768Mi }
+  # Lets the ingress drop the pod from its endpoints before the process stops.
+  preStopSleepSeconds: 5
+  terminationGracePeriodSeconds: 30
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 1654        # $APP_UID of the mcr.microsoft.com/dotnet/aspnet image
+    runAsGroup: 1654
+    fsGroup: 1654
+    seccompProfile: { type: RuntimeDefault }
+  securityContext:
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    capabilities: { drop: [ALL] }
+  # Spread replicas across nodes so one node failure doesn't stop every room owner.
+  topologySpread:
+    enabled: true
+    maxSkew: 1
+    topologyKey: kubernetes.io/hostname
+    whenUnsatisfiable: ScheduleAnyway
+  # "" = preferred podAntiAffinity on hostname (default); set affinity to replace it entirely.
+  affinity: {}
+  nodeSelector: {}
+  tolerations: []
+  podAnnotations: {}
+
+# --- web (SvelteKit adapter-node: SSR portal, game SPA, admin BFF) --------------------------------
+web:
+  image:
+    registry: ""
+    repository: hacek-web
+    tag: ""
+    pullPolicy: IfNotPresent
+  replicas: 2
+  port: 3000
+  # Browser-facing API base: same origin behind the ingress.
+  publicApiUrl: /
+  publicMock: "false"
+  extraEnv: []
+  resources:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits: { cpu: 500m, memory: 384Mi }
+  preStopSleepSeconds: 5
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 1000        # "node" user of node:24-alpine
+    runAsGroup: 1000
+    fsGroup: 1000
+    seccompProfile: { type: RuntimeDefault }
+  securityContext:
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    capabilities: { drop: [ALL] }
+  affinity: {}
+  nodeSelector: {}
+  tolerations: []
+  podAnnotations: {}
+
+# --- redis: room state (TTL 3 h), room ownership leases, SignalR backplane --------------------------
+# RAM ONLY (root CLAUDE.md rule 1): --save "" --appendonly no, /data is a memory-backed emptyDir,
+# no PVC. A Redis restart drops running lessons, by design.
+redis:
+  enabled: true
+  image:
+    registry: docker.io   # pinned: global.imageRegistry is for our own images
+    repository: redis
+    tag: 7-alpine
+    pullPolicy: IfNotPresent
+  # Appended after --save "" --appendonly no (e.g. ["--maxmemory", "200mb"]). Never add persistence.
+  extraArgs: []
+  dataSizeLimit: 64Mi
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits: { cpu: 500m, memory: 256Mi }
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 999         # "redis" user of redis:7-alpine
+    runAsGroup: 1000
+    fsGroup: 1000
+    seccompProfile: { type: RuntimeDefault }
+  securityContext:
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    capabilities: { drop: [ALL] }
+  nodeSelector: {}
+  tolerations: []
+
+# Used when redis.enabled=false.
+externalRedis:
+  connection: ""
+
+# --- postgres + pgvector: CONTENT ONLY (scenarios, articles, brands, stats, RAG vectors) ------------
+# Never holds children's data. Set enabled=false and externalDatabase.connectionString to use a
+# managed database instead.
+postgres:
+  enabled: true
+  image:
+    registry: docker.io   # pinned: global.imageRegistry is for our own images
+    repository: pgvector/pgvector
+    tag: pg17
+    pullPolicy: IfNotPresent
+  auth:
+    database: hacek
+    username: hacek
+  persistence:
+    size: 2Gi
+    storageClass: ""       # "" = cluster default
+    accessModes: [ReadWriteOnce]
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { cpu: "1", memory: 1Gi }
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 999         # "postgres" user of the postgres/pgvector image
+    runAsGroup: 999
+    fsGroup: 999
+    seccompProfile: { type: RuntimeDefault }
+  securityContext:
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    capabilities: { drop: [ALL] }
+  nodeSelector: {}
+  tolerations: []
+
+# Used when postgres.enabled=false (ignored with secrets.existingSecret, which must then carry
+# ConnectionStrings__Content). Passed via --set-string; it contains a password.
+externalDatabase:
+  connectionString: ""
+
+# --- ingress: /api + /hub -> api, everything else -> web --------------------------------------------
+ingress:
+  enabled: true
+  className: nginx
+  # Defaults are for ingress-nginx. Other controllers: replace with their equivalents.
+  annotations:
+    # SignalR WebSockets: a lesson is 45 min, keep idle connections open for an hour.
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-http-version: "1.1"
+    # Access logs contain client IPs (root CLAUDE.md rule 6).
+    nginx.ingress.kubernetes.io/enable-access-log: "false"
+    # AI check accepts images up to 5 MB; leave headroom so the api returns its own 413 problem.
+    nginx.ingress.kubernetes.io/proxy-body-size: 8m
+  tls:
+    enabled: false
+    secretName: ""         # e.g. created by cert-manager
+
+# Only api pods may reach Redis (no password) and Postgres. Needs a CNI that enforces NetworkPolicy.
+networkPolicy:
+  enabled: true

@@ -1,0 +1,7 @@
+apiVersion: v2
+name: hacek
+description: Hodina s háčkem (Policie ČR preventive lesson) - api, web, Redis (RAM only), Postgres (content only).
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords: [hacek, signalr, sveltekit]
