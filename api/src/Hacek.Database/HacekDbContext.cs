@@ -1,0 +1,54 @@
+using Hacek.Database.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace Hacek.Database;
+
+/// <summary>Content only (scenarios, articles, stats, brands, later RAG chunks).
+/// Never player, answer or engine data: those live in process memory and Redis only.</summary>
+public sealed class HacekDbContext(DbContextOptions<HacekDbContext> options) : DbContext(options)
+{
+    public DbSet<Scenario> Scenarios => Set<Scenario>();
+    public DbSet<Article> Articles => Set<Article>();
+    public DbSet<Stat> Stats => Set<Stat>();
+    public DbSet<Brand> Brands => Set<Brand>();
+
+    // M7: Chunk entity with a vector(N) column. N comes from the embedding model's first
+    // response, so the table is added in its own migration once the model is fixed.
+
+    /// <summary>The single place that configures the provider (runtime DI and design-time factory).</summary>
+    public static DbContextOptionsBuilder Configure(DbContextOptionsBuilder builder, string connectionString) =>
+        builder.UseNpgsql(connectionString, npgsql => npgsql.UseVector());
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.HasPostgresExtension("vector");
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(HacekDbContext).Assembly);
+
+        // One naming convention: lowercase snake_case tables (set in Configurations/) and columns, so raw
+        // SQL (pgvector search) needs no quoted identifiers. Index/key names derive from these.
+        foreach (var entity in modelBuilder.Model.GetEntityTypes())
+            foreach (var property in entity.GetProperties())
+                property.SetColumnName(SnakeCase(property.Name));
+    }
+
+    /// <summary><c>FlagZoneIds</c> → <c>flag_zone_ids</c>.</summary>
+    internal static string SnakeCase(string name)
+    {
+        var sb = new System.Text.StringBuilder(name.Length + 8);
+        for (var i = 0; i < name.Length; i++)
+        {
+            var c = name[i];
+            if (char.IsUpper(c))
+            {
+                if (i > 0 && (char.IsLower(name[i - 1]) || (i + 1 < name.Length && char.IsLower(name[i + 1]) && char.IsUpper(name[i - 1]))))
+                    sb.Append('_');
+                sb.Append(char.ToLowerInvariant(c));
+            }
+            else
+            {
+                sb.Append(c);
+            }
+        }
+        return sb.ToString();
+    }
+}
