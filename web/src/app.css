@@ -1,7 +1,5 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/archivo/wdth.css';
-@import '@fontsource-variable/newsreader/opsz.css';
-@import '@fontsource-variable/newsreader/opsz-italic.css';
 @import '@fontsource-variable/jetbrains-mono/index.css';
 
 /*
@@ -11,42 +9,47 @@
  */
 @theme {
 	--font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
-	--font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+	/* Portal headings. Named "serif" for history; the civic portal uses the same grotesque as the UI. */
+	--font-serif: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 	/* Scenario content renders in the device's own font, so a fake message looks like a real one. */
 	--font-phone: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
 	/* lake (game) */
-	--color-ink: #0b1a1f;
-	--color-ink-2: #10252c;
-	--color-ink-3: #183641;
-	--color-ink-4: #22495a;
-	--color-line: #24474f;
-	--color-bone: #f2efe6;
-	--color-mute: #93a9ad;
-	--color-lure: #d6f33d;
-	--color-lure-deep: #8fa717;
-	--color-blaze: #ff6a2b;
-	--color-blaze-deep: #b8410f;
-	--color-alarm: #ff4b55;
-	--color-alarm-deep: #a8202a;
-	--color-ok: #3ddc97;
-	--color-ok-deep: #1d8a5c;
+	--color-ink: #0b1238;
+	--color-ink-2: #121b4a;
+	--color-ink-3: #1c2762;
+	--color-ink-4: #28367d;
+	--color-line: #2b3a80;
+	--color-bone: #f7f5f0;
+	--color-mute: #a9b3dc;
+	--color-lure: #c6ff3a;
+	--color-lure-deep: #7fb800;
+	--color-blaze: #ff6b35;
+	--color-blaze-deep: #c2410c;
+	--color-alarm: #ff3d71;
+	--color-alarm-deep: #b3124a;
+	--color-ok: #2ee6a6;
+	--color-ok-deep: #0f9468;
+	--color-pop: #ff5cc8;
+	--color-sky: #4cc3ff;
 	--color-team-red: #ff5a5f;
 	--color-team-blue: #4ea8ff;
 	--color-team-green: #3ddc84;
 	--color-team-yellow: #ffd23f;
 
 	/* paper (portal) */
-	--color-paper: #f4f1e8;
-	--color-paper-2: #ebe6d8;
-	--color-paper-3: #ded7c4;
-	--color-rule: #cfc7b3;
-	--color-print: #14211f;
-	--color-print-2: #3e4c49;
-	--color-print-3: #6b7774;
-	--color-mark: #e4fa52;
-	--color-signal: #d9480f;
+	--color-paper: #ffffff;
+	--color-paper-2: #f3f5f9;
+	--color-paper-3: #e3e8f0;
+	--color-rule: #d6dce6;
+	--color-print: #0f1d36;
+	--color-print-2: #3a4862;
+	--color-print-3: #5d6a82;
+	--color-mark: #e2ecff;
+	--color-signal: #1a5bc7;
+	--color-signal-deep: #12459c;
+	--color-warn: #b42318;
 
 	--radius-chunk: 1.1rem;
 	--radius-pill: 999px;
@@ -167,19 +170,13 @@
 		font-stretch: 112%;
 	}
 
-	/* Highlighter mark (portal): a slightly uneven stroke behind text, like a real marker. */
+	/* Emphasis in portal text: a quiet tint, nothing hand-drawn. */
 	.mark {
-		background: linear-gradient(
-				100deg,
-				transparent 0.2em,
-				var(--color-mark) 0.35em,
-				var(--color-mark) calc(100% - 0.4em),
-				transparent calc(100% - 0.15em)
-			)
-			0 62% / 100% 0.72em no-repeat;
+		background: var(--color-mark);
+		border-radius: 0.2em;
+		padding-inline: 0.12em;
 		-webkit-box-decoration-break: clone;
 		box-decoration-break: clone;
-		padding-inline: 0.1em;
 	}
 
 	/* Chunky game button with a pressed-down 3D edge. */
@@ -258,71 +255,80 @@
 		font-size: 1.2rem;
 	}
 
-	/* Portal buttons: flat, ink, a hard offset shadow like a printed sticker. */
+	/* Portal buttons: plain, solid, a normal small shadow. */
 	.pbtn {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.6rem;
-		min-height: 2.9rem;
-		padding: 0.7rem 1.25rem;
-		border: 2px solid var(--color-print);
-		border-radius: 0.4rem;
-		background: var(--color-print);
-		color: var(--color-paper);
-		font-weight: 700;
-		box-shadow: 3px 3px 0 0 var(--color-mark);
+		justify-content: center;
+		gap: 0.55rem;
+		min-height: 2.875rem;
+		padding: 0.65rem 1.2rem;
+		border: 1px solid var(--color-signal);
+		border-radius: 0.375rem;
+		background: var(--color-signal);
+		color: #fff;
+		font-weight: 600;
+		line-height: 1.2;
+		box-shadow: 0 1px 2px rgb(15 29 54 / 0.12);
 		transition:
-			transform 0.1s ease,
-			box-shadow 0.1s ease;
+			background-color 0.15s ease,
+			border-color 0.15s ease,
+			box-shadow 0.15s ease;
 	}
 	.pbtn:hover {
-		transform: translate(-1px, -1px);
-		box-shadow: 5px 5px 0 0 var(--color-mark);
+		background: var(--color-signal-deep);
+		border-color: var(--color-signal-deep);
+		box-shadow: 0 2px 6px rgb(15 29 54 / 0.16);
 	}
 	.pbtn:active {
-		transform: translate(2px, 2px);
-		box-shadow: 0 0 0 0 var(--color-mark);
+		box-shadow: none;
+	}
+	.pbtn:disabled {
+		opacity: 0.55;
+		cursor: not-allowed;
 	}
 	.pbtn-outline {
-		background: transparent;
+		border-color: var(--color-rule);
+		background: #fff;
 		color: var(--color-print);
-		box-shadow: 3px 3px 0 0 var(--color-print);
 	}
 	.pbtn-outline:hover {
-		box-shadow: 5px 5px 0 0 var(--color-print);
+		border-color: #b9c2d0;
+		background: var(--color-paper-2);
 	}
 
-	/* Portal text link with an underline that thickens on hover. */
+	/* Portal card: white, thin border, normal shadow. */
+	.card {
+		border: 1px solid var(--color-rule);
+		border-radius: 0.5rem;
+		background: #fff;
+		box-shadow:
+			0 1px 2px rgb(15 29 54 / 0.05),
+			0 1px 3px rgb(15 29 54 / 0.08);
+	}
+
+	/* Portal text link. */
 	.plink {
+		color: var(--color-signal);
 		text-decoration: underline;
-		text-decoration-thickness: 1.5px;
+		text-decoration-thickness: 1px;
 		text-underline-offset: 0.18em;
-		text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
-		transition: text-decoration-color 0.15s;
 	}
 	.plink:hover {
-		text-decoration-color: var(--color-signal);
-		text-decoration-thickness: 2.5px;
+		color: var(--color-signal-deep);
+		text-decoration-thickness: 2px;
 	}
 
-	/* Paper grain: two tiny radial dots, no image file. */
+	/* Kept as a no-op so older markup doesn't break; the civic portal has no texture. */
 	.grain {
-		background-image:
-			radial-gradient(color-mix(in oklab, var(--color-print) 5%, transparent) 0.6px, transparent 0.7px),
-			radial-gradient(color-mix(in oklab, var(--color-print) 3%, transparent) 0.6px, transparent 0.7px);
-		background-size:
-			7px 7px,
-			11px 11px;
-		background-position:
-			0 0,
-			3px 5px;
+		background-image: none;
 	}
 
 	/* Lake ripple background for the game (pure CSS). */
 	.ripple {
 		background-color: var(--color-ink);
 		background-image:
-			radial-gradient(120% 70% at 50% -10%, #12333d 0%, transparent 60%),
+			radial-gradient(120% 70% at 50% -10%, #1d2f86 0%, transparent 62%),
 			repeating-radial-gradient(
 				circle at 50% 120%,
 				transparent 0 38px,
