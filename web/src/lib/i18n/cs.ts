@@ -7,6 +7,7 @@ import { common } from './cs/common';
 import { host } from './cs/host';
 import { play } from './cs/play';
 import { portal } from './cs/portal';
+import { schools } from './cs/schools';
 
-export const cs = { common, play, host, portal, admin };
-export { admin, common, host, play, portal };
+export const cs = { common, play, host, portal, admin, schools };
+export { admin, common, host, play, portal, schools };
