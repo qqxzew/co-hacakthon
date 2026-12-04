@@ -1,0 +1,35 @@
+{
+  "scenarioId": "sc-gam-reward-01",
+  "world": "gaming",
+  "channel": "notification",
+  "brand": "Bloxy",
+  "sender": {
+    "name": "Bloxy Rewards 🎁",
+    "verified": false
+  },
+  "items": [
+    {
+      "itemId": "blx-i1",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "blx-z1",
+          "text": "🎉🎉 GRATULUJEME!!! 🎉🎉 Byl jsi vybrán do giveaway 10 000 Bloxbucks 💰💰💰"
+        },
+        {
+          "zoneId": "blx-z2",
+          "text": "⏰ Platí jen 10 minut!!! 🔥🔥"
+        },
+        {
+          "zoneId": "blx-z3",
+          "text": "Přihlas se svým Bloxy účtem a vyzvedni si je 👇👇"
+        },
+        {
+          "zoneId": "blx-z4",
+          "text": "free-bloxbucks.net/claim",
+          "kind": "link"
+        }
+      ]
+    }
+  ]
+}

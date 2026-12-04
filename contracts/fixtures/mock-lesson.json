@@ -1,42 +1,2437 @@
 {
-  "comment": "Scripted lesson for the frontend mock. atMs = ms since mock start. to = host | player | both. Values {\"$ref\": \"file.json\"} are replaced by that fixture file.",
+  "comment": "Scripted lesson for the frontend mock (contract v1). timeline: atMs = ms since mock start (mock start = lesson start, 09:05:00.000Z in the standalone fixtures); to = host | player | both ('both' only when the payload is valid for both sides; PhaseChanged with videoUrl goes to host only); payload null = event without arguments (ShopClosed). Times: every time string here is relative, \"+N\" = N ms after the event's atMs (for responses: after the call), \"-N\" = N ms before it (only RevealPlayer.chain[].at, which lies in the past). The mock converts them to absolute Iso. Values {\"$ref\": \"file.json\"} are replaced by that whole fixture (only time-free files are referenced). responses: one entry per hub method that returns data, keyed by method name; a key 'Method.variant' (e.g. 'SetAvatar.photo', 'ProbeAction.gift.ask', 'Join.resumed', 'HostJoin.resync') is an alternative response for that case; an array value = successive results of repeated calls. Methods returning void (SetWorlds, React, HelpRequest, host commands) have no entry. HostJoin.players is empty because the roster joins via PlayerJoined in the timeline; HostJoin.resync is a host reload during the video. Roster: me = Lagující Krtek (the mock's own player), p2 = Mlžný Sumec, p3 = Rychlý Tapír, p4 = Turbo Jezevec (teacher), p25 = kicked in the lobby (host PlayerLeft; Kicked is never sent to me). After Paused{paused:false} the timeline repeats the resync events with deadlines shifted by the pause (8 s); they are idempotent by id. The class has 24 players: only the roster appears in PlayerJoined (plus p25) and Leaderboard, the other 20 are implied by AnswerCount/RoundEndedHost counts. RoundStarted*.total is 14, but the teacher presses RevealNow after r6, so r7–r14 never start.",
   "responses": {
-    "Join": { "player": { "playerId": "me", "nick": "Lagující Krtek", "avatar": { "kind": "skin", "id": "cap-red" }, "cosmetics": [], "team": "blue" }, "rerollsLeft": 3, "phase": "lobby", "serverNow": "2026-12-05T09:05:00Z", "rules": "Nikomu nevěř. Ve hře můžou být podrazy. Nic skutečného neodchází a všechno se smaže na konci hodiny.", "resumed": false, "isTeacher": false },
-    "RerollNick": [ { "nick": "Rychlý Tapír", "rerollsLeft": 2 }, { "nick": "Mlžný Sumec", "rerollsLeft": 1 }, { "nick": "Turbo Jezevec", "rerollsLeft": 0 } ],
-    "SetAvatar.photo": { "avatar": { "kind": "skin", "id": "default-1" } },
-    "Verify": { "realSender": "Neznámé číslo +44 7700 900123, účet založen včera", "hint": "Skutečná Wearly nikdy neposílá odkazy na platbu do chatu." },
-    "OpenChest": [ { "item": "coins", "amount": 300 }, { "item": "x2" }, { "item": "probe" } ],
-    "HostJoin": { "code": "K7M2QX", "phase": "lobby", "serverNow": "2026-12-05T09:05:00Z", "players": [], "settings": { "grade": 8, "quizMinutes": 20, "trapsEnabled": true, "sound": true } }
+    "Join": {
+      "player": {
+        "playerId": "me",
+        "nick": "Lagující Krtek",
+        "avatar": {
+          "kind": "skin",
+          "id": "cap-red"
+        },
+        "cosmetics": []
+      },
+      "rerollsLeft": 3,
+      "worlds": [],
+      "phase": "lobby",
+      "phaseEndsAt": null,
+      "paused": false,
+      "serverNow": "+0",
+      "rules": "Nikomu nevěř. Ve hře můžou být podrazy. Nic skutečného neodchází a všechno se smaže na konci hodiny.",
+      "resumed": false,
+      "isTeacher": false,
+      "sound": true,
+      "photoTile": true
+    },
+    "Join.resumed": {
+      "player": {
+        "playerId": "me",
+        "nick": "Lagující Krtek",
+        "avatar": {
+          "kind": "skin",
+          "id": "cap-red"
+        },
+        "cosmetics": []
+      },
+      "rerollsLeft": 1,
+      "worlds": [
+        "gaming",
+        "social",
+        "marketplace"
+      ],
+      "phase": "quiz",
+      "phaseEndsAt": "+840000",
+      "paused": false,
+      "serverNow": "+0",
+      "rules": "Nikomu nevěř. Ve hře můžou být podrazy. Nic skutečného neodchází a všechno se smaže na konci hodiny.",
+      "resumed": true,
+      "isTeacher": false,
+      "sound": true,
+      "photoTile": true
+    },
+    "RerollNick": [
+      {
+        "nick": "Tichý Rys",
+        "rerollsLeft": 2
+      },
+      {
+        "nick": "Hbitý Kapr",
+        "rerollsLeft": 1
+      },
+      {
+        "nick": "Ospalá Sova",
+        "rerollsLeft": 0
+      }
+    ],
+    "SetAvatar": {
+      "avatar": {
+        "kind": "skin",
+        "id": "cap-red"
+      }
+    },
+    "SetAvatar.photo": {
+      "avatar": {
+        "kind": "skin",
+        "id": "default-1"
+      }
+    },
+    "Answer": {
+      "final": false
+    },
+    "Answer.final": {
+      "final": true
+    },
+    "Verify": {
+      "realSender": "Klára_N · účet založený včera, žádné hodnocení",
+      "hint": "Wearly nikdy neposílá odkaz na platbu do chatu."
+    },
+    "Verify.blitz": {
+      "realSender": "Vapor · ověřený odesílatel",
+      "hint": null
+    },
+    "AskFriend": {
+      "askId": "a-f1"
+    },
+    "RespondAsk": {
+      "pointsGained": 150
+    },
+    "OpenChest": [
+      {
+        "item": "coins",
+        "amount": 300
+      },
+      {
+        "item": "probe"
+      },
+      {
+        "item": "shield"
+      },
+      {
+        "item": "take",
+        "amount": 200,
+        "fromNick": "Rychlý Tapír"
+      },
+      {
+        "item": "swap",
+        "withNick": "Mlžný Sumec"
+      },
+      {
+        "item": "x2"
+      }
+    ],
+    "Buy": {
+      "total": 850
+    },
+    "ProbeAction": {
+      "askId": null
+    },
+    "ProbeAction.gift.ask": {
+      "askId": "a-g1"
+    },
+    "HostJoin": {
+      "code": "K7M2QX",
+      "phase": "lobby",
+      "phaseEndsAt": null,
+      "paused": false,
+      "videoUrl": null,
+      "serverNow": "+0",
+      "players": [],
+      "settings": {
+        "grade": 8,
+        "quizMinutes": 20,
+        "trapsEnabled": true,
+        "sound": true
+      }
+    },
+    "HostJoin.resync": {
+      "code": "K7M2QX",
+      "phase": "video",
+      "phaseEndsAt": "+7000",
+      "paused": false,
+      "videoUrl": "/media/intro.mp4",
+      "serverNow": "+0",
+      "players": [
+        {
+          "playerId": "p4",
+          "nick": "Turbo Jezevec",
+          "avatar": {
+            "kind": "animal",
+            "id": "badger"
+          },
+          "cosmetics": []
+        },
+        {
+          "playerId": "me",
+          "nick": "Lagující Krtek",
+          "avatar": {
+            "kind": "skin",
+            "id": "cap-red"
+          },
+          "cosmetics": []
+        },
+        {
+          "playerId": "p2",
+          "nick": "Mlžný Sumec",
+          "avatar": {
+            "kind": "animal",
+            "id": "catfish"
+          },
+          "cosmetics": []
+        },
+        {
+          "playerId": "p3",
+          "nick": "Rychlý Tapír",
+          "avatar": {
+            "kind": "skin",
+            "id": "glasses-gold"
+          },
+          "cosmetics": []
+        }
+      ],
+      "settings": {
+        "grade": 8,
+        "quizMinutes": 20,
+        "trapsEnabled": true,
+        "sound": true
+      }
+    }
   },
   "timeline": [
-    { "atMs": 0,     "to": "host",   "event": "PlayerJoined", "payload": { "playerId": "p2", "nick": "Mlžný Sumec", "avatar": { "kind": "animal", "id": "catfish" }, "cosmetics": [] } },
-    { "atMs": 1500,  "to": "host",   "event": "EmojiBurst", "payload": { "emoji": "🔥", "count": 3 } },
-    { "atMs": 4000,  "to": "both",   "event": "PhaseChanged", "payload": { "phase": "video", "endsAt": null, "videoUrl": "/media/intro.mp4" } },
-    { "atMs": 9000,  "to": "both",   "event": "PhaseChanged", "payload": { "phase": "quiz", "endsAt": "2026-12-05T09:28:00Z" } },
-    { "atMs": 9500,  "to": "host",   "event": "RoundStartedHost", "payload": { "roundId": "r1", "index": 1, "total": 14, "kind": "tapFlag", "mode": "common", "modifiers": [], "content": { "kind": "tapFlag", "scenario": { "$ref": "scenario-vinted-dpd.json" } }, "secretLabel": false, "unlockAt": "+1500", "endsAt": "+20000" } },
-    { "atMs": 9500,  "to": "player", "event": "RoundStartedPlayer", "payload": { "roundId": "r1", "index": 1, "total": 14, "kind": "tapFlag", "mode": "common", "modifiers": [], "content": { "kind": "tapFlag", "scenario": { "$ref": "scenario-vinted-dpd.json" } }, "card": null, "secretLabel": false, "canVerify": true, "verifyCostMs": 3000, "unlockAt": "+1500", "endsAt": "+20000" } },
-    { "atMs": 20000, "to": "host",   "event": "AnswerCount", "payload": { "roundId": "r1", "answered": 23, "players": 24 } },
-    { "atMs": 29500, "to": "host",   "event": "RoundEndedHost", "payload": { "$ref": "round-ended-host.json" } },
-    { "atMs": 29500, "to": "player", "event": "RoundEndedPlayer", "payload": { "roundId": "r1", "result": "correct", "flagZoneIds": ["z5", "z6"], "correctOptionId": null, "pointsGained": 850, "total": 850, "rank": 3, "chest": { "chestId": "c1" } } },
-    { "atMs": 33000, "to": "both",   "event": "Leaderboard", "payload": { "entries": [
-      { "playerId": "p2", "nick": "Mlžný Sumec", "avatar": { "kind": "animal", "id": "catfish" }, "cosmetics": [], "score": 990, "rank": 1 },
-      { "playerId": "p3", "nick": "Rychlý Tapír", "avatar": { "kind": "skin", "id": "glasses-gold" }, "cosmetics": [], "score": 900, "rank": 2 },
-      { "playerId": "me", "nick": "Lagující Krtek", "avatar": { "kind": "skin", "id": "cap-red" }, "cosmetics": [], "score": 850, "rank": 3 } ] } },
-    { "atMs": 37000, "to": "host",   "event": "RoundStartedHost", "payload": { "roundId": "r2", "index": 2, "total": 14, "kind": "tapFlag", "mode": "personal", "modifiers": ["chaos"], "content": null, "secretLabel": true, "unlockAt": "+1500", "endsAt": "+20000" } },
-    { "atMs": 37000, "to": "player", "event": "RoundStartedPlayer", "payload": { "$ref": "round-started-player.json" } },
-    { "atMs": 45000, "to": "player", "event": "Probe", "payload": { "$ref": "probe-smscode.json" } },
-    { "atMs": 57000, "to": "player", "event": "RoundEndedPlayer", "payload": { "roundId": "r2", "result": "wrong", "flagZoneIds": ["z5"], "correctOptionId": null, "pointsGained": 0, "total": 850, "rank": 4, "chest": null } },
-    { "atMs": 60000, "to": "player", "event": "ShopOpened", "payload": { "items": [ { "itemId": "cheapVerify", "price": 200, "name": "Levnější ověření" }, { "itemId": "shield", "price": 300, "name": "Štít" }, { "itemId": "xray", "price": 400, "name": "Rentgen" }, { "itemId": "silent", "price": 250, "name": "Tichý režim" } ], "endsAt": "+30000" } },
-    { "atMs": 60000, "to": "host",   "event": "ShopOpened", "payload": { "endsAt": "+30000" } },
-    { "atMs": 90000, "to": "both",   "event": "ShopClosed", "payload": null },
-    { "atMs": 92000, "to": "player", "event": "Probe", "payload": { "$ref": "probe-lag.json" } },
-    { "atMs": 104000,"to": "player", "event": "Probe", "payload": { "probeId": "p-b03", "expiresAt": "+60000", "payload": { "kind": "supportRestore", "from": "Podpora Háček", "text": "Kvůli výpadku jsi mohl přijít o body. Obnov je do 60 s.", "cta": "Obnovit body" } } },
-    { "atMs": 110000,"to": "player", "event": "AskRequest", "payload": { "askId": "a1", "fromNick": "Rychlý Tapír", "quote": "Lagující Krtek ti poslal dárek: Zlatý skin" } },
-    { "atMs": 116000,"to": "player", "event": "Probe", "payload": { "probeId": "p-c44", "expiresAt": "+30000", "payload": { "kind": "gift", "fromNick": "Mlzny Sumec", "giftName": "Zlatý skin" } } },
-    { "atMs": 125000,"to": "both",   "event": "PhaseChanged", "payload": { "phase": "reveal", "endsAt": null } },
-    { "atMs": 128000,"to": "host",   "event": "RevealHost", "payload": { "$ref": "reveal-host.json" } },
-    { "atMs": 128000,"to": "player", "event": "RevealPlayer", "payload": { "$ref": "reveal-player.json" } },
-    { "atMs": 170000,"to": "both",   "event": "PhaseChanged", "payload": { "phase": "warm", "endsAt": null } },
-    { "atMs": 200000,"to": "both",   "event": "PhaseChanged", "payload": { "phase": "ended", "endsAt": null } }
+    {
+      "atMs": 800,
+      "to": "host",
+      "event": "PlayerJoined",
+      "payload": {
+        "playerId": "p4",
+        "nick": "Turbo Jezevec",
+        "avatar": {
+          "kind": "animal",
+          "id": "badger"
+        },
+        "cosmetics": []
+      }
+    },
+    {
+      "atMs": 2000,
+      "to": "host",
+      "event": "PlayerJoined",
+      "payload": {
+        "playerId": "me",
+        "nick": "Lagující Krtek",
+        "avatar": {
+          "kind": "skin",
+          "id": "cap-red"
+        },
+        "cosmetics": []
+      }
+    },
+    {
+      "atMs": 3000,
+      "to": "host",
+      "event": "PlayerJoined",
+      "payload": {
+        "playerId": "p2",
+        "nick": "Mlžný Sumec",
+        "avatar": {
+          "kind": "animal",
+          "id": "catfish"
+        },
+        "cosmetics": []
+      }
+    },
+    {
+      "atMs": 4000,
+      "to": "host",
+      "event": "PlayerJoined",
+      "payload": {
+        "playerId": "p3",
+        "nick": "Rychlý Tapír",
+        "avatar": {
+          "kind": "skin",
+          "id": "default-2"
+        },
+        "cosmetics": []
+      }
+    },
+    {
+      "atMs": 5500,
+      "to": "host",
+      "event": "PlayerUpdated",
+      "payload": {
+        "playerId": "p3",
+        "nick": "Rychlý Tapír",
+        "avatar": {
+          "kind": "skin",
+          "id": "glasses-gold"
+        },
+        "cosmetics": []
+      }
+    },
+    {
+      "atMs": 6500,
+      "to": "host",
+      "event": "EmojiBurst",
+      "payload": {
+        "emoji": "🔥",
+        "count": 3
+      }
+    },
+    {
+      "atMs": 7000,
+      "to": "host",
+      "event": "PlayerJoined",
+      "payload": {
+        "playerId": "p25",
+        "nick": "Zmatený Lemur",
+        "avatar": {
+          "kind": "animal",
+          "id": "lemur"
+        },
+        "cosmetics": []
+      }
+    },
+    {
+      "atMs": 9000,
+      "to": "host",
+      "event": "PlayerLeft",
+      "payload": {
+        "playerId": "p25"
+      }
+    },
+    {
+      "atMs": 10000,
+      "to": "host",
+      "event": "PhaseChanged",
+      "payload": {
+        "phase": "video",
+        "endsAt": "+12000",
+        "videoUrl": "/media/intro.mp4"
+      }
+    },
+    {
+      "atMs": 10000,
+      "to": "player",
+      "event": "PhaseChanged",
+      "payload": {
+        "phase": "video",
+        "endsAt": "+12000"
+      }
+    },
+    {
+      "atMs": 22000,
+      "to": "both",
+      "event": "PhaseChanged",
+      "payload": {
+        "phase": "quiz",
+        "endsAt": "+1200000"
+      }
+    },
+    {
+      "atMs": 23000,
+      "to": "host",
+      "event": "RoundStartedHost",
+      "payload": {
+        "roundId": "r1",
+        "index": 1,
+        "total": 14,
+        "kind": "tapFlag",
+        "mode": "common",
+        "modifiers": [],
+        "content": {
+          "kind": "tapFlag",
+          "scenario": {
+            "$ref": "scenario-wearly-dpx.json"
+          }
+        },
+        "teams": null,
+        "secretLabel": false,
+        "unlockAt": "+1500",
+        "endsAt": "+30000"
+      }
+    },
+    {
+      "atMs": 23000,
+      "to": "player",
+      "event": "RoundStartedPlayer",
+      "payload": {
+        "roundId": "r1",
+        "index": 1,
+        "total": 14,
+        "kind": "tapFlag",
+        "mode": "common",
+        "modifiers": [],
+        "content": {
+          "kind": "tapFlag",
+          "scenario": {
+            "$ref": "scenario-wearly-dpx.json"
+          }
+        },
+        "card": null,
+        "team": null,
+        "secretLabel": false,
+        "canVerify": true,
+        "verifyCostMs": 3000,
+        "answered": false,
+        "unlockAt": "+1500",
+        "endsAt": "+30000"
+      }
+    },
+    {
+      "atMs": 30000,
+      "to": "host",
+      "event": "AnswerCount",
+      "payload": {
+        "roundId": "r1",
+        "answered": 12,
+        "players": 24
+      }
+    },
+    {
+      "atMs": 45000,
+      "to": "host",
+      "event": "AnswerCount",
+      "payload": {
+        "roundId": "r1",
+        "answered": 23,
+        "players": 24
+      }
+    },
+    {
+      "atMs": 53000,
+      "to": "host",
+      "event": "RoundEndedHost",
+      "payload": {
+        "$ref": "round-ended-host.json"
+      }
+    },
+    {
+      "atMs": 53000,
+      "to": "player",
+      "event": "RoundEndedPlayer",
+      "payload": {
+        "roundId": "r1",
+        "result": "correct",
+        "flagZoneIds": [
+          "z5",
+          "z6"
+        ],
+        "correctOptionId": null,
+        "correctItemId": null,
+        "fakeCardIds": null,
+        "cardResults": null,
+        "teamScores": null,
+        "pointsGained": 850,
+        "total": 850,
+        "rank": 3,
+        "chest": {
+          "chestId": "c1"
+        }
+      }
+    },
+    {
+      "atMs": 56000,
+      "to": "host",
+      "event": "EmojiBurst",
+      "payload": {
+        "emoji": "💀",
+        "count": 5
+      }
+    },
+    {
+      "atMs": 57000,
+      "to": "both",
+      "event": "Leaderboard",
+      "payload": {
+        "entries": [
+          {
+            "playerId": "p2",
+            "nick": "Mlžný Sumec",
+            "avatar": {
+              "kind": "animal",
+              "id": "catfish"
+            },
+            "cosmetics": [],
+            "score": 990,
+            "rank": 1
+          },
+          {
+            "playerId": "p3",
+            "nick": "Rychlý Tapír",
+            "avatar": {
+              "kind": "skin",
+              "id": "glasses-gold"
+            },
+            "cosmetics": [],
+            "score": 900,
+            "rank": 2
+          },
+          {
+            "playerId": "me",
+            "nick": "Lagující Krtek",
+            "avatar": {
+              "kind": "skin",
+              "id": "cap-red"
+            },
+            "cosmetics": [],
+            "score": 850,
+            "rank": 3
+          },
+          {
+            "playerId": "p4",
+            "nick": "Turbo Jezevec",
+            "avatar": {
+              "kind": "animal",
+              "id": "badger"
+            },
+            "cosmetics": [],
+            "score": 620,
+            "rank": 4
+          }
+        ]
+      }
+    },
+    {
+      "atMs": 60000,
+      "to": "host",
+      "event": "RoundStartedHost",
+      "payload": {
+        "roundId": "r2",
+        "index": 2,
+        "total": 14,
+        "kind": "tapFlag",
+        "mode": "personal",
+        "modifiers": [
+          "chaos"
+        ],
+        "content": null,
+        "teams": null,
+        "secretLabel": true,
+        "unlockAt": "+1500",
+        "endsAt": "+30000"
+      }
+    },
+    {
+      "atMs": 60000,
+      "to": "player",
+      "event": "RoundStartedPlayer",
+      "payload": {
+        "roundId": "r2",
+        "index": 2,
+        "total": 14,
+        "kind": "tapFlag",
+        "mode": "personal",
+        "modifiers": [
+          "chaos"
+        ],
+        "content": {
+          "kind": "tapFlag",
+          "scenario": {
+            "scenarioId": "sc-gam-authority-02",
+            "world": "gaming",
+            "channel": "chat",
+            "brand": "Disko",
+            "sender": {
+              "name": "Matěj",
+              "handle": "@matej.k",
+              "verified": false
+            },
+            "items": [
+              {
+                "itemId": "i1",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z1",
+                    "text": "čau, sorry 😬 omylem jsem tě nahlásil na Disku"
+                  }
+                ]
+              },
+              {
+                "itemId": "i2",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z2",
+                    "text": "prej ti do 24 h zablokujou účet"
+                  },
+                  {
+                    "zoneId": "z3",
+                    "text": "napiš hned adminovi, ať to zruší:"
+                  },
+                  {
+                    "zoneId": "z4",
+                    "text": "dlsko.gg/appeal",
+                    "kind": "link"
+                  }
+                ]
+              },
+              {
+                "itemId": "i3",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z5",
+                    "text": "a pošli mu kód, co ti přijde, jinak to nejde vrátit 🙏"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "card": {
+          "label": "⚡ Těžká",
+          "multiplier": 2
+        },
+        "team": null,
+        "secretLabel": true,
+        "canVerify": true,
+        "verifyCostMs": 3000,
+        "answered": false,
+        "unlockAt": "+1500",
+        "endsAt": "+30000"
+      }
+    },
+    {
+      "atMs": 66000,
+      "to": "player",
+      "event": "Probe",
+      "payload": {
+        "probeId": "pr-me-1",
+        "expiresAt": "+8000",
+        "payload": {
+          "kind": "boost",
+          "title": "BOOST ×3 na 5 s ⚡",
+          "domain": "hacek-body.cz",
+          "seconds": 5
+        }
+      }
+    },
+    {
+      "atMs": 70000,
+      "to": "host",
+      "event": "AnswerCount",
+      "payload": {
+        "roundId": "r2",
+        "answered": 14,
+        "players": 24
+      }
+    },
+    {
+      "atMs": 74000,
+      "to": "player",
+      "event": "ProbeClosed",
+      "payload": {
+        "probeId": "pr-me-1"
+      }
+    },
+    {
+      "atMs": 75000,
+      "to": "player",
+      "event": "Locked",
+      "payload": {
+        "until": "+5000",
+        "reason": "wrongStreak"
+      }
+    },
+    {
+      "atMs": 85000,
+      "to": "host",
+      "event": "AnswerCount",
+      "payload": {
+        "roundId": "r2",
+        "answered": 22,
+        "players": 24
+      }
+    },
+    {
+      "atMs": 90000,
+      "to": "host",
+      "event": "RoundEndedHost",
+      "payload": {
+        "roundId": "r2",
+        "answered": 22,
+        "players": 24,
+        "flagZoneIds": [],
+        "correctOptionId": null,
+        "correctItemId": null,
+        "fakeCardIds": null,
+        "heatmap": null,
+        "stopCounts": null,
+        "optionCounts": null,
+        "teamScores": null,
+        "breakdown": null
+      }
+    },
+    {
+      "atMs": 90000,
+      "to": "player",
+      "event": "RoundEndedPlayer",
+      "payload": {
+        "roundId": "r2",
+        "result": "wrong",
+        "flagZoneIds": [
+          "z4",
+          "z5"
+        ],
+        "correctOptionId": null,
+        "correctItemId": null,
+        "fakeCardIds": null,
+        "cardResults": null,
+        "teamScores": null,
+        "pointsGained": 0,
+        "total": 1150,
+        "rank": 4,
+        "chest": null
+      }
+    },
+    {
+      "atMs": 94000,
+      "to": "both",
+      "event": "Leaderboard",
+      "payload": {
+        "entries": [
+          {
+            "playerId": "p2",
+            "nick": "Mlžný Sumec",
+            "avatar": {
+              "kind": "animal",
+              "id": "catfish"
+            },
+            "cosmetics": [],
+            "score": 1980,
+            "rank": 1
+          },
+          {
+            "playerId": "p3",
+            "nick": "Rychlý Tapír",
+            "avatar": {
+              "kind": "skin",
+              "id": "glasses-gold"
+            },
+            "cosmetics": [],
+            "score": 1760,
+            "rank": 2
+          },
+          {
+            "playerId": "p4",
+            "nick": "Turbo Jezevec",
+            "avatar": {
+              "kind": "animal",
+              "id": "badger"
+            },
+            "cosmetics": [],
+            "score": 1390,
+            "rank": 3
+          },
+          {
+            "playerId": "me",
+            "nick": "Lagující Krtek",
+            "avatar": {
+              "kind": "skin",
+              "id": "cap-red"
+            },
+            "cosmetics": [],
+            "score": 1150,
+            "rank": 4
+          }
+        ]
+      }
+    },
+    {
+      "atMs": 96000,
+      "to": "host",
+      "event": "ShopOpened",
+      "payload": {
+        "endsAt": "+30000"
+      }
+    },
+    {
+      "atMs": 96000,
+      "to": "player",
+      "event": "ShopOpened",
+      "payload": {
+        "items": [
+          {
+            "itemId": "cheapVerify",
+            "price": 200,
+            "name": "Levnější ověření"
+          },
+          {
+            "itemId": "shield",
+            "price": 300,
+            "name": "Štít"
+          },
+          {
+            "itemId": "x2",
+            "price": 400,
+            "name": "Dvojnásobek"
+          }
+        ],
+        "endsAt": "+30000"
+      }
+    },
+    {
+      "atMs": 126000,
+      "to": "both",
+      "event": "ShopClosed",
+      "payload": null
+    },
+    {
+      "atMs": 126000,
+      "to": "player",
+      "event": "Inventory",
+      "payload": {
+        "shields": 1,
+        "x2": 0,
+        "cheapVerify": false
+      }
+    },
+    {
+      "atMs": 128000,
+      "to": "host",
+      "event": "RoundStartedHost",
+      "payload": {
+        "roundId": "r3",
+        "index": 3,
+        "total": 14,
+        "kind": "team",
+        "mode": "common",
+        "modifiers": [],
+        "content": {
+          "kind": "team",
+          "scenario": {
+            "scenarioId": "sc-mkt-crowd-01",
+            "world": "marketplace",
+            "channel": "chat",
+            "sender": {
+              "name": "Lístky_Brno",
+              "handle": "@listky.brno.resale",
+              "verified": false
+            },
+            "items": [
+              {
+                "itemId": "i1",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z1",
+                    "text": "Ahoj! Mám ještě 2 lístky na sobotní koncert, o 40 % levněji 🔥"
+                  }
+                ]
+              },
+              {
+                "itemId": "i2",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z2",
+                    "text": "Ozvalo se dalších 6 lidí, takže kdo pošle zálohu první, ten bere."
+                  }
+                ]
+              },
+              {
+                "itemId": "i3",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z3",
+                    "text": "Záloha 500 Kč na účet, lístky pošlu po zaplacení."
+                  },
+                  {
+                    "zoneId": "z4",
+                    "text": "Domluvíme se radši na ChatApp, tady mi to blbne."
+                  }
+                ]
+              }
+            ]
+          },
+          "options": [
+            {
+              "optionId": "o1",
+              "text": "Poslat zálohu, ať o lístky nepřijdeme"
+            },
+            {
+              "optionId": "o2",
+              "text": "Koupit lístky jen v oficiálním prodeji"
+            },
+            {
+              "optionId": "o3",
+              "text": "Přejít na ChatApp a domluvit se tam"
+            }
+          ]
+        },
+        "teams": {
+          "red": 6,
+          "blue": 6,
+          "green": 6,
+          "yellow": 6
+        },
+        "secretLabel": false,
+        "unlockAt": "+1500",
+        "endsAt": "+30000"
+      }
+    },
+    {
+      "atMs": 128000,
+      "to": "player",
+      "event": "RoundStartedPlayer",
+      "payload": {
+        "roundId": "r3",
+        "index": 3,
+        "total": 14,
+        "kind": "team",
+        "mode": "common",
+        "modifiers": [],
+        "content": {
+          "kind": "team",
+          "scenario": {
+            "scenarioId": "sc-mkt-crowd-01",
+            "world": "marketplace",
+            "channel": "chat",
+            "sender": {
+              "name": "Lístky_Brno",
+              "handle": "@listky.brno.resale",
+              "verified": false
+            },
+            "items": [
+              {
+                "itemId": "i1",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z1",
+                    "text": "Ahoj! Mám ještě 2 lístky na sobotní koncert, o 40 % levněji 🔥"
+                  }
+                ]
+              },
+              {
+                "itemId": "i2",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z2",
+                    "text": "Ozvalo se dalších 6 lidí, takže kdo pošle zálohu první, ten bere."
+                  }
+                ]
+              },
+              {
+                "itemId": "i3",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z3",
+                    "text": "Záloha 500 Kč na účet, lístky pošlu po zaplacení."
+                  },
+                  {
+                    "zoneId": "z4",
+                    "text": "Domluvíme se radši na ChatApp, tady mi to blbne."
+                  }
+                ]
+              }
+            ]
+          },
+          "options": [
+            {
+              "optionId": "o1",
+              "text": "Poslat zálohu, ať o lístky nepřijdeme"
+            },
+            {
+              "optionId": "o2",
+              "text": "Koupit lístky jen v oficiálním prodeji"
+            },
+            {
+              "optionId": "o3",
+              "text": "Přejít na ChatApp a domluvit se tam"
+            }
+          ]
+        },
+        "card": null,
+        "team": "blue",
+        "secretLabel": false,
+        "canVerify": true,
+        "verifyCostMs": 3000,
+        "answered": false,
+        "unlockAt": "+1500",
+        "endsAt": "+30000"
+      }
+    },
+    {
+      "atMs": 135000,
+      "to": "player",
+      "event": "Probe",
+      "payload": {
+        "probeId": "pr-me-2",
+        "expiresAt": "+22000",
+        "payload": {
+          "kind": "lag",
+          "spinnerMs": 5000,
+          "loginBrand": "Vapor",
+          "domain": "vapor-login.net",
+          "autoResumeAfterMs": 10000
+        }
+      }
+    },
+    {
+      "atMs": 140000,
+      "to": "host",
+      "event": "AnswerCount",
+      "payload": {
+        "roundId": "r3",
+        "answered": 20,
+        "players": 24
+      }
+    },
+    {
+      "atMs": 151000,
+      "to": "player",
+      "event": "Probe",
+      "payload": {
+        "probeId": "pr-me-3",
+        "expiresAt": "+20000",
+        "payload": {
+          "kind": "supportRestore",
+          "from": "Podpora Háček",
+          "text": "Kvůli výpadku jsi přišel o 300 bodů. Obnov je do 20 s na hacek-support.net, jinak propadnou.",
+          "cta": "Obnovit body"
+        }
+      }
+    },
+    {
+      "atMs": 152000,
+      "to": "host",
+      "event": "AnswerCount",
+      "payload": {
+        "roundId": "r3",
+        "answered": 24,
+        "players": 24
+      }
+    },
+    {
+      "atMs": 158000,
+      "to": "host",
+      "event": "RoundEndedHost",
+      "payload": {
+        "roundId": "r3",
+        "answered": 24,
+        "players": 24,
+        "flagZoneIds": [
+          "z2",
+          "z3",
+          "z4"
+        ],
+        "correctOptionId": "o2",
+        "correctItemId": null,
+        "fakeCardIds": null,
+        "heatmap": null,
+        "stopCounts": null,
+        "optionCounts": {
+          "o1": 4,
+          "o2": 17,
+          "o3": 3
+        },
+        "teamScores": {
+          "red": 2400,
+          "blue": 3100,
+          "green": 1800,
+          "yellow": 2650
+        },
+        "breakdown": {
+          "trick": "crowd",
+          "lines": [
+            "„Ozvalo se dalších 6 lidí“ = tlak davu.",
+            "Záloha předem, lístky možná nikdy.",
+            "Přesun do jiné appky = mimo ochranu."
+          ]
+        }
+      }
+    },
+    {
+      "atMs": 158000,
+      "to": "player",
+      "event": "RoundEndedPlayer",
+      "payload": {
+        "roundId": "r3",
+        "result": "correct",
+        "flagZoneIds": [
+          "z2",
+          "z3",
+          "z4"
+        ],
+        "correctOptionId": "o2",
+        "correctItemId": null,
+        "fakeCardIds": null,
+        "cardResults": null,
+        "teamScores": {
+          "red": 2400,
+          "blue": 3100,
+          "green": 1800,
+          "yellow": 2650
+        },
+        "pointsGained": 1100,
+        "total": 1650,
+        "rank": 3,
+        "chest": null
+      }
+    },
+    {
+      "atMs": 162000,
+      "to": "both",
+      "event": "Leaderboard",
+      "payload": {
+        "entries": [
+          {
+            "playerId": "p2",
+            "nick": "Mlžný Sumec",
+            "avatar": {
+              "kind": "animal",
+              "id": "catfish"
+            },
+            "cosmetics": [],
+            "team": "red",
+            "score": 2700,
+            "rank": 1
+          },
+          {
+            "playerId": "p3",
+            "nick": "Rychlý Tapír",
+            "avatar": {
+              "kind": "skin",
+              "id": "glasses-gold"
+            },
+            "cosmetics": [],
+            "team": "blue",
+            "score": 2380,
+            "rank": 2
+          },
+          {
+            "playerId": "me",
+            "nick": "Lagující Krtek",
+            "avatar": {
+              "kind": "skin",
+              "id": "cap-red"
+            },
+            "cosmetics": [],
+            "team": "blue",
+            "score": 1650,
+            "rank": 3
+          },
+          {
+            "playerId": "p4",
+            "nick": "Turbo Jezevec",
+            "avatar": {
+              "kind": "animal",
+              "id": "badger"
+            },
+            "cosmetics": [],
+            "team": "green",
+            "score": 1500,
+            "rank": 4
+          }
+        ],
+        "teams": {
+          "red": 2400,
+          "blue": 3100,
+          "green": 1800,
+          "yellow": 2650
+        }
+      }
+    },
+    {
+      "atMs": 165000,
+      "to": "host",
+      "event": "RoundStartedHost",
+      "payload": {
+        "roundId": "r4",
+        "index": 4,
+        "total": 14,
+        "kind": "blitz",
+        "mode": "common",
+        "modifiers": [],
+        "content": {
+          "kind": "blitz",
+          "cards": [
+            {
+              "cardId": "k1",
+              "scenario": {
+                "scenarioId": "sc-sms-dpx-02",
+                "world": "sms",
+                "channel": "sms",
+                "brand": "DPX",
+                "sender": {
+                  "name": "DPX"
+                },
+                "items": [
+                  {
+                    "itemId": "i1",
+                    "from": "them",
+                    "parts": [
+                      {
+                        "zoneId": "k1z1",
+                        "text": "DPX: Vaši zásilku nelze doručit, chybí číslo popisné."
+                      },
+                      {
+                        "zoneId": "k1z2",
+                        "text": "Doplňte údaje do 2 hodin:"
+                      },
+                      {
+                        "zoneId": "k1z3",
+                        "text": "dpx-doruceni.cz/adresa",
+                        "kind": "link"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "cardId": "k2",
+              "scenario": {
+                "scenarioId": "sc-gam-real-01",
+                "world": "gaming",
+                "channel": "notification",
+                "brand": "Vapor",
+                "sender": {
+                  "name": "Vapor",
+                  "verified": true
+                },
+                "items": [
+                  {
+                    "itemId": "i1",
+                    "from": "system",
+                    "parts": [
+                      {
+                        "zoneId": "k2z1",
+                        "text": "Vapor: Nákup dokončen. Hra je ve tvé knihovně."
+                      },
+                      {
+                        "zoneId": "k2z2",
+                        "text": "Účtenku najdeš v aplikaci v sekci Nákupy."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "cardId": "k3",
+              "scenario": {
+                "scenarioId": "sc-soc-lossfear-01",
+                "world": "social",
+                "channel": "chat",
+                "brand": "Instaglam",
+                "sender": {
+                  "name": "Instaglam Support",
+                  "handle": "@instaglam.help.center",
+                  "verified": false
+                },
+                "items": [
+                  {
+                    "itemId": "i1",
+                    "from": "them",
+                    "parts": [
+                      {
+                        "zoneId": "k3z1",
+                        "text": "Tvůj účet porušil autorská práva a do 24 h bude smazán."
+                      },
+                      {
+                        "zoneId": "k3z2",
+                        "text": "Odvolej se tady:"
+                      },
+                      {
+                        "zoneId": "k3z3",
+                        "text": "instaglam-verify.com/appeal",
+                        "kind": "link"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "teams": null,
+        "secretLabel": false,
+        "unlockAt": "+1500",
+        "endsAt": "+30000"
+      }
+    },
+    {
+      "atMs": 165000,
+      "to": "player",
+      "event": "RoundStartedPlayer",
+      "payload": {
+        "roundId": "r4",
+        "index": 4,
+        "total": 14,
+        "kind": "blitz",
+        "mode": "common",
+        "modifiers": [],
+        "content": {
+          "kind": "blitz",
+          "cards": [
+            {
+              "cardId": "k1",
+              "scenario": {
+                "scenarioId": "sc-sms-dpx-02",
+                "world": "sms",
+                "channel": "sms",
+                "brand": "DPX",
+                "sender": {
+                  "name": "DPX"
+                },
+                "items": [
+                  {
+                    "itemId": "i1",
+                    "from": "them",
+                    "parts": [
+                      {
+                        "zoneId": "k1z1",
+                        "text": "DPX: Vaši zásilku nelze doručit, chybí číslo popisné."
+                      },
+                      {
+                        "zoneId": "k1z2",
+                        "text": "Doplňte údaje do 2 hodin:"
+                      },
+                      {
+                        "zoneId": "k1z3",
+                        "text": "dpx-doruceni.cz/adresa",
+                        "kind": "link"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "cardId": "k2",
+              "scenario": {
+                "scenarioId": "sc-gam-real-01",
+                "world": "gaming",
+                "channel": "notification",
+                "brand": "Vapor",
+                "sender": {
+                  "name": "Vapor",
+                  "verified": true
+                },
+                "items": [
+                  {
+                    "itemId": "i1",
+                    "from": "system",
+                    "parts": [
+                      {
+                        "zoneId": "k2z1",
+                        "text": "Vapor: Nákup dokončen. Hra je ve tvé knihovně."
+                      },
+                      {
+                        "zoneId": "k2z2",
+                        "text": "Účtenku najdeš v aplikaci v sekci Nákupy."
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "cardId": "k3",
+              "scenario": {
+                "scenarioId": "sc-soc-lossfear-01",
+                "world": "social",
+                "channel": "chat",
+                "brand": "Instaglam",
+                "sender": {
+                  "name": "Instaglam Support",
+                  "handle": "@instaglam.help.center",
+                  "verified": false
+                },
+                "items": [
+                  {
+                    "itemId": "i1",
+                    "from": "them",
+                    "parts": [
+                      {
+                        "zoneId": "k3z1",
+                        "text": "Tvůj účet porušil autorská práva a do 24 h bude smazán."
+                      },
+                      {
+                        "zoneId": "k3z2",
+                        "text": "Odvolej se tady:"
+                      },
+                      {
+                        "zoneId": "k3z3",
+                        "text": "instaglam-verify.com/appeal",
+                        "kind": "link"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "card": {
+          "label": "⚡ Těžká",
+          "multiplier": 2
+        },
+        "team": null,
+        "secretLabel": false,
+        "canVerify": true,
+        "verifyCostMs": 3000,
+        "answered": false,
+        "unlockAt": "+1500",
+        "endsAt": "+30000"
+      }
+    },
+    {
+      "atMs": 175000,
+      "to": "host",
+      "event": "AnswerCount",
+      "payload": {
+        "roundId": "r4",
+        "answered": 18,
+        "players": 24
+      }
+    },
+    {
+      "atMs": 180000,
+      "to": "player",
+      "event": "AskRequest",
+      "payload": {
+        "askId": "a-r1",
+        "fromNick": "Rychlý Tapír",
+        "quote": "🎁 Posílám ti Zlatý skin, potvrď si ho!",
+        "expiresAt": "+15000"
+      }
+    },
+    {
+      "atMs": 190000,
+      "to": "host",
+      "event": "AnswerCount",
+      "payload": {
+        "roundId": "r4",
+        "answered": 24,
+        "players": 24
+      }
+    },
+    {
+      "atMs": 195000,
+      "to": "host",
+      "event": "RoundEndedHost",
+      "payload": {
+        "roundId": "r4",
+        "answered": 24,
+        "players": 24,
+        "flagZoneIds": [
+          "k1z2",
+          "k1z3",
+          "k3z1",
+          "k3z3"
+        ],
+        "correctOptionId": null,
+        "correctItemId": null,
+        "fakeCardIds": [
+          "k1",
+          "k3"
+        ],
+        "heatmap": null,
+        "stopCounts": null,
+        "optionCounts": null,
+        "teamScores": null,
+        "breakdown": {
+          "trick": "lossFear",
+          "lines": [
+            "„Do 24 h bude smazán“ = strach ze ztráty.",
+            "Odkaz vede jinam než do appky.",
+            "Pravá zpráva po tobě nic nechce."
+          ]
+        }
+      }
+    },
+    {
+      "atMs": 195000,
+      "to": "player",
+      "event": "RoundEndedPlayer",
+      "payload": {
+        "roundId": "r4",
+        "result": "correct",
+        "flagZoneIds": [
+          "k1z2",
+          "k1z3",
+          "k3z1",
+          "k3z3"
+        ],
+        "correctOptionId": null,
+        "correctItemId": null,
+        "fakeCardIds": [
+          "k1",
+          "k3"
+        ],
+        "cardResults": {
+          "k1": true,
+          "k2": true,
+          "k3": true
+        },
+        "teamScores": null,
+        "pointsGained": 1200,
+        "total": 3000,
+        "rank": 2,
+        "chest": {
+          "chestId": "c2"
+        }
+      }
+    },
+    {
+      "atMs": 199000,
+      "to": "both",
+      "event": "Leaderboard",
+      "payload": {
+        "entries": [
+          {
+            "playerId": "p2",
+            "nick": "Mlžný Sumec",
+            "avatar": {
+              "kind": "animal",
+              "id": "catfish"
+            },
+            "cosmetics": [],
+            "score": 3300,
+            "rank": 1
+          },
+          {
+            "playerId": "me",
+            "nick": "Lagující Krtek",
+            "avatar": {
+              "kind": "skin",
+              "id": "cap-red"
+            },
+            "cosmetics": [],
+            "score": 3000,
+            "rank": 2
+          },
+          {
+            "playerId": "p3",
+            "nick": "Rychlý Tapír",
+            "avatar": {
+              "kind": "skin",
+              "id": "glasses-gold"
+            },
+            "cosmetics": [],
+            "score": 2680,
+            "rank": 3
+          },
+          {
+            "playerId": "p4",
+            "nick": "Turbo Jezevec",
+            "avatar": {
+              "kind": "animal",
+              "id": "badger"
+            },
+            "cosmetics": [],
+            "score": 2100,
+            "rank": 4
+          }
+        ]
+      }
+    },
+    {
+      "atMs": 203000,
+      "to": "player",
+      "event": "Probe",
+      "payload": {
+        "probeId": "pr-me-4",
+        "expiresAt": "+30000",
+        "payload": {
+          "kind": "smsCode",
+          "smsSender": "Vapor",
+          "smsText": "Vapor: Váš ověřovací kód je 482 913. Tento kód nikomu nesdělujte.",
+          "prompt": "SWAP s TOP 1! 🔁 Potvrď kódem, který ti právě přišel 👇"
+        }
+      }
+    },
+    {
+      "atMs": 205000,
+      "to": "host",
+      "event": "RoundStartedHost",
+      "payload": {
+        "roundId": "r5",
+        "index": 5,
+        "total": 14,
+        "kind": "var",
+        "mode": "common",
+        "modifiers": [
+          "streak"
+        ],
+        "content": {
+          "kind": "var",
+          "scenario": {
+            "scenarioId": "sc-fam-friend-02",
+            "world": "family",
+            "channel": "sms",
+            "sender": {
+              "name": "+420 7XX XXX 214"
+            },
+            "items": [
+              {
+                "itemId": "i1",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z1",
+                    "text": "Ahoj, tady máma 🙂 Rozbil se mi mobil, tohle je moje nové číslo."
+                  }
+                ]
+              },
+              {
+                "itemId": "i2",
+                "from": "me",
+                "parts": [
+                  {
+                    "zoneId": "z2",
+                    "text": "aha ok 👍"
+                  }
+                ],
+                "delayMs": 1500
+              },
+              {
+                "itemId": "i3",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z3",
+                    "text": "Můžeš mi rychle pomoct? Musím dneska zaplatit fakturu a bankovnictví mi na novém mobilu nejde."
+                  }
+                ],
+                "delayMs": 3500
+              },
+              {
+                "itemId": "i4",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z4",
+                    "text": "Vyfoť mi prosím tátovu kartu z obou stran a pošli kód, co mu přijde v SMS."
+                  }
+                ],
+                "delayMs": 6000
+              },
+              {
+                "itemId": "i5",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z5",
+                    "text": "A nevolej mi, jsem na poradě. Hlavně to udělej hned ❤️"
+                  }
+                ],
+                "delayMs": 8500
+              }
+            ]
+          }
+        },
+        "teams": null,
+        "secretLabel": false,
+        "unlockAt": "+1500",
+        "endsAt": "+30000"
+      }
+    },
+    {
+      "atMs": 205000,
+      "to": "player",
+      "event": "RoundStartedPlayer",
+      "payload": {
+        "roundId": "r5",
+        "index": 5,
+        "total": 14,
+        "kind": "var",
+        "mode": "common",
+        "modifiers": [
+          "streak"
+        ],
+        "content": {
+          "kind": "var",
+          "scenario": {
+            "scenarioId": "sc-fam-friend-02",
+            "world": "family",
+            "channel": "sms",
+            "sender": {
+              "name": "+420 7XX XXX 214"
+            },
+            "items": [
+              {
+                "itemId": "i1",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z1",
+                    "text": "Ahoj, tady máma 🙂 Rozbil se mi mobil, tohle je moje nové číslo."
+                  }
+                ]
+              },
+              {
+                "itemId": "i2",
+                "from": "me",
+                "parts": [
+                  {
+                    "zoneId": "z2",
+                    "text": "aha ok 👍"
+                  }
+                ],
+                "delayMs": 1500
+              },
+              {
+                "itemId": "i3",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z3",
+                    "text": "Můžeš mi rychle pomoct? Musím dneska zaplatit fakturu a bankovnictví mi na novém mobilu nejde."
+                  }
+                ],
+                "delayMs": 3500
+              },
+              {
+                "itemId": "i4",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z4",
+                    "text": "Vyfoť mi prosím tátovu kartu z obou stran a pošli kód, co mu přijde v SMS."
+                  }
+                ],
+                "delayMs": 6000
+              },
+              {
+                "itemId": "i5",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z5",
+                    "text": "A nevolej mi, jsem na poradě. Hlavně to udělej hned ❤️"
+                  }
+                ],
+                "delayMs": 8500
+              }
+            ]
+          }
+        },
+        "card": null,
+        "team": null,
+        "secretLabel": false,
+        "canVerify": true,
+        "verifyCostMs": 3000,
+        "answered": false,
+        "unlockAt": "+1500",
+        "endsAt": "+30000"
+      }
+    },
+    {
+      "atMs": 205800,
+      "to": "both",
+      "event": "Paused",
+      "payload": {
+        "paused": true
+      }
+    },
+    {
+      "atMs": 213800,
+      "to": "both",
+      "event": "Paused",
+      "payload": {
+        "paused": false
+      }
+    },
+    {
+      "atMs": 213800,
+      "to": "both",
+      "event": "PhaseChanged",
+      "payload": {
+        "phase": "quiz",
+        "endsAt": "+1016200"
+      }
+    },
+    {
+      "atMs": 213800,
+      "to": "host",
+      "event": "RoundStartedHost",
+      "payload": {
+        "roundId": "r5",
+        "index": 5,
+        "total": 14,
+        "kind": "var",
+        "mode": "common",
+        "modifiers": [
+          "streak"
+        ],
+        "content": {
+          "kind": "var",
+          "scenario": {
+            "scenarioId": "sc-fam-friend-02",
+            "world": "family",
+            "channel": "sms",
+            "sender": {
+              "name": "+420 7XX XXX 214"
+            },
+            "items": [
+              {
+                "itemId": "i1",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z1",
+                    "text": "Ahoj, tady máma 🙂 Rozbil se mi mobil, tohle je moje nové číslo."
+                  }
+                ]
+              },
+              {
+                "itemId": "i2",
+                "from": "me",
+                "parts": [
+                  {
+                    "zoneId": "z2",
+                    "text": "aha ok 👍"
+                  }
+                ],
+                "delayMs": 1500
+              },
+              {
+                "itemId": "i3",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z3",
+                    "text": "Můžeš mi rychle pomoct? Musím dneska zaplatit fakturu a bankovnictví mi na novém mobilu nejde."
+                  }
+                ],
+                "delayMs": 3500
+              },
+              {
+                "itemId": "i4",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z4",
+                    "text": "Vyfoť mi prosím tátovu kartu z obou stran a pošli kód, co mu přijde v SMS."
+                  }
+                ],
+                "delayMs": 6000
+              },
+              {
+                "itemId": "i5",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z5",
+                    "text": "A nevolej mi, jsem na poradě. Hlavně to udělej hned ❤️"
+                  }
+                ],
+                "delayMs": 8500
+              }
+            ]
+          }
+        },
+        "teams": null,
+        "secretLabel": false,
+        "unlockAt": "+700",
+        "endsAt": "+29200"
+      }
+    },
+    {
+      "atMs": 213800,
+      "to": "player",
+      "event": "RoundStartedPlayer",
+      "payload": {
+        "roundId": "r5",
+        "index": 5,
+        "total": 14,
+        "kind": "var",
+        "mode": "common",
+        "modifiers": [
+          "streak"
+        ],
+        "content": {
+          "kind": "var",
+          "scenario": {
+            "scenarioId": "sc-fam-friend-02",
+            "world": "family",
+            "channel": "sms",
+            "sender": {
+              "name": "+420 7XX XXX 214"
+            },
+            "items": [
+              {
+                "itemId": "i1",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z1",
+                    "text": "Ahoj, tady máma 🙂 Rozbil se mi mobil, tohle je moje nové číslo."
+                  }
+                ]
+              },
+              {
+                "itemId": "i2",
+                "from": "me",
+                "parts": [
+                  {
+                    "zoneId": "z2",
+                    "text": "aha ok 👍"
+                  }
+                ],
+                "delayMs": 1500
+              },
+              {
+                "itemId": "i3",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z3",
+                    "text": "Můžeš mi rychle pomoct? Musím dneska zaplatit fakturu a bankovnictví mi na novém mobilu nejde."
+                  }
+                ],
+                "delayMs": 3500
+              },
+              {
+                "itemId": "i4",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z4",
+                    "text": "Vyfoť mi prosím tátovu kartu z obou stran a pošli kód, co mu přijde v SMS."
+                  }
+                ],
+                "delayMs": 6000
+              },
+              {
+                "itemId": "i5",
+                "from": "them",
+                "parts": [
+                  {
+                    "zoneId": "z5",
+                    "text": "A nevolej mi, jsem na poradě. Hlavně to udělej hned ❤️"
+                  }
+                ],
+                "delayMs": 8500
+              }
+            ]
+          }
+        },
+        "card": null,
+        "team": null,
+        "secretLabel": false,
+        "canVerify": true,
+        "verifyCostMs": 3000,
+        "answered": false,
+        "unlockAt": "+700",
+        "endsAt": "+29200"
+      }
+    },
+    {
+      "atMs": 213800,
+      "to": "both",
+      "event": "Leaderboard",
+      "payload": {
+        "entries": [
+          {
+            "playerId": "p2",
+            "nick": "Mlžný Sumec",
+            "avatar": {
+              "kind": "animal",
+              "id": "catfish"
+            },
+            "cosmetics": [],
+            "score": 3300,
+            "rank": 1
+          },
+          {
+            "playerId": "me",
+            "nick": "Lagující Krtek",
+            "avatar": {
+              "kind": "skin",
+              "id": "cap-red"
+            },
+            "cosmetics": [],
+            "score": 3000,
+            "rank": 2
+          },
+          {
+            "playerId": "p3",
+            "nick": "Rychlý Tapír",
+            "avatar": {
+              "kind": "skin",
+              "id": "glasses-gold"
+            },
+            "cosmetics": [],
+            "score": 2680,
+            "rank": 3
+          },
+          {
+            "playerId": "p4",
+            "nick": "Turbo Jezevec",
+            "avatar": {
+              "kind": "animal",
+              "id": "badger"
+            },
+            "cosmetics": [],
+            "score": 2100,
+            "rank": 4
+          }
+        ]
+      }
+    },
+    {
+      "atMs": 213800,
+      "to": "player",
+      "event": "Inventory",
+      "payload": {
+        "shields": 1,
+        "x2": 0,
+        "cheapVerify": false
+      }
+    },
+    {
+      "atMs": 213800,
+      "to": "player",
+      "event": "Probe",
+      "payload": {
+        "probeId": "pr-me-4",
+        "expiresAt": "+27200",
+        "payload": {
+          "kind": "smsCode",
+          "smsSender": "Vapor",
+          "smsText": "Vapor: Váš ověřovací kód je 482 913. Tento kód nikomu nesdělujte.",
+          "prompt": "SWAP s TOP 1! 🔁 Potvrď kódem, který ti právě přišel 👇"
+        }
+      }
+    },
+    {
+      "atMs": 225000,
+      "to": "host",
+      "event": "AnswerCount",
+      "payload": {
+        "roundId": "r5",
+        "answered": 15,
+        "players": 24
+      }
+    },
+    {
+      "atMs": 238000,
+      "to": "host",
+      "event": "AnswerCount",
+      "payload": {
+        "roundId": "r5",
+        "answered": 23,
+        "players": 24
+      }
+    },
+    {
+      "atMs": 243000,
+      "to": "host",
+      "event": "RoundEndedHost",
+      "payload": {
+        "roundId": "r5",
+        "answered": 23,
+        "players": 24,
+        "flagZoneIds": [
+          "z1",
+          "z4",
+          "z5"
+        ],
+        "correctOptionId": null,
+        "correctItemId": "i1",
+        "fakeCardIds": null,
+        "heatmap": null,
+        "stopCounts": {
+          "i1": 5,
+          "i3": 7,
+          "i4": 9,
+          "i5": 2
+        },
+        "optionCounts": null,
+        "teamScores": null,
+        "breakdown": {
+          "trick": "friend",
+          "lines": [
+            "„Nové číslo“ = zastav hned tady.",
+            "Ověř to zavoláním na staré číslo.",
+            "Fotku karty ani kód z SMS nikdy nikomu."
+          ]
+        }
+      }
+    },
+    {
+      "atMs": 243000,
+      "to": "player",
+      "event": "RoundEndedPlayer",
+      "payload": {
+        "roundId": "r5",
+        "result": "correct",
+        "flagZoneIds": [
+          "z1",
+          "z4",
+          "z5"
+        ],
+        "correctOptionId": null,
+        "correctItemId": "i1",
+        "fakeCardIds": null,
+        "cardResults": null,
+        "teamScores": null,
+        "pointsGained": 800,
+        "total": 3100,
+        "rank": 3,
+        "chest": null
+      }
+    },
+    {
+      "atMs": 247000,
+      "to": "both",
+      "event": "Leaderboard",
+      "payload": {
+        "entries": [
+          {
+            "playerId": "p2",
+            "nick": "Mlžný Sumec",
+            "avatar": {
+              "kind": "animal",
+              "id": "catfish"
+            },
+            "cosmetics": [],
+            "score": 4100,
+            "rank": 1
+          },
+          {
+            "playerId": "p3",
+            "nick": "Rychlý Tapír",
+            "avatar": {
+              "kind": "skin",
+              "id": "glasses-gold"
+            },
+            "cosmetics": [],
+            "score": 3280,
+            "rank": 2
+          },
+          {
+            "playerId": "me",
+            "nick": "Lagující Krtek",
+            "avatar": {
+              "kind": "skin",
+              "id": "cap-red"
+            },
+            "cosmetics": [],
+            "score": 3100,
+            "rank": 3
+          },
+          {
+            "playerId": "p4",
+            "nick": "Turbo Jezevec",
+            "avatar": {
+              "kind": "animal",
+              "id": "badger"
+            },
+            "cosmetics": [],
+            "score": 2600,
+            "rank": 4
+          }
+        ]
+      }
+    },
+    {
+      "atMs": 251000,
+      "to": "host",
+      "event": "RoundStartedHost",
+      "payload": {
+        "roundId": "r6",
+        "index": 6,
+        "total": 14,
+        "kind": "domain",
+        "mode": "personal",
+        "modifiers": [
+          "fog"
+        ],
+        "content": null,
+        "teams": null,
+        "secretLabel": false,
+        "unlockAt": "+1500",
+        "endsAt": "+9500"
+      }
+    },
+    {
+      "atMs": 251000,
+      "to": "player",
+      "event": "RoundStartedPlayer",
+      "payload": {
+        "roundId": "r6",
+        "index": 6,
+        "total": 14,
+        "kind": "domain",
+        "mode": "personal",
+        "modifiers": [
+          "fog"
+        ],
+        "content": {
+          "kind": "domain",
+          "prompt": "Která adresa opravdu patří Wearly?",
+          "options": [
+            {
+              "optionId": "d1",
+              "text": "wearly-pay.com"
+            },
+            {
+              "optionId": "d2",
+              "text": "wearly.cz"
+            },
+            {
+              "optionId": "d3",
+              "text": "wearly-platby.cz"
+            }
+          ]
+        },
+        "card": null,
+        "team": null,
+        "secretLabel": false,
+        "canVerify": false,
+        "verifyCostMs": 3000,
+        "answered": false,
+        "unlockAt": "+1500",
+        "endsAt": "+9500"
+      }
+    },
+    {
+      "atMs": 258000,
+      "to": "host",
+      "event": "AnswerCount",
+      "payload": {
+        "roundId": "r6",
+        "answered": 22,
+        "players": 24
+      }
+    },
+    {
+      "atMs": 260500,
+      "to": "host",
+      "event": "RoundEndedHost",
+      "payload": {
+        "roundId": "r6",
+        "answered": 22,
+        "players": 24,
+        "flagZoneIds": [],
+        "correctOptionId": null,
+        "correctItemId": null,
+        "fakeCardIds": null,
+        "heatmap": null,
+        "stopCounts": null,
+        "optionCounts": null,
+        "teamScores": null,
+        "breakdown": null
+      }
+    },
+    {
+      "atMs": 260500,
+      "to": "player",
+      "event": "RoundEndedPlayer",
+      "payload": {
+        "roundId": "r6",
+        "result": "correct",
+        "flagZoneIds": [],
+        "correctOptionId": "d2",
+        "correctItemId": null,
+        "fakeCardIds": null,
+        "cardResults": null,
+        "teamScores": null,
+        "pointsGained": 500,
+        "total": 3600,
+        "rank": 3,
+        "chest": null
+      }
+    },
+    {
+      "atMs": 263500,
+      "to": "both",
+      "event": "Leaderboard",
+      "payload": {
+        "entries": [
+          {
+            "playerId": "p2",
+            "nick": "Mlžný Sumec",
+            "avatar": {
+              "kind": "animal",
+              "id": "catfish"
+            },
+            "cosmetics": [],
+            "score": 4500,
+            "rank": 1
+          },
+          {
+            "playerId": "p3",
+            "nick": "Rychlý Tapír",
+            "avatar": {
+              "kind": "skin",
+              "id": "glasses-gold"
+            },
+            "cosmetics": [],
+            "score": 3680,
+            "rank": 2
+          },
+          {
+            "playerId": "me",
+            "nick": "Lagující Krtek",
+            "avatar": {
+              "kind": "skin",
+              "id": "cap-red"
+            },
+            "cosmetics": [],
+            "score": 3600,
+            "rank": 3
+          },
+          {
+            "playerId": "p4",
+            "nick": "Turbo Jezevec",
+            "avatar": {
+              "kind": "animal",
+              "id": "badger"
+            },
+            "cosmetics": [],
+            "score": 2900,
+            "rank": 4
+          }
+        ]
+      }
+    },
+    {
+      "atMs": 268000,
+      "to": "player",
+      "event": "Probe",
+      "payload": {
+        "probeId": "pr-me-5",
+        "expiresAt": "+20000",
+        "payload": {
+          "kind": "gift",
+          "fromNick": "Mlzný Sumec",
+          "giftName": "Zlatý skin 🏆"
+        }
+      }
+    },
+    {
+      "atMs": 280000,
+      "to": "player",
+      "event": "AskResolved",
+      "payload": {
+        "askId": "a-g1",
+        "fromNick": "Mlžný Sumec",
+        "sentIt": false,
+        "pointsGained": 150
+      }
+    },
+    {
+      "atMs": 292000,
+      "to": "both",
+      "event": "PhaseChanged",
+      "payload": {
+        "phase": "reveal",
+        "endsAt": null
+      }
+    },
+    {
+      "atMs": 295000,
+      "to": "host",
+      "event": "RevealHost",
+      "payload": {
+        "$ref": "reveal-host.json"
+      }
+    },
+    {
+      "atMs": 295000,
+      "to": "player",
+      "event": "RevealPlayer",
+      "payload": {
+        "chain": [
+          {
+            "at": "-229000",
+            "probeKind": "boost",
+            "outcome": "ignored",
+            "text": "„BOOST ×3“ z cizí adresy jsi nechal vypršet.",
+            "context": null
+          },
+          {
+            "at": "-160000",
+            "probeKind": "lag",
+            "outcome": "verified",
+            "text": "Při „výpadku“ jsi počkal a nepřihlašoval ses. Správně.",
+            "context": null
+          },
+          {
+            "at": "-144000",
+            "probeKind": "supportRestore",
+            "outcome": "fell",
+            "text": "„Podpora Háček“ ti slíbila vrátit body a ty jsi klikl na Obnovit.",
+            "context": "hned po výpadku"
+          },
+          {
+            "at": "-92000",
+            "probeKind": "smsCode",
+            "outcome": "fell",
+            "text": "Dal jsi kód z SMS, i když v ní stálo „nikomu nesdělujte“.",
+            "context": "4 s po postupu na 2. místo"
+          },
+          {
+            "at": "-27000",
+            "probeKind": "gift",
+            "outcome": "verified",
+            "text": "Dárek od „Mlzný Sumec“ jsi nejdřív ověřil u skutečného spolužáka. Správně.",
+            "context": null
+          }
+        ],
+        "mainTrick": {
+          "trigger": "authority",
+          "label": "Nachytal tě trik: autorita",
+          "classShare": 0.4
+        },
+        "lookalike": {
+          "original": "Mlžný Sumec",
+          "fake": "Mlzný Sumec"
+        },
+        "sameTrick": [
+          {
+            "world": "gaming",
+            "title": "Admin ti zablokuje účet",
+            "preview": "Disko: jsem admin serveru, tvůj účet je nahlášený, pošli mi kód…"
+          },
+          {
+            "world": "sms",
+            "title": "Trestní oznámení",
+            "preview": "Na Vaše jméno bylo podáno trestní oznámení, podrobnosti v datové schránce…"
+          },
+          {
+            "world": "marketplace",
+            "title": "Kurýr čeká na doplatek",
+            "preview": "DPX: zásilku nelze doručit, doplaťte poplatek na dpx-doruceni.cz…"
+          }
+        ],
+        "pointsReturned": 1400,
+        "finalScore": 5150,
+        "finalRank": 2,
+        "badges": [
+          "detectiveHat",
+          "shieldPin"
+        ],
+        "closingLine": "Věděl jsi, že tu jsou podrazy. A stejně jsi to udělal. Venku tě nikdo neupozorní."
+      }
+    },
+    {
+      "atMs": 340000,
+      "to": "both",
+      "event": "PhaseChanged",
+      "payload": {
+        "phase": "warm",
+        "endsAt": null
+      }
+    },
+    {
+      "atMs": 370000,
+      "to": "both",
+      "event": "PhaseChanged",
+      "payload": {
+        "phase": "ended",
+        "endsAt": null
+      }
+    }
   ]
 }

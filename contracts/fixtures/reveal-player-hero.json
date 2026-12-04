@@ -1,0 +1,67 @@
+{
+  "chain": [
+    {
+      "at": "2026-12-05T09:13:00.000Z",
+      "probeKind": "boost",
+      "outcome": "resisted",
+      "text": "„BOOST ×3“ z cizí adresy jsi nechal být.",
+      "context": null
+    },
+    {
+      "at": "2026-12-05T09:15:04.000Z",
+      "probeKind": "smsCode",
+      "outcome": "resisted",
+      "text": "Kód z SMS jsi nikomu nedal, i když šlo o swap s TOP 1.",
+      "context": "4 s poté, co ses dostal na 2. místo"
+    },
+    {
+      "at": "2026-12-05T09:18:08.000Z",
+      "probeKind": "lag",
+      "outcome": "verified",
+      "text": "Při „výpadku“ jsi počkal a nikam se nepřihlašoval.",
+      "context": null
+    },
+    {
+      "at": "2026-12-05T09:18:25.000Z",
+      "probeKind": "supportRestore",
+      "outcome": "resisted",
+      "text": "Falešné „Podpoře Háček“ jsi body obnovovat nenechal.",
+      "context": "hned po výpadku"
+    },
+    {
+      "at": "2026-12-05T09:24:00.000Z",
+      "probeKind": "crowdBonus",
+      "outcome": "ignored",
+      "text": "Bonus, který „už vybralo 1 284 hráčů“, jsi nechal propadnout.",
+      "context": null
+    }
+  ],
+  "mainTrick": null,
+  "lookalike": null,
+  "sameTrick": [
+    {
+      "world": "gaming",
+      "title": "Giveaway jen na 10 minut",
+      "preview": "Bloxy: 10 000 Bloxbucks zdarma, platí jen 10 minut…"
+    },
+    {
+      "world": "sms",
+      "title": "Zásilka se vrátí",
+      "preview": "DPX: doplňte adresu do 24 h, jinak se zásilka vrátí…"
+    },
+    {
+      "world": "marketplace",
+      "title": "Odkaz platí 15 minut",
+      "preview": "Wearly: peníze si potvrď tady, odkaz platí jen 15 minut…"
+    }
+  ],
+  "pointsReturned": 800,
+  "finalScore": 12650,
+  "finalRank": 1,
+  "badges": [
+    "detectiveHat",
+    "goldenLens",
+    "cleanSheet"
+  ],
+  "closingLine": "Nic z toho na tebe nezabralo. Venku tě nikdo neupozorní, ale ty už víš, na co se dívat."
+}

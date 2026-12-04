@@ -1,0 +1,22 @@
+{
+  "roundId": "r4",
+  "index": 4,
+  "total": 14,
+  "kind": "var",
+  "mode": "common",
+  "modifiers": [],
+  "content": {
+    "kind": "var",
+    "scenario": {
+      "$ref": "scenario-instaglam-vote.json"
+    }
+  },
+  "card": null,
+  "team": null,
+  "secretLabel": false,
+  "canVerify": true,
+  "verifyCostMs": 3000,
+  "answered": false,
+  "unlockAt": "2026-12-05T09:13:46.500Z",
+  "endsAt": "2026-12-05T09:15:00.000Z"
+}

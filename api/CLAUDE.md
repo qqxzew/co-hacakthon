@@ -89,8 +89,10 @@ api/Hacek.sln
 - **Phases:** `lobby` → `video` (teacher) → `quiz` → `reveal` → `warm` → `ended`.
 - **Quiz length:** `quizMinutes` from room settings. Rounds are 60–90 s.
 - **Round pattern:** common, personal, personal, common… Change round kind every 2–3 rounds. Two 30 s shop breaks (about 1/3 and 2/3 of the way).
-- **Hard reveal:** at `quizStart + quizMinutes`, cut the remaining rounds and switch to `reveal`.
-- **Reading threshold:** `unlockAt = start + 1.5 s`. Three wrong answers in a row lock that player for 5 s.
+- **Hard reveal:** at `quizStart + quizMinutes` (+ total pause time), cut the remaining rounds and switch to `reveal`.
+- **Pause:** freezes all timers; on resume every deadline shifts by the pause length and the room re-sends current state (contract "Resync").
+- **Reading threshold:** `unlockAt = start + 1.5 s`. Three wrong answers in a row lock that player for 5 s (a changed answer counts as a submission; a shield absorbs one wrong).
+- **Answers:** changeable until `endsAt` for tapFlag/liveChat/var/team (last one scores, history feeds PARTIAL); domain/bet/blitz are final.
 
 ## Probes
 - **Kinds** (contract `ProbeKind`): `photoUpload` (at the avatar step), `smsCode`, `boost`, `supportRestore`, `accountRisk`, `gift`, `crowdBonus`, `lag`.
@@ -98,7 +100,7 @@ api/Hacek.sln
 - **Scheduling constraints:**
   - At most 5 probes per player.
   - At most 20 % of players inside a probe at any moment.
-  - Never two probes for the same player within 45 s.
+  - Never two probes for the same player within 45 s, except `supportRestore` right after that player's `lag` (one episode).
   - Prefer the moment right after the player's rank improved.
   - `lag` hits 2–3 players at a time; `autoResumeAfterMs = 10000`.
 - **`trapsEnabled = false`:** no probes, everything else the same.

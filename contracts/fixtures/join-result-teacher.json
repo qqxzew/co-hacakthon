@@ -1,0 +1,22 @@
+{
+  "player": {
+    "playerId": "p4",
+    "nick": "Turbo Jezevec",
+    "avatar": {
+      "kind": "animal",
+      "id": "badger"
+    },
+    "cosmetics": []
+  },
+  "rerollsLeft": 3,
+  "worlds": [],
+  "phase": "lobby",
+  "phaseEndsAt": null,
+  "paused": false,
+  "serverNow": "2026-12-05T09:05:30.000Z",
+  "rules": "Nikomu nevěř. Ve hře můžou být podrazy. Nic skutečného neodchází a všechno se smaže na konci hodiny.",
+  "resumed": false,
+  "isTeacher": true,
+  "sound": true,
+  "photoTile": true
+}

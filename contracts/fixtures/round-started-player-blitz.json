@@ -1,0 +1,47 @@
+{
+  "roundId": "r7",
+  "index": 7,
+  "total": 14,
+  "kind": "blitz",
+  "mode": "common",
+  "modifiers": [
+    "streak"
+  ],
+  "content": {
+    "kind": "blitz",
+    "cards": [
+      {
+        "cardId": "c1",
+        "scenario": {
+          "$ref": "scenario-dpx-parcel.json"
+        }
+      },
+      {
+        "cardId": "c2",
+        "scenario": {
+          "$ref": "scenario-kpb-legit.json"
+        }
+      },
+      {
+        "cardId": "c3",
+        "scenario": {
+          "$ref": "scenario-bloxy-giveaway.json"
+        }
+      },
+      {
+        "cardId": "c4",
+        "scenario": {
+          "$ref": "scenario-dpx-legit.json"
+        }
+      }
+    ]
+  },
+  "card": null,
+  "team": null,
+  "secretLabel": false,
+  "canVerify": true,
+  "verifyCostMs": 3000,
+  "answered": false,
+  "unlockAt": "2026-12-05T09:18:01.500Z",
+  "endsAt": "2026-12-05T09:19:05.000Z"
+}

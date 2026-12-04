@@ -1,0 +1,25 @@
+{
+  "roundId": "r10",
+  "result": "correct",
+  "flagZoneIds": [
+    "z3",
+    "z4",
+    "z5"
+  ],
+  "correctOptionId": "o2",
+  "correctItemId": null,
+  "fakeCardIds": null,
+  "cardResults": null,
+  "teamScores": {
+    "red": 3200,
+    "blue": 4100,
+    "green": 2800,
+    "yellow": 3650
+  },
+  "pointsGained": 900,
+  "total": 8120,
+  "rank": 2,
+  "chest": {
+    "chestId": "ch-r10-q9"
+  }
+}

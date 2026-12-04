@@ -1,0 +1,15 @@
+{
+  "id": "sc-sms-legit-01",
+  "isScam": false,
+  "trigger": null,
+  "world": "sms",
+  "level": 1,
+  "kinds": ["blitz"],
+  "flagZoneIds": [],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": null,
+  "scenario": { "$ref": "scenario-dpx-legit.json" },
+  "approved": true,
+  "updatedAt": "2026-12-04T21:05:00.000Z"
+}

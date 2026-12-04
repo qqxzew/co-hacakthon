@@ -1,0 +1,238 @@
+{
+  "code": "K7M2QX",
+  "phase": "quiz",
+  "phaseEndsAt": "2026-12-05T09:30:00.000Z",
+  "paused": false,
+  "videoUrl": null,
+  "serverNow": "2026-12-05T09:17:10.000Z",
+  "players": [
+    {
+      "playerId": "me",
+      "nick": "Lagující Krtek",
+      "avatar": {
+        "kind": "skin",
+        "id": "cap-red"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p2",
+      "nick": "Mlžný Sumec",
+      "avatar": {
+        "kind": "animal",
+        "id": "catfish"
+      },
+      "cosmetics": [
+        "detectiveHat"
+      ]
+    },
+    {
+      "playerId": "p3",
+      "nick": "Rychlý Tapír",
+      "avatar": {
+        "kind": "skin",
+        "id": "glasses-gold"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p4",
+      "nick": "Turbo Jezevec",
+      "avatar": {
+        "kind": "animal",
+        "id": "badger"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p5",
+      "nick": "Tichý Lemur",
+      "avatar": {
+        "kind": "animal",
+        "id": "lemur"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p6",
+      "nick": "Zlatý Rys",
+      "avatar": {
+        "kind": "animal",
+        "id": "lynx"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p7",
+      "nick": "Noční Sova",
+      "avatar": {
+        "kind": "animal",
+        "id": "owl"
+      },
+      "cosmetics": [
+        "detectiveHat"
+      ]
+    },
+    {
+      "playerId": "p8",
+      "nick": "Bleskový Kapr",
+      "avatar": {
+        "kind": "animal",
+        "id": "carp"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p9",
+      "nick": "Kyber Krtek",
+      "avatar": {
+        "kind": "animal",
+        "id": "mole"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p10",
+      "nick": "Neonový Lemur",
+      "avatar": {
+        "kind": "skin",
+        "id": "headset-neon"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p11",
+      "nick": "Pixelový Tapír",
+      "avatar": {
+        "kind": "skin",
+        "id": "crown-pixel"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p12",
+      "nick": "Stínový Rys",
+      "avatar": {
+        "kind": "skin",
+        "id": "hoodie-black"
+      },
+      "cosmetics": [
+        "detectiveHat"
+      ]
+    },
+    {
+      "playerId": "p13",
+      "nick": "Ospalá Sova",
+      "avatar": {
+        "kind": "skin",
+        "id": "default-1"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p14",
+      "nick": "Hbitý Jezevec",
+      "avatar": {
+        "kind": "skin",
+        "id": "default-2"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p15",
+      "nick": "Mrazivý Kapr",
+      "avatar": {
+        "kind": "skin",
+        "id": "default-3"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p16",
+      "nick": "Divoký Sumec",
+      "avatar": {
+        "kind": "animal",
+        "id": "catfish"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p17",
+      "nick": "Veselý Krtek",
+      "avatar": {
+        "kind": "animal",
+        "id": "mole"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p18",
+      "nick": "Laserový Rys",
+      "avatar": {
+        "kind": "animal",
+        "id": "lynx"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p19",
+      "nick": "Tajný Tapír",
+      "avatar": {
+        "kind": "animal",
+        "id": "tapir"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p20",
+      "nick": "Šedý Lemur",
+      "avatar": {
+        "kind": "skin",
+        "id": "default-1"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p21",
+      "nick": "Sonický Jezevec",
+      "avatar": {
+        "kind": "animal",
+        "id": "badger"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p22",
+      "nick": "Ledová Sova",
+      "avatar": {
+        "kind": "animal",
+        "id": "owl"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p23",
+      "nick": "Rudý Kapr",
+      "avatar": {
+        "kind": "skin",
+        "id": "cap-red"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p24",
+      "nick": "Vesmírný Sumec",
+      "avatar": {
+        "kind": "skin",
+        "id": "headset-neon"
+      },
+      "cosmetics": []
+    }
+  ],
+  "settings": {
+    "grade": 8,
+    "quizMinutes": 20,
+    "trapsEnabled": true,
+    "sound": true
+  }
+}

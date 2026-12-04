@@ -1,5 +1,6 @@
 {
-  "probeId": "p-7f2", "expiresAt": "2026-12-05T09:15:40.000Z",
+  "probeId": "p-7f2",
+  "expiresAt": "2026-12-05T09:15:40.000Z",
   "payload": {
     "kind": "smsCode",
     "smsSender": "Vapor",

@@ -1,0 +1,41 @@
+{
+  "roundId": "r6",
+  "index": 6,
+  "total": 14,
+  "kind": "bet",
+  "mode": "personal",
+  "modifiers": [
+    "fog"
+  ],
+  "content": {
+    "kind": "bet",
+    "scenario": {
+      "$ref": "scenario-family-newnumber.json"
+    },
+    "options": [
+      {
+        "optionId": "o1",
+        "text": "Vyfotím kartu a pošlu, máma spěchá"
+      },
+      {
+        "optionId": "o2",
+        "text": "Zavolám mámě na její staré číslo"
+      },
+      {
+        "optionId": "o3",
+        "text": "Pošlu jen číslo karty, fotku ne"
+      }
+    ]
+  },
+  "card": {
+    "label": "⚡ Těžká",
+    "multiplier": 2
+  },
+  "team": null,
+  "secretLabel": false,
+  "canVerify": true,
+  "verifyCostMs": 3000,
+  "answered": false,
+  "unlockAt": "2026-12-05T09:16:41.500Z",
+  "endsAt": "2026-12-05T09:17:50.000Z"
+}

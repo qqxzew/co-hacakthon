@@ -1,0 +1,74 @@
+{
+  "entries": [
+    {
+      "playerId": "p2",
+      "nick": "Mlžný Sumec",
+      "avatar": {
+        "kind": "animal",
+        "id": "catfish"
+      },
+      "cosmetics": [
+        "detectiveHat"
+      ],
+      "score": 6120,
+      "rank": 1
+    },
+    {
+      "playerId": "p3",
+      "nick": "Rychlý Tapír",
+      "avatar": {
+        "kind": "skin",
+        "id": "glasses-gold"
+      },
+      "cosmetics": [],
+      "score": 5890,
+      "rank": 2
+    },
+    {
+      "playerId": "me",
+      "nick": "Lagující Krtek",
+      "avatar": {
+        "kind": "skin",
+        "id": "cap-red"
+      },
+      "cosmetics": [
+        "detectiveHat"
+      ],
+      "score": 5630,
+      "rank": 3
+    },
+    {
+      "playerId": "p6",
+      "nick": "Zlatý Rys",
+      "avatar": {
+        "kind": "animal",
+        "id": "lynx"
+      },
+      "cosmetics": [],
+      "score": 5210,
+      "rank": 4
+    },
+    {
+      "playerId": "p4",
+      "nick": "Turbo Jezevec",
+      "avatar": {
+        "kind": "animal",
+        "id": "badger"
+      },
+      "cosmetics": [],
+      "score": 4980,
+      "rank": 5
+    },
+    {
+      "playerId": "p5",
+      "nick": "Tichý Lemur",
+      "avatar": {
+        "kind": "animal",
+        "id": "lemur"
+      },
+      "cosmetics": [],
+      "score": 4700,
+      "rank": 6
+    }
+  ]
+}

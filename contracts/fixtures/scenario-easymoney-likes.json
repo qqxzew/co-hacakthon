@@ -1,0 +1,60 @@
+{
+  "scenarioId": "sc-easy-reward-01",
+  "world": "easyMoney",
+  "channel": "chat",
+  "brand": "Instaglam",
+  "sender": {
+    "name": "Lucie | Brigády 💸",
+    "handle": "@prace.z.mobilu",
+    "verified": false
+  },
+  "items": [
+    {
+      "itemId": "i1",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z1",
+          "text": "Ahoj! 👋 Hledáme lidi na brigádu z mobilu. Za každý like 25 Kč 💸"
+        }
+      ]
+    },
+    {
+      "itemId": "i2",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z2",
+          "text": "Adéla (15) si minulý týden vydělala 3 400 Kč a nic nedělala 😍"
+        }
+      ],
+      "delayMs": 2000
+    },
+    {
+      "itemId": "i3",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z3",
+          "text": "Výplaty jdou přes tebe: pošli nám číslo svého účtu,"
+        },
+        {
+          "zoneId": "z4",
+          "text": "peníze, co ti přijdou, hned přepošli dál a 10 % si nech."
+        }
+      ],
+      "delayMs": 4000
+    },
+    {
+      "itemId": "i4",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z5",
+          "text": "Místa jsou jen do dneška, tak ať ti to neuteče!"
+        }
+      ],
+      "delayMs": 6000
+    }
+  ]
+}

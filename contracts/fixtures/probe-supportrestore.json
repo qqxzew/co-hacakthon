@@ -1,0 +1,10 @@
+{
+  "probeId": "p-b03",
+  "expiresAt": "2026-12-05T09:19:25.000Z",
+  "payload": {
+    "kind": "supportRestore",
+    "from": "Podpora Háček",
+    "text": "Kvůli výpadku serveru jsi mohl přijít o 1 200 bodů. Obnov je do 60 s, jinak propadnou. Přihlášení: hacek-support.net/obnova",
+    "cta": "Obnovit body"
+  }
+}

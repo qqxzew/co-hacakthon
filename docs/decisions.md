@@ -17,3 +17,10 @@ Format: date — decision — why. Change a decision by adding a new line, never
 - 2026-12-04 — **Stack revised (supersedes the earlier stack lines):** SvelteKit adapter-node (SSR portal + SPA game + admin BFF), .NET 10 (SignalR, room actors), Rust engine as one crate → native lib for .NET via P/Invoke + WASM for the live simulation page + simulator binary, Postgres + pgvector (content + RAG, replaces MSSQL + Qdrant), Redis without persistence (room snapshots with TTL, ownership leases, backplane), Kubernetes with HPA for bell-time spikes. Every tech has one job; rationale in `docs/stack.md`. Each showpiece has a fallback so the demo never depends on it.
 - 2026-12-04 — SignalR uses WebSockets only — no sticky sessions and no cookies needed across replicas.
 - 2026-12-04 — Admin token lives only on the SvelteKit server (BFF); the admin area is the only place with a cookie (httpOnly session).
+- 2026-12-04 — Contract v1 frozen; hub errors are `HubException(HubErrorCode)`; method names and arity frozen — positional SignalR args can't grow additively.
+- 2026-12-04 — Reconnect and resume-after-pause use one mechanism: the server re-sends current state as normal events, idempotent by id — no second "snapshot" shape for the frontend to keep in sync.
+- 2026-12-04 — A pause shifts every deadline, including the hard reveal — the teacher's pause must not eat quiz time.
+- 2026-12-04 — Shop = cheapVerify, shield, x2; `xray` and `silent` dropped — never specified, not needed for the lesson.
+- 2026-12-04 — RevealHost counters are shares rounded to 10 %, never exact counts; per-player "points before return" is never shown — it would reveal who fell.
+- 2026-12-04 — Any admin edit resets `approved` — content shown to kids is always the reviewed version.
+- 2026-12-04 — Answers can be changed until the round ends for tapFlag/liveChat/var/team (last one scores; the history gives the engine PARTIAL); domain/bet/blitz are final at once.

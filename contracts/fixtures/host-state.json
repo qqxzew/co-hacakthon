@@ -1,0 +1,52 @@
+{
+  "code": "K7M2QX",
+  "phase": "lobby",
+  "phaseEndsAt": null,
+  "paused": false,
+  "videoUrl": null,
+  "serverNow": "2026-12-05T09:05:40.000Z",
+  "players": [
+    {
+      "playerId": "me",
+      "nick": "Lagující Krtek",
+      "avatar": {
+        "kind": "skin",
+        "id": "cap-red"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p2",
+      "nick": "Mlžný Sumec",
+      "avatar": {
+        "kind": "animal",
+        "id": "catfish"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p3",
+      "nick": "Rychlý Tapír",
+      "avatar": {
+        "kind": "skin",
+        "id": "glasses-gold"
+      },
+      "cosmetics": []
+    },
+    {
+      "playerId": "p4",
+      "nick": "Turbo Jezevec",
+      "avatar": {
+        "kind": "animal",
+        "id": "badger"
+      },
+      "cosmetics": []
+    }
+  ],
+  "settings": {
+    "grade": 8,
+    "quizMinutes": 20,
+    "trapsEnabled": true,
+    "sound": true
+  }
+}

@@ -2,6 +2,34 @@
 
 Newest first. Every contract PR adds an entry: date, what changed, who must act.
 
+## v1 — 2026-12-04 (freeze)
+Reviewed against product.md and api/CLAUDE.md. After this, additive changes only (see realtime.ts header).
+
+**realtime.ts**
+- Conventions: `Iso` always with milliseconds; `Int` for integers; `?` = omitted, `| null` = always present.
+- **Errors:** `HubErrorCode`; every hub method rejects with `HubException(code)`. `kicked`/`roomEnded` are terminal. Unknown codes = `invalid`.
+- **Breaking:** `Join(req: JoinRequest)` takes one object (`teacherToken: string | null`); SignalR can't bind optional positional args.
+- **Breaking:** `Answer` → `{ final }` (rejects instead of `accepted:false`); re-answering allowed for tapFlag/liveChat/var/team. `Buy` → `{ total }`. `RespondAsk` → `{ pointsGained }`. `ProbeAction` → `{ askId | null }` (gift 'ask'). `Verify(roundId, cardId | null)`.
+- **Resync rule:** after Join/HostJoin and after resume, the server re-sends current state as normal events; events are idempotent by id. A pause shifts every deadline (incl. hard reveal).
+- `JoinResult` + `worlds`, `phaseEndsAt`, `paused`, `sound`, `photoTile`. `HostState` + `phaseEndsAt`, `paused`, `videoUrl`.
+- Rounds: `RoundStartedPlayer` + `team`, `answered`; `RoundStartedHost` + `teams`; `RoundEnded*` + `correctItemId` (var), `fakeCardIds` (blitz), `teamScores`; host + `stopCounts`; player + `cardResults`. `Breakdown` named type. Team maps are `Partial<Record<TeamColor, Int>>`.
+- Shop/inventory: `ShopItemId = cheapVerify | shield | x2` (**removed** `xray`, `silent`: never specified). New `Inventory` event.
+- Ask: `AskRequest` + `expiresAt`; `AskResolved` + `fromNick`, `sentIt: boolean | null`.
+- `RevealHost.counters` → `{ label, share }` (rounded to 0.1, null < 10 players; exact counts broke the 10 % rule). + `pointsReturned` (class total, nullable), `bonusPerProbe`.
+- One `PhaseChanged` type (`videoUrl?` host only). Lag timing documented. Avatar/cosmetic/badge ids → `content/avatars.json`.
+
+**openapi.yaml**
+- Valid OpenAPI 3.1 (every response has a description). Errors: `Problem` (application/problem+json) with `code`; validation is **400** everywhere (was 422 for admin/check).
+- `Scenario`, `Zone`, `ScenarioItem`, `Option`, `Breakdown` modelled (were `type: object`).
+- Admin: `ScenarioInput`/`ArticleInput` request bodies (no `approved`/`updatedAt`); `POST …/{id}/approve`; any edit resets `approved`; `GET /api/admin/articles/{slug}`; stats get `id` + per-item CRUD + approval (`StatRecord`); 401/404/409 everywhere.
+- `ScenarioRecord` + `isScam`, `options`, nullable `trigger`; `kinds` no longer includes `domain` (built from brands.json).
+- Report: shares 0..1 defined; `topActions[].rank`. Check: 415/429/503; `CheckAskChunk.error`. Renamed `AskRequest`/`AskChunk` → `CheckAskRequest`/`CheckAskChunk` (clash with realtime `AskRequest`). `/api/health/ready`. Room code pattern excludes I/O/0/1.
+
+**fixtures**
+- Fixed round ids, one-letter lookalikes, 45 s probe spacing, mixed time formats; `scenario-vinted-dpd.json` → `scenario-wearly-dpx.json`. All times in `mock-lesson.json` relative. New fixtures for every union variant and null path; file name → type table in `fixtures/README.md`; `hub-errors.json`.
+
+**Who must act:** Frontend A + B: regenerate `openapi.d.ts`, update mocks to the new response shapes, `Join({ code, sessionId, teacherToken })`, branch on `HubErrorCode`, implement idempotent events / resync, `counters[].share`. Backend: implement against v1.
+
 ## v1-draft.2 — 2026-12-04
 - `openapi.yaml`: admin API `/api/admin/{scenarios,articles,stats}` with the `X-Admin-Token` security scheme (server-to-server only), plus the `ScenarioRecord` and `ArticleRecord` schemas.
 - New fixture `admin-scenario.json`.

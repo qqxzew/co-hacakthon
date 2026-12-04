@@ -1,0 +1,24 @@
+[
+  {
+    "item": "coins",
+    "amount": 300
+  },
+  {
+    "item": "x2"
+  },
+  {
+    "item": "shield"
+  },
+  {
+    "item": "take",
+    "amount": 250,
+    "fromNick": "Rychlý Tapír"
+  },
+  {
+    "item": "swap",
+    "withNick": "Mlžný Sumec"
+  },
+  {
+    "item": "probe"
+  }
+]
