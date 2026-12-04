@@ -13,3 +13,4 @@ Format: date — decision — why. Change a decision by adding a new line, never
 - 2026-12-04 — AI check uses Gemma vision + embeddings on the organizer's server via an OpenAI-compatible API; no third-party cloud — screenshots contain third-party data.
 - 2026-12-04 — Stack: SvelteKit + shadcn-svelte, .NET 10 + SignalR + EF Core/MSSQL (content only), Qdrant, Docker → k8s.
 - 2026-12-04 — Name: "Hodina s háčkem" (code namespace `Hacek`) — reads as an official PČR school lesson; Czech idiom "má to háček" = there's a catch; háček = phishing hook. Kids see only the game name on join; the PČR logo appears at the reveal.
+- 2026-12-04 — Hackathon LLM = ai-api.k8s-dev.plzen.eu (OpenAI-compatible): gemma-4-31b for vision/chat, qwen3-embedding-4b for RAG. The provider logs all requests → only synthetic/demo data; production swaps BaseUrl to a self-hosted model with logging off.

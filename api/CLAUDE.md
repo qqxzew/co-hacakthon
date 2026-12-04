@@ -5,7 +5,7 @@ You own everything except `web/`. The frontend works against mocks built from `c
 ## Stack
 - .NET 10, ASP.NET Core minimal APIs, SignalR (JSON protocol, camelCase, enums serialized as camelCase strings).
 - EF Core + SQL Server (content only), Qdrant (RAG vectors).
-- LLM through an OpenAI-compatible HTTP API on the organizer's server (Gemma vision for screenshots, an embedding model). Configured via env, no SDK lock-in.
+- LLM through the hackathon's OpenAI-compatible API (see "LLM provider" below). Configured via env, no SDK lock-in.
 - Redis backplane only once we run >1 replica.
 - Rust only in `sim/`.
 
@@ -128,6 +128,23 @@ api/Hacek.sln
   - If playerCount < 10, set numeric fields to `null` and keep only the ranking.
   - Shares are rounded to 10 %.
   - The teacher plays as a player (joined with `teacherToken`) and is flagged; they appear in `teacherCaught`.
+
+## LLM provider (hackathon)
+- **Endpoint:** OpenAI-compatible, `https://ai-api.k8s-dev.plzen.eu/v1` (Chat Completions + Embeddings).
+  - Anthropic-SDK-compatible base: `https://ai-api.k8s-dev.plzen.eu` (no `/v1`). We don't use it.
+- **Models:**
+  - `gemma-4-31b`: chat + images. Used for the AI check (vision) and content drafting.
+  - `qwen3-embedding-4b`: embeddings for RAG. Read the vector size from the first response; the Qdrant collection is created with that size.
+  - `qwen-code`: coding agent model. Not used by the app.
+- **Context window:** 262 144 tokens.
+- **Rate limit:** 600 000 tokens/min **per team, shared with our coding agents**.
+  - On `429`, back off and retry (exponential, max 3 tries).
+  - Keep prompts small. Index RAG once at startup, not per request.
+- **API key:** lives only in `infra/.env` (gitignored, local). **Never commit it. The repo is public.** Read it from config `Llm__ApiKey`.
+- **The provider stores every request, including content.** So:
+  - Only synthetic/demo data goes there: our scenarios, research, and demo screenshots we made ourselves.
+  - **The AI check demo uses prepared fake screenshots only.** No real kid's or real person's data, ever.
+  - In production, `Llm__BaseUrl` points to a self-hosted model with request logging off. The code stays the same.
 
 ## AI check (`Features/Check` + `Infrastructure/Llm`, `Infrastructure/Vectors`)
 - **Input:** image (≤ 5 MB, PNG/JPEG) or text. Strip EXIF, keep it in memory only, never log the body.

@@ -38,6 +38,9 @@ Product spec: `docs/product.md`. Read only the sections your task needs.
    - Probes never use a real player's nickname, only a one-letter lookalike.
    - No sex, self-harm or "relative in hospital" themes.
 10. **Browser storage:** no cookies, only `sessionStorage`. No third-party scripts, CDNs or fonts; everything is self-hosted.
+11. **Secrets and the hackathon LLM:**
+    - The repo is public. Never commit keys; they live in gitignored `infra/.env` / `web/.env`.
+    - The hackathon LLM server logs every request. Send it only synthetic/demo data; never real personal data.
 
 ## Collaboration (git + GitHub)
 
