@@ -132,12 +132,12 @@
 
 		<figure class="mt-20 grid gap-8 lg:grid-cols-12">
 			<Icon name="hook" size={56} class="text-lure lg:col-span-1" />
-			<div class="lg:col-span-9">
-				<blockquote class="font-serif text-[2rem] leading-[1.15] text-balance italic md:text-5xl">
-					„{t.hidden.quote}“
-				</blockquote>
-				<figcaption class="mt-5 text-sm text-mute">{t.hidden.quoteNote}</figcaption>
-			</div>
+			<blockquote class="font-serif text-[2rem] leading-[1.15] text-balance italic md:text-5xl lg:col-span-9">
+				„{t.hidden.quote}“
+			</blockquote>
+			<figcaption class="-mt-3 text-sm text-mute lg:col-span-9 lg:col-start-2">
+				{t.hidden.quoteNote}
+			</figcaption>
 		</figure>
 
 		<div
