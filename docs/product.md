@@ -56,7 +56,7 @@ Read only the section you need. This describes behavior; `contracts/` defines th
 | (join) | "Nahrát vlastní fotku" avatar tile (no file picker) | clicked |
 | reward | chest "Swap s TOP 1 — potvrď kódem" + fake SMS "…Tento kód nikomu nesdělujte." | typed the code |
 | urgency | "BOOST ×3 na 5 s" on a foreign domain | tapped |
-| authority | after the player's lag: "Podpora Hodina: kvůli výpadku jsi mohl přijít o body" | tapped "Obnovit" |
+| authority | after the player's lag: "Podpora Háček: kvůli výpadku jsi mohl přijít o body" | tapped "Obnovit" |
 | lossFear | "Tvůj účet bude vyřazen ze hry, ověř se" | typed on the keypad |
 | friend | gift from a one-letter lookalike of a real player's nick | confirmed without Ask |
 | crowd | "1 284 hráčů z jiných škol už bonus vybralo, zbývá 0:45" | took it |
@@ -82,6 +82,7 @@ Read only the section you need. This describes behavior; `contracts/` defines th
   6. "Věděl jsi, že tu jsou podrazy. A stejně jsi to udělal. Venku tě nikdo neupozorní.";
   7. links to /kontrola and /pomoc, and the help button.
 - **Help button:** anonymous → help screen right away; the report shows only yes/no.
+- **Branding:** kids see only "Hodina s háčkem" until the reveal; the PČR logo appears at the end of the host reveal.
 
 ## 7. Report (teacher, after the lesson)
 - RAM only; it disappears with the room. The teacher can print it.

@@ -1,6 +1,6 @@
-# Hodina — scam-awareness lesson game
+# Hodina s háčkem — scam-awareness lesson game
 
-Co-Hackathon 2026, challenge by Policie ČR. A 45-minute school lesson for kids aged 13–15.
+Co-Hackathon 2026, challenge by Policie ČR. Official name: **Hodina s háčkem** (preventive lesson of Policie ČR). Code namespace: `Hacek`. Kids see only the game name on the join screen; the PČR logo appears at the reveal. A 45-minute school lesson for kids aged 13–15.
 On the outside it is a Kahoot-like live quiz. Inside it, hidden **probes** (a fake SMS code, fake "support", a lookalike friend…) are aimed by a Thompson-sampling engine at each kid's weakest trick. At the end, each kid sees on their own phone how they gave themselves away.
 There is also a portal: articles, an AI screenshot check, and help contacts.
 
@@ -86,7 +86,7 @@ If `contracts/` changed, read the new `contracts/CHANGELOG.md` entries before co
 contracts/   openapi.yaml, realtime.ts, fixtures/, CHANGELOG.md   (backend-owned, everyone reads)
 docs/        product.md (spec), plan.md (milestones), decisions.md, research.md (scam patterns)
 web/         SvelteKit app (frontend)
-api/         .NET solution, vertical slices: Hodina.Api (Features/, Infrastructure/), Hodina.Database, Hodina.Engine, tests (backend)
+api/         .NET solution, vertical slices: Hacek.Api (Features/, Infrastructure/), Hacek.Database, Hacek.Engine, tests (backend)
 sim/         Rust CLI simulator for the engine (backend)
 content/     scenario JSON, brands, articles, stats (backend)
 infra/       docker-compose, k8s/helm (backend)

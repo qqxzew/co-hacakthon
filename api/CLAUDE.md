@@ -12,8 +12,8 @@ You own everything except `web/`. The frontend works against mocks built from `c
 ## Solution layout: vertical slices
 Organize by feature, not by technical layer. A feature folder holds everything for its use cases: the endpoint/hub method, request/response, handler, validation, and feature-local models. Shared technical plumbing goes in `Infrastructure/`.
 ```
-api/Hodina.sln
-  src/Hodina.Api/
+api/Hacek.sln
+  src/Hacek.Api/
     Program.cs                  composition root only: config, DI, MapFeatures(), MapHub
     Features/
       Rooms/                    CreateRoom.cs, GetRoom.cs
@@ -35,19 +35,19 @@ api/Hodina.sln
       Logging/                  privacy-safe Serilog setup
       Time/                     IClock (tests use a fake clock)
       Endpoints/                IEndpoint + MapFeatures() (each feature file maps its own route)
-  src/Hodina.Database/          HodinaDbContext, Entities/, Configurations/, Migrations/, Seed/ (loads /content)
-  src/Hodina.Engine/            IPolicy, ThompsonPolicy, RulePolicy, ClassBanditPolicy, BetaMath (pure, no deps)
+  src/Hacek.Database/          HacekDbContext, Entities/, Configurations/, Migrations/, Seed/ (loads /content)
+  src/Hacek.Engine/            IPolicy, ThompsonPolicy, RulePolicy, ClassBanditPolicy, BetaMath (pure, no deps)
   tests/
-    Hodina.Api.Tests/           per-feature tests mirroring Features/ + Contract/ (fixtures round-trip)
-    Hodina.Engine.Tests/        unit + engine-golden.json
+    Hacek.Api.Tests/           per-feature tests mirroring Features/ + Contract/ (fixtures round-trip)
+    Hacek.Engine.Tests/        unit + engine-golden.json
 ```
 **Slice rules**
 - **One use case = one file.** It holds: a static class with `MapEndpoint(IEndpointRouteBuilder)`, nested `Request`/`Response` records, and the handler. Features don't call each other's handlers; anything shared moves to `Infrastructure/` or a feature's `Domain/`.
 - **Contract DTOs:** live in the feature that owns them (e.g. `Features/Game/Contracts.cs` mirrors `contracts/realtime.ts`). Names match the contract exactly.
 - **Purity:** `Features/Game/Domain`, `Rounds`, `Probes`, `Scoring` and `Reveal` reference no ASP.NET, so they are unit-tested without a server. Only `GameHub.cs` and the endpoint files touch ASP.NET.
 - **Dependencies:**
-  - `Hodina.Engine` is its own project (pure, shared golden test with `sim/`).
-  - `Hodina.Database` is referenced only by features that read content (Articles, Stats, Rounds' scenario loading, Seed). No game or player data ever goes there.
+  - `Hacek.Engine` is its own project (pure, shared golden test with `sim/`).
+  - `Hacek.Database` is referenced only by features that read content (Articles, Stats, Rounds' scenario loading, Seed). No game or player data ever goes there.
 
 ## Build order (each step ends with green tests and a merged PR)
 1. **Contract v1.** `contracts/realtime.ts` and `openapi.yaml` are already drafted. Review them, fix them, bump the CHANGELOG, and complete the fixtures. The frontend depends on this; do it first.
@@ -95,7 +95,7 @@ api/Hodina.sln
   - `photoUpload` click → FELL; picking a skin directly → nothing recorded
 - **Event log:** each probe writes `(at, kind, trigger, outcome, context)` to the player's event log. `context` = e.g. "4 s po postupu na 2. místo". It's computed here for display only and **never fed to the engine**.
 
-## Engine (`Hodina.Engine` project)
+## Engine (`Hacek.Engine` project)
 - **Arms:** `urgency, reward, authority, lossFear, friend, crowd` → `Beta(α, β)` per player.
 - **Outcome s:** FELL 1.0 · PARTIAL 0.5 · RESISTED 0.0 · VERIFIED 0.0 · TIMEOUT → no update.
   - Quiz mapping: wrong answer / tap outside the flag → FELL; wrong then changed to right, or flag missed but nothing complied → PARTIAL; right first time → RESISTED; Verify/Ask then right → VERIFIED.
@@ -160,11 +160,11 @@ api/Hodina.sln
 - **Logging:** Serilog to console, minimum Information, HttpLogging off, no request bodies. Hub logs show only the room code and event names.
 - **Redis** (if used): `--save "" --appendonly no`.
 - **Ingress:** no `$remote_addr` in access logs.
-- **k8s last:** k3d + Helm chart (`infra/helm/hodina`). Stateful game rooms need sticky sessions or the Redis backplane once replicas > 1.
+- **k8s last:** k3d + Helm chart (`infra/helm/hacek`). Stateful game rooms need sticky sessions or the Redis backplane once replicas > 1.
 
 ## Rules for you
 - **Contract first.** Change `contracts/` + CHANGELOG + fixtures in their own PR (`contract/<topic>`, label `contract`) before implementing. Additive changes only after v1; breaking change = new name + deprecate.
 - `dotnet build && dotnet test` (and `cargo test` in `sim/`) before every commit.
-- Keep `Hodina.Engine` and the game domain folders free of ASP.NET; unit-test them without a server.
+- Keep `Hacek.Engine` and the game domain folders free of ASP.NET; unit-test them without a server.
 - New feature = new folder under `Features/`. Don't create `Services/`, `Repositories/`, `Controllers/` or other layer folders.
 - Check `needs-backend` issues at every session start. Answer each by contract PR or comment.

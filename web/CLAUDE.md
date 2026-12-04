@@ -52,6 +52,7 @@ Shared components live in `src/lib/ui/`; change them via PR so the other person 
   6. Points-returned animation.
   7. Podium.
   8. Heroes.
+  9. PČR logo + "Tohle byla Hodina s háčkem — preventivní hodina Policie ČR." (the first time the police brand appears to kids).
 - **warm:** Zastav – Zavěs – Zkontroluj, the numbers, a QR to `/pomoc`.
 - **ended:** link to the report.
 

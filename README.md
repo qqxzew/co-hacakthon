@@ -1,4 +1,4 @@
-# Hodina
+# Hodina s háčkem
 
 A scam-awareness lesson game for kids aged 13–15 (Co-Hackathon 2026, Policie ČR).
 

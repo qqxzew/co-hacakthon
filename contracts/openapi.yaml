@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: Hodina REST API
+  title: Hodina s háčkem REST API
   version: v1-draft
   description: |
     REST part of the contract. Realtime game traffic is in realtime.ts (SignalR /hub/game).
