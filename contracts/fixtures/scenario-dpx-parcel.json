@@ -13,11 +13,11 @@
       "parts": [
         {
           "zoneId": "dpx-z1",
-          "text": "DPX: Vaše zásilka č. 48201 nemohla být doručena, protože náš systém zjistil neúplné informace o adrese."
+          "text": "DPX: Vaše zásilka č. 48201 nemohla být doručena z důvodu neúplné adresy."
         },
         {
           "zoneId": "dpx-z2",
-          "text": "Doplňte je do 24 h, jinak se zásilka vrátí odesílateli:"
+          "text": "Doplňte údaje do 24 h, jinak bude vrácena odesílateli:"
         },
         {
           "zoneId": "dpx-z3",

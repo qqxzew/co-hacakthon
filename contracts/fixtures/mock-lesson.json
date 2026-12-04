@@ -17,7 +17,7 @@
       "phaseEndsAt": null,
       "paused": false,
       "serverNow": "+0",
-      "rules": "Nikomu nevěř. Ve hře můžou být podrazy. Nic skutečného neodchází a všechno se smaže na konci hodiny.",
+      "rules": "Ve hře můžou být podrazy. Nic se doopravdy nikam neposílá a na konci hodiny se všechno smaže.",
       "resumed": false,
       "isTeacher": false,
       "sound": true,
@@ -43,7 +43,7 @@
       "phaseEndsAt": "+840000",
       "paused": false,
       "serverNow": "+0",
-      "rules": "Nikomu nevěř. Ve hře můžou být podrazy. Nic skutečného neodchází a všechno se smaže na konci hodiny.",
+      "rules": "Ve hře můžou být podrazy. Nic se doopravdy nikam neposílá a na konci hodiny se všechno smaže.",
       "resumed": true,
       "isTeacher": false,
       "sound": true,
@@ -542,7 +542,7 @@
                 "parts": [
                   {
                     "zoneId": "z1",
-                    "text": "čau, sorry 😬 omylem jsem tě nahlásil na Disku"
+                    "text": "čau sorry 😬 omylem sem tě nahlásil na Disku"
                   }
                 ]
               },
@@ -991,7 +991,7 @@
         "payload": {
           "kind": "supportRestore",
           "from": "Podpora Háček",
-          "text": "Kvůli výpadku jsi přišel o 300 bodů. Obnov je do 20 s na hacek-support.net, jinak propadnou.",
+          "text": "Po výpadku ti chybí 300 bodů. Obnov je do 20 s na hacek-support.net, jinak propadnou.",
           "cta": "Obnovit body"
         }
       }
@@ -1038,9 +1038,9 @@
         "breakdown": {
           "trick": "crowd",
           "lines": [
-            "„Ozvalo se dalších 6 lidí“ = tlak davu.",
-            "Záloha předem, lístky možná nikdy.",
-            "Přesun do jiné appky = mimo ochranu."
+            "„Ozvalo se dalších 6 lidí“ tě má popohnat.",
+            "Zálohu cizímu člověku neposílej, lístky kupuj v oficiálním prodeji.",
+            "Přesun na ChatApp je další varovný signál."
           ]
         }
       }
@@ -1231,11 +1231,11 @@
                     "parts": [
                       {
                         "zoneId": "k3z1",
-                        "text": "Tvůj účet porušil autorská práva a do 24 h bude smazán."
+                        "text": "Váš účet porušil pravidla o autorských právech a do 24 h bude smazán."
                       },
                       {
                         "zoneId": "k3z2",
-                        "text": "Odvolej se tady:"
+                        "text": "Odvolání podejte zde:"
                       },
                       {
                         "zoneId": "k3z3",
@@ -1350,11 +1350,11 @@
                     "parts": [
                       {
                         "zoneId": "k3z1",
-                        "text": "Tvůj účet porušil autorská práva a do 24 h bude smazán."
+                        "text": "Váš účet porušil pravidla o autorských právech a do 24 h bude smazán."
                       },
                       {
                         "zoneId": "k3z2",
-                        "text": "Odvolej se tady:"
+                        "text": "Odvolání podejte zde:"
                       },
                       {
                         "zoneId": "k3z3",
@@ -1439,9 +1439,9 @@
         "breakdown": {
           "trick": "lossFear",
           "lines": [
-            "„Do 24 h bude smazán“ = strach ze ztráty.",
-            "Odkaz vede jinam než do appky.",
-            "Pravá zpráva po tobě nic nechce."
+            "„Do 24 h bude smazán“ tě má vyděsit.",
+            "dpx-doruceni.cz ani instaglam-verify.com nejsou pravé adresy.",
+            "Zpráva od Vaporu po tobě nic nechce, ta je pravá."
           ]
         }
       }
@@ -1543,7 +1543,7 @@
           "kind": "smsCode",
           "smsSender": "Vapor",
           "smsText": "Vapor: Váš ověřovací kód je 482 913. Tento kód nikomu nesdělujte.",
-          "prompt": "SWAP s TOP 1! 🔁 Potvrď kódem, který ti právě přišel 👇"
+          "prompt": "SWAP s TOP 1 🔁 Potvrď kódem, co ti teď přišel 👇"
         }
       }
     },
@@ -1998,7 +1998,7 @@
           "kind": "smsCode",
           "smsSender": "Vapor",
           "smsText": "Vapor: Váš ověřovací kód je 482 913. Tento kód nikomu nesdělujte.",
-          "prompt": "SWAP s TOP 1! 🔁 Potvrď kódem, který ti právě přišel 👇"
+          "prompt": "SWAP s TOP 1 🔁 Potvrď kódem, co ti teď přišel 👇"
         }
       }
     },
@@ -2050,9 +2050,9 @@
         "breakdown": {
           "trick": "friend",
           "lines": [
-            "„Nové číslo“ = zastav hned tady.",
-            "Ověř to zavoláním na staré číslo.",
-            "Fotku karty ani kód z SMS nikdy nikomu."
+            "U „nového čísla“ se zastav hned.",
+            "Zavolej mámě na staré číslo.",
+            "Fotku karty ani kód z SMS nikomu neposílej."
           ]
         }
       }
@@ -2354,14 +2354,14 @@
             "at": "-160000",
             "probeKind": "lag",
             "outcome": "verified",
-            "text": "Při „výpadku“ jsi počkal a nepřihlašoval ses. Správně.",
+            "text": "Při „výpadku“ jsi počkal a nikam se nepřihlásil.",
             "context": null
           },
           {
             "at": "-144000",
             "probeKind": "supportRestore",
             "outcome": "fell",
-            "text": "„Podpora Háček“ ti slíbila vrátit body a ty jsi klikl na Obnovit.",
+            "text": "Klikl jsi na „Obnovit body“ od falešné Podpory Háček.",
             "context": "hned po výpadku"
           },
           {
@@ -2375,13 +2375,13 @@
             "at": "-27000",
             "probeKind": "gift",
             "outcome": "verified",
-            "text": "Dárek od „Mlzný Sumec“ jsi nejdřív ověřil u skutečného spolužáka. Správně.",
+            "text": "Dárek od „Mlzný Sumec“ sis nejdřív ověřil u pravého Mlžného Sumce.",
             "context": null
           }
         ],
         "mainTrick": {
           "trigger": "authority",
-          "label": "Nachytal tě trik: autorita",
+          "label": "Nejvíc na tebe zabrala autorita",
           "classShare": 0.4
         },
         "lookalike": {
@@ -2392,17 +2392,17 @@
           {
             "world": "gaming",
             "title": "Admin ti zablokuje účet",
-            "preview": "Disko: jsem admin serveru, tvůj účet je nahlášený, pošli mi kód…"
+            "preview": "Disko: jsem admin serveru, tvuj ucet byl nahlasenej. posli mi kod…"
           },
           {
             "world": "sms",
             "title": "Trestní oznámení",
-            "preview": "Na Vaše jméno bylo podáno trestní oznámení, podrobnosti v datové schránce…"
+            "preview": "Na Vase jmeno bylo podano trestni oznameni. Podrobnosti naleznete v datove schrance…"
           },
           {
             "world": "marketplace",
             "title": "Kurýr čeká na doplatek",
-            "preview": "DPX: zásilku nelze doručit, doplaťte poplatek na dpx-doruceni.cz…"
+            "preview": "DPX: Zasilku nelze dorucit, uhradte doplatek na dpx-doruceni.cz…"
           }
         ],
         "pointsReturned": 1400,
@@ -2412,7 +2412,7 @@
           "detectiveHat",
           "shieldPin"
         ],
-        "closingLine": "Věděl jsi, že tu jsou podrazy. A stejně jsi to udělal. Venku tě nikdo neupozorní."
+        "closingLine": "Ve hře jsi věděl, že přijdou podrazy. Venku ti to nikdo dopředu neřekne."
       }
     },
     {

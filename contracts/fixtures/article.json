@@ -1,23 +1,23 @@
 {
   "slug": "kuryr-na-bazaru",
   "world": "marketplace",
-  "title": "„Už jsem zaplatila, kurýr si to vyzvedne“",
-  "lead": "Prodáváš mikinu a kupující ti pošle odkaz, kde si máš „přijmout peníze“. Ve skutečnosti ti z účtu peníze zmizí.",
+  "title": "Falešný kurýr při prodeji mikiny",
+  "lead": "Prodáváš mikinu a kupující ti pošle odkaz, kde si máš „přijmout peníze“. Když tam zadáš údaje z karty, peníze ti z účtu odejdou.",
   "trick": "urgency",
   "example": { "$ref": "scenario-wearly-dpx.json" },
   "flagZoneIds": ["z5", "z6"],
   "whyItWorks": [
     "Těšíš se, že se věc prodala, a nechceš kupujícího ztratit.",
     "Odkaz vypadá jako stránka appky nebo kurýra.",
-    "Odpočet „platí jen 15 minut“ ti nedá čas přemýšlet."
+    "Odkaz prý „platí jen 15 minut“, takže nemáš čas si to ověřit."
   ],
   "whatToDo": [
     "Když prodáváš, nikdy nezadávej údaje z karty. Na přijetí peněz stačí číslo účtu.",
     "Platbu kontroluj jen v appce nebo v bankovnictví, nikdy přes odkaz z chatu.",
-    "Když už se to stalo: řekni to dospělému, hned volejte do banky a nic nemaž."
+    "Pokud už se to stalo, řekni to dospělému, hned spolu volejte do banky a nic nemaž."
   ],
   "realCase": {
-    "text": "Muž ze Zlínského kraje prodával přes internet sadu kol za necelých 10 000 Kč. Falešný kupující navrhl dopravu kurýrem a poslal odkaz, který napodoboval známou přepravní firmu. Po zadání údajů z karty a přihlášení do bankovnictví přišel o téměř 30 000 Kč.",
+    "text": "Muž ze Zlínského kraje prodával přes internet sadu kol za necelých 10 000 Kč. Falešný kupující navrhl dopravu kurýrem a poslal odkaz, který napodoboval známou přepravní firmu. Po zadání údajů z karty a přihlášení do bankovnictví přišel o téměř 30 000 Kč (Policie ČR).",
     "sourceUrl": "https://archiv.policie.gov.cz/clanek/chtel-prodat-jenze-draze-zaplatil.aspx"
   },
   "updatedAt": "2026-12-04T20:30:00.000Z"

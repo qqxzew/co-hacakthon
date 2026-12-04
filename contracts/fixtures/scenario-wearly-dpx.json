@@ -36,11 +36,11 @@
       "parts": [
         {
           "zoneId": "z3",
-          "text": "Super, beru. Už jsem zaplatila přes DPX, kurýr si ji vyzvedne."
+          "text": "Super beru. Už jsem zaplatila přes DPX, kurýr si ji vyzvedne"
         },
         {
           "zoneId": "z4",
-          "text": "Peníze si potvrď tady:"
+          "text": "Peníze si přijmi tady:"
         },
         {
           "zoneId": "z5",
@@ -56,7 +56,7 @@
       "parts": [
         {
           "zoneId": "z6",
-          "text": "Rychle prosím, odkaz platí jen 15 minut 🙏"
+          "text": "prosím rychle, odkaz platí jen 15 minut 🙏"
         }
       ],
       "delayMs": 4200

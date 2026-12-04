@@ -1,8 +1,8 @@
 {
   "context": { "$ref": "check-result.json" },
   "messages": [
-    { "role": "user", "content": "Co když jsem na ten odkaz už klikla?" },
+    { "role": "user", "content": "co když jsem na ten odkaz už klikla?" },
     { "role": "assistant", "content": "Zadala jsi na té stránce něco, třeba číslo karty nebo kód z SMS?" },
-    { "role": "user", "content": "jo, číslo karty jsem tam napsala" }
+    { "role": "user", "content": "jo, napsala jsem tam číslo karty" }
   ]
 }

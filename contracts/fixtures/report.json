@@ -14,6 +14,6 @@
     { "action": "Chtěli nahrát svou fotku", "rank": 2, "share": 0.5 },
     { "action": "Dali kód z SMS", "rank": 3, "share": 0.4 }
   ],
-  "recommendation": "Třída nejvíc reaguje na autoritu (falešná podpora) a na odměnu. Doporučujeme navazující hodinu o falešné podpoře a o tom, proč se kód z SMS nikomu nedává.",
+  "recommendation": "Třída nejčastěji reagovala na falešnou podporu (autorita) a na odměny. Na další hodinu doporučujeme probrat falešnou podporu a to, proč se kód z SMS nikomu nedává.",
   "helpRequested": true
 }
