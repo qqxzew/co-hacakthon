@@ -5,16 +5,22 @@
 
 # ---------------------------------------------------------------------------
 # engine-wasm: Rust -> WASM package consumed via the $engine alias (../engine/pkg).
-# engine/ does not exist yet; this placeholder produces an empty /engine-pkg.
-# To enable: delete the placeholder stage and uncomment the real one.
+# wasm-pack downloads wasm-bindgen-cli + wasm-opt at build time (needs network).
+# wasm-pack options must come BEFORE --features (everything after goes to cargo).
+# If this stage is skipped, the web build still works: the sim falls back to TS.
 # ---------------------------------------------------------------------------
-# FROM rust:1-bookworm AS engine-wasm
-# RUN rustup target add wasm32-unknown-unknown && cargo install wasm-pack --locked
-# WORKDIR /src/engine
-# COPY engine/ .
-# RUN wasm-pack build --target web --features wasm --out-dir /engine-pkg
-FROM node:24-alpine AS engine-wasm
-RUN mkdir -p /engine-pkg
+FROM rust:1-bookworm AS engine-wasm
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    rustup target add wasm32-unknown-unknown \
+ && cargo install wasm-pack --locked
+WORKDIR /src/engine
+COPY engine/Cargo.toml engine/Cargo.lock ./
+COPY engine/src/ src/
+COPY engine/tests/ tests/
+RUN --mount=type=cache,target=/usr/local/cargo/registry \
+    --mount=type=cache,target=/src/engine/target \
+    wasm-pack build --target web --release --out-dir /engine-pkg --features wasm \
+ && rm -f /engine-pkg/.gitignore
 
 # ---------------------------------------------------------------------------
 # build: pnpm via corepack (version from web/package.json "packageManager").
