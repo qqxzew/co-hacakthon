@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: Hodina REST API
+  title: Hodina s háčkem REST API
   version: v1-draft
   description: |
     REST part of the contract. Realtime game traffic is in realtime.ts (SignalR /hub/game).
@@ -119,7 +119,122 @@ paths:
             text/event-stream:
               schema: { $ref: '#/components/schemas/AskChunk' }
 
+  /api/admin/scenarios:
+    get:
+      summary: List scenarios (admin). Called only by the SvelteKit server (BFF).
+      security: [ { AdminToken: [] } ]
+      parameters:
+        - { name: approved, in: query, required: false, schema: { type: boolean } }
+        - { name: world, in: query, required: false, schema: { $ref: '#/components/schemas/World' } }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/ScenarioRecord' } }
+        '401': { description: missing or wrong admin token }
+    post:
+      summary: Create a scenario (starts as approved=false).
+      security: [ { AdminToken: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ScenarioRecord' }
+      responses:
+        '201':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ScenarioRecord' }
+        '422': { description: 'validation error (shape, real brand name, flag zone not found)' }
+
+  /api/admin/scenarios/{id}:
+    parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+    get:
+      security: [ { AdminToken: [] } ]
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ScenarioRecord' }
+    put:
+      summary: Update a scenario. Setting approved=true publishes it to game and portal.
+      security: [ { AdminToken: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ScenarioRecord' }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ScenarioRecord' }
+        '422': { description: validation error }
+
+  /api/admin/articles:
+    get:
+      security: [ { AdminToken: [] } ]
+      parameters:
+        - { name: approved, in: query, required: false, schema: { type: boolean } }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/ArticleRecord' } }
+    post:
+      security: [ { AdminToken: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ArticleRecord' }
+      responses:
+        '201':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ArticleRecord' }
+
+  /api/admin/articles/{slug}:
+    parameters: [ { name: slug, in: path, required: true, schema: { type: string } } ]
+    put:
+      security: [ { AdminToken: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ArticleRecord' }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ArticleRecord' }
+
+  /api/admin/stats:
+    get:
+      security: [ { AdminToken: [] } ]
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Stat' } }
+    put:
+      summary: Replace the stats list.
+      security: [ { AdminToken: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: array, items: { $ref: '#/components/schemas/Stat' } }
+      responses:
+        '200': { description: saved }
+
 components:
+  securitySchemes:
+    AdminToken:
+      type: apiKey
+      in: header
+      name: X-Admin-Token
+      description: Server-to-server only (SvelteKit server → api). Never sent from a browser.
   parameters:
     Code:
       name: code
@@ -186,6 +301,36 @@ components:
               share: { type: [number, 'null'] }
         recommendation: { type: string }
         helpRequested: { type: boolean }
+
+    ScenarioRecord:
+      type: object
+      required: [id, approved, trigger, world, level, kinds, flagZoneIds, scenario]
+      properties:
+        id: { type: string }
+        approved: { type: boolean }
+        trigger: { $ref: '#/components/schemas/Trigger' }
+        world: { $ref: '#/components/schemas/World' }
+        level: { type: integer, enum: [1, 2, 3] }
+        kinds:
+          type: array
+          items: { type: string, enum: [tapFlag, liveChat, var, domain, blitz, bet, team] }
+        flagZoneIds: { type: array, items: { type: string } }
+        correctOptionId: { type: [string, 'null'] }
+        breakdown:
+          type: [object, 'null']
+          properties:
+            trick: { $ref: '#/components/schemas/Trigger' }
+            lines: { type: array, items: { type: string }, maxItems: 3 }
+        scenario: { type: object, description: 'Scenario (see realtime.ts)' }
+        updatedAt: { type: string, format: date-time }
+
+    ArticleRecord:
+      allOf:
+        - $ref: '#/components/schemas/Article'
+        - type: object
+          required: [approved]
+          properties:
+            approved: { type: boolean }
 
     ArticleSummary:
       type: object

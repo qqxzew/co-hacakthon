@@ -2,9 +2,21 @@
 
 You build every user-facing page. **The humans decide how things look; you implement what they ask.** This file lists WHAT each screen must contain and do, never how it looks. Don't invent a visual style unprompted. Ask, or follow the existing components.
 
-## Stack
-SvelteKit (Svelte 5 runes), TypeScript strict, Tailwind, shadcn-svelte, `@microsoft/signalr`, `@vite-pwa/sveltekit`, pnpm.
+## Stack (rationale: `docs/stack.md`)
+SvelteKit (Svelte 5 runes, **`adapter-node`**), TypeScript strict, Tailwind, shadcn-svelte, `@microsoft/signalr`, `@vite-pwa/sveltekit`, pnpm. The Rust engine's WASM build is imported via the `$engine` alias (`../engine/pkg`); the backend builds it.
 Commands: `pnpm dev`, `pnpm check`, `pnpm lint`, `pnpm test` (Playwright), `pnpm gen:api`.
+
+## SvelteKit does real server work here: use it
+| Area | Rendering | Server side |
+|---|---|---|
+| Portal (`/`, `/clanky/*`, `/statistiky`, `/pomoc`, `/jak-to-funguje`) | **SSR** (fast on 3G, shareable) | `+page.server.ts` loads data from the .NET API over `PRIVATE_API_URL` |
+| `/start` | SSR + **form action** | the action calls `POST /api/rooms` and redirects to `/host/[code]` with the tokens |
+| Game (`/host/*`, `/play/*`) | **client-only** (`export const ssr = false`) | none. The browser talks SignalR to `/hub` directly (**WebSockets only**: `skipNegotiation: true, transport: WebSockets`) |
+| `/kontrola` | SSR shell, client upload | upload goes straight from the browser to `/api/check` (no proxying of images) |
+| `/admin/*` | SSR + form actions | **BFF:** only the SvelteKit server calls `/api/admin/*` with `PRIVATE_ADMIN_TOKEN`. Admin login = `PRIVATE_ADMIN_PASSWORD` → one httpOnly session cookie (the only cookie in the app, admin only) |
+
+- **Env:** `PUBLIC_API_URL` (browser, e.g. `/`), `PRIVATE_API_URL` (server → api inside the cluster), `PRIVATE_ADMIN_TOKEN`, `PRIVATE_ADMIN_PASSWORD`, `PUBLIC_MOCK`.
+- **Private values** are read only in `$lib/server/*` and `+*.server.ts`, never imported into client code.
 
 ## Working without the backend (required)
 - All server access goes through two interfaces in `src/lib/api/`:
@@ -17,7 +29,7 @@ Commands: `pnpm dev`, `pnpm check`, `pnpm lint`, `pnpm test` (Playwright), `pnpm
 
 ## Split between the two frontend humans
 - **A — game:** `/play/*`, `/host/*` (incl. report).
-- **B — portal and design system:** `/`, `/start`, `/clanky/*`, `/statistiky`, `/kontrola`, `/pomoc`, `src/lib/ui/`.
+- **B — portal, admin and design system:** `/`, `/start`, `/clanky/*`, `/statistiky`, `/kontrola`, `/pomoc`, `/jak-to-funguje`, `/admin/*`, `src/lib/ui/`.
 
 Shared components live in `src/lib/ui/`; change them via PR so the other person sees it.
 
@@ -35,6 +47,9 @@ Shared components live in `src/lib/ui/`; change them via PR so the other person 
 | `/statistiky` | `GET /api/stats`: 3–5 big numbers, each with a source link. |
 | `/kontrola` | Upload a screenshot or paste text → `POST /api/check`. Show findings (quote → trick → how to verify), highlight quotes. If `helpAlert` is set, show the help block first. Follow-up chat → `POST /api/check/ask` (SSE stream). Always show the disclaimer. Never render the word "bezpečné". |
 | `/pomoc` | Static. Call buttons with `tel:` links: 158, 112, 116 111 (+ chat link), 116 006. "Už se to stalo" 6-step checklist. Ready-made first sentence for parents. |
+| `/jak-to-funguje` | For teachers, parents and the jury: how the lesson works, what happens to data, and a **live simulation** running the Rust engine in WASM (`Simulator.new(cfg)`, `step(n)` → snapshot): controls for number of kids and policy (thompson / random / rule), a live chart of "weak trick found %" over rounds. Until the WASM build exists, show the static chart image from `../engine/out/`. |
+| `/admin` | Login (password → session cookie). |
+| `/admin/scenarios`, `/admin/articles`, `/admin/stats` | Lists with an approved/draft filter. Create/edit forms with fields from the contract shapes; a scenario preview rendered with the same `ScenarioView` as the game; "Schválit" button. Brand picker limited to `content/brands.json` (no real brands). |
 
 ## Host phases (`/host/[code]`)
 - **lobby:** big QR + code + join URL; player list (nick + avatar); emoji bursts; Start button.
@@ -52,6 +67,7 @@ Shared components live in `src/lib/ui/`; change them via PR so the other person 
   6. Points-returned animation.
   7. Podium.
   8. Heroes.
+  9. PČR logo + "Tohle byla Hodina s háčkem — preventivní hodina Policie ČR." (the first time the police brand appears to kids).
 - **warm:** Zastav – Zavěs – Zkontroluj, the numbers, a QR to `/pomoc`.
 - **ended:** link to the report.
 

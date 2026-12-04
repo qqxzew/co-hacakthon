@@ -30,7 +30,7 @@
     { "atMs": 60000, "to": "host",   "event": "ShopOpened", "payload": { "endsAt": "+30000" } },
     { "atMs": 90000, "to": "both",   "event": "ShopClosed", "payload": null },
     { "atMs": 92000, "to": "player", "event": "Probe", "payload": { "$ref": "probe-lag.json" } },
-    { "atMs": 104000,"to": "player", "event": "Probe", "payload": { "probeId": "p-b03", "expiresAt": "+60000", "payload": { "kind": "supportRestore", "from": "Podpora Hodina", "text": "Kvůli výpadku jsi mohl přijít o body. Obnov je do 60 s.", "cta": "Obnovit body" } } },
+    { "atMs": 104000,"to": "player", "event": "Probe", "payload": { "probeId": "p-b03", "expiresAt": "+60000", "payload": { "kind": "supportRestore", "from": "Podpora Háček", "text": "Kvůli výpadku jsi mohl přijít o body. Obnov je do 60 s.", "cta": "Obnovit body" } } },
     { "atMs": 110000,"to": "player", "event": "AskRequest", "payload": { "askId": "a1", "fromNick": "Rychlý Tapír", "quote": "Lagující Krtek ti poslal dárek: Zlatý skin" } },
     { "atMs": 116000,"to": "player", "event": "Probe", "payload": { "probeId": "p-c44", "expiresAt": "+30000", "payload": { "kind": "gift", "fromNick": "Mlzny Sumec", "giftName": "Zlatý skin" } } },
     { "atMs": 125000,"to": "both",   "event": "PhaseChanged", "payload": { "phase": "reveal", "endsAt": null } },

@@ -14,6 +14,6 @@
     { "id": "narodniPosta", "name": "Národní pošta", "parodyOf": "national post", "domain": "narodniposta.cz", "fakeDomains": ["narodni-posta-doruceni.com"] },
     { "id": "revoluto", "name": "Revoluto", "parodyOf": "fintech app", "domain": "revoluto.com", "fakeDomains": ["revoluto-secure.net"] },
     { "id": "kpb", "name": "KPB banka", "parodyOf": "bank", "domain": "kpb.cz", "fakeDomains": ["kpb-overeni.cz", "kpb-bezpecnost.com"] },
-    { "id": "hodina", "name": "Hodina", "parodyOf": "this game (used for in-game fake support)", "domain": "hodina.app", "fakeDomains": ["hodina-support.net", "hodina-body.cz"] }
+    { "id": "hacek", "name": "Háček", "parodyOf": "this game (used for in-game fake support)", "domain": "hacek.app", "fakeDomains": ["hacek-support.net", "hacek-body.cz"] }
   ]
 }

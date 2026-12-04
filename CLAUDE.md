@@ -1,16 +1,16 @@
-# Hodina — scam-awareness lesson game
+# Hodina s háčkem — scam-awareness lesson game
 
-Co-Hackathon 2026, challenge by Policie ČR. A 45-minute school lesson for kids aged 13–15.
+Co-Hackathon 2026, challenge by Policie ČR. Official name: **Hodina s háčkem** (preventive lesson of Policie ČR). Code namespace: `Hacek`. Kids see only the game name on the join screen; the PČR logo appears at the reveal. A 45-minute school lesson for kids aged 13–15.
 On the outside it is a Kahoot-like live quiz. Inside it, hidden **probes** (a fake SMS code, fake "support", a lookalike friend…) are aimed by a Thompson-sampling engine at each kid's weakest trick. At the end, each kid sees on their own phone how they gave themselves away.
 There is also a portal: articles, an AI screenshot check, and help contacts.
 
-Product spec: `docs/product.md`. Read only the sections your task needs.
+Product spec: `docs/product.md`. Stack and why: `docs/stack.md`. Read only the sections your task needs.
 
 ## Who owns what
 | Area | Owner | Folders |
 |---|---|---|
 | Frontend: all pages, UI, design | 2 humans + their agents | `web/` |
-| Backend: API, game, engine, AI, content, infra, contracts | 1 human + agent | `api/`, `sim/`, `infra/`, `content/`, `contracts/` |
+| Backend: API, game, Rust engine, AI, content, infra, contracts | 1 human + agent | `api/`, `engine/`, `infra/`, `content/`, `contracts/` |
 
 - Frontend agents start in `web/` and follow `web/CLAUDE.md`.
 - The backend agent starts in the repo root and follows `api/CLAUDE.md`.
@@ -25,7 +25,7 @@ Product spec: `docs/product.md`. Read only the sections your task needs.
 - **On a mismatch:** if code and contract disagree, the contract wins. Open an issue; don't silently adapt.
 
 ## Hard rules (legal/privacy; never break, not even "temporarily")
-1. **No child data is persisted.** Players, answers, engine state, timelines and reports live in server RAM only and are deleted when the lesson ends (room TTL 3 h). The database holds content only.
+1. **No child data is persisted.** Players, answers, engine state, timelines and reports live only in API process memory and Redis (no persistence, TTL 3 h) and are deleted when the lesson ends. Postgres holds content only.
 2. **The fake-login probe uses a custom on-screen keypad.** Never use `<input>` or `<form>`: browsers offer to save real passwords. The client sends only `typed`, never characters.
 3. **The photo probe never opens a file picker and never reads an image.** The client sends only the click.
 4. **No free text anywhere in the game.** Nicknames come from the server generator. Answers are ids.
@@ -37,7 +37,10 @@ Product spec: `docs/product.md`. Read only the sections your task needs.
    - In-game brands are fake parodies (`content/brands.json`); no real brand names or logos.
    - Probes never use a real player's nickname, only a one-letter lookalike.
    - No sex, self-harm or "relative in hospital" themes.
-10. **Browser storage:** no cookies, only `sessionStorage`. No third-party scripts, CDNs or fonts; everything is self-hosted.
+10. **Browser storage:** no cookies in the kid-facing game or portal, only `sessionStorage`. The single exception is the admin session cookie (httpOnly, admin area only). No third-party scripts, CDNs or fonts; everything is self-hosted.
+11. **Secrets and the hackathon LLM:**
+    - The repo is public. Never commit keys; they live in gitignored `infra/.env` / `web/.env`.
+    - The hackathon LLM server logs every request. Send it only synthetic/demo data; never real personal data.
 
 ## Collaboration (git + GitHub)
 
@@ -84,10 +87,10 @@ If `contracts/` changed, read the new `contracts/CHANGELOG.md` entries before co
 ## Repo map
 ```
 contracts/   openapi.yaml, realtime.ts, fixtures/, CHANGELOG.md   (backend-owned, everyone reads)
-docs/        product.md (spec), plan.md (milestones), decisions.md, research.md (scam patterns)
-web/         SvelteKit app (frontend)
-api/         .NET solution, vertical slices: Hodina.Api (Features/, Infrastructure/), Hodina.Database, Hodina.Engine, tests (backend)
-sim/         Rust CLI simulator for the engine (backend)
-content/     scenario JSON, brands, articles, stats (backend)
-infra/       docker-compose, k8s/helm (backend)
+docs/        product.md (spec), stack.md (stack + why), plan.md (milestones), decisions.md, research.md (scam patterns)
+web/         SvelteKit (adapter-node): SSR portal, SPA game, admin as BFF (frontend)
+api/         .NET 10 solution, vertical slices: Hacek.Api (Features/, Infrastructure/), Hacek.Database (Postgres + pgvector), Hacek.Engine (managed fallback), tests (backend)
+engine/      Rust crate: Thompson engine → native lib for .NET (P/Invoke) + WASM for the web + simulator binary (backend)
+content/     seed JSON: scenarios, brands, articles, stats → Postgres (backend)
+infra/       docker-compose (postgres+pgvector, redis, api, web), helm chart for k8s (backend)
 ```

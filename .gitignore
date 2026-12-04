@@ -1,0 +1,24 @@
+# secrets / local
+.env
+*.env
+!*.env.example
+CLAUDE.local.md
+
+# .NET
+**/bin/
+**/obj/
+*.user
+
+# node / svelte
+node_modules/
+.svelte-kit/
+build/
+web/src/lib/api/openapi.d.ts
+
+# rust
+
+
+# misc
+.DS_Store
+engine/target/
+engine/pkg/
