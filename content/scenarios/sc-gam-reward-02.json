@@ -22,20 +22,20 @@
     },
     {
       "optionId": "gam-rw2-o2",
-      "text": "trade jen přímo ve Vaporu, jinak nic"
+      "text": "trade jen ve Vaporu, jinak ne"
     },
     {
       "optionId": "gam-rw2-o3",
-      "text": "pošlu ti ten kód, ať je to rychlejší"
+      "text": "pošlu ti ten kód, bude to rychlejší"
     }
   ],
   "correctOptionId": "gam-rw2-o2",
   "breakdown": {
     "trick": "reward",
     "lines": [
-      "Až moc dobrá výměna je návnada.",
-      "Trade dělej jen přímo ve Vaporu, ne přes cizí web.",
-      "Kód z mailu nikam nezadávej a nikomu ho nepiš."
+      "Odstřelovačka a dvoje rukavice za jeden nůž je moc dobrá nabídka.",
+      "vap0r-trade.com má nulu místo o. Trade dělej jen ve Vaporu.",
+      "Kód z mailu nikam nezadávej a nikomu nepiš."
     ]
   },
   "scenario": {
@@ -55,7 +55,7 @@
         "parts": [
           {
             "zoneId": "gam-rw2-z1",
-            "text": "zdravím, viděl jsem v inventáři tvůj nůž z Counter-Shotu. vyměnil bys ho?"
+            "text": "cs, videl jsem v inventari tvuj nuz z Counter-Shotu, menil bys?"
           }
         ]
       },
@@ -76,7 +76,7 @@
         "parts": [
           {
             "zoneId": "gam-rw2-z3",
-            "text": "dám ti odstřelovačku Dračí oheň a k tomu dvoje rukavice, přidám i něco navíc 😉"
+            "text": "dam ti odstrelovacku Draci ohen + dvoje rukavice a jeste neco prihodim 😉"
           }
         ],
         "delayMs": 3200
@@ -87,7 +87,7 @@
         "parts": [
           {
             "zoneId": "gam-rw2-z4",
-            "text": "jenže trade přímo ve Vaporu mi dneska blbne, uděláme to přes tenhle web:"
+            "text": "ale trade ve Vaporu mi dneska blbne, udelame to pres tenhle web"
           },
           {
             "zoneId": "gam-rw2-z5",
@@ -103,7 +103,7 @@
         "parts": [
           {
             "zoneId": "gam-rw2-z6",
-            "text": "přihlas se tam Vaporem a potvrď to kódem z mailu, já to pak hned odkliknu"
+            "text": "prihlas se tam pres Vapor a potvrd to kodem z mailu, ja to hned odkliknu"
           }
         ],
         "delayMs": 7600

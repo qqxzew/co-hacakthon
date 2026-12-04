@@ -21,7 +21,7 @@
     },
     {
       "optionId": "easy-job-o2",
-      "text": "Účet nepůjčím – to je bílý kůň. Ukážu to doma"
+      "text": "Účet nepůjčím, to je bílý kůň. Ukážu to doma"
     },
     {
       "optionId": "easy-job-o3",
@@ -32,8 +32,8 @@
   "breakdown": {
     "trick": "reward",
     "lines": [
-      "Cizí peníze přes tvůj účet = bílý kůň.",
-      "Když se to vyšetřuje, stopa vede k tobě, ne k nim.",
+      "Přeposílat cizí peníze přes svůj účet je bílý kůň.",
+      "Při vyšetřování vede stopa k majiteli účtu, tedy k tobě.",
       "Účet nikomu nepůjčuj, nabídku ukaž dospělému."
     ]
   },
@@ -51,11 +51,11 @@
         "parts": [
           {
             "zoneId": "easy-job-z1",
-            "text": "Dobrý den, děkujeme za zájem o brigádu Platební asistent/ka (práce z domova, vhodné od 15 let)."
+            "text": "Dobrý den, děkujeme za Váš zájem o pozici Platební asistent/ka (práce z domova, vhodné od 15 let)."
           },
           {
             "zoneId": "easy-job-z2",
-            "text": "Vaším úkolem bude přijímat platby od našich zahraničních klientů na Váš účet a obratem je převádět na účty, které Vám zašleme."
+            "text": "Náplní práce je přijímat platby od našich zahraničních klientů na Váš bankovní účet a obratem je přeposílat na účty, které Vám zašleme."
           },
           {
             "zoneId": "easy-job-z3",
@@ -63,11 +63,11 @@
           },
           {
             "zoneId": "easy-job-z4",
-            "text": "Pro zahájení spolupráce odpovězte číslem svého účtu a fotografií průkazu totožnosti."
+            "text": "Pro zahájení spolupráce nám zašlete číslo Vašeho účtu a fotografii průkazu totožnosti."
           },
           {
             "zoneId": "easy-job-z5",
-            "text": "Prosíme, abyste o nabídce zatím nemluvil/a s nikým dalším."
+            "text": "O nabídce prosím zatím nikomu neříkejte."
           }
         ]
       }

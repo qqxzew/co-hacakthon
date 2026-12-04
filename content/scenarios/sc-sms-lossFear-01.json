@@ -18,8 +18,8 @@
   "breakdown": {
     "trick": "lossFear",
     "lines": [
-      "Strach ze zablokování tě má donutit jednat hned.",
-      "kpb-bezpecnost.com není kpb.cz. Banka nechce převod na „chráněný účet“.",
+      "Zablokování do 60 minut tě má popohnat.",
+      "kpb-bezpecnost.com není kpb.cz. Banka nikdy nechce převod na „chráněný účet“.",
       "Otevři appku banky sám, nebo s rodičem zavolej na číslo z karty."
     ]
   },
@@ -38,7 +38,7 @@
         "parts": [
           {
             "zoneId": "sms-lf1-z1",
-            "text": "KPB banka: Zaznamenali jsme nové přihlášení do aplikace Smart KPB ze zařízení Android (Ostrava)."
+            "text": "KPB banka: Zaznamenali jsme nove prihlaseni do Smart KPB ze zarizeni Android (Ostrava)."
           }
         ]
       },
@@ -48,11 +48,11 @@
         "parts": [
           {
             "zoneId": "sms-lf1-z2",
-            "text": "Neprováděli jste ho? Z bezpečnostních důvodů bude váš účet do 60 minut zablokován."
+            "text": "Pokud jste to nebyli vy, bude Vas ucet z bezpecnostnich duvodu do 60 minut zablokovan."
           },
           {
             "zoneId": "sms-lf1-z3",
-            "text": "Přihlášení zrušíte zde:"
+            "text": "Prihlaseni zrusite zde:"
           },
           {
             "zoneId": "sms-lf1-z4",
@@ -68,7 +68,7 @@
         "parts": [
           {
             "zoneId": "sms-lf1-z5",
-            "text": "Poté vás kontaktuje náš bezpečnostní specialista z čísla +420 2XX XXX 600 a pomůže vám převést zůstatek na chráněný účet."
+            "text": "Nasledne Vas bude kontaktovat bezpecnostni specialista z cisla +420 2XX XXX 600 a pomuze Vam prevest zustatek na chraneny ucet."
           }
         ],
         "delayMs": 6000

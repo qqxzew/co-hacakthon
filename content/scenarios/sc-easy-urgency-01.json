@@ -18,9 +18,9 @@
   "breakdown": {
     "trick": "urgency",
     "lines": [
-      "„Jen do 18:00“ = tlak, ať nepřemýšlíš.",
-      "Kvůli výplatě se nikdy nepřihlašuješ přes odkaz.",
-      "Do banky jen přes appku. Ukaž to doma."
+      "Poslední 3 místa a konec v 18:00 mají tlačit na spěch.",
+      "Kvůli výplatě se do banky nikdy nepřihlašuješ přes odkaz.",
+      "kpb-overeni.cz není stránka banky. Ukaž to doma."
     ]
   },
   "scenario": {
@@ -38,15 +38,15 @@
         "parts": [
           {
             "zoneId": "easy-dot-z1",
-            "text": "Brigáda pro studenty: 800 Kč za 20 minut vyplňování dotazníku 📋"
+            "text": "BRIGADA pro studenty: 800 Kc za 20 min vyplnovani dotazniku 📋"
           },
           {
             "zoneId": "easy-dot-z2",
-            "text": "Zbývají poslední 3 místa, registrace končí dnes v 18:00!"
+            "text": "Posledni 3 mista, registrace konci DNES v 18:00!"
           },
           {
             "zoneId": "easy-dot-z3",
-            "text": "Výplata ihned na účet – stačí se přihlásit přes KPB banku:"
+            "text": "Vyplata ihned na ucet, staci se prihlasit pres KPB banku:"
           },
           {
             "zoneId": "easy-dot-z4",

@@ -25,16 +25,16 @@
     },
     {
       "optionId": "mkt-cro1-o3",
-      "text": "Ať mi pošle fotku lístků, pak zaplatím"
+      "text": "Ať pošle fotku lístků, pak zaplatím"
     }
   ],
   "correctOptionId": "mkt-cro1-o2",
   "breakdown": {
     "trick": "crowd",
     "lines": [
-      "„Ozvalo se 15 lidí“ = tlak, ať nezaváháš.",
-      "Platba předem neznámému: riziko, že nedostaneš nic.",
-      "Lístky kupuj u oficiálního prodejce akce."
+      "„Píše mi 15 lidí“ tě má popohnat.",
+      "Po zaplacení 500 Kč neznámé na Revoluto nemusíš dostat nic.",
+      "Lístky kupuj u oficiálního prodejce festivalu."
     ]
   },
   "scenario": {
@@ -54,7 +54,7 @@
         "parts": [
           {
             "zoneId": "mkt-cro1-z1",
-            "text": "ahoj, máš ještě ty lístky na festival Hromobití? 😍"
+            "text": "ahoj, máš ještě ty lístky na Hromobití? 😍"
           }
         ]
       },
@@ -64,7 +64,7 @@
         "parts": [
           {
             "zoneId": "mkt-cro1-z2",
-            "text": "jj mám poslední 2 kusy, dám ti oba za 1 300 (dala jsem za ně 1 900, ale nemůžu jet 😕)"
+            "text": "jj mam posledni 2, dam ti oba za 1 300 (dala jsem 1 900 ale nemuzu jet 😕)"
           }
         ],
         "delayMs": 1600
@@ -75,7 +75,7 @@
         "parts": [
           {
             "zoneId": "mkt-cro1-z3",
-            "text": "jen ať víš, ozvalo se mi asi 15 lidí, takže kdo pošle zálohu první, ten je má"
+            "text": "jen at vis pise mi asi 15 lidi, takze kdo prvni posle zalohu ten je ma"
           }
         ],
         "delayMs": 3600
@@ -86,11 +86,11 @@
         "parts": [
           {
             "zoneId": "mkt-cro1-z4",
-            "text": "pošli 500 přes Revoluto na +420 7XX XXX 552"
+            "text": "posli 500 na Revoluto na +420 7XX XXX 552"
           },
           {
             "zoneId": "mkt-cro1-z5",
-            "text": "a lístky ti hned hodím na mail ✉️"
+            "text": "listky ti hned hodim na mail ✉️"
           }
         ],
         "delayMs": 5600
@@ -101,7 +101,7 @@
         "parts": [
           {
             "zoneId": "mkt-cro1-z6",
-            "text": "dej vědět rychle, další holka se už ptá, jestli může poslat 🙈"
+            "text": "dej vedet rychle, uz se ptala dalsi holka jestli muze poslat 🙈"
           }
         ],
         "delayMs": 7800

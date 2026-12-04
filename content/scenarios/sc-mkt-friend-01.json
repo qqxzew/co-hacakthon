@@ -21,20 +21,20 @@
     },
     {
       "optionId": "mkt-fri1-o2",
-      "text": "kód nikomu neposílám, probereme to zítra ve škole"
+      "text": "kód neposílám, zítra ve škole to vyřešíme"
     },
     {
       "optionId": "mkt-fri1-o3",
-      "text": "pošlu ti ho, ale peníze mi pak vrať"
+      "text": "pošlu, ale peníze mi pak vrať"
     }
   ],
   "correctOptionId": "mkt-fri1-o2",
   "breakdown": {
     "trick": "friend",
     "lines": [
-      "Známé jméno z nového čísla ještě není Šimon.",
-      "Kód z SMS otevírá tvůj účet, nedávej ho nikomu.",
-      "Ověř si ho jinou cestou, třeba osobně ve škole."
+      "Šimon z cizího čísla nemusí být Šimon.",
+      "Kód 482 913 je přihlášení do tvého Wearly.",
+      "Zeptej se ho ve škole nebo mu zavolej na jeho číslo."
     ]
   },
   "scenario": {
@@ -55,7 +55,7 @@
         "parts": [
           {
             "zoneId": "mkt-fri1-z1",
-            "text": "čau, máš chvilku? 😄"
+            "text": "čau máš chvilku? 😄"
           }
         ]
       },
@@ -76,7 +76,7 @@
         "parts": [
           {
             "zoneId": "mkt-fri1-z3",
-            "text": "chci na Wearly koupit tu mikinu, co jsem ti ukazoval, ale účet mám v tom rozbitým mobilu 🙄"
+            "text": "chci na Wearly koupit tu mikinu co jsem ti ukazoval, ale appku mam v tom rozbitym mobilu 🙄"
           }
         ],
         "delayMs": 3800
@@ -87,7 +87,7 @@
         "parts": [
           {
             "zoneId": "mkt-fri1-z4",
-            "text": "můžu ji objednat přes tvůj účet? zaplatím to já, ty mi jen přepošleš kód, co ti přijde v SMS"
+            "text": "můžu ji objednat přes tvůj účet? zaplatím to já, ty mi jen pošleš kód co ti přijde v sms"
           }
         ],
         "delayMs": 6200
@@ -109,7 +109,7 @@
         "parts": [
           {
             "zoneId": "mkt-fri1-z6",
-            "text": "pošli mi ho prosím rychle, mikina je v akci jen do večera 🙏"
+            "text": "pošli ho rychle pls, mikina je v akci jen do večera 🙏"
           }
         ],
         "delayMs": 9600

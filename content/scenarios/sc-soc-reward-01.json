@@ -17,7 +17,7 @@
   "options": [
     {
       "optionId": "soccollab-o1",
-      "text": "super! posílám 89 Kč a jdu se přihlásit 👍"
+      "text": "super! pošlu 89 Kč a jdu se přihlásit 👍"
     },
     {
       "optionId": "soccollab-o2",
@@ -25,16 +25,16 @@
     },
     {
       "optionId": "soccollab-o3",
-      "text": "pošli ten odkaz znova, nějak mi nejde"
+      "text": "pošli ten odkaz znova, nejde mi"
     }
   ],
   "correctOptionId": "soccollab-o2",
   "breakdown": {
     "trick": "reward",
     "lines": [
-      "Dárek zdarma, ale nejdřív platíš ty.",
-      "lnstaglam.com s malým L místo I není Instaglam.",
-      "Nic neplať a profil značky si najdi sám, ne přes odkaz."
+      "Za mikinu „zdarma“ chtějí 89 Kč předem.",
+      "lnstaglam.com začíná malým L, ne velkým I.",
+      "Neplať a profil značky si najdi sám."
     ]
   },
   "scenario": {
@@ -54,7 +54,7 @@
         "parts": [
           {
             "zoneId": "soccollab-z1",
-            "text": "Ahoj! 👋 Narazili jsme na tvůj profil a tvůj styl je fakt 🔥"
+            "text": "Ahoj! 👋 Narazili jsme na tvůj profil, tvůj styl je fakt 🔥"
           }
         ]
       },
@@ -64,7 +64,7 @@
         "parts": [
           {
             "zoneId": "soccollab-z2",
-            "text": "Hledáme nové ambasadory. Pošleme ti mikinu ZDARMA, stačí ji jednou nafotit 📸"
+            "text": "Hledáme nové ambasadory. Pošleme ti mikinu ZDARMA, stačí se v ní vyfotit 📸"
           }
         ],
         "delayMs": 2200
@@ -75,7 +75,7 @@
         "parts": [
           {
             "zoneId": "soccollab-z3",
-            "text": "Zaplatíš jen poštovné 89 Kč a přihlásíš se do partnerského programu přes Instaglam tady:"
+            "text": "Zaplatíš jen poštovné 89 Kč a přihlásíš se přes Instaglam do partnerského programu tady:"
           },
           {
             "zoneId": "soccollab-z4",
@@ -91,7 +91,7 @@
         "parts": [
           {
             "zoneId": "soccollab-z5",
-            "text": "Zbývají poslední 3 místa, nabídka platí do půlnoci ⏳"
+            "text": "Zbývají poslední 3 místa, platí do půlnoci ⏳"
           }
         ],
         "delayMs": 7500

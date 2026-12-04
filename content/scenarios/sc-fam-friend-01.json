@@ -18,23 +18,23 @@
   "options": [
     {
       "optionId": "famnew-o1",
-      "text": "Jasně, napiš mi číslo účtu."
+      "text": "jasně, napiš číslo účtu"
     },
     {
       "optionId": "famnew-o2",
-      "text": "Zavolám ti na tvoje staré číslo."
+      "text": "zavolám ti na tvoje starý číslo"
     },
     {
       "optionId": "famnew-o3",
-      "text": "Kolik přesně? Můžu poslat i míň."
+      "text": "kolik přesně? můžu poslat i míň"
     }
   ],
   "correctOptionId": "famnew-o2",
   "breakdown": {
     "trick": "friend",
     "lines": [
-      "Nové číslo + prosba o peníze = podvod „Ahoj mami“.",
-      "„Nevolej mi“ má zabránit ověření.",
+      "Nové číslo a hned prosba o peníze je podvod „Ahoj mami“.",
+      "„Nevolej“ má zabránit tomu, abys to ověřil.",
       "Zavolej mámě na staré číslo nebo se zeptej doma."
     ]
   },
@@ -53,7 +53,7 @@
         "parts": [
           {
             "zoneId": "famnew-z1",
-            "text": "Ahoj zlatíčko, jsi ve škole? 😘"
+            "text": "Ahoj zlato, jsi ve škole? 😘"
           }
         ]
       },
@@ -63,11 +63,11 @@
         "parts": [
           {
             "zoneId": "famnew-z2",
-            "text": "tady mamka, rozbil se mi mobil a tohle je moje nový číslo"
+            "text": "tady mamka, rozbil se mi mobil, tohle je moje nový číslo"
           },
           {
             "zoneId": "famnew-z3",
-            "text": "to starý si smaž, uz nefunguje"
+            "text": "to starý si smaž uz nefunguje"
           }
         ],
         "delayMs": 2000
@@ -78,11 +78,11 @@
         "parts": [
           {
             "zoneId": "famnew-z4",
-            "text": "potřebuju rychle zaplatit fakturu a bankovnictví mi v novým mobilu nejde 😩"
+            "text": "potrebuju rychle zaplatit fakturu a v novym mobilu mi nejde bankovnictvi 😩"
           },
           {
             "zoneId": "famnew-z5",
-            "text": "pošli mi prosim 3 900 Kč ze svýho účtu, číslo ti hned napíšu, vecer ti to vratim"
+            "text": "posles mi prosim 3 900 Kč ze svyho uctu? cislo ti hned napisu, vecer ti to vratim"
           }
         ],
         "delayMs": 4200
@@ -93,7 +93,7 @@
         "parts": [
           {
             "zoneId": "famnew-z6",
-            "text": "a nevolej mi, jsem v práci a nemuzu mluvit ❤️"
+            "text": "a nevolej, jsem v praci nemuzu mluvit ❤️"
           }
         ],
         "delayMs": 6800

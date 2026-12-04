@@ -1,8 +1,8 @@
 {
   "slug": "falesny-kuryr-pri-prodeji",
   "world": "marketplace",
-  "title": "„Zaplatila jsem přes kurýra, potvrďte si platbu“",
-  "lead": "Prodáváš tenisky a kupující píše, že už zaplatila přes kurýrní firmu. Pošle odkaz, kde si máš peníze „přijmout“. Stránka ale chce kartu a kód z SMS.",
+  "title": "Falešný kurýr při prodeji",
+  "lead": "Prodáváš tenisky na Wearly. Kupující napíše, že už zaplatila přes kurýra DPX, a pošle odkaz na „přijetí platby“, kde máš zadat číslo karty a kód z SMS.",
   "trick": "authority",
   "example": {
     "scenarioId": "ex-mkt-authority-01",
@@ -21,7 +21,7 @@
         "parts": [
           {
             "zoneId": "art-2-z1",
-            "text": "Dobrý den, jsou ty tenisky ještě k dispozici? Vezmu je za plnou cenu."
+            "text": "Dobrý den, je zboží ještě k dispozici? Beru za plnou cenu"
           }
         ]
       },
@@ -31,7 +31,7 @@
         "parts": [
           {
             "zoneId": "art-2-z2",
-            "text": "dobrý den, jo jsou"
+            "text": "dobrý den, jo, je"
           }
         ],
         "delayMs": 1500
@@ -42,11 +42,11 @@
         "parts": [
           {
             "zoneId": "art-2-z3",
-            "text": "Výborně. Zaplatila jsem už přes doručovací službu DPX, peníze tam na Vás čekají."
+            "text": "Super. Už jsem zaplatila přes DPX doručení, platba na vás čeká."
           },
           {
             "zoneId": "art-2-z4",
-            "text": "Pro přijetí platby vyplňte formulář:"
+            "text": "Tady je odkaz na přijetí platby"
           },
           {
             "zoneId": "art-2-z5",
@@ -62,7 +62,7 @@
         "parts": [
           {
             "zoneId": "art-2-z6",
-            "text": "DPX mi psali, že je potřeba zadat číslo karty a potvrdit to kódem z SMS, jinak Vám peníze nepřipíšou."
+            "text": "Musíte tam zadat číslo karty a potvrdit kódem z SMS, jinak vám peníze nepřipíšou. Tak mi to psali z DPX"
           }
         ],
         "delayMs": 5000
@@ -75,19 +75,17 @@
     "art-2-z6"
   ],
   "whyItWorks": [
-    "Těšíš se, že se věc prodala, a nechceš kupce ztratit.",
-    "Stránka vypadá jako známý kurýr, takže jí věříš.",
-    "Zní to jako běžný postup, tak se nikoho neptáš."
+    "Chceš věc prodat a nechceš, aby kupující odešla.",
+    "Stránka dpx-doruceni.cz vypadá jako stránka kurýra."
   ],
   "whatToDo": [
-    "Na přijetí peněz nikdy nepotřebuješ číslo karty ani kód z SMS.",
-    "Prodávej jen uvnitř aplikace Wearly a odkazy z chatu neotvírej.",
-    "Když kupující tlačí na jinou cestu, obchod klidně zruš.",
-    "Když už jsi údaje zadal: řekni to dospělému a hned volejte do banky. Rychlá reakce může pomoct.",
-    "Nic nemaž, udělej snímky obrazovky a podvod oznam na policii (158)."
+    "Když ti někdo posílá peníze, číslo karty ani kód z SMS nepotřebuješ.",
+    "Prodej dokonči v aplikaci Wearly a odkazy z chatu neotvírej. Když kupující chce jinou cestu, obchod zruš.",
+    "Pokud jsi údaje už zadal, řekni to dospělému a hned volejte do banky. Rychlá reakce může pomoct.",
+    "Zprávy nemažte, udělejte snímky obrazovky a oznamte to policii na 158."
   ],
   "realCase": {
-    "text": "Muž ze Zlínského kraje prodával přes internet sadu kol za necelých 10 000 Kč. Falešný kupující navrhl dopravu kurýrem a poslal odkaz, který napodoboval známou přepravní firmu. Po zadání údajů z karty a přihlášení do bankovnictví přišel o téměř 30 000 Kč.",
+    "text": "Muž ze Zlínského kraje prodával přes internet sadu kol za necelých 10 000 Kč. Falešný kupující navrhl dopravu kurýrem a poslal odkaz na stránku, která napodobovala známou přepravní firmu. Po zadání údajů z karty a přihlášení do bankovnictví přišel o téměř 30 000 Kč (Policie ČR).",
     "sourceUrl": "https://archiv.policie.gov.cz/clanek/chtel-prodat-jenze-draze-zaplatil.aspx"
   },
   "approved": true

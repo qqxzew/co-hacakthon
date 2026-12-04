@@ -20,7 +20,7 @@
     },
     {
       "optionId": "socverca-o2",
-      "text": "zavolám ti, ať slyším, že jsi to fakt ty"
+      "text": "zavolám ti, ať slyším, že jsi to ty"
     },
     {
       "optionId": "socverca-o3",
@@ -31,9 +31,9 @@
   "breakdown": {
     "trick": "friend",
     "lines": [
-      "Účet kamarádky teď může ovládat někdo cizí.",
-      "Kdo má kód z tvé SMS, přihlásí se jako ty.",
-      "Zavolej jí nebo se zeptej osobně."
+      "Verčin účet teď může ovládat někdo cizí.",
+      "S kódem 418 552 se přihlásí do ChatAppu jako ty.",
+      "Zavolej Verče nebo se jí zeptej osobně."
     ]
   },
   "scenario": {
@@ -51,7 +51,7 @@
         "parts": [
           {
             "zoneId": "socverca-z1",
-            "text": "Ahoj, promiň, že otravuju. Máš minutku?"
+            "text": "Ahoj, promiň že otravuju, máš minutku?"
           }
         ]
       },
@@ -61,7 +61,7 @@
         "parts": [
           {
             "zoneId": "socverca-z2",
-            "text": "Přišlo mi od ChatApp upozornění, že se někdo snažil dostat do mého účtu přes tvoje číslo."
+            "text": "Přišlo mi od ChatAppu upozornění, že se mi někdo snažil dostat do účtu přes tvoje číslo"
           }
         ],
         "delayMs": 2500
@@ -83,7 +83,7 @@
         "parts": [
           {
             "zoneId": "socverca-z4",
-            "text": "Teď ti přišla SMS s kódem, viď? Pošli mi ho prosím, ať to můžu nahlásit a zablokovat."
+            "text": "Teď ti přišla sms s kódem ne? Pošli mi ho prosím, ať to můžu nahlásit a zablokovat"
           }
         ],
         "delayMs": 7500
@@ -94,7 +94,7 @@
         "parts": [
           {
             "zoneId": "socverca-z5",
-            "text": "Musí to být do pár minut, jinak kód propadne a nic s tím neudělám 🙏"
+            "text": "Musí to být do pár minut, pak kód propadne 🙏"
           }
         ],
         "delayMs": 10000

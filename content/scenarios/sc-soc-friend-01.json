@@ -18,9 +18,9 @@
   "breakdown": {
     "trick": "friend",
     "lines": [
-      "Známá píše z ničeho nic a posílá cizí odkaz.",
-      "Kód z SMS je klíč k tvému účtu, ne hlas.",
-      "Zeptej se jí jinou cestou, jestli píše fakt ona."
+      "Odkaz vede na instaglam-verify.com, ne na instaglam.com.",
+      "Kód 590 274 přihlašuje do tvého Instaglamu.",
+      "Zavolej Báře nebo se jí zeptej ve škole, jestli to psala ona."
     ]
   },
   "scenario": {
@@ -40,7 +40,7 @@
         "parts": [
           {
             "zoneId": "socvote-z1",
-            "text": "ahojky 🙈 sorry že píšu z ničeho nic, ale jsem ve finále taneční soutěže!!"
+            "text": "ahojky 🙈 sorry že píšu jen tak, ale jsem ve finále taneční soutěže!!"
           }
         ]
       },
@@ -50,7 +50,7 @@
         "parts": [
           {
             "zoneId": "socvote-z2",
-            "text": "chybí mi fakt jen pár hlasů 😭 hlasneš pro mě? trvá to 10 s"
+            "text": "chybí mi jen pár hlasů 😭 hlasneš pro mě? je to na 10 s"
           },
           {
             "zoneId": "socvote-z3",
@@ -66,7 +66,7 @@
         "parts": [
           {
             "zoneId": "socvote-z4",
-            "text": "jasně, co mám udělat?"
+            "text": "jasně, co mám dělat?"
           }
         ],
         "delayMs": 6000
@@ -77,11 +77,11 @@
         "parts": [
           {
             "zoneId": "socvote-z5",
-            "text": "dík moc ❤️ teď ti přijde SMS s kódem, ten mi sem hoď, já to zadám za tebe"
+            "text": "díky moc ❤️ teď ti přijde sms s kódem, ten mi sem pošli a já to zadám za tebe"
           },
           {
             "zoneId": "socvote-z6",
-            "text": "fakt rychle, hlasování končí v 18:00!!"
+            "text": "ale rychle, hlasování končí v 18:00!!"
           }
         ],
         "delayMs": 8500

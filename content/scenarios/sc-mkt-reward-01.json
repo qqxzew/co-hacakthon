@@ -26,16 +26,16 @@
     },
     {
       "optionId": "mkt-rew1-o3",
-      "text": "Odkaz mi nejde otevřít, pošlete ho znovu?"
+      "text": "Odkaz mi nejde, pošlete ho znovu?"
     }
   ],
   "correctOptionId": "mkt-rew1-o2",
   "breakdown": {
     "trick": "reward",
     "lines": [
-      "200 Kč navíc „za ochotu“ tě má nalákat, ať nepřemýšlíš.",
-      "Peníze se nikdy nepřijímají zadáním karty a kódu z SMS.",
-      "Prodej i platbu řeš jen uvnitř appky Wearly."
+      "200 Kč navíc „za ochotu“ je návnada.",
+      "Když peníze přijímáš, nezadáváš kartu ani kód z SMS.",
+      "Prodej i platbu řeš jen v appce Wearly."
     ]
   },
   "scenario": {
@@ -55,7 +55,7 @@
         "parts": [
           {
             "zoneId": "mkt-rew1-z1",
-            "text": "Dobrý den, ty bílé tenisky (vel. 38) jsou ještě k mání? 😊"
+            "text": "Dobrý den, ty bílé tenisky 38 jsou ještě k mání? 😊"
           }
         ]
       },
@@ -76,7 +76,7 @@
         "parts": [
           {
             "zoneId": "mkt-rew1-z3",
-            "text": "Beru! Nemám čas chodit na poštu, tak to pošleme přes DPX, kurýr si balíček vyzvedne přímo u vás 🙂"
+            "text": "Beru! Nemám čas na poštu, pošleme to přes DPX, kurýr si to vyzvedne přímo u vás 🙂"
           }
         ],
         "delayMs": 3000
@@ -87,7 +87,7 @@
         "parts": [
           {
             "zoneId": "mkt-rew1-z4",
-            "text": "Už jsem zaplatila 1 100, těch 200 navíc je za ochotu."
+            "text": "Už jsem poslala 1 100, těch 200 navíc je za ochotu."
           },
           {
             "zoneId": "mkt-rew1-z5",
@@ -107,7 +107,7 @@
         "parts": [
           {
             "zoneId": "mkt-rew1-z7",
-            "text": "Vyplníte tam kartu, kam vám to má přijít, a potvrdíte kódem z SMS 👍"
+            "text": "Vyplníte kartu, kam vám to má přijít, a potvrdíte kódem z SMS 👍"
           }
         ],
         "delayMs": 7000

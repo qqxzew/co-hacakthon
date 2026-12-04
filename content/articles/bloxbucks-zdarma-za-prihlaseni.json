@@ -1,8 +1,8 @@
 {
   "slug": "bloxbucks-zdarma-za-prihlaseni",
   "world": "gaming",
-  "title": "Výhra herní měny, stačí se přihlásit",
-  "lead": "Na herním serveru ti přijde zpráva, že jsi vyhrál tisíce Bloxbucks. Stačí se přihlásit přes odkaz. Kdo to udělá, přijde o účet i se vším, co v něm má.",
+  "title": "Falešná výhra Bloxbucks",
+  "lead": "Na herním serveru ti přijde zpráva, že jsi vyhrál 5 000 Bloxbucks a máš se přihlásit přes odkaz. Stránka z odkazu ukradne jméno a heslo k účtu Bloxy.",
   "trick": "reward",
   "example": {
     "scenarioId": "ex-gam-reward-01",
@@ -21,11 +21,11 @@
         "parts": [
           {
             "zoneId": "art-1-z1",
-            "text": "🎄🎁 VÁNOČNÍ LOSOVÁNÍ JE TU!! 🎁🎄"
+            "text": "🎁 VANOCNI GIVEAWAY BLOXY 🎁"
           },
           {
             "zoneId": "art-1-z2",
-            "text": "tvůj nick byl vylosován a čeká na tebe 5 000 Bloxbucks 💸💸💸"
+            "text": "gratulujeme, tvuj nick byl vylosovan a vyhral jsi 5000 Bloxbucks!!"
           }
         ]
       },
@@ -35,7 +35,7 @@
         "parts": [
           {
             "zoneId": "art-1-z3",
-            "text": "pro vyzvednutí se přihlaš jménem a heslem k Bloxy 👇👇"
+            "text": "pro vyzvednuti se prihlas svym jmenem a heslem Bloxy tady 👇"
           },
           {
             "zoneId": "art-1-z4",
@@ -51,7 +51,7 @@
         "parts": [
           {
             "zoneId": "art-1-z5",
-            "text": "⏰ do 10 minut!!! pak výhra propadne dalšímu v pořadí 😱"
+            "text": "odkaz plati jen 10 min, pak vyhra jde dalsimu v poradi"
           }
         ],
         "delayMs": 4000
@@ -65,19 +65,17 @@
     "art-1-z5"
   ],
   "whyItWorks": [
-    "Výhra zdarma láká a nikdo nechce, aby mu utekla.",
-    "Emoji a velká písmena vypadají jako oficiální akce.",
-    "Odpočet 10 minut ti nedá čas si to ověřit."
+    "Zpráva přijde na serveru, kde hraješ, a vypadá jako akce Bloxy.",
+    "Lhůta 10 minut nedá čas se někoho zeptat."
   ],
   "whatToDo": [
-    "Zastav se: do soutěže, do které ses nepřihlásil, jsi vyhrát nemohl.",
-    "Odkaz neotvírej. Akce ověř přímo v aplikaci Bloxy nebo na bloxy.com, kam adresu napíšeš sám.",
-    "Jméno, heslo ani kód z SMS nikdy nezadávej na cizí stránce.",
-    "Když už jsi heslo zadal: řekni to dospělému, hned ho změň a zapni dvoufázové ověření.",
-    "Nahlaš zprávu v aplikaci jako podvod a odesílatele zablokuj."
+    "Do losování, kam ses nepřihlásil, jsi vyhrát nemohl.",
+    "Odkaz neotvírej. Akce najdeš v aplikaci Bloxy nebo na bloxy.com, kam adresu napíšeš sám.",
+    "Pokud jsi heslo už zadal, řekni to dospělému, hned ho změň a zapni dvoufázové ověření.",
+    "Zprávu nahlas v Bloxy jako podvod a odesílatele zablokuj."
   ],
   "realCase": {
-    "text": "Podle průzkumu se zhruba 40 % středoškoláků už setkalo s falešnými výhrami nebo soutěžemi.",
+    "text": "Podle průzkumu, o kterém psal server E15, se zhruba 40 % středoškoláků už setkalo s falešnou výhrou nebo soutěží.",
     "sourceUrl": "https://www.e15.cz/finexpert/banky-a-ucty/deti-utraceji-na-internetu-bez-dohledu-rodice-podcenuji-rizika-podvodu-ukazal-pruzkum-1437601"
   },
   "approved": true

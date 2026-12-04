@@ -1,8 +1,8 @@
 {
   "slug": "vydelek-za-lajky",
   "world": "easyMoney",
-  "title": "Peníze za lajky? „Všichni ve skupině už berou“",
-  "lead": "Skupina slibuje peníze za lajkování na Instaglamu a ostatní se chlubí výplatami. Pak přijde „VIP úkol“: pošli vlastní peníze a dostaneš trojnásobek. Ty už neuvidíš.",
+  "title": "Peníze za lajky",
+  "lead": "Skupina v ChatAppu slibuje 10 Kč za každý lajk na Instaglamu a členové se chlubí výplatami. Pak ve „VIP úkolu“ chce 500 Kč a slibuje, že do hodiny vrátí 1 500 Kč. Nevrátí nic.",
   "trick": "crowd",
   "example": {
     "scenarioId": "ex-easy-crowd-01",
@@ -19,7 +19,7 @@
         "parts": [
           {
             "zoneId": "art-5-z1",
-            "text": "Vítej v týmu! 🎉 Za každý lajk na Instaglamu ti pošleme 10 Kč."
+            "text": "Vítej v týmu 🎉 za každý lajk na Instaglamu dostaneš 10 Kč"
           }
         ]
       },
@@ -29,11 +29,11 @@
         "parts": [
           {
             "zoneId": "art-5-z2",
-            "text": "Dnes si odměnu vybralo už 312 lidí ze skupiny 🔥🔥"
+            "text": "Dnes už si odměnu vybralo 312 členů 🔥🔥"
           },
           {
             "zoneId": "art-5-z3",
-            "text": "kuba_007: dík, zrovna mi přišlo 850 Kč 💸💸"
+            "text": "kuba_007: diky prislo mi 850 kc 💸"
           }
         ],
         "delayMs": 2000
@@ -44,11 +44,11 @@
         "parts": [
           {
             "zoneId": "art-5-z4",
-            "text": "Teď VIP úkol: pošli 500 Kč na účet koordinátora a do hodiny dostaneš 1 500 Kč zpátky."
+            "text": "VIP ÚKOL: pošli 500 Kč na účet koordinátora a do hodiny ti vrátíme 1 500 Kč"
           },
           {
             "zoneId": "art-5-z5",
-            "text": "Zbývá posledních 20 míst, ostatní už čekají ⏳"
+            "text": "Zbývá posledních 20 míst ⏳"
           }
         ],
         "delayMs": 3800
@@ -62,20 +62,19 @@
     "art-5-z5"
   ],
   "whyItWorks": [
-    "Když vidíš, že vydělávají ostatní, vypadá to jako jistota.",
-    "Pochvaly a „výplaty“ ve skupině často píšou sami podvodníci.",
-    "První malá výplata vypadá jako důkaz, že to funguje.",
-    "Pak chtějí tvoje peníze a slíbená výplata už nepřijde."
+    "Když ostatní ve skupině dostávají peníze, vypadá to jako jistota.",
+    "Zprávy o výplatách můžou psát sami podvodníci z dalších účtů.",
+    "První malá výplata vypadá jako důkaz, že to funguje."
   ],
   "whatToDo": [
-    "Kdo chce, abys mu poslal peníze, aby ti mohl zaplatit, je podvodník.",
-    "Neposílej peníze ani číslo svého účtu a ze skupiny odejdi.",
-    "Nikomu nepůjčuj účet na přeposílání cizích plateb. Takový „bílý kůň“ páchá trestný čin.",
-    "Když už jsi zaplatil: řekni to dospělému, nic nemaž a podvod oznamte na policii (158).",
-    "Nevíš si rady? Linka bezpečí 116 111 je zdarma, nonstop a anonymní."
+    "Kdo chce peníze předem, aby ti mohl zaplatit, je podvodník.",
+    "Nic neposílej, nikomu nedávej číslo svého účtu a ze skupiny odejdi.",
+    "Kdo půjčí svůj účet na přeposílání cizích plateb, je „bílý kůň“ a páchá trestný čin.",
+    "Pokud jsi už zaplatil, řekni to dospělému. Zprávy nemažte a oznamte to policii na 158.",
+    "Poradit ti můžou na Lince bezpečí 116 111. Volat můžeš nonstop, zdarma a anonymně."
   ],
   "realCase": {
-    "text": "Za první tři čtvrtletí roku 2026 ukradli podvodníci lidem z účtů přes 2,2 miliardy korun při více než 75 000 útocích.",
+    "text": "Podle Seznam Zpráv ukradli podvodníci lidem z účtů za první tři čtvrtletí roku 2026 přes 2,2 miliardy korun při více než 75 000 útocích.",
     "sourceUrl": "https://seznamzpravy.cz/clanek/ekonomika-finance-skody-rostou-kybersmejdi-uz-letos-lidem-z-uctu-ukradli-pres-dve-miliardy-320072"
   },
   "approved": true

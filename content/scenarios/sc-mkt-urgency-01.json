@@ -18,9 +18,9 @@
   "breakdown": {
     "trick": "urgency",
     "lines": [
-      "Zásilkárna peníze za prodej na Wearly nevyplácí.",
-      "„Propadne za 30 minut“ = tlak, ať nepřemýšlíš.",
-      "Platbu zkontroluj přímo v appce Wearly."
+      "Zásilkárna peníze za prodej na Wearly neposílá.",
+      "„Propadne za 30 min“ tě má popohnat.",
+      "Platbu zkontroluj v appce Wearly."
     ]
   },
   "scenario": {
@@ -38,11 +38,11 @@
         "parts": [
           {
             "zoneId": "mkt-urg1-z1",
-            "text": "Zasilkarna: Kupujici z Wearly vam uz zaplatil 650 Kc!!"
+            "text": "Zasilkarna: Kupujici z Wearly vam zaplatil 650 Kc."
           },
           {
             "zoneId": "mkt-urg1-z2",
-            "text": "Platba PROPADNE za 30 minut pokud ji nepotvrdite."
+            "text": "Platba PROPADNE za 30 min pokud ji nepotvrdite!!"
           },
           {
             "zoneId": "mkt-urg1-z3",

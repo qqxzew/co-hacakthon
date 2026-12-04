@@ -18,8 +18,8 @@
   "breakdown": {
     "trick": "lossFear",
     "lines": [
-      "Strach ze ztráty skinů tě má popohnat.",
-      "Souhlas rodiče se nedává kartou přes cizí odkaz.",
+      "Smazání do 24 hodin je výhrůžka, ať jednáš hned.",
+      "Souhlas rodiče se nedává kartou na fortbite-vbucks.cz.",
       "Otevři si hru přímo a ukaž to rodiči."
     ]
   },
@@ -39,15 +39,15 @@
         "parts": [
           {
             "zoneId": "famfb-z1",
-            "text": "⚠️ Tvůj účet nemá platný souhlas rodiče."
+            "text": "⚠️ Tvůj účet nemá ověřený souhlas rodiče."
           },
           {
             "zoneId": "famfb-z2",
-            "text": "Do 24 hodin bude smazán i se všemi skiny!"
+            "text": "Do 24h bude účet SMAZÁN včetně všech skinů!"
           },
           {
             "zoneId": "famfb-z3",
-            "text": "Rodič potvrdí souhlas kartou (strhne se 0 Kč):"
+            "text": "Souhlas musí rodič potvrdit platební kartou (strhne se 0 Kč)"
           },
           {
             "zoneId": "famfb-z4",

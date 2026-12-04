@@ -18,15 +18,15 @@
   "options": [
     {
       "optionId": "famsis-o1",
-      "text": "Jasně, hned to pošlu."
+      "text": "jasně, hned to pošlu"
     },
     {
       "optionId": "famsis-o2",
-      "text": "Nejdřív ti zavolám, ať vím, že jsi to ty."
+      "text": "nejdřív ti zavolám, ať vím, že jsi to ty"
     },
     {
       "optionId": "famsis-o3",
-      "text": "Pošlu jí půlku, víc teď nemám."
+      "text": "pošlu jí půlku, víc nemám"
     }
   ],
   "correctOptionId": "famsis-o2",
@@ -34,7 +34,7 @@
     "trick": "friend",
     "lines": [
       "I sestřin účet může ovládat někdo cizí.",
-      "Peníze na cizí číslo a „neříkej to mámě“ jsou varování.",
+      "Chce peníze na cizí číslo a ať to tajíš před mámou.",
       "Zavolej ségře nebo se zeptej doma."
     ]
   },
@@ -53,7 +53,7 @@
         "parts": [
           {
             "zoneId": "famsis-z1",
-            "text": "Čau, říkala ti máma, že v sobotu přijedu domů? 🙂"
+            "text": "čau, říkala ti máma, že v sobotu přijedu? 🙂"
           }
         ]
       },
@@ -74,11 +74,11 @@
         "parts": [
           {
             "zoneId": "famsis-z3",
-            "text": "Super. Hele, potřebuju malou laskavost. Kamarádka mi koupila lístek na koncert a mně v Brně zrovna zablokovali kartu 🙄"
+            "text": "super. hele, můžeš mi s něčím pomoct? kámoška mi koupila lístek na koncert a mně tady v Brně zrovna zablokovali kartu 🙄"
           },
           {
             "zoneId": "famsis-z4",
-            "text": "Pošleš jí prosím 850 Kč přes Revoluto na její číslo +420 7XX XXX 236? V sobotu ti to vrátím v hotovosti."
+            "text": "pošleš jí 850 Kč přes Revoluto na číslo +420 7XX XXX 236? v sobotu ti to vrátím v hotovosti"
           }
         ],
         "delayMs": 4800
@@ -89,7 +89,7 @@
         "parts": [
           {
             "zoneId": "famsis-z5",
-            "text": "A mámě nic neříkej, zase by mi kázala, že neumím hospodařit 🙈"
+            "text": "a mámě nic neříkej, zase by mi kázala, že neumím s penězma 🙈"
           }
         ],
         "delayMs": 7400
@@ -100,7 +100,7 @@
         "parts": [
           {
             "zoneId": "famsis-z6",
-            "text": "Potřebuju to do hodiny, jinak ten lístek prodá někomu jinýmu."
+            "text": "potřebuju to do hodiny, jinak ten lístek prodá někomu jinýmu"
           }
         ],
         "delayMs": 9800

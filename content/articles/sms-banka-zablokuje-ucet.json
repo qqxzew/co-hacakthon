@@ -1,8 +1,8 @@
 {
   "slug": "sms-banka-zablokuje-ucet",
   "world": "sms",
-  "title": "„Váš účet bude zablokován“",
-  "lead": "SMS „od banky“ hlásí přihlášení z cizího mobilu a dává ti 30 minut. Odkaz vede na falešnou stránku, která ukradne přístup do bankovnictví.",
+  "title": "SMS o zablokování účtu",
+  "lead": "SMS „od banky“ hlásí přihlášení z nového zařízení a dává ti 30 minut na ověření. Odkaz vede na falešnou stránku, která chce přihlašovací údaje do bankovnictví.",
   "trick": "lossFear",
   "example": {
     "scenarioId": "ex-sms-lossfear-01",
@@ -19,15 +19,15 @@
         "parts": [
           {
             "zoneId": "art-6-z1",
-            "text": "KPB banka: Zaznamenali jsme přihlášení do Vašeho účtu z nového zařízení (mobilní telefon, Ostrava)."
+            "text": "KPB banka: Zaznamenali jsme prihlaseni do Vaseho uctu z noveho zarizeni (mobilni telefon, Ostrava)."
           },
           {
             "zoneId": "art-6-z2",
-            "text": "Pokud jste to nebyl(a) Vy, ověřte svou totožnost do 30 minut,"
+            "text": "Pokud jste to nebyl(a) Vy, overte totoznost do 30 min,"
           },
           {
             "zoneId": "art-6-z3",
-            "text": "jinak bude účet z bezpečnostních důvodů zablokován:"
+            "text": "jinak bude ucet z bezpecnostnich duvodu ZABLOKOVAN:"
           },
           {
             "zoneId": "art-6-z4",
@@ -44,19 +44,18 @@
     "art-6-z4"
   ],
   "whyItWorks": [
-    "Strach, že přijdeš o peníze, je silnější než opatrnost.",
-    "Jméno odesílatele SMS jde podvrhnout, takže zpráva vypadá jako od banky.",
-    "Krátký termín ti nedá čas zavolat do banky."
+    "Jméno odesílatele SMS jde podvrhnout, takže zpráva může přijít pod názvem KPB banka.",
+    "Lhůta 30 minut tlačí, abys klikl dřív, než bance zavoláš."
   ],
   "whatToDo": [
-    "Na odkaz v SMS neklikej, i když vypadá jako od tvé banky.",
-    "Otevři si bankovní aplikaci sám nebo zavolej na číslo ze zadní strany karty.",
-    "Kód z SMS, PIN ani heslo nikdy nikomu neříkej.",
-    "Když už jsi údaje zadal: řekni to dospělému a hned volejte do banky. Rychlá reakce může pomoct.",
-    "Nic nemaž, udělej snímky obrazovky a podvod oznam na policii (158)."
+    "Na odkaz v SMS neklikej. Adresa kpb-bezpecnost.com bance nepatří.",
+    "Otevři bankovní aplikaci sám nebo zavolej na číslo ze zadní strany karty.",
+    "Kód z SMS, PIN ani heslo nikomu neříkej.",
+    "Pokud jsi údaje už zadal, řekni to dospělému a hned volejte do banky. Rychlá reakce může pomoct.",
+    "Zprávy nemažte, udělejte snímky obrazovky a oznamte to policii na 158."
   ],
   "realCase": {
-    "text": "Klienti bank v Česku přišli v roce 2025 kvůli podvodníkům o 2,13 miliardy korun, o 53 % víc než rok předtím.",
+    "text": "Klienti bank v Česku přišli v roce 2025 kvůli podvodníkům o 2,13 miliardy korun, o 53 % víc než rok předtím (ČTK).",
     "sourceUrl": "https://www.ceskenoviny.cz/zpravy/2784382"
   },
   "approved": true

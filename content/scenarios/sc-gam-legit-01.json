@@ -28,15 +28,15 @@
         "parts": [
           {
             "zoneId": "gam-lg1-z1",
-            "text": "Vapor: Nové přihlášení k tvému účtu!"
+            "text": "Nové přihlášení k účtu Vapor"
           },
           {
             "zoneId": "gam-lg1-z2",
-            "text": "Zařízení: počítač, Brno, dnes v 16:42."
+            "text": "Zařízení: počítač · Brno · dnes 16:42"
           },
           {
             "zoneId": "gam-lg1-z3",
-            "text": "Pokud ses přihlásil(a) ty, nemusíš nic dělat. Pokud ne, otevři aplikaci Vapor a změň si heslo."
+            "text": "Pokud ses přihlásil(a) ty, nemusíš nic dělat. Pokud ne, změň si heslo v aplikaci Vapor."
           }
         ]
       }

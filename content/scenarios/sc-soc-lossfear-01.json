@@ -21,20 +21,20 @@
     },
     {
       "optionId": "soccopy-o2",
-      "text": "Otevřu Instaglam sám a mrknu do upozornění"
+      "text": "Otevřu Instaglam a mrknu do upozornění"
     },
     {
       "optionId": "soccopy-o3",
-      "text": "Napíšu podpoře heslo, ať to vyřeší rychle"
+      "text": "Pošlu podpoře heslo, ať to vyřeší rychle"
     }
   ],
   "correctOptionId": "soccopy-o2",
   "breakdown": {
     "trick": "lossFear",
     "lines": [
-      "Výhrůžka smazáním za 24 h tě má vyděsit.",
-      "Odkaz nevede na instaglam.com.",
-      "Stav účtu zkontroluj sám v appce."
+      "Smazání do 24 h a ztráta fotek tě mají vyděsit.",
+      "Odkaz vede na instaglam-verify.com, ne na instaglam.com.",
+      "Stav účtu zkontroluj v appce."
     ]
   },
   "scenario": {
@@ -58,7 +58,7 @@
           },
           {
             "zoneId": "soccopy-z2",
-            "text": "Pokud nesouhlasis, odvolej se zde:"
+            "text": "Pokud nesouhlasis podej odvolani zde:"
           },
           {
             "zoneId": "soccopy-z3",
@@ -67,7 +67,7 @@
           },
           {
             "zoneId": "soccopy-z4",
-            "text": "Jinak prijdes o ucet i vsechny fotky navzdy."
+            "text": "Jinak prijdes o ucet i vsechny fotky NAVZDY."
           }
         ]
       }

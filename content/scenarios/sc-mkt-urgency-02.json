@@ -25,16 +25,16 @@
     },
     {
       "optionId": "mkt-urg2-o3",
-      "text": "Zadám číslo karty, ale CVC vynechám"
+      "text": "Zadám číslo karty, ale CVC ne"
     }
   ],
   "correctOptionId": "mkt-urg2-o2",
   "breakdown": {
     "trick": "urgency",
     "lines": [
-      "Odpočet „vyprší za 09:58“ tě má jen honit.",
-      "Adresa wearly-pay.com není wearly.cz. CVC k přijetí peněz nezadáváš.",
-      "Otevři si appku Wearly a zkontroluj, jestli je opravdu prodáno."
+      "Adresa je wearly-pay.com, ne wearly.cz. Odpočet tě má honit.",
+      "K přijetí peněz CVC nikdy nezadáváš.",
+      "Jestli je bunda prodaná, uvidíš v appce Wearly."
     ]
   },
   "scenario": {
@@ -57,11 +57,11 @@
           },
           {
             "zoneId": "mkt-urg2-z2",
-            "text": "Kupující Marek T. vám odeslal 1 150 Kč za položku „Zimní bunda, vel. M“."
+            "text": "Kupující Marek T. vám odeslal platbu 1 150 Kč za položku „Zimní bunda, vel. M“."
           },
           {
             "zoneId": "mkt-urg2-z3",
-            "text": "Platba čeká na připsání. Pro dokončení zadejte kartu, na kterou chcete peníze přijmout."
+            "text": "Platba čeká na připsání. Pro dokončení zadejte údaje karty, na kterou chcete obdržet peníze."
           },
           {
             "zoneId": "mkt-urg2-z4",

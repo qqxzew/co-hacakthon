@@ -18,9 +18,9 @@
   "breakdown": {
     "trick": "lossFear",
     "lines": [
-      "Strach o účet a peníze tě má popohnat.",
-      "Odkaz wearly-platby.cz nepatří Wearly.",
-      "Stav účtu si ověř přímo v appce."
+      "Hrozba blokace a ztráty 1 240 Kč tě má popohnat.",
+      "wearly-platby.cz nepatří Wearly.",
+      "Stav účtu zkontroluj v appce."
     ]
   },
   "scenario": {

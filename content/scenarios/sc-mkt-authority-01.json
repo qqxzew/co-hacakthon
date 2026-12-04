@@ -16,11 +16,11 @@
   "options": [
     {
       "optionId": "mkt-aut1-o1",
-      "text": "Kliknu, je to od podpory a slušně napsané"
+      "text": "Kliknu, píše to podpora a vypadá to oficiálně"
     },
     {
       "optionId": "mkt-aut1-o2",
-      "text": "Otevřu si appku Wearly a podívám se do oznámení"
+      "text": "Otevřu appku Wearly a kouknu do oznámení"
     },
     {
       "optionId": "mkt-aut1-o3",
@@ -31,9 +31,9 @@
   "breakdown": {
     "trick": "authority",
     "lines": [
-      "Úřední tón a „pravidla EU“ mají působit důvěryhodně.",
+      "„Směrnice EU“ a úřední tón mají působit důvěryhodně.",
       "Odkaz vede na wearly-pay.com, ne na wearly.cz.",
-      "Ověření hledej v appce Wearly, ne v e-mailu."
+      "Jestli ověření potřebuješ, uvidíš to v appce Wearly."
     ]
   },
   "scenario": {
@@ -57,15 +57,15 @@
           },
           {
             "zoneId": "mkt-aut1-z2",
-            "text": "Dobrý den, v souladu s novými pravidly EU pro online tržiště ověřujeme totožnost všech prodejců."
+            "text": "Vážený uživateli, v souladu s novou směrnicí EU pro online tržiště jsme povinni ověřit totožnost všech prodejců."
           },
           {
             "zoneId": "mkt-aut1-z3",
-            "text": "Dokud ověření nedokončíte, nebudeme vám moci vyplácet peníze z prodejů."
+            "text": "Do dokončení ověření budou výplaty z Vašich prodejů pozastaveny."
           },
           {
             "zoneId": "mkt-aut1-z4",
-            "text": "Ověření zabere asi 2 minuty a provedete ho zde:"
+            "text": "Ověření trvá cca 2 minuty:"
           },
           {
             "zoneId": "mkt-aut1-z5",
@@ -74,7 +74,7 @@
           },
           {
             "zoneId": "mkt-aut1-z6",
-            "text": "Děkujeme za pochopení. Tým Wearly"
+            "text": "Děkujeme za pochopení, Váš tým Wearly"
           }
         ]
       }

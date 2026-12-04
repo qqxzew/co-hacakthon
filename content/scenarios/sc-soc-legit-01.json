@@ -28,11 +28,11 @@
         "parts": [
           {
             "zoneId": "socalert-z1",
-            "text": "Předmět: ⚠️ Nové přihlášení k tvému účtu"
+            "text": "Předmět: Nové přihlášení k tvému účtu"
           },
           {
             "zoneId": "socalert-z2",
-            "text": "Ahoj, k tvému účtu se právě někdo přihlásil z nového zařízení (Praha, dnes 21:14)."
+            "text": "Ahoj, k tvému účtu se přihlásilo nové zařízení (Praha, dnes 21:14)."
           },
           {
             "zoneId": "socalert-z3",
@@ -40,7 +40,7 @@
           },
           {
             "zoneId": "socalert-z4",
-            "text": "Pokud ne, otevři aplikaci Instaglam a v Nastavení → Zabezpečení si změň heslo. Kód ani heslo po tobě nikdy chtít nebudeme."
+            "text": "Pokud ne, otevři aplikaci Instaglam a změň si heslo v Nastavení → Zabezpečení. Kód ani heslo od tebe nikdy chtít nebudeme."
           }
         ]
       }

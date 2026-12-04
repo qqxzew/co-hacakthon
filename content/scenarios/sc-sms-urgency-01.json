@@ -18,9 +18,9 @@
   "breakdown": {
     "trick": "urgency",
     "lines": [
-      "„Do DNES, jinak bude balík zničený“ = tlak na rychlost.",
+      "„Zaplat do DNES 23:59“ a zničený balík mají vyvolat spěch.",
       "dpx-cz.info není dpx.cz.",
-      "Zásilku si ověř v appce DPX, ne přes odkaz."
+      "Zásilku si ověř v appce DPX."
     ]
   },
   "scenario": {

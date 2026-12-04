@@ -22,7 +22,7 @@
     },
     {
       "optionId": "easy-x2-o2",
-      "text": "Peníze nikdo nezdvojí – je to podvod, nahlásíme to"
+      "text": "Peníze nikdo nezdvojí. Nahlásíme to"
     },
     {
       "optionId": "easy-x2-o3",
@@ -34,8 +34,8 @@
     "trick": "crowd",
     "lines": [
       "„3 200 lidí“ si může napsat kdokoli.",
-      "Zaručené zdvojení peněz neexistuje.",
-      "Nic neposílej a zprávu nahlaš na Disku."
+      "Peníze ti za hodinu nikdo nezdvojnásobí.",
+      "Nic neposílej a zprávu na Disku nahlas jako podvod."
     ]
   },
   "scenario": {

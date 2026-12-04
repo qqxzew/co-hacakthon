@@ -19,24 +19,24 @@
   "options": [
     {
       "optionId": "famgrp-o1",
-      "text": "Super, jdu se tam hned přihlásit."
+      "text": "super, jdu se tam přihlásit"
     },
     {
       "optionId": "famgrp-o2",
-      "text": "To není stránka Vapor! Radši si změň heslo."
+      "text": "to není stránka Vapor, radši si změň heslo"
     },
     {
       "optionId": "famgrp-o3",
-      "text": "A fakt ti to přišlo? Tak to zkusím taky."
+      "text": "fakt ti to přišlo? tak to zkusím taky"
     }
   ],
   "correctOptionId": "famgrp-o2",
   "breakdown": {
     "trick": "crowd",
     "lines": [
-      "„Celá rodina už to má“ má umlčet pochybnosti.",
+      "„23 000 rodin“ a „chybíš jen ty“ si může napsat kdokoli.",
       "vapor-gift.cz není vapor.com.",
-      "Heslo zadávej jen v appce Vapor, ne přes odkaz."
+      "Heslo zadávej jen v appce Vapor. Kubovi zavolej."
     ]
   },
   "scenario": {
@@ -54,7 +54,7 @@
         "parts": [
           {
             "zoneId": "famgrp-z1",
-            "text": "Čau, jedete letos na Vánoce k babičce? 🎄"
+            "text": "čau, jedete na Vánoce k babi? 🎄"
           }
         ]
       },
@@ -75,11 +75,11 @@
         "parts": [
           {
             "zoneId": "famgrp-z3",
-            "text": "Hele, Vapor rozdává k Vánocům rodinám dárkovou kartu na hry za 500 Kč 🎁"
+            "text": "hele, Vapor teď k Vánocům rozdává rodinám dárkový karty na hry za 500 Kč 🎁"
           },
           {
             "zoneId": "famgrp-z4",
-            "text": "Už ji má přes 23 000 rodin, já i ségra jsme ji dostali!"
+            "text": "má to už přes 23 000 rodin, já i ségra to máme"
           },
           {
             "zoneId": "famgrp-z5",
@@ -95,7 +95,7 @@
         "parts": [
           {
             "zoneId": "famgrp-z6",
-            "text": "Stačí se tam přihlásit Vapor jménem a heslem a hned ti to tam naskočí 😄"
+            "text": "přihlásíš se tam jménem a heslem od Vapor a hned ti to naskočí 😄"
           }
         ],
         "delayMs": 7200
@@ -106,7 +106,7 @@
         "parts": [
           {
             "zoneId": "famgrp-z7",
-            "text": "Celá rodina už to má, chybíš jen ty 😅 prý to platí jen do neděle!"
+            "text": "už to má celá rodina, chybíš jen ty 😅 prej to jede jen do neděle"
           }
         ],
         "delayMs": 9600

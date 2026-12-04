@@ -33,8 +33,8 @@
   "breakdown": {
     "trick": "urgency",
     "lines": [
-      "Ujíždějící autobus = tlak na rychlé rozhodnutí.",
-      "Cizí číslo a cizí platební odkaz.",
+      "Poslední autobus za 40 minut je tlak na spěch.",
+      "Píše z cizího čísla a posílá odkaz revoluto-secure.net.",
       "Zavolej strejdovi nebo mámě na známé číslo."
     ]
   },
@@ -53,7 +53,7 @@
         "parts": [
           {
             "zoneId": "famstr-z1",
-            "text": "Ahoj, jsi doma? Potřeboval bych od tebe jednu věc 🙏"
+            "text": "Ahoj jsi doma? Potreboval bych pomoct 🙏"
           }
         ]
       },
@@ -63,7 +63,7 @@
         "parts": [
           {
             "zoneId": "famstr-z2",
-            "text": "Tady strejda Petr, píšu z půjčenýho mobilu. Jsem ve Vídni a ukradli mi batoh i s peněženkou."
+            "text": "tady strejda Petr, pisu z pujcenyho mobilu. jsem ve Vidni a ukradli mi batoh i s penezenkou"
           }
         ],
         "delayMs": 2400
@@ -74,11 +74,11 @@
         "parts": [
           {
             "zoneId": "famstr-z3",
-            "text": "Za 40 minut mi jede poslední autobus domů a nemám na lístek. Mámu nemůžu sehnat."
+            "text": "za 40 min mi jede posledni autobus domu a nemam na listek, mamu nemuzu sehnat"
           },
           {
             "zoneId": "famstr-z4",
-            "text": "Zaplať to prosím kartou tady, je to jen 1 450 Kč, doma ti to hned vrátím:"
+            "text": "zaplat mi ho prosim kartou tady, je to 1 450 Kč, doma ti to hned vratim"
           },
           {
             "zoneId": "famstr-z5",
@@ -94,7 +94,7 @@
         "parts": [
           {
             "zoneId": "famstr-z6",
-            "text": "Rychle prosím, pak už to nestihnu a budu tu trčet do rána 😰"
+            "text": "rychle prosim, jinak tu budu trcet do rana 😰"
           }
         ],
         "delayMs": 7800

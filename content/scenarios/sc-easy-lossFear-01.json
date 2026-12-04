@@ -21,7 +21,7 @@
     },
     {
       "optionId": "easy-kry-o2",
-      "text": "Nic neplatím a ukážu to doma – zisk je vymyšlený"
+      "text": "Nic neplatím, ten zisk je vymyšlený. Ukážu to doma"
     },
     {
       "optionId": "easy-kry-o3",
@@ -32,7 +32,7 @@
   "breakdown": {
     "trick": "lossFear",
     "lines": [
-      "Strach o „zůstatek“ tě má donutit platit dál.",
+      "Odpočet a „zůstatek propadne“ tě mají donutit zaplatit.",
       "Zisk +305 % je jen číslo na obrazovce.",
       "Nic neplať a řekni to dospělému."
     ]

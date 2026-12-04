@@ -31,9 +31,9 @@
   "breakdown": {
     "trick": "friend",
     "lines": [
-      "Kód z SMS je klíč k TVÉMU účtu, ne ke kamarádovu.",
+      "Kód přišel na tvoje číslo, takže otevírá tvůj účet.",
       "Kamarádův účet může mít v rukou podvodník.",
-      "Ověř si to jinak: zavolej mu nebo se zeptej ve škole."
+      "Zavolej mu nebo se ho zeptej ve škole."
     ]
   },
   "scenario": {

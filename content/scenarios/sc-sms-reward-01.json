@@ -32,8 +32,8 @@
   "breakdown": {
     "trick": "reward",
     "lines": [
-      "Dárek za „ověření karty“ = past na údaje z karty.",
-      "Odkaz vede na zasilkarna-platba.cz, ne na zasilkarna.cz.",
+      "Platba 1 Kč „na ověření“ slouží k získání údajů z karty.",
+      "zasilkarna-platba.cz není zasilkarna.cz.",
       "Odměny hledej jen přímo v appce Zásilkárny."
     ]
   },

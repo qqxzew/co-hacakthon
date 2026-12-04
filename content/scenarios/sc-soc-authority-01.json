@@ -20,24 +20,24 @@
     },
     {
       "optionId": "socsafe-o2",
-      "text": "Otevřu Disko sám a podívám se na stav účtu"
+      "text": "Otevřu Disko a podívám se na stav účtu"
     },
     {
       "optionId": "socsafe-o3",
-      "text": "Odpovím na e-mail a napíšu, že jde o omyl"
+      "text": "Odpovím na e-mail, že je to omyl"
     },
     {
       "optionId": "socsafe-o4",
-      "text": "Raději si hned založím nový účet"
+      "text": "Hned si založím nový účet"
     }
   ],
   "correctOptionId": "socsafe-o2",
   "breakdown": {
     "trick": "authority",
     "lines": [
-      "Úřední tón, ale adresa je dlsko.gg, ne disko.gg.",
-      "Lhůta 12 hodin a přihlášení přes odkaz = past na heslo.",
-      "Stav účtu si ověř sám přímo v appce Disko."
+      "E-mail přišel z dlsko.gg, ne z disko.gg.",
+      "Lhůta 12 hodin tě má donutit přihlásit se přes odkaz.",
+      "Stav účtu najdeš v appce Disko."
     ]
   },
   "scenario": {
@@ -61,15 +61,15 @@
           },
           {
             "zoneId": "socsafe-z2",
-            "text": "Dobrý den, k Vašemu účtu jsme obdrželi několik nahlášení kvůli sdílení nevhodného obsahu na serveru, jehož jste členem."
+            "text": "Dobrý den, na Váš účet jsme obdrželi více nahlášení kvůli sdílení nevhodného obsahu na serveru, jehož jste členem."
           },
           {
             "zoneId": "socsafe-z3",
-            "text": "V souladu se Zásadami komunity bude účet do 12 hodin trvale omezen."
+            "text": "V souladu se Zásadami komunity bude Váš účet do 12 hodin trvale omezen."
           },
           {
             "zoneId": "socsafe-z4",
-            "text": "Pokud jde o omyl, potvrďte prosím svou totožnost přihlášením v Centru bezpečnosti:"
+            "text": "Jedná-li se o omyl, potvrďte svou totožnost přihlášením do Centra bezpečnosti:"
           },
           {
             "zoneId": "socsafe-z5",
@@ -78,7 +78,7 @@
           },
           {
             "zoneId": "socsafe-z6",
-            "text": "Děkujeme za spolupráci. Tým Disko Trust & Safety"
+            "text": "Děkujeme za spolupráci, Tým Disko Trust & Safety"
           }
         ]
       }

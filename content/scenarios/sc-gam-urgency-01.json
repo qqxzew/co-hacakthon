@@ -18,9 +18,9 @@
   "breakdown": {
     "trick": "urgency",
     "lines": [
-      "Odpočet tě má donutit kliknout bez přemýšlení.",
-      "Nic sis nerezervoval a odkaz nevede na fortbite.com.",
-      "Obchod otevři sám přímo ve hře."
+      "Odpočet 09:59 tě má donutit kliknout hned.",
+      "Nic sis nerezervoval. Odkaz vede na fortbite-vbucks.cz, ne na fortbite.com.",
+      "Obchod otevři ve hře."
     ]
   },
   "scenario": {
@@ -44,11 +44,11 @@
           },
           {
             "zoneId": "gam-ur1-z2",
-            "text": "Váš rezervovaný balíček se slevou 80 % propadne za 09:59 min."
+            "text": "Váš rezervovaný balíček se slevou -80% propadne za 09:59 min."
           },
           {
             "zoneId": "gam-ur1-z3",
-            "text": "Po vypršení už nabídku nepůjde obnovit. Platbu kartou dokončete zde:"
+            "text": "Po vypršení časového limitu nelze nabídku obnovit. Dokončete platbu kartou zde:"
           },
           {
             "zoneId": "gam-ur1-z4",

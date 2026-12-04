@@ -18,9 +18,9 @@
   "breakdown": {
     "trick": "reward",
     "lines": [
-      "Měna zdarma je návnada na tvoje heslo.",
-      "Heslo patří jen do appky Bloxy, ne na cizí web.",
-      "Akce hledej přímo ve hře."
+      "5000 Bloxbucks zdarma je návnada.",
+      "Chce heslo od Bloxy na webu bloxy-rewards.xyz.",
+      "Akce najdeš přímo ve hře."
     ]
   },
   "scenario": {
@@ -39,11 +39,11 @@
         "parts": [
           {
             "zoneId": "gam-rw1-z1",
-            "text": "🎁🎁 ZDARMA 5000 BLOXBUCKS pro prvnich 100 hracu!!! 💰💰💰"
+            "text": "🎁🎁 5000 BLOXBUCKS ZDARMA pro prvnich 100 hracu!!! 💰💰💰"
           },
           {
             "zoneId": "gam-rw1-z2",
-            "text": "Staci zadat jmeno a heslo od Bloxy uctu 👇👇"
+            "text": "staci zadat jmeno a heslo od Bloxy 👇👇"
           },
           {
             "zoneId": "gam-rw1-z3",

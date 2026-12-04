@@ -18,24 +18,24 @@
   "options": [
     {
       "optionId": "gam-lf1-o1",
-      "text": "ok, píšu mu hned"
+      "text": "ok, píšu mu"
     },
     {
       "optionId": "gam-lf1-o2",
-      "text": "otevřu si Fortbite sám a kouknu, jestli je něco špatně"
+      "text": "otevřu si Fortbite a kouknu, jestli tam něco je"
     },
     {
       "optionId": "gam-lf1-o3",
-      "text": "kód ti klidně přepošlu, hlavně ať o účet nepřijdu"
+      "text": "pošlu ti ten kód, hlavně ať nepřijdu o účet"
     }
   ],
   "correctOptionId": "gam-lf1-o2",
   "breakdown": {
     "trick": "lossFear",
     "lines": [
-      "Strach o účet tě má donutit jednat hned.",
-      "Žádný admin nechce kód, který ti přijde.",
-      "Otevři hru sám a podívej se, jestli se něco děje."
+      "Lhůta „do hodiny“ tě má popohnat.",
+      "Admin hry po tobě kód nechce.",
+      "Otevři Fortbite sám a podívej se, jestli tam nějaké nahlášení je."
     ]
   },
   "scenario": {
@@ -55,7 +55,7 @@
         "parts": [
           {
             "zoneId": "gam-lf1-z1",
-            "text": "ahoj, my jsme spolu včera hráli Fortbite ne? 😅"
+            "text": "čau, nehráli jsme spolu včera Fortbite? 😅"
           }
         ]
       },
@@ -76,7 +76,7 @@
         "parts": [
           {
             "zoneId": "gam-lf1-z3",
-            "text": "sorry, omylem jsem tě nahlásil za podvádění, kliknul jsem na blbý tlačítko 😬"
+            "text": "sorry omylem jsem tě nahlásil za cheaty, kliknul jsem na blbý tlačítko 😬"
           }
         ],
         "delayMs": 3000
@@ -87,11 +87,11 @@
         "parts": [
           {
             "zoneId": "gam-lf1-z4",
-            "text": "jestli to do hodiny nezrušíš, smažou ti účet i se všema skinama!!"
+            "text": "když to do hodiny nezrušíš, smažou ti účet i se skinama!!"
           },
           {
             "zoneId": "gam-lf1-z5",
-            "text": "napiš hned adminovi, tady je na něj odkaz:"
+            "text": "napiš hned adminovi, tady je:"
           },
           {
             "zoneId": "gam-lf1-z6",
@@ -107,7 +107,7 @@
         "parts": [
           {
             "zoneId": "gam-lf1-z7",
-            "text": "on bude chtít jen kód co ti přijde, pak to hned zruší 🙏"
+            "text": "bude po tobě chtít jen kód co ti přijde a hned to zruší 🙏"
           }
         ],
         "delayMs": 7200

@@ -17,24 +17,24 @@
   "options": [
     {
       "optionId": "socpoll-o1",
-      "text": "Hlasuju, když už to udělalo tolik lidí"
+      "text": "Hlasuju, když už to dalo tolik lidí"
     },
     {
       "optionId": "socpoll-o2",
-      "text": "Zavřu to, kód z SMS na cizím webu nezadávám"
+      "text": "Zavřu to, kód z SMS na cizí web nezadávám"
     },
     {
       "optionId": "socpoll-o3",
-      "text": "Zadám jen číslo, kód z SMS už ne"
+      "text": "Zadám jen číslo, kód už ne"
     }
   ],
   "correctOptionId": "socpoll-o2",
   "breakdown": {
     "trick": "crowd",
     "lines": [
-      "Velké číslo „už hlasovalo“ má uklidnit, že je to OK.",
-      "Kód z SMS na cizím webu = přihlášení do tvého ChatApp.",
-      "Žádná anketa nepotřebuje kód z SMS – zavři ji."
+      "12 408 hlasů je jen číslo na stránce.",
+      "Kód z SMS na chatapp-vote.cz přihlásí cizího do tvého ChatAppu.",
+      "Anketa kód z SMS nepotřebuje. Zavři ji."
     ]
   },
   "scenario": {
@@ -62,11 +62,11 @@
           },
           {
             "zoneId": "socpoll-z3",
-            "text": "🔥 Už hlasovalo 12 408 lidí · z tvé školy 23 spolužáků"
+            "text": "🔥 Už hlasovalo 12 408 lidí · z tvé školy 23"
           },
           {
             "zoneId": "socpoll-z4",
-            "text": "Hlasovat jde jen přes ChatApp: zadej své číslo a potvrď kód z SMS."
+            "text": "Hlasovat lze pouze přes ChatApp. Zadej své číslo a potvrď kódem z SMS."
           },
           {
             "zoneId": "socpoll-z5",

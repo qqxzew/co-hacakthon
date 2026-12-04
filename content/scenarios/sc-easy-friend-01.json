@@ -34,7 +34,7 @@
     "trick": "friend",
     "lines": [
       "„Kámoš“ z nového čísla chce půjčit tvůj účet.",
-      "Přeposílat cizí peníze = bílý kůň, i pro kámoše.",
+      "Přeposílání cizích peněz přes tvůj účet je bílý kůň.",
       "Zavolej mu na staré číslo nebo se zeptej osobně."
     ]
   },
@@ -81,7 +81,7 @@
           },
           {
             "zoneId": "easy-kub-z4",
-            "text": "potřeboval bych na chvilku tvůj účet 🙏 přijde ti tam 3 000 od jednoho týpka z brigády, pošleš mi to hned na účet, co ti hodím, a 300 si nech"
+            "text": "potřeboval bych na chvilku tvůj účet 🙏 pošle ti tam 3 000 jeden týpek z brigády, ty mi to hned přepošleš a 300 si necháš"
           }
         ],
         "delayMs": 3500
@@ -92,7 +92,7 @@
         "parts": [
           {
             "zoneId": "easy-kub-z5",
-            "text": "ale nikomu to neříkej jo, hlavně ne našim 🤐"
+            "text": "ale neříkej to nikomu jo, hlavně ne našim 🤐"
           }
         ],
         "delayMs": 6500

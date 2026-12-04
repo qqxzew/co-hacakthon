@@ -32,7 +32,7 @@
     "trick": "authority",
     "lines": [
       "Policie nikdy nechce kódy z SMS ani peníze.",
-      "„Nikomu to neříkej“ je past. Řekni to dospělému.",
+      "Zákaz říct to rodičům je signál. Řekni to doma.",
       "Policii voláš ty, na 158."
     ]
   },
@@ -51,11 +51,11 @@
         "parts": [
           {
             "zoneId": "sms-au1-z1",
-            "text": "Dobrý den, tady Policie ČR, oddělení kybernetické kriminality."
+            "text": "Dobry den, zde Policie ČR, odbor kyberneticke kriminality."
           },
           {
             "zoneId": "sms-au1-z2",
-            "text": "Vaše telefonní číslo se objevilo ve vyšetřování podvodu s bankovními účty."
+            "text": "Vase tel. cislo bylo zjisteno pri vysetrovani podvodu s bankovnimi ucty."
           }
         ]
       },
@@ -65,11 +65,11 @@
         "parts": [
           {
             "zoneId": "sms-au1-z3",
-            "text": "Musíme ověřit, že s tím nemáte nic společného. Jinak budeme kontaktovat vaši školu."
+            "text": "Musime overit, ze s tim nemate nic spolecneho, jinak budeme kontaktovat vasi skolu."
           },
           {
             "zoneId": "sms-au1-z4",
-            "text": "Nikomu o tom neříkejte, ani rodičům. Ohrozilo by to vyšetřování."
+            "text": "Nikomu o tom nerikejte vcetne rodicu, ohrozilo by to vysetrovani."
           }
         ],
         "delayMs": 2600
@@ -80,7 +80,7 @@
         "parts": [
           {
             "zoneId": "sms-au1-z5",
-            "text": "Teď vám přijde SMS s ověřovacím kódem. Přepište ho sem do 5 minut."
+            "text": "Nyni vam prijde SMS s overovacim kodem. Prepiste ho sem do 5 minut."
           }
         ],
         "delayMs": 5200

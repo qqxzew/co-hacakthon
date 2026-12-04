@@ -1,8 +1,8 @@
 {
   "slug": "tata-z-noveho-cisla-chce-penize",
   "world": "family",
-  "title": "„Tady táta, ztratil jsem mobil, pošli mi peníze“",
-  "lead": "Z neznámého čísla píše „táta“: ztratil telefon a nutně potřebuje, abys mu poslal peníze ze svého účtu. Ve skutečnosti píše podvodník.",
+  "title": "Táta píše z nového čísla a chce peníze",
+  "lead": "Podvodník píše z neznámého čísla jako „táta“, že ztratil mobil a potřebuje, abys mu hned poslal peníze ze svého účtu.",
   "trick": "urgency",
   "example": {
     "scenarioId": "ex-fam-urgency-01",
@@ -19,7 +19,7 @@
         "parts": [
           {
             "zoneId": "art-4-z1",
-            "text": "Ahoj, tady táta. Ztratil jsem mobil, píšu z nového čísla, to staré už nefunguje."
+            "text": "Ahoj tady táta, ztratil jsem mobil. Tohle je moje nové číslo, to staré si smaž"
           }
         ]
       },
@@ -29,11 +29,11 @@
         "parts": [
           {
             "zoneId": "art-4-z2",
-            "text": "Potřebuju hned zaplatit 3 000 Kč za opravu auta a karta mi zůstala v bundě."
+            "text": "Potřebuju hned zaplatit 3 000 Kč za opravu auta a kartu jsem nechal v bundě"
           },
           {
             "zoneId": "art-4-z3",
-            "text": "Pošli mi je prosím ze svého účtu v Revoluto, číslo účtu ti napíšu. Večer ti to vrátím."
+            "text": "Pošli mi to ze svého účtu v Revoluto, číslo účtu ti napíšu. Večer ti to vrátím"
           }
         ],
         "delayMs": 2400
@@ -44,11 +44,11 @@
         "parts": [
           {
             "zoneId": "art-4-z4",
-            "text": "Musí to odejít do 20 minut, jinak mi auto nevydají."
+            "text": "Musí to odejít do 20 minut, jinak mi auto nevydají"
           },
           {
             "zoneId": "art-4-z5",
-            "text": "Mámě zatím nevolej, ať se zbytečně nestresuje 🙏"
+            "text": "Mámě zatím nic neříkej ať se nestresuje 🙏"
           }
         ],
         "delayMs": 4400
@@ -62,19 +62,19 @@
     "art-4-z5"
   ],
   "whyItWorks": [
-    "Tátovi chceš pomoct, takže neřešíš, jestli je to opravdu on.",
-    "Nové číslo má vysvětlení, které zní normálně.",
-    "Spěch a „nikomu nevolej“ ti brání si to ověřit."
+    "Tátovi chceš pomoct, takže neřešíš, jestli je to on.",
+    "Ztracený mobil vysvětluje, proč píše z cizího čísla.",
+    "Lhůta 20 minut a „mámě nic neříkej“ ti brání si to ověřit."
   ],
   "whatToDo": [
-    "Zastav se a zavolej tátovi na jeho staré číslo, nebo mámě či někomu, kdo je s ním.",
+    "Zavolej tátovi na jeho staré číslo, nebo mámě.",
     "Zeptej se na něco, co ví jen on.",
-    "Peníze, čísla karet ani kódy z SMS neposílej na nové číslo, dokud si to neověříš.",
-    "Když už jsi peníze poslal: hned to řekni rodičům a volejte do banky. Rychlá reakce může pomoct.",
-    "Zprávy nemaž, udělej snímky obrazovky a podvod oznamte na policii (158)."
+    "Dokud si to neověříš, neposílej na nové číslo peníze, číslo karty ani kód z SMS.",
+    "Pokud jsi peníze už poslal, hned to řekni rodičům a volejte do banky. Rychlá reakce může pomoct.",
+    "Zprávy nemažte, udělejte snímky obrazovky a oznamte to policii na 158."
   ],
   "realCase": {
-    "text": "Průzkum ukázal, že jen 26 % rodičů mluvilo se svým dítětem o podvodech.",
+    "text": "Podle průzkumu, o kterém psal server E15, mluvilo se svým dítětem o podvodech jen 26 % rodičů.",
     "sourceUrl": "https://www.e15.cz/finexpert/banky-a-ucty/deti-utraceji-na-internetu-bez-dohledu-rodice-podcenuji-rizika-podvodu-ukazal-pruzkum-1437601"
   },
   "approved": true

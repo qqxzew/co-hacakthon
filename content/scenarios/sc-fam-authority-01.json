@@ -24,14 +24,14 @@
     },
     {
       "optionId": "famkpb-o3",
-      "text": "Kliknu a jen se podívám, co tam je."
+      "text": "Kliknu a jen se mrknu, co tam je."
     }
   ],
   "correctOptionId": "famkpb-o2",
   "breakdown": {
     "trick": "authority",
     "lines": [
-      "Banka nechce údaje ani kód z SMS přes odkaz v e-mailu.",
+      "Banka nechce přihlášení ani kód z SMS přes odkaz v e-mailu.",
       "kpb-overeni.cz není kpb.cz.",
       "S rodičem otevřete appku banky nebo volejte číslo z karty."
     ]
@@ -53,15 +53,15 @@
         "parts": [
           {
             "zoneId": "famkpb-z1",
-            "text": "Dobrý den, od 1. ledna převádíme dětské účty KPB Junior do nové verze aplikace."
+            "text": "Vážený kliente, od 1. ledna převádíme dětské účty KPB Junior na novou verzi aplikace."
           },
           {
             "zoneId": "famkpb-z2",
-            "text": "Aby účet zůstal aktivní, musí převod potvrdit zákonný zástupce do 7 dnů."
+            "text": "Převod musí do 7 dnů potvrdit zákonný zástupce, jinak bude účet Junior zrušen."
           },
           {
             "zoneId": "famkpb-z3",
-            "text": "Potvrzení zabere asi 2 minuty. Přihlaste se údaji rodiče a opište kód z SMS:"
+            "text": "Potvrzení trvá cca 2 minuty. Přihlaste se údaji rodiče a zadejte kód z SMS zde:"
           },
           {
             "zoneId": "famkpb-z4",
@@ -70,7 +70,7 @@
           },
           {
             "zoneId": "famkpb-z5",
-            "text": "S pozdravem, oddělení péče o klienty, KPB banka"
+            "text": "S pozdravem, Oddělení péče o klienty KPB banka"
           }
         ]
       }

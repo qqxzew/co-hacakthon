@@ -18,24 +18,24 @@
   "options": [
     {
       "optionId": "gam-au1-o1",
-      "text": "Dobře, kód vám pošlu."
+      "text": "Ok, kód pošlu."
     },
     {
       "optionId": "gam-au1-o2",
-      "text": "Stav účtu si zkontroluju sám přímo ve hře."
+      "text": "Účet si zkontroluju sám ve hře."
     },
     {
       "optionId": "gam-au1-o3",
-      "text": "Dá se to ověřit i bez kódu?"
+      "text": "Jde to ověřit i bez kódu?"
     }
   ],
   "correctOptionId": "gam-au1-o2",
   "breakdown": {
     "trick": "authority",
     "lines": [
-      "Podpora hry ti sama nepíše do soukromých zpráv.",
-      "Kód z e-mailu po tobě nesmí chtít nikdo.",
-      "Stav účtu zkontroluj sám ve hře nebo na countershot.gg."
+      "Podpora hry ti nepíše do soukromých zpráv na Disku.",
+      "Chce kód z e-mailu. Ten nikomu neposílej.",
+      "Stav účtu zkontroluj ve hře nebo na countershot.gg."
     ]
   },
   "scenario": {
@@ -55,7 +55,7 @@
         "parts": [
           {
             "zoneId": "gam-au1-z1",
-            "text": "Dobrý den, píšeme z týmu Counter-Shot Anti-Cheat ohledně vašeho včerejšího zápasu."
+            "text": "Dobrý den, tady Counter-Shot Anti-Cheat Team. Píšeme ohledně vašeho zápasu ze včerejška."
           }
         ]
       },
@@ -65,7 +65,7 @@
         "parts": [
           {
             "zoneId": "gam-au1-z2",
-            "text": "Systém váš účet automaticky označil kvůli podezření na cheaty. Pokud jde o omyl, můžete ho ověřit a ban zrušit."
+            "text": "Váš účet byl automaticky nahlášen systémem za použití cheatů. Pokud se jedná o chybu, můžete podat odvolání a ban bude zrušen."
           }
         ],
         "delayMs": 2600
@@ -76,7 +76,7 @@
         "parts": [
           {
             "zoneId": "gam-au1-z3",
-            "text": "Ověření proběhne přihlášením k propojenému účtu Vapor:"
+            "text": "Odvolání se provádí přihlášením přes propojený Vapor účet:"
           },
           {
             "zoneId": "gam-au1-z4",
@@ -92,7 +92,7 @@
         "parts": [
           {
             "zoneId": "gam-au1-z5",
-            "text": "Na váš e-mail poté přijde šestimístný kód. Pošlete nám ho prosím sem, abychom žádost spárovali."
+            "text": "Poté vám na email přijde 6místný kód, ten prosím pošlete sem do chatu pro spárování žádosti."
           }
         ],
         "delayMs": 7400
@@ -103,7 +103,7 @@
         "parts": [
           {
             "zoneId": "gam-au1-z6",
-            "text": "Nevyřízené žádosti uzavíráme do 24 hodin, poté je ban trvalý."
+            "text": "Žádosti nevyřízené do 24h se uzavírají a ban je pak trvalý."
           }
         ],
         "delayMs": 9400

@@ -18,9 +18,9 @@
   "breakdown": {
     "trick": "crowd",
     "lines": [
-      "„Všichni už to mají“ je tlak, ne důkaz.",
-      "Přihlášení přes cizí web = ukradený Vapor účet.",
-      "Bedny otevírej jen přímo ve hře."
+      "Číslo 12 847 si stránka může napsat jakékoli.",
+      "Přihlášením na cs-free-case.com dáš cizím heslo od Vaporu.",
+      "Bedny otevírej jen ve hře."
     ]
   },
   "scenario": {
@@ -38,11 +38,11 @@
         "parts": [
           {
             "zoneId": "gam-cr1-z1",
-            "text": "🔥🔥 UZ 12 847 HRACU OTEVRELO CASE ZDARMA!!! zbyva poslednich 23 🔥🔥"
+            "text": "🔥🔥 UZ 12 847 HRACU OTEVRELO CASE ZDARMA!!! zbyva uz jen 23 🔥🔥"
           },
           {
             "zoneId": "gam-cr1-z2",
-            "text": "Prihlas se pres Vapor a otevri si ten svuj 🔪👇"
+            "text": "prihlas se pres Vapor a ber svuj nuz 🔪👇"
           },
           {
             "zoneId": "gam-cr1-z3",

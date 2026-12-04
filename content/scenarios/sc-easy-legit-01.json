@@ -27,15 +27,15 @@
         "parts": [
           {
             "zoneId": "easy-ok1-z1",
-            "text": "Revoluto: Gratulujeme! 🎉 Tvoje kamarádka Ema si založila účet přes tvoje pozvání."
+            "text": "Revoluto: Ema si přes tvoji pozvánku založila účet 🎉"
           },
           {
             "zoneId": "easy-ok1-z2",
-            "text": "Odměnu 100 Kč jsme ti připsali na účet 💸"
+            "text": "Připsali jsme ti odměnu 100 Kč 💸"
           },
           {
             "zoneId": "easy-ok1-z3",
-            "text": "Nemusíš nic dělat – přehled odměn najdeš v aplikaci v sekci Pozvi kamaráda."
+            "text": "Přehled odměn najdeš v aplikaci v sekci Pozvi kamaráda."
           }
         ]
       }
