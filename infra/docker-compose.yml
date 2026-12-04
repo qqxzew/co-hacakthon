@@ -1,0 +1,33 @@
+# Local full stack. Same images as k8s. Secrets come from infra/.env (gitignored).
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    env_file: .env
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]   # content only, never player data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]   # RAM only: player data never touches disk
+    ports: ["6379:6379"]
+
+  api:
+    build: { context: .., dockerfile: infra/api.Dockerfile }
+    env_file: .env
+    ports: ["5080:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+
+  web:
+    build: { context: .., dockerfile: infra/web.Dockerfile }
+    env_file: .env
+    ports: ["5173:3000"]
+    depends_on: [api]
+
+volumes:
+  pgdata:

@@ -16,7 +16,9 @@ build/
 web/src/lib/api/openapi.d.ts
 
 # rust
-sim/target/
+
 
 # misc
 .DS_Store
+engine/target/
+engine/pkg/

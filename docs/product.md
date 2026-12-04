@@ -97,6 +97,8 @@ Read only the section you need. This describes behavior; `contracts/` defines th
 | `/statistiky` | 3–5 numbers with sources |
 | `/kontrola` | AI check: screenshot or text → findings (quote → trick → how to verify) + follow-up chat. Never "safe". Help block first on grooming/sexting/blackmail signals |
 | `/pomoc` | 158, 112, 116 111, 116 006; "už se to stalo" checklist; ready first sentence for parents |
+| `/jak-to-funguje` | How it works + data note + **live simulation** of the engine in the browser (Rust → WASM): the jury watches Thompson sampling find weak tricks vs random |
+| `/admin` | Police/school staff add and approve scenarios, articles, stats (new scam = new template, live in game + articles after approval) |
 
 Kids reach the game only via QR/code → `/play/[code]`; they never see `/` before the lesson.
 

@@ -1,0 +1,13 @@
+{
+  "id": "sc-mkt-urgency-01",
+  "approved": false,
+  "trigger": "urgency",
+  "world": "marketplace",
+  "level": 2,
+  "kinds": ["tapFlag", "liveChat"],
+  "flagZoneIds": ["z5", "z6"],
+  "correctOptionId": null,
+  "breakdown": { "trick": "urgency", "lines": ["Cizí odkaz místo appky.", "„Platí jen 15 minut“ = tlak na rychlost.", "Ověř v appce, ne přes odkaz."] },
+  "scenario": { "$ref": "scenario-vinted-dpd.json" },
+  "updatedAt": "2026-12-04T21:00:00Z"
+}
