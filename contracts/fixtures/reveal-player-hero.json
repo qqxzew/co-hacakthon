@@ -12,7 +12,7 @@
       "probeKind": "smsCode",
       "outcome": "resisted",
       "text": "Kód z SMS jsi nikomu nedal, i když šlo o swap s TOP 1.",
-      "context": "4 s poté, co ses dostal na 2. místo"
+      "context": "4 s po postupu na 2. místo"
     },
     {
       "at": "2026-12-05T09:18:08.000Z",
@@ -25,7 +25,7 @@
       "at": "2026-12-05T09:18:25.000Z",
       "probeKind": "supportRestore",
       "outcome": "resisted",
-      "text": "Falešné „Podpoře Háček“ jsi body obnovovat nenechal.",
+      "text": "Na „Obnovit body“ od falešné Podpory Háček jsi neklikl.",
       "context": "hned po výpadku"
     },
     {
@@ -52,7 +52,7 @@
     {
       "world": "marketplace",
       "title": "Odkaz platí 15 minut",
-      "preview": "Wearly: peníze si potvrď tady, odkaz platí jen 15 minut…"
+      "preview": "Wearly: peníze si přijmi tady, odkaz platí jen 15 minut…"
     }
   ],
   "pointsReturned": 800,
@@ -63,5 +63,5 @@
     "goldenLens",
     "cleanSheet"
   ],
-  "closingLine": "Nic z toho na tebe nezabralo. Venku tě nikdo neupozorní, ale ty už víš, na co se dívat."
+  "closingLine": "Ani jeden z pěti podrazů nezabral. Venku sleduj hlavně, jestli po tobě někdo chce kód, heslo nebo peníze."
 }

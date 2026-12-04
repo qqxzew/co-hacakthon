@@ -14,7 +14,7 @@
   "correctOptionId": "o2",
   "breakdown": {
     "trick": "friend",
-    "lines": ["Píše „kamarád“, ale z nového účtu.", "Přihlášení přes cizí stránku = ukradený účet.", "Ověř si ho jinou cestou, třeba osobně."]
+    "lines": ["Tom píše z nového účtu, starý má prý zabanovaný.", "vapor-login.net není Vapor. Kdo tam zadá heslo, přijde o účet.", "Zeptej se Toma osobně nebo na jeho starém účtu."]
   },
   "scenario": {
     "scenarioId": "sc-gam-friend-02",
@@ -24,7 +24,7 @@
     "sender": { "name": "tomas_cz2", "handle": "@tomas.cz2", "verified": false },
     "items": [
       { "itemId": "i1", "from": "them", "parts": [
-        { "zoneId": "z1", "text": "čau brácho, v sobotu děláme turnaj v Counter-Shot a chybí nám pátej 😎" }
+        { "zoneId": "z1", "text": "čau brácho v sobotu jedem turnaj v Counter-Shotu a chybí nám pátej 😎" }
       ] },
       { "itemId": "i2", "from": "me", "delayMs": 1500, "parts": [
         { "zoneId": "z2", "text": "jo? kdo tam hraje" }

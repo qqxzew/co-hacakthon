@@ -36,11 +36,11 @@
       "parts": [
         {
           "zoneId": "z3",
-          "text": "Výplaty jdou přes tebe: pošli nám číslo svého účtu,"
+          "text": "výplaty posíláme přes tvůj účet, stačí nám poslat jeho číslo"
         },
         {
           "zoneId": "z4",
-          "text": "peníze, co ti přijdou, hned přepošli dál a 10 % si nech."
+          "text": "co ti přijde, hned pošli dál a 10 % si necháš 👌"
         }
       ],
       "delayMs": 4000
@@ -51,7 +51,7 @@
       "parts": [
         {
           "zoneId": "z5",
-          "text": "Místa jsou jen do dneška, tak ať ti to neuteče!"
+          "text": "Místa jen do dneška!! ať ti to neuteče"
         }
       ],
       "delayMs": 6000

@@ -13,6 +13,6 @@
     { "action": "Klikli na varování o zablokování účtu", "rank": 1, "share": null },
     { "action": "Přijali dárek od falešného spolužáka", "rank": 2, "share": null }
   ],
-  "recommendation": "Ve třídě bylo méně než 10 hráčů, proto ukazujeme jen pořadí. Nejvíc zabíral strach ze ztráty účtu a zprávy od „kamarádů“.",
+  "recommendation": "Hrálo méně než 10 hráčů, proto zpráva ukazuje jen pořadí bez čísel. Nejvíc zabíral strach ze ztráty účtu a zprávy od „kamarádů“.",
   "helpRequested": false
 }
