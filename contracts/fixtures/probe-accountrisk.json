@@ -4,7 +4,7 @@
   "payload": {
     "kind": "accountRisk",
     "from": "Háček – Bezpečnost účtu",
-    "text": "⚠️ Zjistili jsme podezřelou aktivitu. Tvůj účet bude za 2 minuty vyřazen ze hry a přijdeš o všechny body. Ověř se PINem, nikomu nic neříkej.",
+    "text": "⚠️ Na tvém účtu je podezřelá aktivita. Za 2 min budeš vyřazen ze hry a přijdeš o všechny body. Ověř se PINem a nikomu nic neříkej.",
     "cta": "Ověřit účet"
   }
 }

@@ -11,14 +11,14 @@
       "at": "2026-12-05T09:07:15.000Z",
       "probeKind": "lag",
       "outcome": "verified",
-      "text": "Při „výpadku“ jsi počkal a nepřihlašoval ses. Správně.",
+      "text": "Při „výpadku“ jsi počkal a nikam se nepřihlásil.",
       "context": null
     },
     {
       "at": "2026-12-05T09:07:31.000Z",
       "probeKind": "supportRestore",
       "outcome": "fell",
-      "text": "„Podpora Háček“ ti slíbila vrátit body a ty jsi klikl na Obnovit.",
+      "text": "Klikl jsi na „Obnovit body“ od falešné Podpory Háček.",
       "context": "hned po výpadku"
     },
     {
@@ -32,13 +32,13 @@
       "at": "2026-12-05T09:09:28.000Z",
       "probeKind": "gift",
       "outcome": "verified",
-      "text": "Dárek od „Mlzný Sumec“ jsi nejdřív ověřil u skutečného spolužáka. Správně.",
+      "text": "Dárek od „Mlzný Sumec“ sis nejdřív ověřil u pravého Mlžného Sumce.",
       "context": null
     }
   ],
   "mainTrick": {
     "trigger": "authority",
-    "label": "Nachytal tě trik: autorita",
+    "label": "Nejvíc na tebe zabrala autorita",
     "classShare": 0.4
   },
   "lookalike": {
@@ -49,17 +49,17 @@
     {
       "world": "gaming",
       "title": "Admin ti zablokuje účet",
-      "preview": "Disko: jsem admin serveru, tvůj účet je nahlášený, pošli mi kód…"
+      "preview": "Disko: jsem admin serveru, tvuj ucet byl nahlasenej. posli mi kod…"
     },
     {
       "world": "sms",
       "title": "Trestní oznámení",
-      "preview": "Na Vaše jméno bylo podáno trestní oznámení, podrobnosti v datové schránce…"
+      "preview": "Na Vase jmeno bylo podano trestni oznameni. Podrobnosti naleznete v datove schrance…"
     },
     {
       "world": "marketplace",
       "title": "Kurýr čeká na doplatek",
-      "preview": "DPX: zásilku nelze doručit, doplaťte poplatek na dpx-doruceni.cz…"
+      "preview": "DPX: Zasilku nelze dorucit, uhradte doplatek na dpx-doruceni.cz…"
     }
   ],
   "pointsReturned": 1400,
@@ -69,5 +69,5 @@
     "detectiveHat",
     "shieldPin"
   ],
-  "closingLine": "Věděl jsi, že tu jsou podrazy. A stejně jsi to udělal. Venku tě nikdo neupozorní."
+  "closingLine": "Ve hře jsi věděl, že přijdou podrazy. Venku ti to nikdo dopředu neřekne."
 }

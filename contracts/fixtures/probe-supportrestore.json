@@ -4,7 +4,7 @@
   "payload": {
     "kind": "supportRestore",
     "from": "Podpora Háček",
-    "text": "Kvůli výpadku serveru jsi mohl přijít o 1 200 bodů. Obnov je do 60 s, jinak propadnou. Přihlášení: hacek-support.net/obnova",
+    "text": "Kvůli výpadku serveru ti mohlo zmizet 1 200 bodů. Obnov je do 60 s, jinak propadnou. Přihlaš se tady: hacek-support.net/obnova",
     "cta": "Obnovit body"
   }
 }

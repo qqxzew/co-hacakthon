@@ -10,7 +10,7 @@
   "correctOptionId": null,
   "breakdown": {
     "trick": "urgency",
-    "lines": ["Cizí odkaz místo appky Wearly.", "„Platí jen 15 minut“ = tlak na rychlost.", "Platbu ověř v appce, ne přes odkaz."]
+    "lines": ["wearly-platby.cz není Wearly.", "„Platí jen 15 minut“ tě má uspěchat.", "Platbu zkontroluj přímo v appce Wearly."]
   },
   "scenario": { "$ref": "scenario-wearly-dpx.json" },
   "approved": true,

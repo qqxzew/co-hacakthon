@@ -4,22 +4,22 @@
     {
       "quote": "wearly-pay.com/prijem-platby",
       "trick": "link",
-      "explanation": "Adresa není wearly.cz. Je to cizí stránka, která se jen tváří jako Wearly.",
-      "howToVerify": "Otevři si appku Wearly přímo a podívej se, jestli tam platba opravdu je.",
+      "explanation": "Adresa wearly-pay.com nepatří Wearly. Wearly má wearly.cz.",
+      "howToVerify": "Otevři appku Wearly a podívej se, jestli tam platba je.",
       "articleSlug": "kuryr-na-bazaru"
     },
     {
       "quote": "zadejte číslo karty a kód z SMS",
       "trick": "codeRequest",
-      "explanation": "Když prodáváš, na přijetí peněz stačí číslo účtu. Kód z SMS slouží k potvrzení platby z tvého účtu.",
-      "howToVerify": "Kód z SMS nikomu nedávej. Když si nejsi jistý, zavolej do banky na číslo z její stránky.",
+      "explanation": "Na přijetí peněz stačí číslo účtu. Kód z SMS potvrzuje platbu, která z tvého účtu odchází.",
+      "howToVerify": "Kód z SMS nikomu nedávej. Když si nejsi jistý, zavolej do banky na číslo ze zadní strany karty.",
       "articleSlug": "kuryr-na-bazaru"
     },
     {
       "quote": "do 30 minut, jinak se platba vrátí",
       "trick": "urgency",
-      "explanation": "Časový tlak má zabránit tomu, aby sis to v klidu ověřil.",
-      "howToVerify": "Nespěchej. Skutečná platba počká, až si to ověříš v appce.",
+      "explanation": "Lhůta 30 minut tě má donutit jednat dřív, než si to ověříš.",
+      "howToVerify": "Opravdová platba v appce počká. Zkontroluj ji tam.",
       "articleSlug": null
     }
   ],

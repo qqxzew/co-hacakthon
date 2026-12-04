@@ -24,9 +24,9 @@
   "breakdown": {
     "trick": "friend",
     "lines": [
-      "Neznámý účet a cizí odkaz místo appky.",
-      "Kód z SMS je klíč od tvého účtu.",
-      "Zastav se u prvního odkazu, ne až u kódu."
+      "Odkaz vede na instaglam-verify.com, ne na instaglam.com.",
+      "Kód 590 274 přihlašuje do tvého Instaglamu, nikomu ho neposílej.",
+      "Zastavit se šlo už u odkazu, ještě před kódem."
     ]
   }
 }
