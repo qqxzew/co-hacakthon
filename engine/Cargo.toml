@@ -1,0 +1,38 @@
+[package]
+name = "hacek-engine"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+publish = false
+description = "Hodina s háčkem: Thompson-sampling engine (native lib for .NET via P/Invoke, WASM for the browser, offline simulator)"
+
+[lib]
+name = "hacek_engine"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+# extern "C" API for the .NET P/Invoke side (libhacek_engine.so)
+ffi = []
+# wasm-bindgen Simulator for the /jak-to-funguje page (engine/pkg via wasm-pack)
+wasm = ["dep:wasm-bindgen", "dep:serde", "dep:serde-wasm-bindgen"]
+# PNG chart output for the sim binary; keeps plotters out of the core
+chart = ["dep:plotters"]
+
+[dependencies]
+wasm-bindgen = { version = "0.2", optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+serde-wasm-bindgen = { version = "0.6", optional = true }
+plotters = { version = "0.3", optional = true, default-features = false, features = ["bitmap_backend", "bitmap_encoder", "line_series", "ab_glyph"] }
+
+[dev-dependencies]
+serde_json = "1"
+
+[[bin]]
+name = "sim"
+path = "src/bin/sim.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

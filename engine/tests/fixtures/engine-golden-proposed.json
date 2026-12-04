@@ -1,0 +1,25 @@
+{
+  "about": "Proposed additions to contracts/fixtures/engine-golden.json (needs a contract PR). Same shapes: 'picks' as today (Thompson, given theta); 'rulePicks' run the rule policy from alpha/beta (stored state, Beta(1,1) start) and the class mean m (null = none). tests/golden.rs runs both this file and the contract fixture.",
+  "picks": [
+    { "name": "warm-up skips an untouched arm that is not allowed (picked twice, both timeouts)",
+      "touched": [false, false, true, true, true, true], "theta": [0.9, 0.1, 0.1, 0.1, 0.1, 0.1],
+      "lastPicks": ["urgency", "urgency"], "expected": "reward" }
+  ],
+  "rulePicks": [
+    { "name": "rule: warm-up takes the first untouched allowed arm",
+      "alpha": [3.0, 1.0, 1.0, 1.0, 1.0, 1.0], "beta": [1.0, 2.0, 1.0, 2.0, 2.0, 2.0],
+      "touched": [true, true, false, true, true, true], "classMean": null, "lastPicks": [], "expected": "authority" },
+    { "name": "rule: weighted fall rate (a-1)/((a-1)+(b-1)), not per event count",
+      "alpha": [2.0, 2.0, 1.0, 1.0, 1.0, 1.0], "beta": [1.5, 2.0, 2.0, 2.0, 2.0, 2.0],
+      "touched": [true, true, true, true, true, true], "classMean": null, "lastPicks": [], "expected": "urgency" },
+    { "name": "rule: same arm not allowed 3x in a row",
+      "alpha": [2.0, 2.0, 1.0, 1.0, 1.0, 1.0], "beta": [1.5, 2.0, 2.0, 2.0, 2.0, 2.0],
+      "touched": [true, true, true, true, true, true], "classMean": null, "lastPicks": ["urgency", "urgency"], "expected": "reward" },
+    { "name": "rule: equal rates -> higher class mean",
+      "alpha": [2.0, 1.0, 1.0, 1.0, 1.0, 2.0], "beta": [1.0, 2.0, 2.0, 2.0, 2.0, 1.0],
+      "touched": [true, true, true, true, true, true], "classMean": [0.3, 0.5, 0.5, 0.5, 0.5, 0.6], "lastPicks": [], "expected": "crowd" },
+    { "name": "rule: equal rates and class means -> lower index",
+      "alpha": [2.0, 1.0, 1.0, 1.0, 1.0, 2.0], "beta": [1.0, 2.0, 2.0, 2.0, 2.0, 1.0],
+      "touched": [true, true, true, true, true, true], "classMean": null, "lastPicks": [], "expected": "urgency" }
+  ]
+}
