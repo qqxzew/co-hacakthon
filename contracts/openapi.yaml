@@ -1,0 +1,267 @@
+openapi: 3.1.0
+info:
+  title: Hodina REST API
+  version: v1-draft
+  description: |
+    REST part of the contract. Realtime game traffic is in realtime.ts (SignalR /hub/game).
+    Shared types (Scenario, Trigger, World) are defined in realtime.ts; schemas here mirror them.
+    No endpoint stores personal data. No cookies.
+servers:
+  - url: http://localhost:5080
+paths:
+  /api/health:
+    get:
+      responses:
+        '200': { description: ok }
+
+  /api/rooms:
+    post:
+      summary: Create a lesson room (teacher). No account.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateRoom' }
+      responses:
+        '201':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RoomCreated' }
+        '400': { description: validation error (e.g. dpaAccepted false) }
+
+  /api/rooms/{code}:
+    get:
+      summary: Check a room before joining.
+      parameters: [ { $ref: '#/components/parameters/Code' } ]
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RoomInfo' }
+        '404': { description: no such room }
+
+  /api/rooms/{code}/report:
+    get:
+      summary: Class aggregate report. Exists only in RAM until the room is disposed.
+      parameters:
+        - { $ref: '#/components/parameters/Code' }
+        - { name: X-Host-Token, in: header, required: true, schema: { type: string } }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Report' }
+        '403': { description: wrong token }
+        '404': { description: room gone }
+        '409': { description: lesson not finished yet }
+
+  /api/articles:
+    get:
+      parameters:
+        - { name: world, in: query, required: false, schema: { $ref: '#/components/schemas/World' } }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/ArticleSummary' } }
+
+  /api/articles/{slug}:
+    get:
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Article' }
+        '404': { description: not found }
+
+  /api/stats:
+    get:
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Stat' } }
+
+  /api/check:
+    post:
+      summary: AI check of a screenshot or text. Processed in memory, never stored.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                image: { type: string, format: binary, description: 'PNG/JPEG ≤ 5 MB' }
+                text: { type: string, maxLength: 4000 }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CheckResult' }
+        '413': { description: too large }
+        '422': { description: neither image nor text }
+
+  /api/check/ask:
+    post:
+      summary: Follow-up chat about a check result. Stateless; answers only from our sources.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AskRequest' }
+      responses:
+        '200':
+          description: Server-sent events. Each `data:` line is a JSON AskChunk; last has done=true.
+          content:
+            text/event-stream:
+              schema: { $ref: '#/components/schemas/AskChunk' }
+
+components:
+  parameters:
+    Code:
+      name: code
+      in: path
+      required: true
+      schema: { type: string, pattern: '^[A-Z2-9]{6}$' }
+
+  schemas:
+    World: { type: string, enum: [gaming, marketplace, social, family, easyMoney, sms] }
+    Trigger: { type: string, enum: [urgency, reward, authority, lossFear, friend, crowd] }
+    Phase: { type: string, enum: [lobby, video, quiz, reveal, warm, ended] }
+
+    CreateRoom:
+      type: object
+      required: [grade, quizMinutes, trapsEnabled, sound, dpaAccepted]
+      properties:
+        grade: { type: integer, enum: [7, 8, 9] }
+        quizMinutes: { type: integer, minimum: 10, maximum: 25, default: 20 }
+        trapsEnabled: { type: boolean, default: true }
+        sound: { type: boolean, default: true }
+        dpaAccepted: { type: boolean, const: true }
+
+    RoomCreated:
+      type: object
+      required: [code, hostToken, teacherToken, joinUrl]
+      properties:
+        code: { type: string }
+        hostToken: { type: string, description: 'for /host and report; keep in sessionStorage' }
+        teacherToken: { type: string, description: 'lets the teacher join as a flagged player from their phone' }
+        joinUrl: { type: string }
+
+    RoomInfo:
+      type: object
+      required: [code, phase, playerCount, acceptingPlayers]
+      properties:
+        code: { type: string }
+        phase: { $ref: '#/components/schemas/Phase' }
+        playerCount: { type: integer }
+        acceptingPlayers: { type: boolean }
+
+    Report:
+      type: object
+      required: [playerCount, numbersShown, triggers, topActions, recommendation, helpRequested]
+      properties:
+        playerCount: { type: integer }
+        numbersShown: { type: boolean, description: 'false when < 10 players; shares are then null' }
+        triggers:
+          type: array
+          items:
+            type: object
+            required: [trigger, label, rank, share]
+            properties:
+              trigger: { $ref: '#/components/schemas/Trigger' }
+              label: { type: string }
+              rank: { type: integer }
+              share: { type: [number, 'null'], description: 'rounded to 0.1' }
+        topActions:
+          type: array
+          items:
+            type: object
+            required: [action, share]
+            properties:
+              action: { type: string, description: 'Czech label, e.g. "Dali kód z SMS"' }
+              share: { type: [number, 'null'] }
+        recommendation: { type: string }
+        helpRequested: { type: boolean }
+
+    ArticleSummary:
+      type: object
+      required: [slug, world, title, lead, trick]
+      properties:
+        slug: { type: string }
+        world: { $ref: '#/components/schemas/World' }
+        title: { type: string }
+        lead: { type: string }
+        trick: { $ref: '#/components/schemas/Trigger' }
+
+    Article:
+      allOf:
+        - $ref: '#/components/schemas/ArticleSummary'
+        - type: object
+          required: [example, flagZoneIds, whyItWorks, whatToDo, updatedAt]
+          properties:
+            example: { type: object, description: 'Scenario (see realtime.ts)' }
+            flagZoneIds: { type: array, items: { type: string } }
+            whyItWorks: { type: array, items: { type: string } }
+            whatToDo: { type: array, items: { type: string } }
+            realCase:
+              type: [object, 'null']
+              properties:
+                text: { type: string }
+                sourceUrl: { type: string }
+            updatedAt: { type: string, format: date-time }
+
+    Stat:
+      type: object
+      required: [value, label, sourceUrl]
+      properties:
+        value: { type: string }
+        label: { type: string }
+        sourceUrl: { type: string }
+
+    CheckFinding:
+      type: object
+      required: [quote, trick, explanation, howToVerify]
+      properties:
+        quote: { type: string, description: 'exact text from the message' }
+        trick: { type: string, enum: [urgency, reward, authority, lossFear, friend, crowd, link, codeRequest, offPlatform, other] }
+        explanation: { type: string }
+        howToVerify: { type: string }
+        articleSlug: { type: [string, 'null'] }
+
+    CheckResult:
+      type: object
+      required: [checkId, findings, noneFound, helpAlert, extractedText, disclaimer]
+      properties:
+        checkId: { type: string }
+        findings: { type: array, items: { $ref: '#/components/schemas/CheckFinding' } }
+        noneFound: { type: boolean, description: 'true → show "Nic jsem nenašel, ale ověř si to jinou cestou." Never "safe".' }
+        helpAlert: { type: boolean, description: 'grooming/sexting/blackmail signals → show help block first' }
+        extractedText: { type: string, description: 'for highlighting quotes; not stored server-side' }
+        disclaimer: { type: string }
+
+    AskRequest:
+      type: object
+      required: [context, messages]
+      properties:
+        context: { $ref: '#/components/schemas/CheckResult' }
+        messages:
+          type: array
+          maxItems: 10
+          items:
+            type: object
+            required: [role, content]
+            properties:
+              role: { type: string, enum: [user, assistant] }
+              content: { type: string, maxLength: 1000 }
+
+    AskChunk:
+      type: object
+      required: [delta, done]
+      properties:
+        delta: { type: string }
+        done: { type: boolean }
+        sources: { type: array, items: { type: string }, description: 'article slugs, sent with done=true' }

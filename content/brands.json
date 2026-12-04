@@ -1,0 +1,19 @@
+{
+  "comment": "Fake parody brands. Never use real names or logos in game/articles.",
+  "brands": [
+    { "id": "vapor", "name": "Vapor", "parodyOf": "game store", "domain": "vapor.com", "fakeDomains": ["vapor-login.net", "vap0r-trade.com", "vapor-gift.cz"] },
+    { "id": "counterShot", "name": "Counter-Shot", "parodyOf": "shooter game", "domain": "countershot.gg", "fakeDomains": ["countershot-skins.ru", "cs-free-case.com"] },
+    { "id": "bloxy", "name": "Bloxy", "currency": "Bloxbucks", "parodyOf": "block game", "domain": "bloxy.com", "fakeDomains": ["free-bloxbucks.net", "bloxy-rewards.xyz"] },
+    { "id": "fortbite", "name": "Fortbite", "parodyOf": "battle royale", "domain": "fortbite.com", "fakeDomains": ["fortbite-vbucks.cz"] },
+    { "id": "disko", "name": "Disko", "premium": "Turbo", "parodyOf": "chat for gamers", "domain": "disko.gg", "fakeDomains": ["disko-turbo.gift", "dlsko.gg"] },
+    { "id": "wearly", "name": "Wearly", "parodyOf": "second-hand clothes app", "domain": "wearly.cz", "fakeDomains": ["wearly-platby.cz", "wearly-pay.com"] },
+    { "id": "instaglam", "name": "Instaglam", "parodyOf": "photo social network", "domain": "instaglam.com", "fakeDomains": ["instaglam-verify.com", "lnstaglam.com"] },
+    { "id": "chatapp", "name": "ChatApp", "parodyOf": "messenger", "domain": "chatapp.com", "fakeDomains": ["chatapp-vote.cz"] },
+    { "id": "dpx", "name": "DPX", "parodyOf": "courier", "domain": "dpx.cz", "fakeDomains": ["dpx-doruceni.cz", "dpx-cz.info"] },
+    { "id": "zasilkarna", "name": "Zásilkárna", "parodyOf": "parcel points", "domain": "zasilkarna.cz", "fakeDomains": ["zasilkarna-platba.cz"] },
+    { "id": "narodniPosta", "name": "Národní pošta", "parodyOf": "national post", "domain": "narodniposta.cz", "fakeDomains": ["narodni-posta-doruceni.com"] },
+    { "id": "revoluto", "name": "Revoluto", "parodyOf": "fintech app", "domain": "revoluto.com", "fakeDomains": ["revoluto-secure.net"] },
+    { "id": "kpb", "name": "KPB banka", "parodyOf": "bank", "domain": "kpb.cz", "fakeDomains": ["kpb-overeni.cz", "kpb-bezpecnost.com"] },
+    { "id": "hodina", "name": "Hodina", "parodyOf": "this game (used for in-game fake support)", "domain": "hodina.app", "fakeDomains": ["hodina-support.net", "hodina-body.cz"] }
+  ]
+}

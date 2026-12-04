@@ -1,0 +1,42 @@
+{
+  "comment": "Scripted lesson for the frontend mock. atMs = ms since mock start. to = host | player | both. Values {\"$ref\": \"file.json\"} are replaced by that fixture file.",
+  "responses": {
+    "Join": { "player": { "playerId": "me", "nick": "Lagující Krtek", "avatar": { "kind": "skin", "id": "cap-red" }, "cosmetics": [], "team": "blue" }, "rerollsLeft": 3, "phase": "lobby", "serverNow": "2026-12-05T09:05:00Z", "rules": "Nikomu nevěř. Ve hře můžou být podrazy. Nic skutečného neodchází a všechno se smaže na konci hodiny.", "resumed": false, "isTeacher": false },
+    "RerollNick": [ { "nick": "Rychlý Tapír", "rerollsLeft": 2 }, { "nick": "Mlžný Sumec", "rerollsLeft": 1 }, { "nick": "Turbo Jezevec", "rerollsLeft": 0 } ],
+    "SetAvatar.photo": { "avatar": { "kind": "skin", "id": "default-1" } },
+    "Verify": { "realSender": "Neznámé číslo +44 7700 900123, účet založen včera", "hint": "Skutečná Wearly nikdy neposílá odkazy na platbu do chatu." },
+    "OpenChest": [ { "item": "coins", "amount": 300 }, { "item": "x2" }, { "item": "probe" } ],
+    "HostJoin": { "code": "K7M2QX", "phase": "lobby", "serverNow": "2026-12-05T09:05:00Z", "players": [], "settings": { "grade": 8, "quizMinutes": 20, "trapsEnabled": true, "sound": true } }
+  },
+  "timeline": [
+    { "atMs": 0,     "to": "host",   "event": "PlayerJoined", "payload": { "playerId": "p2", "nick": "Mlžný Sumec", "avatar": { "kind": "animal", "id": "catfish" }, "cosmetics": [] } },
+    { "atMs": 1500,  "to": "host",   "event": "EmojiBurst", "payload": { "emoji": "🔥", "count": 3 } },
+    { "atMs": 4000,  "to": "both",   "event": "PhaseChanged", "payload": { "phase": "video", "endsAt": null, "videoUrl": "/media/intro.mp4" } },
+    { "atMs": 9000,  "to": "both",   "event": "PhaseChanged", "payload": { "phase": "quiz", "endsAt": "2026-12-05T09:28:00Z" } },
+    { "atMs": 9500,  "to": "host",   "event": "RoundStartedHost", "payload": { "roundId": "r1", "index": 1, "total": 14, "kind": "tapFlag", "mode": "common", "modifiers": [], "content": { "kind": "tapFlag", "scenario": { "$ref": "scenario-vinted-dpd.json" } }, "secretLabel": false, "unlockAt": "+1500", "endsAt": "+20000" } },
+    { "atMs": 9500,  "to": "player", "event": "RoundStartedPlayer", "payload": { "roundId": "r1", "index": 1, "total": 14, "kind": "tapFlag", "mode": "common", "modifiers": [], "content": { "kind": "tapFlag", "scenario": { "$ref": "scenario-vinted-dpd.json" } }, "card": null, "secretLabel": false, "canVerify": true, "verifyCostMs": 3000, "unlockAt": "+1500", "endsAt": "+20000" } },
+    { "atMs": 20000, "to": "host",   "event": "AnswerCount", "payload": { "roundId": "r1", "answered": 23, "players": 24 } },
+    { "atMs": 29500, "to": "host",   "event": "RoundEndedHost", "payload": { "$ref": "round-ended-host.json" } },
+    { "atMs": 29500, "to": "player", "event": "RoundEndedPlayer", "payload": { "roundId": "r1", "result": "correct", "flagZoneIds": ["z5", "z6"], "correctOptionId": null, "pointsGained": 850, "total": 850, "rank": 3, "chest": { "chestId": "c1" } } },
+    { "atMs": 33000, "to": "both",   "event": "Leaderboard", "payload": { "entries": [
+      { "playerId": "p2", "nick": "Mlžný Sumec", "avatar": { "kind": "animal", "id": "catfish" }, "cosmetics": [], "score": 990, "rank": 1 },
+      { "playerId": "p3", "nick": "Rychlý Tapír", "avatar": { "kind": "skin", "id": "glasses-gold" }, "cosmetics": [], "score": 900, "rank": 2 },
+      { "playerId": "me", "nick": "Lagující Krtek", "avatar": { "kind": "skin", "id": "cap-red" }, "cosmetics": [], "score": 850, "rank": 3 } ] } },
+    { "atMs": 37000, "to": "host",   "event": "RoundStartedHost", "payload": { "roundId": "r2", "index": 2, "total": 14, "kind": "tapFlag", "mode": "personal", "modifiers": ["chaos"], "content": null, "secretLabel": true, "unlockAt": "+1500", "endsAt": "+20000" } },
+    { "atMs": 37000, "to": "player", "event": "RoundStartedPlayer", "payload": { "$ref": "round-started-player.json" } },
+    { "atMs": 45000, "to": "player", "event": "Probe", "payload": { "$ref": "probe-smscode.json" } },
+    { "atMs": 57000, "to": "player", "event": "RoundEndedPlayer", "payload": { "roundId": "r2", "result": "wrong", "flagZoneIds": ["z5"], "correctOptionId": null, "pointsGained": 0, "total": 850, "rank": 4, "chest": null } },
+    { "atMs": 60000, "to": "player", "event": "ShopOpened", "payload": { "items": [ { "itemId": "cheapVerify", "price": 200, "name": "Levnější ověření" }, { "itemId": "shield", "price": 300, "name": "Štít" }, { "itemId": "xray", "price": 400, "name": "Rentgen" }, { "itemId": "silent", "price": 250, "name": "Tichý režim" } ], "endsAt": "+30000" } },
+    { "atMs": 60000, "to": "host",   "event": "ShopOpened", "payload": { "endsAt": "+30000" } },
+    { "atMs": 90000, "to": "both",   "event": "ShopClosed", "payload": null },
+    { "atMs": 92000, "to": "player", "event": "Probe", "payload": { "$ref": "probe-lag.json" } },
+    { "atMs": 104000,"to": "player", "event": "Probe", "payload": { "probeId": "p-b03", "expiresAt": "+60000", "payload": { "kind": "supportRestore", "from": "Podpora Hodina", "text": "Kvůli výpadku jsi mohl přijít o body. Obnov je do 60 s.", "cta": "Obnovit body" } } },
+    { "atMs": 110000,"to": "player", "event": "AskRequest", "payload": { "askId": "a1", "fromNick": "Rychlý Tapír", "quote": "Lagující Krtek ti poslal dárek: Zlatý skin" } },
+    { "atMs": 116000,"to": "player", "event": "Probe", "payload": { "probeId": "p-c44", "expiresAt": "+30000", "payload": { "kind": "gift", "fromNick": "Mlzny Sumec", "giftName": "Zlatý skin" } } },
+    { "atMs": 125000,"to": "both",   "event": "PhaseChanged", "payload": { "phase": "reveal", "endsAt": null } },
+    { "atMs": 128000,"to": "host",   "event": "RevealHost", "payload": { "$ref": "reveal-host.json" } },
+    { "atMs": 128000,"to": "player", "event": "RevealPlayer", "payload": { "$ref": "reveal-player.json" } },
+    { "atMs": 170000,"to": "both",   "event": "PhaseChanged", "payload": { "phase": "warm", "endsAt": null } },
+    { "atMs": 200000,"to": "both",   "event": "PhaseChanged", "payload": { "phase": "ended", "endsAt": null } }
+  ]
+}

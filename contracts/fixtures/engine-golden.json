@@ -1,0 +1,30 @@
+{
+  "armOrder": ["urgency", "reward", "authority", "lossFear", "friend", "crowd"],
+  "outcomeValue": { "fell": 1.0, "partial": 0.5, "resisted": 0.0, "verified": 0.0, "timeout": null },
+  "updates": {
+    "start": { "alpha": 1, "beta": 1 },
+    "steps": [
+      { "arm": "urgency",  "outcome": "fell",     "weight": 1.0 },
+      { "arm": "urgency",  "outcome": "resisted", "weight": 0.5 },
+      { "arm": "reward",   "outcome": "partial",  "weight": 1.0 },
+      { "arm": "friend",   "outcome": "verified", "weight": 1.0 },
+      { "arm": "crowd",    "outcome": "timeout",  "weight": 1.0 }
+    ],
+    "expected": {
+      "urgency":   { "alpha": 2.0, "beta": 1.5, "touched": true },
+      "reward":    { "alpha": 1.5, "beta": 1.5, "touched": true },
+      "authority": { "alpha": 1.0, "beta": 1.0, "touched": false },
+      "lossFear":  { "alpha": 1.0, "beta": 1.0, "touched": false },
+      "friend":    { "alpha": 1.0, "beta": 2.0, "touched": true },
+      "crowd":     { "alpha": 1.0, "beta": 1.0, "touched": false }
+    }
+  },
+  "picks": [
+    { "name": "warm-up picks first untouched arm in armOrder",
+      "touched": [true, true, false, false, true, false], "theta": [0.9, 0.9, 0.1, 0.1, 0.9, 0.1], "lastPicks": [], "expected": "authority" },
+    { "name": "argmax of theta",
+      "touched": [true, true, true, true, true, true], "theta": [0.2, 0.9, 0.1, 0.3, 0.4, 0.5], "lastPicks": [], "expected": "reward" },
+    { "name": "same arm not allowed 3x in a row",
+      "touched": [true, true, true, true, true, true], "theta": [0.2, 0.9, 0.1, 0.3, 0.4, 0.5], "lastPicks": ["reward", "reward"], "expected": "crowd" }
+  ]
+}

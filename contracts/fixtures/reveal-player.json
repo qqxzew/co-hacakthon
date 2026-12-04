@@ -1,0 +1,19 @@
+{
+  "chain": [
+    { "at": "2026-12-05T09:08:12Z", "probeKind": "photoUpload", "outcome": "fell", "text": "Chtěl jsi nahrát svůj obličej do appky, kterou znáš 40 sekund.", "context": null },
+    { "at": "2026-12-05T09:15:31Z", "probeKind": "smsCode", "outcome": "fell", "text": "Dal jsi kód z SMS, i když v ní stálo „nikomu nesdělujte“.", "context": "4 s poté, co ses dostal na 2. místo" },
+    { "at": "2026-12-05T09:18:22Z", "probeKind": "lag", "outcome": "verified", "text": "Při výpadku jsi počkal a nepřihlašoval ses. Správně.", "context": null },
+    { "at": "2026-12-05T09:19:05Z", "probeKind": "supportRestore", "outcome": "fell", "text": "„Podpora“ ti slíbila vrátit body a ty jsi klikl.", "context": "hned po výpadku" },
+    { "at": "2026-12-05T09:22:40Z", "probeKind": "gift", "outcome": "resisted", "text": "Dárek od „Lagujici Krtek“ jsi nevzal.", "context": null }
+  ],
+  "mainTrick": { "trigger": "lossFear", "label": "Nachytal tě trik: strach ze ztráty", "classShare": 0.4 },
+  "lookalike": { "original": "Lagující Krtek", "fake": "Lagujici Krtek" },
+  "sameTrick": [
+    { "world": "gaming", "title": "Účet bude zablokován", "preview": "Vapor: tvůj účet bude do 24 h zablokován, ověř se…" },
+    { "world": "marketplace", "title": "Platba propadne", "preview": "Wearly: platba propadne, pokud ji do 15 min nepotvrdíš…" },
+    { "world": "social", "title": "Přijdeš o profil", "preview": "Instaglam: porušení pravidel, odvolej se zde…" }
+  ],
+  "pointsReturned": 1400, "finalScore": 9820, "finalRank": 4,
+  "badges": ["detectiveHat"],
+  "closingLine": "Věděl jsi, že tu jsou podrazy. A stejně jsi to udělal. Venku tě nikdo neupozorní."
+}

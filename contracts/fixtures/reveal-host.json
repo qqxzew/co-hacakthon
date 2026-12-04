@@ -1,0 +1,19 @@
+{
+  "messagesCount": 5,
+  "counters": [
+    { "label": "Dalo kód z SMS", "count": 14, "total": 24 },
+    { "label": "„Obnovilo“ body u falešné podpory", "count": 17, "total": 24 },
+    { "label": "Chtělo nahrát svou fotku", "count": 11, "total": 24 }
+  ],
+  "stats": [
+    { "value": "21 137", "label": "kybernetických trestných činů v ČR v roce 2025", "sourceUrl": "https://policie.gov.cz/clanek/vyvoj-registrovane-kriminality-v-roce-2025.aspx" },
+    { "value": "2,13 mld. Kč", "label": "ukradli podvodníci klientům bank v roce 2025", "sourceUrl": "https://www.ceskenoviny.cz/zpravy/2784382" }
+  ],
+  "teacherCaught": { "nick": "Turbo Jezevec", "fell": 2 },
+  "podium": [
+    { "playerId": "p1", "nick": "Mlžný Sumec", "avatar": { "kind": "animal", "id": "catfish" }, "cosmetics": ["detectiveHat", "goldenLens"], "score": 12400, "rank": 1 },
+    { "playerId": "p2", "nick": "Lagující Krtek", "avatar": { "kind": "skin", "id": "cap-red" }, "cosmetics": ["detectiveHat"], "score": 11950, "rank": 2 },
+    { "playerId": "p3", "nick": "Rychlý Tapír", "avatar": { "kind": "skin", "id": "glasses-gold" }, "cosmetics": [], "score": 10300, "rank": 3 }
+  ],
+  "heroes": [ { "nick": "Mlžný Sumec", "badge": "Neprošlo nic" } ]
+}

@@ -1,0 +1,15 @@
+{
+  "playerCount": 24,
+  "numbersShown": true,
+  "triggers": [
+    { "trigger": "lossFear", "label": "Strach ze ztráty", "rank": 1, "share": 0.6 },
+    { "trigger": "authority", "label": "Autorita", "rank": 2, "share": 0.5 },
+    { "trigger": "reward", "label": "Výhra / zisk", "rank": 3, "share": 0.4 },
+    { "trigger": "friend", "label": "Kamarád", "rank": 4, "share": 0.3 },
+    { "trigger": "urgency", "label": "Spěch", "rank": 5, "share": 0.3 },
+    { "trigger": "crowd", "label": "Dav", "rank": 6, "share": 0.1 }
+  ],
+  "topActions": [ { "action": "Dali kód z SMS", "share": 0.6 }, { "action": "Klikli na falešnou podporu", "share": 0.7 } ],
+  "recommendation": "Třída nejvíc reaguje na strach ze ztráty a autoritu. Doporučujeme navazující hodinu o falešných výzvách k ověření účtu.",
+  "helpRequested": true
+}
