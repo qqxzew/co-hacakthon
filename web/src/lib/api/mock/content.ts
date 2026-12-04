@@ -134,8 +134,30 @@ export function mockArticles(): Article[] {
 
 export function mockStats(): Stat[] {
 	const bank = fixture<Stat & { approved?: boolean; updatedAt?: string }>('admin-stat');
+	// The other three mirror the backend seed (content/stats.json), all from docs/research.md.
 	return [
 		fixture<Stat>('stat'),
-		{ id: bank.id, value: bank.value, label: bank.label, sourceUrl: bank.sourceUrl }
+		{ id: bank.id, value: bank.value, label: bank.label, sourceUrl: bank.sourceUrl },
+		{
+			id: 'attacks-2026-q1-q3',
+			value: 'přes 75 000',
+			label: 'kybernetických útoků za první tři čtvrtletí 2026, škody přes 2,2 mld. Kč',
+			sourceUrl:
+				'https://seznamzpravy.cz/clanek/ekonomika-finance-skody-rostou-kybersmejdi-uz-letos-lidem-z-uctu-ukradli-pres-dve-miliardy-320072'
+		},
+		{
+			id: 'fake-prizes-students',
+			value: 'cca 40 %',
+			label: 'středoškoláků se už setkalo s falešnou výhrou nebo soutěží',
+			sourceUrl:
+				'https://www.e15.cz/finexpert/banky-a-ucty/deti-utraceji-na-internetu-bez-dohledu-rodice-podcenuji-rizika-podvodu-ukazal-pruzkum-1437601'
+		},
+		{
+			id: 'parents-talked-scams',
+			value: '26 %',
+			label: 'rodičů mluvilo se svým dítětem o podvodech',
+			sourceUrl:
+				'https://www.e15.cz/finexpert/banky-a-ucty/deti-utraceji-na-internetu-bez-dohledu-rodice-podcenuji-rizika-podvodu-ukazal-pruzkum-1437601'
+		}
 	];
 }
