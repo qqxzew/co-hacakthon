@@ -37,7 +37,13 @@
 		| 'chat'
 		| 'sparkle-off'
 		| 'volume'
-		| 'menu';
+		| 'menu'
+		| 'expand'
+		| 'shrink'
+		| 'volume-off'
+		| 'plus'
+		| 'chevron-up'
+		| 'chevron-down';
 </script>
 
 <script lang="ts">
@@ -153,5 +159,17 @@
 		<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />
 	{:else if name === 'menu'}
 		<path d="M4 7h16M4 12h16M4 17h10" />
+	{:else if name === 'expand'}
+		<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+	{:else if name === 'shrink'}
+		<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+	{:else if name === 'volume-off'}
+		<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5zM16 9.5l5 5M21 9.5l-5 5" />
+	{:else if name === 'plus'}
+		<path d="M12 5v14M5 12h14" />
+	{:else if name === 'chevron-up'}
+		<path d="M6 15l6-6 6 6" />
+	{:else if name === 'chevron-down'}
+		<path d="M6 9l6 6 6-6" />
 	{/if}
 </svg>
