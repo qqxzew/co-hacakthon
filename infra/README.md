@@ -31,3 +31,13 @@ or export `ConnectionStrings__Content`.
 Player data (rooms, answers, engine state, reports) lives only in API memory and Redis; it is gone when the containers stop.
 Seed content is baked into the api image at `/app/content` (`Content__Path`).
 The Rust engine stages in `api.Dockerfile` / `web.Dockerfile` are placeholders until `engine/` exists; without `libhacek_engine.so` the API falls back to the managed policy.
+
+## Single origin (proxy) and hosts without bridge networking
+`--profile web` also starts `proxy` (Caddy, `infra/Caddyfile`): open **http://localhost:8088**; `/api` and `/hub`
+(WebSockets) go to the api, everything else to web — the same routing as the k8s ingress. No access log (IPs).
+
+If `docker run` fails with `failed to add the host <=> sandbox pair interfaces` (kernel updated, not rebooted),
+use the host-network overlay; everything binds to 127.0.0.1:
+```bash
+docker compose -f docker-compose.yml -f docker-compose.hostnet.yml --profile web up --build
+```

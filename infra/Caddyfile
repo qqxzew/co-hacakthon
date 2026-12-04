@@ -1,0 +1,18 @@
+# Single entry point: /api and /hub -> api (WebSocket upgrade is automatic), everything else -> web.
+# Same routing as the k8s ingress. No access log: it would contain client IPs (root CLAUDE.md rule 6).
+{
+	auto_https off
+	admin off
+}
+
+:{$PROXY_PORT:8080} {
+	handle /api/* {
+		reverse_proxy {$API_UPSTREAM:api:8080}
+	}
+	handle /hub/* {
+		reverse_proxy {$API_UPSTREAM:api:8080}
+	}
+	handle {
+		reverse_proxy {$WEB_UPSTREAM:web:3000}
+	}
+}
