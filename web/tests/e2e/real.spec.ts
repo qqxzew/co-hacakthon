@@ -18,6 +18,8 @@
  */
 import { expect, test, type BrowserContext, type Locator, type Page } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { host as hostCopy } from '../../src/lib/i18n/cs/host';
+import { play as playCopy } from '../../src/lib/i18n/cs/play';
 import { HubLog } from './hub-contract';
 import { watch, type PageWatch } from './helpers';
 
@@ -862,13 +864,14 @@ test.describe('real backend: full lesson', () => {
 		const next = host
 			.getByRole('toolbar', { name: 'Ovládání hodiny' })
 			.getByRole('button', { name: 'Další' });
+		const R = hostCopy.reveal;
 		const steps: { heading: string; when: boolean }[] = [
-			{ heading: 'Kolik z vás to udělalo', when: rh.counters.length > 0 },
-			{ heading: 'Mimo hru', when: rh.stats.length > 0 },
-			{ heading: 'Učitelský účet', when: !!rh.teacherCaught && rh.teacherCaught.fell > 0 },
-			{ heading: 'Body ztracené kvůli podrazům vracíme.', when: true },
-			{ heading: 'Konečné pořadí', when: true },
-			{ heading: 'Žádný podraz nezabral', when: rh.heroes.length > 0 }
+			{ heading: R.countersTitle, when: rh.counters.length > 0 },
+			{ heading: R.statsTitle, when: rh.stats.length > 0 },
+			{ heading: R.teacherKicker, when: !!rh.teacherCaught && rh.teacherCaught.fell > 0 },
+			{ heading: R.pointsTitle, when: true },
+			{ heading: R.podiumTitle, when: true },
+			{ heading: R.heroesTitle, when: rh.heroes.length > 0 }
 		];
 		for (const s of steps.filter((x) => x.when)) {
 			await next.click();
@@ -935,7 +938,7 @@ test.describe('real backend: full lesson', () => {
 		await expect(p.getByRole('button', { name: /Stalo se mi to \/ chci si promluvit/ })).toBeVisible();
 		await p.getByRole('button', { name: /Stalo se mi to \/ chci si promluvit/ }).click();
 		await expect.poll(() => ph.hub.callsTo('HelpRequest').some((c) => c.done?.ok)).toBe(true);
-		await expect(p.getByText('Učitel uvidí jen to, že někdo chce pomoct. Ne kdo.')).toBeVisible();
+		await expect(p.getByText(playCopy.help.body)).toBeVisible();
 		await p.getByRole('button', { name: 'Zpět' }).click();
 
 		// projector → warm-down
