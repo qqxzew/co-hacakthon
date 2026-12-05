@@ -50,8 +50,12 @@
         "from": "them",
         "parts": [
           {
+            "zoneId": "easy-kry-z5",
+            "text": "Váš vklad: 1 200 Kč"
+          },
+          {
             "zoneId": "easy-kry-z1",
-            "text": "Váš zůstatek: 4 860 Kč (vklad 1 200 Kč, zhodnocení +305 % 📈)"
+            "text": "Zůstatek: 4 860 Kč (zhodnocení +305 % 📈)"
           },
           {
             "zoneId": "easy-kry-z2",
