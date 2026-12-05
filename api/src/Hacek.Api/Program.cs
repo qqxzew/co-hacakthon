@@ -1,3 +1,5 @@
+using Hacek.Api.Features.Check;
+using Hacek.Api.Infrastructure.Admin;
 using Hacek.Api.Infrastructure.Config;
 using Hacek.Api.Infrastructure.Endpoints;
 using Hacek.Api.Infrastructure.Health;
@@ -17,6 +19,8 @@ builder.Services
     .AddHacekDatabase()
     .AddHacekReadiness()
     .AddSingleton<IClock, SystemClock>();
+builder.Services.AddHacekCheck(builder.Configuration);
+builder.Services.AddAdmin(builder.Configuration);
 
 var app = builder.Build();
 

@@ -1,3 +1,4 @@
+using Hacek.Database.Configurations;
 using Hacek.Database.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,9 +12,8 @@ public sealed class HacekDbContext(DbContextOptions<HacekDbContext> options) : D
     public DbSet<Article> Articles => Set<Article>();
     public DbSet<Stat> Stats => Set<Stat>();
     public DbSet<Brand> Brands => Set<Brand>();
-
-    // M7: Chunk entity with a vector(N) column. N comes from the embedding model's first
-    // response, so the table is added in its own migration once the model is fixed.
+    /// <summary>RAG chunks with a vector(2560) embedding (qwen3-embedding-4b), exact cosine search.</summary>
+    public DbSet<Chunk> Chunks => Set<Chunk>();
 
     /// <summary>The single place that configures the provider (runtime DI and design-time factory).</summary>
     public static DbContextOptionsBuilder Configure(DbContextOptionsBuilder builder, string connectionString) =>
@@ -23,6 +23,7 @@ public sealed class HacekDbContext(DbContextOptions<HacekDbContext> options) : D
     {
         modelBuilder.HasPostgresExtension("vector");
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(HacekDbContext).Assembly);
+        modelBuilder.ApplyConfiguration(new ChunkConfiguration());
 
         // One naming convention: lowercase snake_case tables (set in Configurations/) and columns, so raw
         // SQL (pgvector search) needs no quoted identifiers. Index/key names derive from these.
