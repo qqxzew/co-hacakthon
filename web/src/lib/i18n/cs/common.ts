@@ -10,15 +10,16 @@ export const common = {
 		social: 'Sociální sítě',
 		family: 'Rodina',
 		easyMoney: 'Rychlý výdělek',
-		sms: 'SMS a e-maily'
+		// Non-breaking hyphen: "e-" must not end a line.
+		sms: 'SMS a e\u2011maily'
 	} satisfies Record<World, string>,
 	worldHints: {
-		gaming: 'skiny, turnaje, herní měna',
-		marketplace: 'prodej, kurýr, lístky',
-		social: 'hlasování, účty, spolupráce',
+		gaming: 'skiny zdarma a výměny',
+		marketplace: 'kupující „už zaplatil“',
+		social: 'hlasování za třídu',
 		family: '„Ahoj mami, nové číslo“',
-		easyMoney: 'lajky za peníze, brigády',
-		sms: 'balík, pokuta, banka'
+		easyMoney: 'brigáda z mobilu',
+		sms: 'balík, clo, banka, policie'
 	} satisfies Record<World, string>,
 	triggers: {
 		urgency: 'Spěch',
@@ -66,7 +67,7 @@ export const common = {
 	rule3z: ['Zastav', 'Zavěs', 'Zkontroluj'],
 	connection: {
 		connecting: 'Připojuju…',
-		reconnecting: 'Spojení se ztratilo, zkouším to znovu…',
+		reconnecting: 'Spojení vypadlo, připojuju znovu…',
 		disconnected: 'Bez spojení'
 	},
 	paused: 'Pauza',

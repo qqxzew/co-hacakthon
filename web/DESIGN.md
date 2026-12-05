@@ -14,15 +14,18 @@ Two surfaces:
 
 |                   | **lake** (game: `/play`, `/host`)                                                                            | **paper** (portal, `/start`, report, admin)                    |
 | ----------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
-| Wrapper class     | `lake` (+ `ripple` for the background)                                                                       | `paper` (`grain` is a no-op, no texture)                       |
+| Wrapper class     | `lake` (+ `ripple` for the background)                                                                       | `paper` (no texture)                                           |
 | Background / text | `bg-ink` `text-bone`, muted `text-mute`                                                                      | white `bg-paper`, `text-print` (navy), `text-print-2/3`        |
-| Accent            | `lure` (primary), `blaze` (secondary), `alarm`, `ok`                                                         | `signal` blue (links, buttons, focus), `warn` red, `mark` tint |
+| Accent            | `lure` (primary), `blaze` (secondary), `alarm`, `ok`; `pop` and `sky` for highlights                         | `signal` blue (links, buttons, focus), `warn` red, `mark` tint |
 | Display type      | Archivo, `font-black wide` (expanded)                                                                        | Archivo `font-semibold`, sentence case, no italics             |
 | UI type           | Archivo                                                                                                      | Archivo                                                        |
 | Buttons           | `.btn` (+ `btn-blaze`, `btn-ghost`, `btn-alarm`, `btn-ok`, `btn-bone`, `btn-sm`, `btn-lg`): chunky, 3D press | `.pbtn` solid blue / `.pbtn-outline` white with border         |
 | Radius            | big and soft: `rounded-2xl`, `rounded-[1.6rem]`                                                              | small: `rounded-md` / `rounded-lg` (`.card`)                   |
 
 Scenario content (`ScenarioView`) always renders in the device font (`font-phone`), so a fake message looks real.
+
+`.card`, `.pbtn`, `.pbtn-outline` and `.plink` belong to paper: `.card` only takes effect inside a `.paper` wrapper, so game
+screens build their panels from lake tokens (`bg-ink-2`, `rounded-2xl`) and never use it.
 
 ## Rules that keep it human (and not "AI-generated")
 
@@ -42,6 +45,8 @@ Scenario content (`ScenarioView`) always renders in the device font (`font-phone
 - **Probes must not look like quiz questions.** They imitate the phone (iOS/Android-style banners in `font-phone`, system blur) or the game shell (reward popups, connection errors, a "support" dialog in our own game style). They overlay the current screen; they don't replace it.
 - Colours carry meaning: `lure` = go/correct/primary, `blaze` = verify/attention, `alarm` = stop/wrong/time running out, `ok` = success. Team colours: `team-red/blue/green/yellow`.
 - Sound only through `$lib/game/sound` (respects the room setting and the gesture rule).
+- `.eyebrow` (small spaced caps) is a game label. Portal headings don't get one.
+- `Countdown` fits its own digits ("7", "45", "1:02") at any `size`. Don't restyle its number from outside.
 
 ## Portal (paper) specifics
 
@@ -85,5 +90,10 @@ Read `COPY.md` before writing any Czech string. It lists the patterns that make 
 ## Accessibility
 
 - WCAG AA contrast. `lure` on `ink` and `print` on `paper` are both fine; don't put `mute` text on `ink-3`.
+- Lake text colours (`bone`, `mute`, `lure`, `blaze`, `ok`, `pop`, `sky`, team colours) pass on `ink` and `ink-2`.
+  `alarm` text only on `ink`/`ink-2` (4.1:1 on `ink-3`). On a bright fill (`lure`, `blaze`, `alarm`, `ok`, `pop`,
+  `sky`) the text is `ink`; white on `alarm` is only 3.4:1.
+- Paper text colours (`print`, `print-2`, `print-3`, `signal`, `warn`) pass on `paper`, `paper-2`, `paper-3` and `mark`.
+  `rule` is for borders and dividers, never for text.
 - Every interactive thing is a `<button>` or `<a>`, with a visible focus ring (global).
 - Live regions for countdowns/toasts where useful (`aria-live="polite"`).

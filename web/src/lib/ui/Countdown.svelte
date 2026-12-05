@@ -1,6 +1,7 @@
 <!--
   Countdown to an absolute server time. `from` (optional) gives the full span for the ring/bar.
   Last 5 s turn alarm-red; `tick` plays a soft tick in the last 3 s (room sound permitting).
+  The ring sizes its digits from the text, so "7", "45" and "1:02" all fit inside at any `size`.
 -->
 <script lang="ts">
 	import { untrack } from 'svelte';
@@ -48,6 +49,20 @@
 
 	const r = 26;
 	const C = 2 * Math.PI * r;
+
+	// Text box that fits inside the ring (inner diameter is ~0.78 of `size`), as a share of `size`.
+	const FIT_WIDTH = 0.64;
+	const MAX_FONT = 0.36;
+	const text = $derived(formatClock(left));
+	// Archivo Black, tabular digits: ~0.74em per digit and ~0.35em per colon at 112 % width,
+	// ~0.58em and ~0.29em at 85 %. "m:ss" switches to the condensed cut so it stays large.
+	const fit = $derived.by(() => {
+		const colons = text.split(':').length - 1;
+		const digits = text.length - colons;
+		const stretch = colons ? 85 : 112;
+		const em = colons ? digits * 0.58 + colons * 0.29 : digits * 0.74;
+		return { stretch, font: size * Math.min(MAX_FONT, FIT_WIDTH / em) };
+	});
 </script>
 
 {#if variant === 'ring'}
@@ -79,12 +94,12 @@
 			/>
 		</svg>
 		<span
-			class="num font-black semiwide leading-none"
+			class="num font-black leading-none whitespace-nowrap"
 			class:text-alarm={urgent}
 			class:urgent-beat={urgent}
-			style="font-size:{size * 0.36}px"
+			style="font-size:{fit.font}px;font-stretch:{fit.stretch}%"
 		>
-			{formatClock(left)}
+			{text}
 		</span>
 	</div>
 {:else if variant === 'bar'}
@@ -100,7 +115,7 @@
 	</div>
 {:else}
 	<span class="num font-black {klass}" class:text-alarm={urgent} role="timer" aria-label="{label} {secs} s">
-		{formatClock(left)}
+		{text}
 	</span>
 {/if}
 

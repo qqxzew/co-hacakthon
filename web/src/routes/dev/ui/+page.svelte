@@ -9,6 +9,7 @@
 	import Logo from '$lib/ui/Logo.svelte';
 	import ScenarioView from '$lib/ui/ScenarioView.svelte';
 	import { animals, cosmetics, skins } from '$lib/content/catalog';
+	import { common } from '$lib/i18n/cs/common';
 
 	const wearly = fixture<Scenario>('scenario-wearly-dpx');
 	const family = fixture<Scenario>('scenario-family-newnumber');
@@ -18,6 +19,11 @@
 	let picked = $state<string[]>(['z5']);
 	const ends = new Date(Date.now() + 23_000).toISOString();
 	const from = new Date(Date.now() - 7_000).toISOString();
+	// Frozen rings (paused) so every digit width can be checked at every size the app uses.
+	const inSecs = (s: number) => new Date(Date.now() + s * 1000).toISOString();
+	const ringTimes = [5, 45, 62, 599, 754].map((s) => ({ s, endsAt: inSecs(s) }));
+	const ringSizes = [44, 56, 60, 96, 180];
+	const help = [common.help.police, common.help.emergency, common.help.linka, common.help.bilyKruh];
 
 	// Skins the backend is adding to content/avatars.json; shown here even before the catalogue has them.
 	const newSkins = [
@@ -185,6 +191,16 @@
 				<Countdown endsAt={ends} {from} size={96} />
 				<div class="w-full max-w-64"><Countdown endsAt={ends} {from} variant="bar" /></div>
 			</div>
+			<p class="eyebrow mt-8 mb-4 text-mute">Odpočet · velikosti 44–180 px</p>
+			<div id="countdowns" class="space-y-4">
+				{#each ringSizes as size (size)}
+					<div class="flex flex-wrap items-center gap-4">
+						{#each ringTimes as t (t.s)}
+							<Countdown endsAt={t.endsAt} {size} paused />
+						{/each}
+					</div>
+				{/each}
+			</div>
 		</div>
 		<div class="rounded-[1.6rem] bg-ink-2 p-6">
 			<p class="eyebrow mb-4 text-mute">Vlastní klávesnice</p>
@@ -192,16 +208,34 @@
 		</div>
 	</section>
 
-	<section class="paper grain mt-14 rounded-2xl p-10">
-		<p class="eyebrow text-print-3">Portál · „paper“</p>
-		<Logo tone="paper" class="mt-3 text-5xl" />
-		<h2 class="mt-6 max-w-3xl font-serif text-4xl leading-tight">
-			Hodina, ve které vaše třída <span class="mark">naletí podvodníkům</span>. Bezpečně, a pak přesně uvidí
-			jak.
-		</h2>
-		<div class="mt-6 flex gap-4">
-			<a class="pbtn" href="/start">Začít hodinu</a>
-			<a class="pbtn pbtn-outline" href="/kontrola">Zkontrolovat zprávu</a>
+	<section class="paper mt-14 grid gap-8 rounded-lg p-6 md:p-10 lg:grid-cols-12">
+		<div class="lg:col-span-4">
+			<Logo tone="paper" class="text-4xl" />
+			<h2 class="mt-6 text-2xl font-semibold md:text-[1.75rem]">Kam volat</h2>
+			<p class="mt-3 max-w-[60ch] text-[16px]/[1.6] text-print-2">
+				Hovor na Linku bezpečí je zdarma a může být <span class="mark">anonymní</span>.
+			</p>
+			<p class="mt-3 text-[15.5px]">
+				<a class="plink" href="/pro-skoly#zpracovani">Zpracování údajů</a>
+			</p>
+		</div>
+		<div class="lg:col-span-8">
+			<ul class="card divide-y divide-rule">
+				{#each help as h (h.number)}
+					<li class="flex flex-wrap items-baseline gap-x-4 px-5 py-4">
+						<span class="num w-24 text-xl font-semibold">{h.number}</span>
+						<span class="font-semibold">{h.label}</span>
+						{#if 'note' in h}<span class="text-print-3">{h.note}</span>{/if}
+					</li>
+				{/each}
+			</ul>
+			<div class="card mt-4 border-l-4 border-l-signal px-5 py-4 text-print-2">
+				Podezřelou zprávu nemažte, udělejte si snímek obrazovky.
+			</div>
+			<div class="mt-6 flex flex-wrap gap-3">
+				<a class="pbtn" href="/start">Začít hodinu</a>
+				<a class="pbtn pbtn-outline" href="/kontrola">Zkontrolovat zprávu</a>
+			</div>
 		</div>
 	</section>
 </main>

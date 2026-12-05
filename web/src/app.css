@@ -3,14 +3,12 @@
 @import '@fontsource-variable/jetbrains-mono/index.css';
 
 /*
- * Two surfaces, one family (see web/DESIGN.md):
- *  - "lake"  = the game (phones + projector): dark lake water, lure colours.
- *  - "paper" = portal + admin + report: warm paper, ink, highlighter.
+ * Two surfaces (see web/DESIGN.md):
+ *  - "lake"  = the game (phones + projector): night-blue water, lure colours, chunky .btn.
+ *  - "paper" = portal + admin + report: white civic page, navy text, blue links, .card/.pbtn/.plink.
  */
 @theme {
 	--font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
-	/* Portal headings. Named "serif" for history; the civic portal uses the same grotesque as the UI. */
-	--font-serif: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
 	/* Scenario content renders in the device's own font, so a fake message looks like a real one. */
 	--font-phone: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -45,21 +43,19 @@
 	--color-rule: #d6dce6;
 	--color-print: #0f1d36;
 	--color-print-2: #3a4862;
-	--color-print-3: #5d6a82;
+	--color-print-3: #56637b;
 	--color-mark: #e2ecff;
 	--color-signal: #1a5bc7;
 	--color-signal-deep: #12459c;
 	--color-warn: #b42318;
 
 	--radius-chunk: 1.1rem;
-	--radius-pill: 999px;
 
 	--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 	--ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 
 	--animate-wobble: wobble 0.5s var(--ease-out-quint);
 	--animate-rise: rise 0.45s var(--ease-out-quint) both;
-	--animate-pulse-ring: pulse-ring 1.6s ease-out infinite;
 }
 
 @keyframes wobble {
@@ -149,19 +145,17 @@
 		color-scheme: light;
 	}
 
-	/* Type helpers. Archivo has a width axis: wide for game display, condensed for dense labels. */
+	/* Type helpers. Archivo has a width axis: wide and semiwide for game display. */
 	.wide {
 		font-stretch: 125%;
 	}
 	.semiwide {
 		font-stretch: 112%;
 	}
-	.cond {
-		font-stretch: 80%;
-	}
 	.num {
 		font-variant-numeric: tabular-nums;
 	}
+	/* Small caps label. Game only: portal headings have no eyebrow. */
 	.eyebrow {
 		font-size: 0.72rem;
 		font-weight: 700;
@@ -224,13 +218,14 @@
 	}
 	.btn-ghost {
 		--btn-bg: var(--color-ink-3);
-		--btn-edge: #0a1316;
+		--btn-edge: #060a24;
 		--btn-fg: var(--color-bone);
 	}
+	/* Dark text on alarm: white on #ff3d71 is only 3.4:1. */
 	.btn-alarm {
 		--btn-bg: var(--color-alarm);
 		--btn-edge: var(--color-alarm-deep);
-		--btn-fg: #fff;
+		--btn-fg: var(--color-ink);
 	}
 	.btn-ok {
 		--btn-bg: var(--color-ok);
@@ -239,7 +234,7 @@
 	}
 	.btn-bone {
 		--btn-bg: var(--color-bone);
-		--btn-edge: #a9a596;
+		--btn-edge: var(--color-mute);
 		--btn-fg: var(--color-ink);
 	}
 	.btn-sm {
@@ -297,8 +292,8 @@
 		background: var(--color-paper-2);
 	}
 
-	/* Portal card: white, thin border, normal shadow. */
-	.card {
+	/* Portal card: white, thin border, normal shadow. Applies only inside a .paper surface. */
+	:where(.paper) .card {
 		border: 1px solid var(--color-rule);
 		border-radius: 0.5rem;
 		background: #fff;
@@ -317,11 +312,6 @@
 	.plink:hover {
 		color: var(--color-signal-deep);
 		text-decoration-thickness: 2px;
-	}
-
-	/* Kept as a no-op so older markup doesn't break; the civic portal has no texture. */
-	.grain {
-		background-image: none;
 	}
 
 	/* Lake ripple background for the game (pure CSS). */

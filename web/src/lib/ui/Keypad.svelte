@@ -42,10 +42,12 @@
 </script>
 
 <div class="keypad tone-{tone}" role="group" aria-label={label}>
-	<div class="dots" aria-live="polite" aria-label="Zadáno {count} z {length}">
+	<div class="dots" aria-live="polite">
 		{#each { length } as _, i (i)}
-			<span class="dot" class:on={i < count} class:last={i === count - 1 && pulse > 0}></span>
+			<span class="dot" class:on={i < count} class:last={i === count - 1 && pulse > 0} aria-hidden="true"
+			></span>
 		{/each}
+		<span class="sr-only">Zadáno {count} z {length}</span>
 	</div>
 	<div class="grid grid-cols-3 gap-2">
 		{#each keys as k (k || 'blank')}

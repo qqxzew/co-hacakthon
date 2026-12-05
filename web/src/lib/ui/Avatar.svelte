@@ -557,7 +557,8 @@ ${SCARF_RED} ${e(25.4, 53.2, 4.4, 3.4)} | M27.6 48H31V58H27.6Z`;
 	const id = $derived(avatar && 'id' in avatar ? avatar.id : 'default-1');
 	const a = $derived(build(avatar?.kind ?? 'skin', id));
 	const has = (k: string) => cosmetics.includes(k);
-	const label = $derived([title ?? 'Avatar', ...cosmetics.map(cosmeticLabel)].join(', '));
+	// Without a title the avatar sits next to a nickname, so it stays decorative for screen readers.
+	const label = $derived([title, ...cosmetics.map(cosmeticLabel)].filter(Boolean).join(', '));
 	// Stagger blinking so a lobby full of avatars doesn't blink in sync.
 	const delay = $derived(((id.charCodeAt(0) * 7 + id.length * 13) % 50) / 10);
 </script>
@@ -567,8 +568,9 @@ ${SCARF_RED} ${e(25.4, 53.2, 4.4, 3.4)} | M27.6 48H31V58H27.6Z`;
 		viewBox="0 0 64 64"
 		width={size}
 		height={size}
-		role="img"
-		aria-label={label}
+		role={label ? 'img' : undefined}
+		aria-label={label || undefined}
+		aria-hidden={label ? undefined : 'true'}
 		class="block"
 		class:blinky={blink}
 		style="--blink-delay:{delay}s"

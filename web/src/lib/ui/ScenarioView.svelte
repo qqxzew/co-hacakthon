@@ -108,6 +108,7 @@
 	function heat(z: Zone) {
 		return heatmap ? (heatmap[z.zoneId] ?? 0) : 0;
 	}
+	const lockDate = new Intl.DateTimeFormat('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long' });
 	const addressBar = $derived(
 		scenario.items
 			.flatMap((i) => i.parts)
@@ -129,7 +130,7 @@
 			class:is-selected={selected.includes(z.zoneId)}
 			class:is-fogged={fogged}
 			aria-pressed={selected.includes(z.zoneId)}
-			aria-label={fogged ? 'Rozmazaný text, klepni pro odkrytí' : undefined}
+			aria-label={fogged ? 'Rozmazaný text, klepnutím ho odkryješ' : undefined}
 			disabled={disabled || (mode !== 'tap' && !fogged)}
 			data-zone={z.zoneId}
 			onclick={() => tapZone(z)}
@@ -290,7 +291,7 @@
 	{:else}
 		<div class="lock">
 			<div class="lock-time num" aria-hidden="true">9:41</div>
-			<div class="lock-date" aria-hidden="true">sobota 5. prosince</div>
+			<div class="lock-date" aria-hidden="true">{lockDate.format(clock.now)}</div>
 			{#each visibleItems as item (item.itemId)}
 				{@render stopWrap(item, notif)}
 				{#snippet notif()}
@@ -382,7 +383,7 @@
 	.sv-sub {
 		display: block;
 		font-size: 0.78em;
-		opacity: 0.6;
+		opacity: 0.7;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -398,7 +399,7 @@
 		font-weight: 700;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
-		opacity: 0.45;
+		opacity: 0.7;
 	}
 	.sv-body {
 		display: flex;
@@ -482,7 +483,7 @@
 		font-size: 0.72em;
 		font-weight: 700;
 		letter-spacing: 0.08em;
-		opacity: 0.55;
+		opacity: 0.7;
 		margin-bottom: 0.15em;
 	}
 
@@ -784,7 +785,7 @@
 		padding: 0.15em 0.55em;
 		border-radius: 0.35em;
 		background: var(--color-alarm);
-		color: #fff;
+		color: var(--color-ink);
 		font-family: var(--font-sans);
 		font-size: 0.7em;
 		font-weight: 800;
