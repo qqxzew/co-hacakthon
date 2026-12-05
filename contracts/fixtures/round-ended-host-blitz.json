@@ -25,5 +25,10 @@
       "„Do 24 h“ a „jen 10 minut“ tě mají uspěchat.",
       "SMS od KPB banky je pravá, nemá odkaz a posílá tě na číslo ze zadní strany karty."
     ]
+  },
+  "blitzCounts": {
+    "c1": { "fake": 18, "real": 6 },
+    "c2": { "fake": 7, "real": 17 },
+    "c3": { "fake": 14, "real": 10 }
   }
 }
