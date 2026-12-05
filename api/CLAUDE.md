@@ -125,7 +125,8 @@ api/Hacek.sln
 - **Level 1–3** from the mean posterior across arms.
 - **World:** from the player's picks, plus rotation; 1 in 4 personal rounds uses an unpicked world.
 - **Interface:** `IPolicy { int Pick(PlayerArms, ReadOnlySpan<double> theta, PickContext) }` with sampling separate from picking. This makes it testable: the golden fixture `contracts/fixtures/engine-golden.json` (updates + picks given θ) must pass for both Rust and managed.
-- **Policies:** `RulePolicy` (default; human-defined tree, wins the simulator at 13 events), `ThompsonPolicy` (kept for the simulator comparison), `ClassBanditPolicy` (one Beta set per class, no per-child profile). Selected by config.
+- **LEAN (default `Engine:Policy = lean`, `Hacek.Engine/Lean`, Rust `engine/src/lean.rs`):** P(fall) = Φ(prior offset + μ_kid[arm]); offset = per-arm baseline + level effect of the scenario played (1 obvious … 3 subtle) + mean affinity of the picked worlds (`PlayerArms.Worlds`, set by SetWorlds). μ ~ N(`LeanMu`, `LeanVar`) per arm, updated by closed-form ADF with the outcome value s and weight w. Pick = warm-up, then argmax predicted P(fall) (no 3× in a row); `LevelFor` = the level whose P(fall) is closest to 0.6. Wraps the Beta rule engine (always updated too) and decides only once the prior has ≥ `Engine:LeanMinLessons` (20) past lessons. At the reveal, `LessonEnded` stores the anonymous class aggregate (≥ 10 students, ≥ 10 per cell, rounded) via `LeanPriorStore` → `engine_lesson_aggregates`.
+- **Policies:** `RulePolicy` (human-defined tree, wins the simulator at 13 events; decides while LEAN is gated), `ThompsonPolicy` (kept for the simulator comparison), `ClassBanditPolicy` (one Beta set per class, no per-child profile). Selected by config.
 - **Input rule:** discrete outcomes only. No timing, no coordinates.
 
 ## Scoring

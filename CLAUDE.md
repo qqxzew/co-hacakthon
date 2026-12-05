@@ -25,7 +25,7 @@ Product spec: `docs/product.md`. Stack and why: `docs/stack.md`. Read only the s
 - **On a mismatch:** if code and contract disagree, the contract wins. Open an issue; don't silently adapt.
 
 ## Hard rules (legal/privacy; never break, not even "temporarily")
-1. **No child data is persisted.** Players, answers, engine state, timelines and reports live only in API process memory and Redis (no persistence, TTL 3 h) and are deleted when the lesson ends. Postgres holds content only.
+1. **No child data is persisted.** Players, answers, engine state, timelines and reports live only in API process memory and Redis (no persistence, TTL 3 h) and are deleted when the lesson ends. Postgres holds content plus the anonymous LEAN engine prior only: one row per finished lesson with class means (each from ≥ 10 players, rounded), the player count rounded to 10 and the day. No ids, nicknames or per-child values.
 2. **The fake-login probe uses a custom on-screen keypad.** Never use `<input>` or `<form>`: browsers offer to save real passwords. The client sends only `typed`, never characters.
 3. **The photo probe never opens a file picker and never reads an image.** The client sends only the click.
 4. **No free text anywhere in the game.** Nicknames come from the server generator. Answers are ids.

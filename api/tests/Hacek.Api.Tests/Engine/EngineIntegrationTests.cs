@@ -24,7 +24,6 @@ public sealed class EngineIntegrationTests
     [InlineData("thompson", "managed:thompson")]
     [InlineData("rule", "managed:rule")]
     [InlineData("classBandit", "managed:classBandit")]
-    [InlineData("", "managed:rule")]
     public void Selector_falls_back_to_the_managed_engine(string policy, string name)
     {
         // Native=true is harmless without the library; if a libhacek_engine.so sits next to the test assembly the
@@ -39,6 +38,22 @@ public sealed class EngineIntegrationTests
 
         var managedOnly = EngineSelector.Select(new EngineOptions { Policy = policy, Native = false }, NullLogger.Instance);
         Assert.Equal(name, managedOnly.Name);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("lean")]
+    [InlineData("LEAN")]
+    public void Default_policy_is_lean_on_top_of_the_rule(string policy)
+    {
+        var managedOnly = EngineSelector.Select(new EngineOptions { Policy = policy, Native = false }, NullLogger.Instance);
+        var lean = Assert.IsType<Hacek.Engine.Lean.LeanEngine>(managedOnly);
+        Assert.Equal("lean[managed]+managed:rule", lean.Name);
+        Assert.False(lean.Active); // 20 past lessons needed, none recorded
+
+        var missing = EngineSelector.Select(new EngineOptions { Policy = policy, Native = true }, NullLogger.Instance,
+            "/nonexistent/libhacek_engine.so");
+        Assert.Equal("lean[managed]+managed:rule", missing.Name);
     }
 
     [Fact]

@@ -207,6 +207,23 @@ pooled α/β with all-ones `touched`; Rule = `hacek_rule_pick`; reveal = `hacek_
 `hacek_class_mean` (+ pooled stats in C#); update = `hacek_update` (+ `Events++` in C#). Any negative return code runs that
 call on the managed engine. `EngineSelector` uses it when `Engine:Native=true` and the library loads.
 
+### LEAN exports (optional, ABI stays 1)
+
+```c
+// prior: double[45] = theta[6], level[3], world_arm[6*6] (world-major); worlds: bitmask < 64 (contract World order);
+// level: 0 = none, 1..3 = obvious..subtle; mu/var: double[6] per kid (var > 0).
+int32_t hacek_lean_update(double *mu, double *var, const double *prior, int32_t arm, int32_t level,
+                          uint32_t worlds, int32_t outcome, double weight);          // 1 updated, 0 timeout
+int32_t hacek_lean_means(const double *mu, const double *var, const double *prior, uint32_t worlds, double *mean_out);
+int32_t hacek_lean_pick(const double *mu, const double *var, const double *prior, uint32_t worlds,
+                        const uint8_t *touched, const int32_t *last_picks, int32_t last_len);  // arm 0..5
+int32_t hacek_lean_level(const double *mu, const double *var, const double *prior, int32_t arm, uint32_t worlds); // 1..3
+```
+
+A library without them still loads; the .NET side then runs LEAN managed (`ManagedLeanKernel`, same arithmetic,
+parity-tested to 1e-12 with picks and levels identical). Model and rationale: `src/lean.rs` header and
+docs/decisions.md (2026-12-05).
+
 ## WASM API (feature `wasm`, `engine/pkg/`)
 
 ```ts

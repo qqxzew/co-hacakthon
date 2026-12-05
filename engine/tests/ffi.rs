@@ -186,3 +186,117 @@ fn main_arm_via_ffi() {
         assert_eq!(hacek_main_arm(a.as_ptr(), b.as_ptr(), ptr::null(), ev.as_ptr(), ptr::null_mut()), HACEK_ERR_NULL);
     }
 }
+
+#[test]
+fn lean_round_trip_matches_the_rlib() {
+    use hacek_engine::lean::{self, LeanKid, LeanPrior};
+    use hacek_engine::Outcome;
+    let mut p = LeanPrior::neutral();
+    p.theta = [-0.5, -0.4, -0.6, -0.5, -0.3, -0.7];
+    p.level = [-0.6, 0.0, 0.5];
+    p.world_arm[2][4] = 0.3;
+    let flat = p.to_flat();
+    let mut mu = [0.0f64; 6];
+    let mut var = [lean::LEAN_KID_VAR; 6];
+    let mut kid = LeanKid::default();
+    for (arm, level, outcome, w) in [
+        (0, 2, 0, 1.0),
+        (1, 0, 2, 0.5),
+        (4, 3, 1, 1.0),
+        (4, 1, 4, 1.0),
+    ] {
+        let r = unsafe {
+            hacek_lean_update(
+                mu.as_mut_ptr(),
+                var.as_mut_ptr(),
+                flat.as_ptr(),
+                arm,
+                level,
+                0b100,
+                outcome,
+                w,
+            )
+        };
+        let o = Outcome::from_code(outcome).unwrap();
+        let expected = lean::update(&mut kid, &p, arm as usize, level as u8, 0b100, o, w);
+        assert_eq!(r, expected as i32);
+    }
+    assert_eq!(mu, kid.mu);
+    assert_eq!(var, kid.var);
+
+    let mut m = [0.0f64; 6];
+    assert_eq!(
+        unsafe {
+            hacek_lean_means(
+                mu.as_ptr(),
+                var.as_ptr(),
+                flat.as_ptr(),
+                0b100,
+                m.as_mut_ptr(),
+            )
+        },
+        HACEK_OK
+    );
+    assert_eq!(m, lean::means(&p, &kid, 0b100));
+
+    let touched = [1u8; 6];
+    let last = [4i32, 4];
+    let r = unsafe {
+        hacek_lean_pick(
+            mu.as_ptr(),
+            var.as_ptr(),
+            flat.as_ptr(),
+            0b100,
+            touched.as_ptr(),
+            last.as_ptr(),
+            2,
+        )
+    };
+    assert_eq!(r as usize, lean::pick(&p, &kid, 0b100, &[true; 6], &[4, 4]));
+    assert_ne!(r, 4);
+    let l = unsafe { hacek_lean_level(mu.as_ptr(), var.as_ptr(), flat.as_ptr(), 0, 0b100) };
+    assert_eq!(l as u8, lean::level_for(&p, &kid, 0, 0b100));
+}
+
+#[test]
+fn lean_rejects_bad_input_without_writing() {
+    use hacek_engine::lean::{LeanPrior, LEAN_KID_VAR};
+    let flat = LeanPrior::neutral().to_flat();
+    let mut mu = [0.0f64; 6];
+    let mut var = [LEAN_KID_VAR; 6];
+    let call = |mu: &mut [f64; 6], var: &mut [f64; 6], arm, level, worlds, outcome, w| unsafe {
+        hacek_lean_update(
+            mu.as_mut_ptr(),
+            var.as_mut_ptr(),
+            flat.as_ptr(),
+            arm,
+            level,
+            worlds,
+            outcome,
+            w,
+        )
+    };
+    assert_eq!(call(&mut mu, &mut var, 6, 0, 0, 0, 1.0), HACEK_ERR_ARG);
+    assert_eq!(call(&mut mu, &mut var, 0, 4, 0, 0, 1.0), HACEK_ERR_ARG);
+    assert_eq!(call(&mut mu, &mut var, 0, 0, 1 << 6, 0, 1.0), HACEK_ERR_ARG);
+    assert_eq!(call(&mut mu, &mut var, 0, 0, 0, 9, 1.0), HACEK_ERR_ARG);
+    assert_eq!(call(&mut mu, &mut var, 0, 0, 0, 0, f64::NAN), HACEK_ERR_ARG);
+    var[3] = 0.0;
+    assert_eq!(call(&mut mu, &mut var, 0, 0, 0, 0, 1.0), HACEK_ERR_ARG);
+    assert_eq!(mu, [0.0; 6]);
+    assert_eq!(
+        unsafe {
+            hacek_lean_update(
+                ptr::null_mut(),
+                var.as_mut_ptr(),
+                flat.as_ptr(),
+                0,
+                0,
+                0,
+                0,
+                1.0,
+            )
+        },
+        HACEK_ERR_NULL
+    );
+}

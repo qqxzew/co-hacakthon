@@ -335,10 +335,10 @@ public static class RoundFlow
         if (key.Cards is not null)
         {
             foreach (var (trigger, outcome) in AnswerEvaluator.BlitzOutcomes(key, entry))
-                UpdateEngine(ctx, player, round, trigger, outcome);
+                UpdateEngine(ctx, player, round, trigger, outcome, entry.Level);
         }
         else if (key.Trigger is { } trigger && AnswerEvaluator.QuizOutcome(key, entry, content) is { } outcome)
-            UpdateEngine(ctx, player, round, trigger, outcome);
+            UpdateEngine(ctx, player, round, trigger, outcome, entry.Level);
     }
 
     private static void ScoreTeams(RoomContext ctx, RoundState round, List<(PlayerState Player, PlayerRoundState Entry)> participants)
@@ -375,9 +375,10 @@ public static class RoundFlow
         return true;
     }
 
-    private static void UpdateEngine(RoomContext ctx, PlayerState player, RoundState round, Trigger trigger, Outcome outcome)
+    private static void UpdateEngine(RoomContext ctx, PlayerState player, RoundState round, Trigger trigger, Outcome outcome, int level)
     {
-        ctx.Engine.Update(player.Arms, (Arm)trigger, outcome, EngineConstants.QuizWeight);
+        // The scenario's content level (1 obvious … 3 subtle) is content metadata, not a measurement of the child.
+        ctx.Engine.Update(player.Arms, (Arm)trigger, outcome, EngineConstants.QuizWeight, level);
         player.QuizLog.Add(new QuizEvent { At = ctx.Now, RoundId = round.RoundId, Trigger = trigger, Outcome = outcome });
     }
 

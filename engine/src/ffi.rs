@@ -371,3 +371,133 @@ pub unsafe extern "C" fn hacek_main_arm(
         Ok(HACEK_OK)
     })
 }
+
+// ---------------------------------------------------------------------------
+// LEAN (optional exports: ABI stays 1; the .NET side falls back to its managed LEAN when they are missing)
+// ---------------------------------------------------------------------------
+
+/// `mu`, `var`: double[6]; `prior`: double[LEAN_PRIOR_LEN = 45] (theta[6], level[3], world_arm[6·6]).
+unsafe fn lean_read(
+    mu: *const f64,
+    var: *const f64,
+    prior: *const f64,
+) -> Result<(crate::lean::LeanKid, crate::lean::LeanPrior), i32> {
+    use crate::lean::{LeanKid, LeanPrior, LEAN_PRIOR_LEN};
+    let m: &[f64; ARM_COUNT] = unsafe { arr(mu)? };
+    let v: &[f64; ARM_COUNT] = unsafe { arr(var)? };
+    let p: &[f64; LEAN_PRIOR_LEN] = unsafe { arr(prior)? };
+    let kid = LeanKid { mu: *m, var: *v };
+    let prior = LeanPrior::from_flat(p);
+    if !kid.is_valid() || !prior.is_finite() {
+        return Err(HACEK_ERR_ARG);
+    }
+    Ok((kid, prior))
+}
+
+fn lean_args(worlds: u32, level: i32) -> Result<u8, i32> {
+    if worlds & !crate::lean::WORLD_MASK_ALL != 0
+        || !(0..=crate::lean::LEVEL_COUNT as i32).contains(&level)
+    {
+        return Err(HACEK_ERR_ARG);
+    }
+    Ok(level as u8)
+}
+
+/// LEAN update of one arm in place. `level` 0 (none) or 1..3; `worlds` bitmask < 64; `outcome` 0..4.
+/// Returns 1 if updated, 0 for TIMEOUT, < 0 on error (nothing written).
+#[no_mangle]
+pub unsafe extern "C" fn hacek_lean_update(
+    mu: *mut f64,
+    var: *mut f64,
+    prior: *const f64,
+    arm: i32,
+    level: i32,
+    worlds: u32,
+    outcome: i32,
+    weight: f64,
+) -> i32 {
+    guard(|| {
+        let (mut kid, prior) = unsafe { lean_read(mu, var, prior)? };
+        let level = lean_args(worlds, level)?;
+        if !(0..ARM_COUNT as i32).contains(&arm) || !(weight >= 0.0 && weight.is_finite()) {
+            return Err(HACEK_ERR_ARG);
+        }
+        let outcome = Outcome::from_code(outcome).ok_or(HACEK_ERR_ARG)?;
+        let updated = crate::lean::update(
+            &mut kid,
+            &prior,
+            arm as usize,
+            level,
+            worlds,
+            outcome,
+            weight,
+        );
+        if updated {
+            unsafe {
+                *arr_mut::<f64, ARM_COUNT>(mu)? = kid.mu;
+                *arr_mut::<f64, ARM_COUNT>(var)? = kid.var;
+            }
+        }
+        Ok(updated as i32)
+    })
+}
+
+/// LEAN predicted P(fall) per arm (no level effect). `mean_out`: double[6] (written).
+#[no_mangle]
+pub unsafe extern "C" fn hacek_lean_means(
+    mu: *const f64,
+    var: *const f64,
+    prior: *const f64,
+    worlds: u32,
+    mean_out: *mut f64,
+) -> i32 {
+    guard(|| {
+        let (kid, prior) = unsafe { lean_read(mu, var, prior)? };
+        lean_args(worlds, 0)?;
+        let out = unsafe { arr_mut(mean_out)? };
+        *out = crate::lean::means(&prior, &kid, worlds);
+        Ok(HACEK_OK)
+    })
+}
+
+/// LEAN rule pick: warm-up (first allowed arm with touched == 0), else the allowed arm with the highest
+/// predicted P(fall). `touched`: uint8[6]; `last_picks` as in `hacek_pick`. Returns 0..5 or < 0.
+#[no_mangle]
+pub unsafe extern "C" fn hacek_lean_pick(
+    mu: *const f64,
+    var: *const f64,
+    prior: *const f64,
+    worlds: u32,
+    touched: *const u8,
+    last_picks: *const i32,
+    last_len: i32,
+) -> i32 {
+    guard(|| {
+        let (kid, prior) = unsafe { lean_read(mu, var, prior)? };
+        lean_args(worlds, 0)?;
+        let t: &[u8; ARM_COUNT] = unsafe { arr(touched)? };
+        let mut buf = [0usize; HACEK_MAX_LAST as usize];
+        let n = unsafe { read_last(last_picks, last_len, &mut buf)? };
+        let touched: [bool; ARM_COUNT] = core::array::from_fn(|i| t[i] != 0);
+        Ok(crate::lean::pick(&prior, &kid, worlds, &touched, &buf[..n]) as i32)
+    })
+}
+
+/// LEAN content level for the next round on `arm`: 1..3 (closest predicted P(fall) to 0.6), < 0 on error.
+#[no_mangle]
+pub unsafe extern "C" fn hacek_lean_level(
+    mu: *const f64,
+    var: *const f64,
+    prior: *const f64,
+    arm: i32,
+    worlds: u32,
+) -> i32 {
+    guard(|| {
+        let (kid, prior) = unsafe { lean_read(mu, var, prior)? };
+        lean_args(worlds, 0)?;
+        if !(0..ARM_COUNT as i32).contains(&arm) {
+            return Err(HACEK_ERR_ARG);
+        }
+        Ok(crate::lean::level_for(&prior, &kid, arm as usize, worlds) as i32)
+    })
+}

@@ -29,6 +29,19 @@ public interface IEngine
     /// (p̄ ≥ <see cref="EngineConfig.EasyAtOrAbove"/> → 1, p̄ &lt; <see cref="EngineConfig.HardBelow"/> → 3, else 2).</summary>
     int Level(PlayerArms arms, ClassStats cls);
 
+    /// <summary>Update with the content level of the scenario played (1 obvious … 3 subtle; 0 = none, e.g. a probe).
+    /// Engines that ignore content metadata use the plain update.</summary>
+    void Update(PlayerArms arms, Arm arm, Outcome outcome, double weight, int level) => Update(arms, arm, outcome, weight);
+
+    /// <summary>Content level (1..3) for the next round on <paramref name="arm"/>; default = <see cref="Level"/>.</summary>
+    int LevelFor(PlayerArms arms, Arm arm, ClassStats cls) => Level(arms, cls);
+
+    /// <summary>Called once per lesson at the reveal with the students' arms (teacher excluded). Engines that learn
+    /// across lessons keep anonymous class aggregates only; default: nothing.</summary>
+    void LessonEnded(IReadOnlyCollection<PlayerArms> students)
+    {
+    }
+
     /// <summary>argmax PosteriorMean over all arms (ties → lowest arm index); null unless that arm has
     /// Events ≥ <see cref="EngineConfig.MainTrickMinEvents"/>.</summary>
     Arm? MainArm(PlayerArms arms, ClassStats cls);

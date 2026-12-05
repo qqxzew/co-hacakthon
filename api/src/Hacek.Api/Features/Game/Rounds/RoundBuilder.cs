@@ -68,7 +68,7 @@ public static class RoundBuilder
         }
 
         var trigger = (Trigger)ctx.Engine.Pick(player.Arms, cls, ctx.Rng);
-        var level = ctx.Engine.Level(player.Arms, cls);
+        var level = ctx.Engine.LevelFor(player.Arms, (Arm)trigger, cls);
         entry.PickedTrigger = trigger;
 
         if (kind == RoundKind.Blitz && BuildBlitz(ctx, world, trigger, level, player.SeenScenarioIds) is { } blitz)

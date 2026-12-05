@@ -188,6 +188,33 @@ namespace Hacek.Database.Migrations
                     b.ToTable("chunks", (string)null);
                 });
 
+            modelBuilder.Entity("Hacek.Database.Entities.EngineLessonAggregate", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityAlwaysColumn(b.Property<long>("Id"));
+
+                    b.Property<DateOnly>("Day")
+                        .HasColumnType("date")
+                        .HasColumnName("day");
+
+                    b.Property<string>("Payload")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("payload");
+
+                    b.Property<int>("Players")
+                        .HasColumnType("integer")
+                        .HasColumnName("players");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("engine_lesson_aggregates", (string)null);
+                });
+
             modelBuilder.Entity("Hacek.Database.Entities.Scenario", b =>
                 {
                     b.Property<string>("Id")
