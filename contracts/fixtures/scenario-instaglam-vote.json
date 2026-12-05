@@ -1,0 +1,88 @@
+{
+  "scenarioId": "sc-soc-friend-01",
+  "world": "social",
+  "channel": "chat",
+  "brand": "Instaglam",
+  "sender": {
+    "name": "Bára 💃",
+    "handle": "@barca.tanci",
+    "verified": false
+  },
+  "items": [
+    {
+      "itemId": "i1",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z1",
+          "text": "ahojky 🙈 sorry že píšu z ničeho nic, ale jsem ve finále taneční soutěže!!"
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "itemId": "i2",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z2",
+          "text": "chybí mi fakt jen pár hlasů 😭 hlasneš pro mě? trvá to 10 s"
+        },
+        {
+          "zoneId": "z3",
+          "text": "instaglam-verify.com/hlasovani",
+          "kind": "link"
+        }
+      ],
+      "delayMs": 2500
+    },
+    {
+      "itemId": "i3",
+      "from": "me",
+      "parts": [
+        {
+          "zoneId": "z4",
+          "text": "jasně, co mám udělat?"
+        }
+      ],
+      "delayMs": 6000
+    },
+    {
+      "itemId": "i4",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z5",
+          "text": "dík moc ❤️ teď ti přijde SMS s kódem, ten mi sem hoď, já to zadám za tebe"
+        },
+        {
+          "zoneId": "z6",
+          "text": "fakt rychle, hlasování končí v 18:00!!"
+        }
+      ],
+      "delayMs": 8500
+    },
+    {
+      "itemId": "i5",
+      "from": "system",
+      "parts": [
+        {
+          "zoneId": "z7",
+          "text": "Instaglam: Váš přihlašovací kód je 590 274. Nikomu ho nesdělujte."
+        }
+      ],
+      "delayMs": 11000
+    },
+    {
+      "itemId": "i6",
+      "from": "me",
+      "parts": [
+        {
+          "zoneId": "z8",
+          "text": "590274"
+        }
+      ],
+      "delayMs": 14000
+    }
+  ]
+}

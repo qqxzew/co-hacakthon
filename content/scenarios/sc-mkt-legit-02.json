@@ -1,0 +1,45 @@
+{
+  "id": "sc-mkt-legit-02",
+  "isScam": false,
+  "trigger": null,
+  "world": "marketplace",
+  "level": 3,
+  "kinds": [
+    "blitz"
+  ],
+  "flagZoneIds": [],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": null,
+  "scenario": {
+    "scenarioId": "sc-mkt-legit-02",
+    "world": "marketplace",
+    "channel": "notification",
+    "brand": "Wearly",
+    "sender": {
+      "name": "Wearly",
+      "verified": true
+    },
+    "items": [
+      {
+        "itemId": "mkt-ok2-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-ok2-z1",
+            "text": "Prodáno! 🎉 Kupující zaplatil 420 Kč za „Kšiltovka černá“."
+          },
+          {
+            "zoneId": "mkt-ok2-z2",
+            "text": "Zásilku odešli do 5 dnů, jinak se objednávka automaticky zruší."
+          },
+          {
+            "zoneId": "mkt-ok2-z3",
+            "text": "Přepravní štítek najdeš v appce v sekci Moje prodeje."
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

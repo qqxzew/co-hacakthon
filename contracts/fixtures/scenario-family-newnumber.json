@@ -1,0 +1,47 @@
+{
+  "scenarioId": "sc-fam-friend-01",
+  "world": "family",
+  "channel": "sms",
+  "sender": {
+    "name": "Neznámé číslo",
+    "handle": "+420 6XX XXX 214"
+  },
+  "items": [
+    {
+      "itemId": "i1",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z1",
+          "text": "Ahoj tady mamka, rozbil se mi mobil. Tohle je moje nové číslo, to staré si smaž"
+        }
+      ]
+    },
+    {
+      "itemId": "i2",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z2",
+          "text": "Potřebuju hned zaplatit fakturu a bankovnictví mi v novém mobilu nejde."
+        },
+        {
+          "zoneId": "z3",
+          "text": "Vyfoť mi prosím obě strany mojí karty, je v peněžence v kuchyni."
+        }
+      ],
+      "delayMs": 1800
+    },
+    {
+      "itemId": "i3",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z4",
+          "text": "Nevolej mi, jsem na poradě. Jen to pošli sem ❤️"
+        }
+      ],
+      "delayMs": 3600
+    }
+  ]
+}

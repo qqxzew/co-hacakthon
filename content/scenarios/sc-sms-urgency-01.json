@@ -1,0 +1,61 @@
+{
+  "id": "sc-sms-urgency-01",
+  "isScam": true,
+  "trigger": "urgency",
+  "world": "sms",
+  "level": 1,
+  "kinds": [
+    "tapFlag",
+    "blitz"
+  ],
+  "flagZoneIds": [
+    "sms-ur1-z2",
+    "sms-ur1-z3",
+    "sms-ur1-z4"
+  ],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": {
+    "trick": "urgency",
+    "lines": [
+      "„Zaplat do DNES 23:59“ a zničený balík mají vyvolat spěch.",
+      "dpx-cz.info není dpx.cz.",
+      "Zásilku si ověř v appce DPX."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-sms-urgency-01",
+    "world": "sms",
+    "channel": "sms",
+    "brand": "DPX",
+    "sender": {
+      "name": "+420 7XX XXX 418"
+    },
+    "items": [
+      {
+        "itemId": "sms-ur1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "sms-ur1-z1",
+            "text": "DPX: Vas balik c. 2291 ceka na doruceni!!"
+          },
+          {
+            "zoneId": "sms-ur1-z2",
+            "text": "Neni zaplaceno clo 34,90 Kc."
+          },
+          {
+            "zoneId": "sms-ur1-z3",
+            "text": "Zaplat do DNES 23:59 jinak bude balik zniceny"
+          },
+          {
+            "zoneId": "sms-ur1-z4",
+            "text": "dpx-cz.info/platba",
+            "kind": "link"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

@@ -1,0 +1,39 @@
+{
+  "id": "sc-fam-legit-01",
+  "isScam": false,
+  "trigger": null,
+  "world": "family",
+  "level": 2,
+  "kinds": [
+    "blitz"
+  ],
+  "flagZoneIds": [],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": null,
+  "scenario": {
+    "scenarioId": "sc-fam-legit-01",
+    "world": "family",
+    "channel": "sms",
+    "sender": {
+      "name": "Táta"
+    },
+    "items": [
+      {
+        "itemId": "famok1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famok1-z1",
+            "text": "Ahoj tady mamka, pisu z tatova mobilu, muj je vybitej 🙈"
+          },
+          {
+            "zoneId": "famok1-z2",
+            "text": "Prijdu az v 7. Vecere je v lednici, ohrej si ji. Kdyztak volej sem, jsme spolu!!"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

@@ -1,4 +1,11 @@
 {
-  "probeId": "p-a91", "expiresAt": "2026-12-05T09:18:30.000Z",
-  "payload": { "kind": "lag", "spinnerMs": 5000, "loginBrand": "Vapor", "domain": "vapor-login.net/session", "autoResumeAfterMs": 10000 }
+  "probeId": "p-a91",
+  "expiresAt": "2026-12-05T09:18:30.000Z",
+  "payload": {
+    "kind": "lag",
+    "spinnerMs": 5000,
+    "loginBrand": "Vapor",
+    "domain": "vapor-login.net",
+    "autoResumeAfterMs": 10000
+  }
 }

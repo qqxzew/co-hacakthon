@@ -1,0 +1,120 @@
+{
+  "comment": "Catalogue of avatar, cosmetic and badge ids. The server validates SetAvatar against it; fixtures may only use these ids. Labels are Czech UI text.",
+  "skins": [
+    {
+      "id": "default-1",
+      "label": "Základní modrý",
+      "default": true
+    },
+    {
+      "id": "default-2",
+      "label": "Základní zelený",
+      "default": true
+    },
+    {
+      "id": "default-3",
+      "label": "Základní oranžový",
+      "default": true
+    },
+    {
+      "id": "cap-red",
+      "label": "Červená kšiltovka"
+    },
+    {
+      "id": "glasses-gold",
+      "label": "Zlaté brýle"
+    },
+    {
+      "id": "hoodie-black",
+      "label": "Černá mikina"
+    },
+    {
+      "id": "crown-pixel",
+      "label": "Pixelová koruna"
+    },
+    {
+      "id": "headset-neon",
+      "label": "Neonová sluchátka"
+    },
+    {
+      "id": "beanie-orange",
+      "label": "Oranžový kulich"
+    },
+    {
+      "id": "scarf-striped",
+      "label": "Pruhovaná šála"
+    },
+    {
+      "id": "shades-black",
+      "label": "Černé brýle"
+    },
+    {
+      "id": "bucket-hat",
+      "label": "Rybářský klobouček"
+    },
+    {
+      "id": "bandana-red",
+      "label": "Červený šátek"
+    },
+    {
+      "id": "beret-blue",
+      "label": "Modrý baret"
+    }
+  ],
+  "animals": [
+    {
+      "id": "catfish",
+      "label": "Sumec"
+    },
+    {
+      "id": "mole",
+      "label": "Krtek"
+    },
+    {
+      "id": "tapir",
+      "label": "Tapír"
+    },
+    {
+      "id": "badger",
+      "label": "Jezevec"
+    },
+    {
+      "id": "lemur",
+      "label": "Lemur"
+    },
+    {
+      "id": "lynx",
+      "label": "Rys"
+    },
+    {
+      "id": "carp",
+      "label": "Kapr"
+    },
+    {
+      "id": "owl",
+      "label": "Sova"
+    }
+  ],
+  "cosmetics": [
+    {
+      "id": "detectiveHat",
+      "label": "Detektivní klobouk",
+      "awardedFor": "first resisted or verified probe"
+    },
+    {
+      "id": "goldenLens",
+      "label": "Zlatá lupa",
+      "awardedFor": "three resisted or verified probes"
+    },
+    {
+      "id": "shieldPin",
+      "label": "Odznak štítu",
+      "awardedFor": "verified via Ask (Zeptat se)"
+    },
+    {
+      "id": "cleanSheet",
+      "label": "Čistý štít",
+      "awardedFor": "no probe fell (hero)"
+    }
+  ]
+}

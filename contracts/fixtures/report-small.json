@@ -1,0 +1,19 @@
+{
+  "playerCount": 6,
+  "numbersShown": false,
+  "triggers": [
+    { "trigger": "lossFear", "label": "Strach ze ztráty", "rank": 1, "share": null },
+    { "trigger": "friend", "label": "Kamarád", "rank": 2, "share": null },
+    { "trigger": "authority", "label": "Autorita", "rank": 3, "share": null },
+    { "trigger": "urgency", "label": "Spěch", "rank": 4, "share": null },
+    { "trigger": "reward", "label": "Odměna / výhra", "rank": 5, "share": null },
+    { "trigger": "crowd", "label": "Dav", "rank": 6, "share": null }
+  ],
+  "topActions": [
+    { "action": "Klikli na varování o zablokování účtu", "rank": 1, "share": null },
+    { "action": "Přijali dárek od falešného spolužáka", "rank": 2, "share": null }
+  ],
+  "recommendation": "Třída nejvíc reaguje na strach ze ztráty (hrozba, že přijdou o účet nebo body) a na zprávy od „kamarádů“ (falešné účty spolužáků). Doporučujeme navazující hodinu o výhrůžkách zablokováním účtu a o ověřování zpráv od kamarádů jiným kanálem, třeba zavoláním.",
+  "helpRequested": false,
+  "endedAt": "2026-12-05T09:48:10.000Z"
+}

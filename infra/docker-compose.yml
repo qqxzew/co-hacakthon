@@ -1,33 +1,105 @@
 # Local full stack. Same images as k8s. Secrets come from infra/.env (gitignored).
+#   docker compose up --build                 # postgres, redis, api
+#   docker compose --profile web up --build   # + web + proxy on http://localhost:8088 (needs web/package.json + pnpm-lock.yaml)
+#   This host has no working bridge network? -> add -f docker-compose.hostnet.yml (see README).
+# Every service gets only its own variables, interpolated from infra/.env (no env_file).
+# Postgres and Redis are published on 127.0.0.1 only (for local tools); the api reaches them over
+# the compose network. Docker port publishing bypasses host firewalls, so never bind them to 0.0.0.0.
+name: hacek
+
 services:
   postgres:
     image: pgvector/pgvector:pg17
-    env_file: .env
-    ports: ["5432:5432"]
+    # Only its own variables: postgres never sees LLM or admin secrets.
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy infra/.env.example to infra/.env}
+    ports: ["127.0.0.1:5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]   # content only, never player data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       retries: 10
 
   redis:
     image: redis:7-alpine
     command: ["redis-server", "--save", "", "--appendonly", "no"]   # RAM only: player data never touches disk
-    ports: ["6379:6379"]
+    tmpfs: [/data]   # no volume: even the image's /data VOLUME stays in RAM
+    ports: ["127.0.0.1:6379:6379"]   # no password: never publish beyond loopback
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
 
   api:
     build: { context: .., dockerfile: infra/api.Dockerfile }
-    env_file: .env
+    # Only api variables (infra/.env.example, "api" section). Defaults match appsettings.json / the image.
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      ConnectionStrings__Content: ${ConnectionStrings__Content:?copy infra/.env.example to infra/.env}
+      Redis__Connection: ${Redis__Connection:-redis:6379}
+      # One api replica here; true only when running several (api/ARCHITECTURE.md "Multi-replica").
+      Redis__Backplane: ${Redis__Backplane:-false}
+      Content__Path: ${Content__Path:-/app/content}
+      Database__Migrate: ${Database__Migrate:-true}
+      Llm__BaseUrl: ${Llm__BaseUrl:-https://ai-api.k8s-dev.plzen.eu/v1}
+      Llm__ApiKey: ${Llm__ApiKey:-}
+      Llm__VisionModel: ${Llm__VisionModel:-gemma-4-31b}
+      Llm__ChatModel: ${Llm__ChatModel:-gemma-4-31b}
+      Llm__EmbeddingModel: ${Llm__EmbeddingModel:-qwen3-embedding-4b}
+      Engine__Policy: ${Engine__Policy:-thompson}
+      Engine__Native: ${Engine__Native:-true}
+      Admin__Token: ${Admin__Token:-}
+      Cors__Origins: ${Cors__Origins:?copy infra/.env.example to infra/.env}
     ports: ["5080:8080"]
+    # Graceful shutdown (final room snapshots, lease release) needs up to 25 s; docker's default is 10 s.
+    stop_grace_period: 30s
     depends_on:
       postgres: { condition: service_healthy }
-      redis: { condition: service_started }
+      redis: { condition: service_healthy }
+    # The aspnet image has no curl/wget: plain HTTP over bash /dev/tcp.
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/8080 &&
+          printf 'GET /api/health/ready HTTP/1.0\r\nHost: localhost\r\n\r\n' >&3 &&
+          head -n1 <&3 | grep -q ' 200 '
+      interval: 10s
+      timeout: 3s
+      start_period: 30s
+      retries: 5
 
   web:
-    build: { context: .., dockerfile: infra/web.Dockerfile }
-    env_file: .env
+    profiles: [web]
+    build:
+      context: ..
+      dockerfile: infra/web.Dockerfile
+      args:
+        PUBLIC_API_URL: ${PUBLIC_API_URL}
+        PUBLIC_MOCK: ${PUBLIC_MOCK}
+    # Only web variables: the web container never sees DB or LLM secrets.
+    environment:
+      PUBLIC_API_URL: ${PUBLIC_API_URL}
+      PUBLIC_MOCK: ${PUBLIC_MOCK}
+      PRIVATE_API_URL: ${PRIVATE_API_URL}
+      PRIVATE_ADMIN_TOKEN: ${PRIVATE_ADMIN_TOKEN}
+      PRIVATE_ADMIN_PASSWORD: ${PRIVATE_ADMIN_PASSWORD}
+      ORIGIN: ${ORIGIN}
     ports: ["5173:3000"]
-    depends_on: [api]
+    depends_on:
+      api: { condition: service_healthy }
+
+  # One origin for the browser: /api + /hub -> api, rest -> web (like the k8s ingress).
+  proxy:
+    profiles: [web]
+    image: caddy:2-alpine
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro"]
+    ports: ["8088:8080"]
+    depends_on: [api, web]
 
 volumes:
   pgdata:

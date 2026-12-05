@@ -1,0 +1,20 @@
+{
+  "roundId": "r4",
+  "result": "correct",
+  "flagZoneIds": [
+    "z3",
+    "z5",
+    "z6"
+  ],
+  "correctOptionId": null,
+  "correctItemId": "i2",
+  "fakeCardIds": null,
+  "cardResults": null,
+  "teamScores": null,
+  "pointsGained": 780,
+  "total": 4230,
+  "rank": 2,
+  "chest": {
+    "chestId": "ch-r4-m2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "about": "Proposed additions to contracts/fixtures/engine-golden.json (needs a contract PR). Same shapes: 'picks' as today (Thompson, given theta); 'rulePicks' run the rule policy from alpha/beta (stored state, Beta(1,1) start) and the class mean m (null = none, tie-break m = 0.5); 'mainArms' = reveal mainTrick from alpha/beta/events and m (null = neutral 0.5, the blend the managed engine applies without a class): argmax of the posterior mean over ALL arms, ties -> lower index, null unless that arm has >= 2 events. Behaviour follows the managed engine (api/src/Hacek.Engine), the source of truth. Run by engine/tests/golden.rs and api/tests/Hacek.Engine.Tests.",
+  "picks": [
+    {"name": "warm-up skips an untouched arm that is not allowed (picked twice, both timeouts)", "touched": [false, false, true, true, true, true], "theta": [0.9, 0.1, 0.1, 0.1, 0.1, 0.1], "lastPicks": ["urgency", "urgency"], "expected": "reward"}
+  ],
+  "rulePicks": [
+    {"name": "rule: warm-up takes the first untouched allowed arm", "alpha": [3.0, 1.0, 1.0, 1.0, 1.0, 1.0], "beta": [1.0, 2.0, 1.0, 2.0, 2.0, 2.0], "touched": [true, true, false, true, true, true], "classMean": null, "lastPicks": [], "expected": "authority"},
+    {"name": "rule: weighted fall rate (a-1)/((a-1)+(b-1)), not per event count", "alpha": [2.0, 2.0, 1.0, 1.0, 1.0, 1.0], "beta": [1.5, 2.0, 2.0, 2.0, 2.0, 2.0], "touched": [true, true, true, true, true, true], "classMean": null, "lastPicks": [], "expected": "urgency"},
+    {"name": "rule: same arm not allowed 3x in a row", "alpha": [2.0, 2.0, 1.0, 1.0, 1.0, 1.0], "beta": [1.5, 2.0, 2.0, 2.0, 2.0, 2.0], "touched": [true, true, true, true, true, true], "classMean": null, "lastPicks": ["urgency", "urgency"], "expected": "reward"},
+    {"name": "rule: equal rates -> higher class mean", "alpha": [2.0, 1.0, 1.0, 1.0, 1.0, 2.0], "beta": [1.0, 2.0, 2.0, 2.0, 2.0, 1.0], "touched": [true, true, true, true, true, true], "classMean": [0.3, 0.5, 0.5, 0.5, 0.5, 0.6], "lastPicks": [], "expected": "crowd"},
+    {"name": "rule: equal rates and class means -> lower index", "alpha": [2.0, 1.0, 1.0, 1.0, 1.0, 2.0], "beta": [1.0, 2.0, 2.0, 2.0, 2.0, 1.0], "touched": [true, true, true, true, true, true], "classMean": null, "lastPicks": [], "expected": "urgency"}
+  ],
+  "mainArms": [
+    {"name": "mainTrick: top posterior mean with >= 2 events", "alpha": [3.0, 2.0, 1.0, 1.0, 1.0, 1.0], "beta": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "events": [2, 1, 0, 0, 0, 0], "classMean": null, "expected": "urgency"},
+    {"name": "mainTrick: the top arm has 1 event -> null (a weaker arm with more events is not named)", "alpha": [2.0, 2.5, 1.0, 1.0, 1.0, 1.0], "beta": [1.0, 1.5, 1.0, 1.0, 1.0, 1.0], "events": [1, 2, 0, 0, 0, 0], "classMean": null, "expected": null},
+    {"name": "mainTrick: an untouched arm with a high class mean tops the ranking -> null", "alpha": [2.0, 1.0, 1.0, 1.0, 1.0, 1.0], "beta": [2.0, 1.0, 1.0, 1.0, 1.0, 1.0], "events": [2, 0, 0, 0, 0, 0], "classMean": [0.5, 0.9, 0.5, 0.5, 0.5, 0.5], "expected": null},
+    {"name": "mainTrick: ties -> lower index", "alpha": [2.0, 2.0, 1.0, 1.0, 1.0, 1.0], "beta": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "events": [2, 2, 0, 0, 0, 0], "classMean": null, "expected": "urgency"}
+  ]
+}

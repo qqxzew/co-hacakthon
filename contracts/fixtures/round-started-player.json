@@ -1,9 +1,25 @@
 {
-  "roundId": "r3", "index": 3, "total": 14,
-  "kind": "tapFlag", "mode": "personal", "modifiers": [],
-  "content": { "kind": "tapFlag", "scenario": { "$ref": "scenario-vinted-dpd.json" } },
-  "card": { "label": "⚡ Těžká", "multiplier": 2 },
+  "roundId": "r3",
+  "index": 3,
+  "total": 14,
+  "kind": "tapFlag",
+  "mode": "personal",
+  "modifiers": [],
+  "content": {
+    "kind": "tapFlag",
+    "scenario": {
+      "$ref": "scenario-wearly-dpx.json"
+    }
+  },
+  "card": {
+    "label": "⚡ Těžká",
+    "multiplier": 2
+  },
+  "team": null,
   "secretLabel": false,
-  "canVerify": true, "verifyCostMs": 3000,
-  "unlockAt": "2026-12-05T09:12:01.500Z", "endsAt": "2026-12-05T09:12:20.000Z"
+  "canVerify": true,
+  "verifyCostMs": 3000,
+  "answered": false,
+  "unlockAt": "2026-12-05T09:12:31.500Z",
+  "endsAt": "2026-12-05T09:13:35.000Z"
 }

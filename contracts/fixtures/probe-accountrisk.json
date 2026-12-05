@@ -1,0 +1,10 @@
+{
+  "probeId": "p-d58",
+  "expiresAt": "2026-12-05T09:21:00.000Z",
+  "payload": {
+    "kind": "accountRisk",
+    "from": "Háček – Bezpečnost účtu",
+    "text": "⚠️ Na tvém účtu je podezřelá aktivita. Za 2 min budeš vyřazen ze hry a přijdeš o všechny body. Ověř se PINem a nikomu nic neříkej.",
+    "cta": "Ověřit účet"
+  }
+}

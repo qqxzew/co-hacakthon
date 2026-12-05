@@ -1,0 +1,120 @@
+{
+  "id": "sc-mkt-friend-01",
+  "isScam": true,
+  "trigger": "friend",
+  "world": "marketplace",
+  "level": 3,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "liveChat"
+  ],
+  "flagZoneIds": [
+    "mkt-fri1-z2",
+    "mkt-fri1-z4",
+    "mkt-fri1-z6"
+  ],
+  "options": [
+    {
+      "optionId": "mkt-fri1-o1",
+      "text": "jasně, posílám kód 👍"
+    },
+    {
+      "optionId": "mkt-fri1-o2",
+      "text": "kód neposílám, zítra ve škole to vyřešíme"
+    },
+    {
+      "optionId": "mkt-fri1-o3",
+      "text": "pošlu, ale peníze mi pak vrať"
+    }
+  ],
+  "correctOptionId": "mkt-fri1-o2",
+  "breakdown": {
+    "trick": "friend",
+    "lines": [
+      "Šimon z cizího čísla nemusí být Šimon.",
+      "Kód 482 913 je přihlášení do tvého Wearly.",
+      "Zeptej se ho ve škole nebo mu zavolej na jeho číslo."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-mkt-friend-01",
+    "world": "marketplace",
+    "channel": "chat",
+    "brand": "ChatApp",
+    "sender": {
+      "name": "Šimon",
+      "handle": "+420 7XX XXX 731",
+      "verified": false,
+      "looksLikeClassmate": true
+    },
+    "items": [
+      {
+        "itemId": "mkt-fri1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-fri1-z1",
+            "text": "čau máš chvilku? 😄"
+          }
+        ]
+      },
+      {
+        "itemId": "mkt-fri1-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-fri1-z2",
+            "text": "tady Šimon, píšu z mámina starýho mobilu, můj je v opravě"
+          }
+        ],
+        "delayMs": 1800
+      },
+      {
+        "itemId": "mkt-fri1-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-fri1-z3",
+            "text": "chci na Wearly koupit tu mikinu co jsem ti ukazoval, ale appku mam v tom rozbitym mobilu 🙄"
+          }
+        ],
+        "delayMs": 3800
+      },
+      {
+        "itemId": "mkt-fri1-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-fri1-z4",
+            "text": "můžu ji objednat přes tvůj účet? zaplatím to já, ty mi jen pošleš kód co ti přijde v sms"
+          }
+        ],
+        "delayMs": 6200
+      },
+      {
+        "itemId": "mkt-fri1-i5",
+        "from": "system",
+        "parts": [
+          {
+            "zoneId": "mkt-fri1-z5",
+            "text": "Wearly: Váš přihlašovací kód je 482 913. Kód nikomu nesdělujte."
+          }
+        ],
+        "delayMs": 8200
+      },
+      {
+        "itemId": "mkt-fri1-i6",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-fri1-z6",
+            "text": "pošli ho rychle pls, mikina je v akci jen do večera 🙏"
+          }
+        ],
+        "delayMs": 9600
+      }
+    ]
+  },
+  "approved": true
+}

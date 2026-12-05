@@ -1,18 +1,27 @@
 openapi: 3.1.0
 info:
   title: Hodina s háčkem REST API
-  version: v1-draft
+  version: v1.3.1
   description: |
     REST part of the contract. Realtime game traffic is in realtime.ts (SignalR /hub/game).
-    Shared types (Scenario, Trigger, World) are defined in realtime.ts; schemas here mirror them.
-    No endpoint stores personal data. No cookies.
+    Shared types (Scenario, Trigger, World, Option, Breakdown) mirror realtime.ts exactly.
+    Times: UTC with milliseconds ("2026-12-05T09:15:40.000Z"). No endpoint stores personal data. No cookies.
+    Errors: every 4xx/5xx returns application/problem+json (`Problem`). Clients branch on `code`
+    and treat unknown codes as generic errors (new codes are additive). Problem never carries
+    traceId or instance (no per-request ids in output).
 servers:
   - url: http://localhost:5080
 paths:
   /api/health:
     get:
+      summary: Liveness. Readiness (DB + Redis reachable) is /api/health/ready.
       responses:
         '200': { description: ok }
+  /api/health/ready:
+    get:
+      responses:
+        '200': { description: ready }
+        '503': { description: a dependency is unreachable }
 
   /api/rooms:
     post:
@@ -24,10 +33,17 @@ paths:
             schema: { $ref: '#/components/schemas/CreateRoom' }
       responses:
         '201':
+          description: room created
           content:
             application/json:
               schema: { $ref: '#/components/schemas/RoomCreated' }
-        '400': { description: validation error (e.g. dpaAccepted false) }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '429':
+          description: 'too many new rooms from this client; code rateLimited with retryAfter (and the Retry-After header)'
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+        '503':
+          description: 'server room cap reached; code unavailable, retry later'
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
 
   /api/rooms/{code}:
     get:
@@ -35,10 +51,11 @@ paths:
       parameters: [ { $ref: '#/components/parameters/Code' } ]
       responses:
         '200':
+          description: ok
           content:
             application/json:
               schema: { $ref: '#/components/schemas/RoomInfo' }
-        '404': { description: no such room }
+        '404': { $ref: '#/components/responses/NotFound' }
 
   /api/rooms/{code}/report:
     get:
@@ -48,19 +65,22 @@ paths:
         - { name: X-Host-Token, in: header, required: true, schema: { type: string } }
       responses:
         '200':
+          description: ok
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Report' }
-        '403': { description: wrong token }
-        '404': { description: room gone }
-        '409': { description: lesson not finished yet }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
 
   /api/articles:
     get:
+      summary: Approved articles only.
       parameters:
         - { name: world, in: query, required: false, schema: { $ref: '#/components/schemas/World' } }
       responses:
         '200':
+          description: ok
           content:
             application/json:
               schema: { type: array, items: { $ref: '#/components/schemas/ArticleSummary' } }
@@ -71,22 +91,49 @@ paths:
         - { name: slug, in: path, required: true, schema: { type: string } }
       responses:
         '200':
+          description: ok
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Article' }
-        '404': { description: not found }
+        '404': { $ref: '#/components/responses/NotFound' }
 
   /api/stats:
     get:
+      summary: Approved stats only.
       responses:
         '200':
+          description: ok
           content:
             application/json:
               schema: { type: array, items: { $ref: '#/components/schemas/Stat' } }
 
+  /api/news:
+    get:
+      summary: Approved news (real Czech scam warnings with official sources), newest first.
+      parameters:
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/NewsItem' } }
+
+  /api/faq:
+    get:
+      summary: Approved FAQ items, sorted by audience then order.
+      parameters:
+        - { name: audience, in: query, required: false, schema: { $ref: '#/components/schemas/FaqAudience' } }
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/FaqItem' } }
+
   /api/check:
     post:
-      summary: AI check of a screenshot or text. Processed in memory, never stored.
+      summary: AI check of a screenshot and/or text (both are used if both are sent). Processed in memory, never stored.
       requestBody:
         required: true
         content:
@@ -96,13 +143,19 @@ paths:
               properties:
                 image: { type: string, format: binary, description: 'PNG/JPEG ≤ 5 MB' }
                 text: { type: string, maxLength: 4000 }
+            encoding:
+              image: { contentType: 'image/png, image/jpeg' }
       responses:
         '200':
+          description: ok
           content:
             application/json:
               schema: { $ref: '#/components/schemas/CheckResult' }
-        '413': { description: too large }
-        '422': { description: neither image nor text }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '415': { $ref: '#/components/responses/UnsupportedMedia' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '503': { $ref: '#/components/responses/AiUnavailable' }
 
   /api/check/ask:
     post:
@@ -111,41 +164,49 @@ paths:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/AskRequest' }
+            schema: { $ref: '#/components/schemas/CheckAskRequest' }
       responses:
         '200':
-          description: Server-sent events. Each `data:` line is a JSON AskChunk; last has done=true.
+          description: Server-sent events. Each `data:` line is a JSON CheckAskChunk; the last has done=true.
           content:
             text/event-stream:
-              schema: { $ref: '#/components/schemas/AskChunk' }
+              schema: { $ref: '#/components/schemas/CheckAskChunk' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '503': { $ref: '#/components/responses/AiUnavailable' }
 
+  # ───────────── Admin: server-to-server only (SvelteKit BFF adds X-Admin-Token) ─────────────
   /api/admin/scenarios:
     get:
-      summary: List scenarios (admin). Called only by the SvelteKit server (BFF).
+      summary: List scenarios.
       security: [ { AdminToken: [] } ]
       parameters:
         - { name: approved, in: query, required: false, schema: { type: boolean } }
         - { name: world, in: query, required: false, schema: { $ref: '#/components/schemas/World' } }
       responses:
         '200':
+          description: ok
           content:
             application/json:
               schema: { type: array, items: { $ref: '#/components/schemas/ScenarioRecord' } }
-        '401': { description: missing or wrong admin token }
+        '401': { $ref: '#/components/responses/Unauthorized' }
     post:
-      summary: Create a scenario (starts as approved=false).
+      summary: Create a scenario. Starts as approved=false.
       security: [ { AdminToken: [] } ]
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/ScenarioRecord' }
+            schema: { $ref: '#/components/schemas/ScenarioInput' }
       responses:
         '201':
+          description: created
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ScenarioRecord' }
-        '422': { description: 'validation error (shape, real brand name, flag zone not found)' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409': { $ref: '#/components/responses/Conflict' }
 
   /api/admin/scenarios/{id}:
     parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
@@ -153,23 +214,48 @@ paths:
       security: [ { AdminToken: [] } ]
       responses:
         '200':
+          description: ok
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ScenarioRecord' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
     put:
-      summary: Update a scenario. Setting approved=true publishes it to game and portal.
+      summary: Update a scenario. body.id must equal the path id. Any edit sets approved=false.
       security: [ { AdminToken: [] } ]
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/ScenarioRecord' }
+            schema: { $ref: '#/components/schemas/ScenarioInput' }
       responses:
         '200':
+          description: ok
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ScenarioRecord' }
-        '422': { description: validation error }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/admin/scenarios/{id}/approve:
+    parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+    post:
+      summary: Approve (publish to game and portal) or unapprove.
+      security: [ { AdminToken: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Approval' }
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ScenarioRecord' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
 
   /api/admin/articles:
     get:
@@ -178,55 +264,144 @@ paths:
         - { name: approved, in: query, required: false, schema: { type: boolean } }
       responses:
         '200':
+          description: ok
           content:
             application/json:
               schema: { type: array, items: { $ref: '#/components/schemas/ArticleRecord' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      summary: Create an article. Starts as approved=false.
+      security: [ { AdminToken: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ArticleInput' }
+      responses:
+        '201':
+          description: created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ArticleRecord' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/admin/articles/{slug}:
+    parameters: [ { name: slug, in: path, required: true, schema: { type: string } } ]
+    get:
+      security: [ { AdminToken: [] } ]
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ArticleRecord' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      summary: Update an article. body.slug must equal the path slug. Any edit sets approved=false.
+      security: [ { AdminToken: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ArticleInput' }
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ArticleRecord' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/admin/articles/{slug}/approve:
+    parameters: [ { name: slug, in: path, required: true, schema: { type: string } } ]
     post:
       security: [ { AdminToken: [] } ]
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/ArticleRecord' }
-      responses:
-        '201':
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/ArticleRecord' }
-
-  /api/admin/articles/{slug}:
-    parameters: [ { name: slug, in: path, required: true, schema: { type: string } } ]
-    put:
-      security: [ { AdminToken: [] } ]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { $ref: '#/components/schemas/ArticleRecord' }
+            schema: { $ref: '#/components/schemas/Approval' }
       responses:
         '200':
+          description: ok
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ArticleRecord' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
 
   /api/admin/stats:
     get:
       security: [ { AdminToken: [] } ]
+      parameters:
+        - { name: approved, in: query, required: false, schema: { type: boolean } }
       responses:
         '200':
+          description: ok
           content:
             application/json:
-              schema: { type: array, items: { $ref: '#/components/schemas/Stat' } }
-    put:
-      summary: Replace the stats list.
+              schema: { type: array, items: { $ref: '#/components/schemas/StatRecord' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      summary: Create a stat. Starts as approved=false.
       security: [ { AdminToken: [] } ]
       requestBody:
         required: true
         content:
           application/json:
-            schema: { type: array, items: { $ref: '#/components/schemas/Stat' } }
+            schema: { $ref: '#/components/schemas/Stat' }
       responses:
-        '200': { description: saved }
+        '201':
+          description: created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StatRecord' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/admin/stats/{id}:
+    parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+    put:
+      summary: Update a stat. body.id must equal the path id. Any edit sets approved=false.
+      security: [ { AdminToken: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Stat' }
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StatRecord' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/admin/stats/{id}/approve:
+    parameters: [ { name: id, in: path, required: true, schema: { type: string } } ]
+    post:
+      security: [ { AdminToken: [] } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Approval' }
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StatRecord' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
 
 components:
   securitySchemes:
@@ -235,18 +410,115 @@ components:
       in: header
       name: X-Admin-Token
       description: Server-to-server only (SvelteKit server → api). Never sent from a browser.
+
   parameters:
     Code:
       name: code
       in: path
       required: true
-      schema: { type: string, pattern: '^[A-Z2-9]{6}$' }
+      schema: { type: string, pattern: '^[A-HJ-NP-Z2-9]{6}$', description: 'no I, O, 0, 1' }
+
+  responses:
+    ValidationError:
+      description: 'invalid request; `errors` maps field → messages'
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+    Unauthorized:
+      description: missing or wrong admin token
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+    Forbidden:
+      description: wrong host token
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+    NotFound:
+      description: not found (or room gone)
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+    Conflict:
+      description: 'id/slug already exists, or lesson not finished yet (report)'
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+    TooLarge:
+      description: image over 5 MB
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+    UnsupportedMedia:
+      description: image is not PNG/JPEG
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+    RateLimited:
+      description: too many requests, retry later
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+    AiUnavailable:
+      description: 'AI service unavailable → show "služba je nedostupná" + help links'
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
 
   schemas:
     World: { type: string, enum: [gaming, marketplace, social, family, easyMoney, sms] }
     Trigger: { type: string, enum: [urgency, reward, authority, lossFear, friend, crowd] }
     Phase: { type: string, enum: [lobby, video, quiz, reveal, warm, ended] }
+    Iso: { type: string, format: date-time, description: 'UTC with milliseconds, e.g. 2026-12-05T09:15:40.000Z' }
 
+    Problem:
+      type: object
+      required: [status, title]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        code:
+          type: string
+          description: 'machine code, e.g. invalid, dpaRequired, notFound, badToken, notFinished, duplicate, realBrand, unknownZone, tooLarge, unsupportedMedia, rateLimited, aiUnavailable, unavailable'
+        errors:
+          type: object
+          additionalProperties: { type: array, items: { type: string } }
+        retryAfter:
+          type: integer
+          minimum: 1
+          description: 'Only on 429 rateLimited (/api/check, /api/check/ask, POST /api/rooms): seconds until a retry can succeed (same value as the Retry-After header).'
+
+    # ───── Scenario (mirror of realtime.ts) ─────
+    Zone:
+      type: object
+      required: [zoneId, text]
+      properties:
+        zoneId: { type: string }
+        text: { type: string }
+        kind: { type: string, enum: [text, link, button, image] }
+    ScenarioItem:
+      type: object
+      required: [itemId, from, parts]
+      properties:
+        itemId: { type: string }
+        from: { type: string, enum: [them, me, system] }
+        parts: { type: array, items: { $ref: '#/components/schemas/Zone' } }
+        delayMs: { type: integer, minimum: 0 }
+    Scenario:
+      type: object
+      required: [scenarioId, world, channel, sender, items]
+      properties:
+        scenarioId: { type: string }
+        world: { $ref: '#/components/schemas/World' }
+        channel: { type: string, enum: [chat, sms, email, web, notification] }
+        brand: { type: string, description: 'brand `name` from content/brands.json, e.g. "Wearly"' }
+        sender:
+          type: object
+          required: [name]
+          properties:
+            name: { type: string }
+            handle: { type: string }
+            verified: { type: boolean }
+            looksLikeClassmate: { type: boolean }
+        items: { type: array, items: { $ref: '#/components/schemas/ScenarioItem' } }
+    Option:
+      type: object
+      required: [optionId, text]
+      properties:
+        optionId: { type: string }
+        text: { type: string }
+    Breakdown:
+      type: object
+      required: [trick, lines]
+      properties:
+        trick: { $ref: '#/components/schemas/Trigger' }
+        lines: { type: array, items: { type: string }, maxItems: 3 }
+
+    # ───── Rooms ─────
     CreateRoom:
       type: object
       required: [grade, quizMinutes, trapsEnabled, sound, dpaAccepted]
@@ -255,15 +527,15 @@ components:
         quizMinutes: { type: integer, minimum: 10, maximum: 25, default: 20 }
         trapsEnabled: { type: boolean, default: true }
         sound: { type: boolean, default: true }
-        dpaAccepted: { type: boolean, const: true }
+        dpaAccepted: { type: boolean, description: 'must be true; false → 400 code dpaRequired' }
 
     RoomCreated:
       type: object
       required: [code, hostToken, teacherToken, joinUrl]
       properties:
-        code: { type: string }
-        hostToken: { type: string, description: 'for /host and report; keep in sessionStorage' }
-        teacherToken: { type: string, description: 'lets the teacher join as a flagged player from their phone' }
+        code: { type: string, pattern: '^[A-HJ-NP-Z2-9]{6}$' }
+        hostToken: { type: string, description: '128-bit random, base64url without padding (22 chars); for /host and report; keep in sessionStorage' }
+        teacherToken: { type: string, description: '128-bit random, base64url (22 chars); lets the teacher join as a flagged player from their phone' }
         joinUrl: { type: string }
 
     RoomInfo:
@@ -277,52 +549,112 @@ components:
 
     Report:
       type: object
-      required: [playerCount, numbersShown, triggers, topActions, recommendation, helpRequested]
+      required: [playerCount, numbersShown, triggers, topActions, recommendation, helpRequested, endedAt]
       properties:
         playerCount: { type: integer }
-        numbersShown: { type: boolean, description: 'false when < 10 players; shares are then null' }
+        numbersShown: { type: boolean, description: 'false when < 10 players; every share is then null' }
         triggers:
           type: array
+          description: all 6 triggers, sorted by rank
           items:
             type: object
             required: [trigger, label, rank, share]
             properties:
               trigger: { $ref: '#/components/schemas/Trigger' }
               label: { type: string }
-              rank: { type: integer }
-              share: { type: [number, 'null'], description: 'rounded to 0.1' }
+              rank: { type: integer, minimum: 1 }
+              share: { type: [number, 'null'], minimum: 0, maximum: 1, description: 'fraction of players who fell for this trigger at least once, rounded to 0.1' }
         topActions:
           type: array
+          description: sorted by rank
           items:
             type: object
-            required: [action, share]
+            required: [action, rank, share]
             properties:
               action: { type: string, description: 'Czech label, e.g. "Dali kód z SMS"' }
-              share: { type: [number, 'null'] }
+              rank: { type: integer, minimum: 1 }
+              share: { type: [number, 'null'], minimum: 0, maximum: 1, description: 'fraction of players, rounded to 0.1' }
         recommendation: { type: string }
         helpRequested: { type: boolean }
+        endedAt:
+          $ref: '#/components/schemas/Iso'
+          description: 'v1.3. When the lesson ended (EndLesson). A report fetched in reveal/warm, before EndLesson, carries the time it was built.'
 
-    ScenarioRecord:
+    # ───── Content ─────
+    ScenarioInput:
       type: object
-      required: [id, approved, trigger, world, level, kinds, flagZoneIds, scenario]
+      required: [id, isScam, trigger, world, level, kinds, flagZoneIds, options, correctOptionId, breakdown, scenario]
       properties:
-        id: { type: string }
-        approved: { type: boolean }
-        trigger: { $ref: '#/components/schemas/Trigger' }
+        id: { type: string, description: 'must equal scenario.scenarioId' }
+        isScam: { type: boolean, description: 'false = legit message (blitz "ok" card, var with no stop); then trigger is null and flagZoneIds is empty' }
+        trigger: { oneOf: [ { $ref: '#/components/schemas/Trigger' }, { type: 'null' } ] }
         world: { $ref: '#/components/schemas/World' }
         level: { type: integer, enum: [1, 2, 3] }
         kinds:
           type: array
-          items: { type: string, enum: [tapFlag, liveChat, var, domain, blitz, bet, team] }
-        flagZoneIds: { type: array, items: { type: string } }
-        correctOptionId: { type: [string, 'null'] }
-        breakdown:
-          type: [object, 'null']
+          minItems: 1
+          description: 'round kinds this scenario can be played as. domain rounds are built from content/brands.json, not from scenarios.'
+          items: { type: string, enum: [tapFlag, liveChat, var, blitz, bet, team] }
+        flagZoneIds: { type: array, items: { type: string }, description: 'every id must exist in scenario. var: the STOP item (correctItemId) is the first item containing a flag zone' }
+        options:
+          type: [array, 'null']
+          items: { $ref: '#/components/schemas/Option' }
+          description: 'replies (liveChat) / options (bet, team); ≥ 2 required when kinds has liveChat, bet or team'
+        correctOptionId: { type: [string, 'null'], description: 'one of options[].optionId; required with options' }
+        breakdown: { oneOf: [ { $ref: '#/components/schemas/Breakdown' }, { type: 'null' } ] }
+        scenario: { $ref: '#/components/schemas/Scenario' }
+
+    ScenarioRecord:
+      allOf:
+        - $ref: '#/components/schemas/ScenarioInput'
+        - type: object
+          required: [approved, updatedAt]
           properties:
-            trick: { $ref: '#/components/schemas/Trigger' }
-            lines: { type: array, items: { type: string }, maxItems: 3 }
-        scenario: { type: object, description: 'Scenario (see realtime.ts)' }
-        updatedAt: { type: string, format: date-time }
+            approved: { type: boolean }
+            updatedAt: { $ref: '#/components/schemas/Iso' }
+
+    Approval:
+      type: object
+      required: [approved]
+      properties:
+        approved: { type: boolean }
+
+    ArticleSummary:
+      type: object
+      required: [slug, world, title, lead, trick]
+      properties:
+        slug: { type: string, pattern: '^[a-z0-9-]+$' }
+        world: { $ref: '#/components/schemas/World' }
+        title: { type: string }
+        lead: { type: string }
+        trick: { $ref: '#/components/schemas/Trigger' }
+
+    ArticleInput:
+      allOf:
+        - $ref: '#/components/schemas/ArticleSummary'
+        - type: object
+          required: [example, flagZoneIds, whyItWorks, whatToDo, realCase]
+          properties:
+            example: { $ref: '#/components/schemas/Scenario' }
+            flagZoneIds: { type: array, items: { type: string }, description: 'every id must exist in example' }
+            whyItWorks: { type: array, items: { type: string } }
+            whatToDo: { type: array, items: { type: string } }
+            realCase:
+              oneOf:
+                - type: object
+                  required: [text, sourceUrl]
+                  properties:
+                    text: { type: string }
+                    sourceUrl: { type: string }
+                - type: 'null'
+
+    Article:
+      allOf:
+        - $ref: '#/components/schemas/ArticleInput'
+        - type: object
+          required: [updatedAt]
+          properties:
+            updatedAt: { $ref: '#/components/schemas/Iso' }
 
     ArticleRecord:
       allOf:
@@ -332,47 +664,57 @@ components:
           properties:
             approved: { type: boolean }
 
-    ArticleSummary:
-      type: object
-      required: [slug, world, title, lead, trick]
-      properties:
-        slug: { type: string }
-        world: { $ref: '#/components/schemas/World' }
-        title: { type: string }
-        lead: { type: string }
-        trick: { $ref: '#/components/schemas/Trigger' }
-
-    Article:
-      allOf:
-        - $ref: '#/components/schemas/ArticleSummary'
-        - type: object
-          required: [example, flagZoneIds, whyItWorks, whatToDo, updatedAt]
-          properties:
-            example: { type: object, description: 'Scenario (see realtime.ts)' }
-            flagZoneIds: { type: array, items: { type: string } }
-            whyItWorks: { type: array, items: { type: string } }
-            whatToDo: { type: array, items: { type: string } }
-            realCase:
-              type: [object, 'null']
-              properties:
-                text: { type: string }
-                sourceUrl: { type: string }
-            updatedAt: { type: string, format: date-time }
-
     Stat:
       type: object
-      required: [value, label, sourceUrl]
+      required: [id, value, label, sourceUrl]
       properties:
+        id: { type: string }
         value: { type: string }
         label: { type: string }
         sourceUrl: { type: string }
 
+    StatRecord:
+      allOf:
+        - $ref: '#/components/schemas/Stat'
+        - type: object
+          required: [approved, updatedAt]
+          properties:
+            approved: { type: boolean }
+            updatedAt: { $ref: '#/components/schemas/Iso' }
+
+    # ───── News + FAQ (v1.1, additive) ─────
+    NewsItem:
+      type: object
+      required: [id, publishedAt, title, summary, world, trick, sourceUrl, sourceName]
+      properties:
+        id: { type: string }
+        publishedAt: { type: string, format: date, description: 'YYYY-MM-DD, the source page date' }
+        title: { type: string, description: 'Czech headline (our wording or the source title)' }
+        summary: { type: string, description: 'Czech, 1–3 sentences, only facts stated by the source' }
+        world: { oneOf: [ { $ref: '#/components/schemas/World' }, { type: 'null' } ] }
+        trick: { oneOf: [ { $ref: '#/components/schemas/Trigger' }, { type: 'null' } ] }
+        sourceUrl: { type: string }
+        sourceName: { type: string, description: 'e.g. "Policie ČR", "ČTK / České noviny"' }
+
+    FaqAudience: { type: string, enum: [teacher, parent, student] }
+
+    FaqItem:
+      type: object
+      required: [id, audience, question, answer, order]
+      properties:
+        id: { type: string }
+        audience: { $ref: '#/components/schemas/FaqAudience' }
+        question: { type: string }
+        answer: { type: string, description: 'Czech, plain text, may contain line breaks' }
+        order: { type: integer }
+
+    # ───── AI check ─────
     CheckFinding:
       type: object
-      required: [quote, trick, explanation, howToVerify]
+      required: [quote, trick, explanation, howToVerify, articleSlug]
       properties:
         quote: { type: string, description: 'exact text from the message' }
-        trick: { type: string, enum: [urgency, reward, authority, lossFear, friend, crowd, link, codeRequest, offPlatform, other] }
+        trick: { type: string, enum: [urgency, reward, authority, lossFear, friend, crowd, link, codeRequest, offPlatform, other], description: 'superset of Trigger; needs its own label map' }
         explanation: { type: string }
         howToVerify: { type: string }
         articleSlug: { type: [string, 'null'] }
@@ -388,13 +730,14 @@ components:
         extractedText: { type: string, description: 'for highlighting quotes; not stored server-side' }
         disclaimer: { type: string }
 
-    AskRequest:
+    CheckAskRequest:
       type: object
       required: [context, messages]
       properties:
         context: { $ref: '#/components/schemas/CheckResult' }
         messages:
           type: array
+          minItems: 1
           maxItems: 10
           items:
             type: object
@@ -403,10 +746,11 @@ components:
               role: { type: string, enum: [user, assistant] }
               content: { type: string, maxLength: 1000 }
 
-    AskChunk:
+    CheckAskChunk:
       type: object
       required: [delta, done]
       properties:
         delta: { type: string }
         done: { type: boolean }
-        sources: { type: array, items: { type: string }, description: 'article slugs, sent with done=true' }
+        sources: { type: array, items: { type: string }, description: 'article slugs; only with done=true' }
+        error: { type: string, enum: [aiUnavailable, rateLimited], description: 'only with done=true, if the stream aborted' }

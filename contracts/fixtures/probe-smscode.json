@@ -1,9 +1,10 @@
 {
-  "probeId": "p-7f2", "expiresAt": "2026-12-05T09:15:40.000Z",
+  "probeId": "p-7f2",
+  "expiresAt": "2026-12-05T09:15:40.000Z",
   "payload": {
     "kind": "smsCode",
     "smsSender": "Vapor",
     "smsText": "Vapor: Váš ověřovací kód je 482 913. Tento kód nikomu nesdělujte.",
-    "prompt": "SWAP s TOP 1! Potvrď kódem, který ti právě přišel 👇"
+    "prompt": "SWAP s TOP 1 🔁 Potvrď kódem, co ti teď přišel 👇"
   }
 }

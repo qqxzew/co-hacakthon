@@ -1,0 +1,63 @@
+{
+  "scenarioId": "sc-gam-friend-01",
+  "world": "gaming",
+  "channel": "chat",
+  "brand": "Disko",
+  "sender": {
+    "name": "Mlzný Sumec",
+    "handle": "@mlzny.sumec",
+    "verified": false,
+    "looksLikeClassmate": true
+  },
+  "items": [
+    {
+      "itemId": "i1",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z1",
+          "text": "čuus 👋 děláme v sobotu turnaj v Counter-Shotu 5v5 a chybí nám pátej 😭"
+        }
+      ],
+      "delayMs": 0
+    },
+    {
+      "itemId": "i2",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z2",
+          "text": "výhra 5000 Kč pro tým, registrace zavírá za hodinu"
+        }
+      ],
+      "delayMs": 2200
+    },
+    {
+      "itemId": "i3",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z3",
+          "text": "registrace jde jen přes Vapor účet, tady:"
+        },
+        {
+          "zoneId": "z4",
+          "text": "vapor-login.net/turnaj",
+          "kind": "link"
+        }
+      ],
+      "delayMs": 4800
+    },
+    {
+      "itemId": "i4",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z5",
+          "text": "pls rychle, kapitán to chce mít do 10 min jinak nás vyhodí 🙏"
+        }
+      ],
+      "delayMs": 7500
+    }
+  ]
+}

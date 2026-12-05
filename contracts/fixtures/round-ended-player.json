@@ -1,0 +1,19 @@
+{
+  "roundId": "r3",
+  "result": "correct",
+  "flagZoneIds": [
+    "z5",
+    "z6"
+  ],
+  "correctOptionId": null,
+  "correctItemId": null,
+  "fakeCardIds": null,
+  "cardResults": null,
+  "teamScores": null,
+  "pointsGained": 1700,
+  "total": 3450,
+  "rank": 2,
+  "chest": {
+    "chestId": "ch-r3-k7"
+  }
+}

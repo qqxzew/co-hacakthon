@@ -1,0 +1,65 @@
+{
+  "scenarioId": "sc-mkt-urgency-01",
+  "world": "marketplace",
+  "channel": "chat",
+  "brand": "Wearly",
+  "sender": {
+    "name": "Klára_N",
+    "handle": "@klara.nov",
+    "verified": false
+  },
+  "items": [
+    {
+      "itemId": "i1",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z1",
+          "text": "Ahoj, ta mikina je ještě k mání? 😊"
+        }
+      ]
+    },
+    {
+      "itemId": "i2",
+      "from": "me",
+      "parts": [
+        {
+          "zoneId": "z2",
+          "text": "jj je"
+        }
+      ],
+      "delayMs": 1200
+    },
+    {
+      "itemId": "i3",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z3",
+          "text": "Super beru. Už jsem zaplatila přes DPX, kurýr si ji vyzvedne"
+        },
+        {
+          "zoneId": "z4",
+          "text": "Peníze si přijmi tady:"
+        },
+        {
+          "zoneId": "z5",
+          "text": "wearly-platby.cz/prijem",
+          "kind": "link"
+        }
+      ],
+      "delayMs": 2600
+    },
+    {
+      "itemId": "i4",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "z6",
+          "text": "prosím rychle, odkaz platí jen 15 minut 🙏"
+        }
+      ],
+      "delayMs": 4200
+    }
+  ]
+}

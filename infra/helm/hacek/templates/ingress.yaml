@@ -1,0 +1,46 @@
+{{- if .Values.ingress.enabled }}
+{{- $fullname := include "hacek.fullname" . }}
+# One origin for the browser: /api + /hub (SignalR, WebSockets only) -> api, everything else -> web.
+# Same routing as infra/Caddyfile. No sticky sessions or affinity cookies (no cookies in the kid-facing game,
+# root CLAUDE.md rule 10): any api replica can take any request; a call for a room owned by another replica is
+# forwarded to it over Redis (api/ARCHITECTURE.md "Multi-replica").
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $fullname }}
+  labels:
+    {{- include "hacek.labels" (dict "ctx" $ "component" "ingress") | nindent 4 }}
+  {{- with .Values.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with .Values.ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+  {{- if .Values.ingress.tls.enabled }}
+  tls:
+    - hosts: [{{ .Values.host | quote }}]
+      secretName: {{ required "ingress.tls.secretName is required when ingress.tls.enabled" .Values.ingress.tls.secretName }}
+  {{- end }}
+  rules:
+    - host: {{ .Values.host | quote }}
+      http:
+        paths:
+          {{- range list "/api" "/hub" }}
+          - path: {{ . }}
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $fullname }}-api
+                port:
+                  name: http
+          {{- end }}
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $fullname }}-web
+                port:
+                  name: http
+{{- end }}

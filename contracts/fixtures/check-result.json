@@ -1,0 +1,30 @@
+{
+  "checkId": "chk-7f3a9c2e",
+  "findings": [
+    {
+      "quote": "wearly-pay.com/prijem-platby",
+      "trick": "link",
+      "explanation": "Adresa wearly-pay.com nepatří Wearly. Wearly má wearly.cz.",
+      "howToVerify": "Otevři appku Wearly a podívej se, jestli tam platba je.",
+      "articleSlug": "kuryr-na-bazaru"
+    },
+    {
+      "quote": "zadejte číslo karty a kód z SMS",
+      "trick": "codeRequest",
+      "explanation": "Na přijetí peněz stačí číslo účtu. Kód z SMS potvrzuje platbu, která z tvého účtu odchází.",
+      "howToVerify": "Kód z SMS nikomu nedávej. Když si nejsi jistý, zavolej do banky na číslo ze zadní strany karty.",
+      "articleSlug": "kuryr-na-bazaru"
+    },
+    {
+      "quote": "do 30 minut, jinak se platba vrátí",
+      "trick": "urgency",
+      "explanation": "Lhůta 30 minut tě má donutit jednat dřív, než si to ověříš.",
+      "howToVerify": "Opravdová platba v appce počká. Zkontroluj ji tam.",
+      "articleSlug": null
+    }
+  ],
+  "noneFound": false,
+  "helpAlert": false,
+  "extractedText": "Dobrý den, mikinu jsem už zaplatila přes DPX, kurýr si ji zítra vyzvedne. Platbu přijmete tady: wearly-pay.com/prijem-platby Pro přijetí peněz zadejte číslo karty a kód z SMS. Je potřeba to potvrdit do 30 minut, jinak se platba vrátí.",
+  "disclaimer": "Odpovídá AI, může se mýlit."
+}

@@ -1,0 +1,38 @@
+{
+  "roundId": "r5",
+  "index": 5,
+  "total": 14,
+  "kind": "domain",
+  "mode": "personal",
+  "modifiers": [],
+  "content": {
+    "kind": "domain",
+    "prompt": "Kde se doopravdy přihlásíš do Vaporu?",
+    "options": [
+      {
+        "optionId": "o1",
+        "text": "vapor-login.net/login"
+      },
+      {
+        "optionId": "o2",
+        "text": "vap0r-trade.com/login"
+      },
+      {
+        "optionId": "o3",
+        "text": "vapor.com/login"
+      },
+      {
+        "optionId": "o4",
+        "text": "vapor-gift.cz/login"
+      }
+    ]
+  },
+  "card": null,
+  "team": null,
+  "secretLabel": false,
+  "canVerify": false,
+  "verifyCostMs": 3000,
+  "answered": false,
+  "unlockAt": "2026-12-05T09:15:46.500Z",
+  "endsAt": "2026-12-05T09:15:54.500Z"
+}

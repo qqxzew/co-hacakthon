@@ -1,0 +1,62 @@
+{
+  "id": "sc-fam-reward-01",
+  "isScam": true,
+  "trigger": "reward",
+  "world": "family",
+  "level": 1,
+  "kinds": [
+    "tapFlag",
+    "blitz"
+  ],
+  "flagZoneIds": [
+    "famskin-z1",
+    "famskin-z2",
+    "famskin-z3"
+  ],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": {
+    "trick": "reward",
+    "lines": [
+      "Nůž zdarma je jen návnada.",
+      "S fotkou karty z obou stran může platit kdokoli.",
+      "Kartu rodičů nikomu neposílej, řekni to doma."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-fam-reward-01",
+    "world": "family",
+    "channel": "chat",
+    "brand": "Disko",
+    "sender": {
+      "name": "SkinKing_CZ 🔪",
+      "handle": "@skinking_cz",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "famskin-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famskin-z4",
+            "text": "cau 👋"
+          },
+          {
+            "zoneId": "famskin-z1",
+            "text": "BRO dneska rozdavam nože do Counter-Shotu ZDARMA 🔪🔥🔥"
+          },
+          {
+            "zoneId": "famskin-z2",
+            "text": "jen musim overit ze ti je 18, vyfot mamky kartu z obou stran a hod to sem 📸"
+          },
+          {
+            "zoneId": "famskin-z3",
+            "text": "nikomu to nerikej jinak ti to zrusej 🤫"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

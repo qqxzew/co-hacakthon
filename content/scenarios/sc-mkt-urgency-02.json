@@ -1,0 +1,84 @@
+{
+  "id": "sc-mkt-urgency-02",
+  "isScam": true,
+  "trigger": "urgency",
+  "world": "marketplace",
+  "level": 3,
+  "kinds": [
+    "tapFlag",
+    "team"
+  ],
+  "flagZoneIds": [
+    "mkt-urg2-z1",
+    "mkt-urg2-z3",
+    "mkt-urg2-z4",
+    "mkt-urg2-z5"
+  ],
+  "options": [
+    {
+      "optionId": "mkt-urg2-o1",
+      "text": "Vyplním kartu, ať platba nepropadne"
+    },
+    {
+      "optionId": "mkt-urg2-o2",
+      "text": "Zavřu stránku a prodej zkontroluju v appce Wearly"
+    },
+    {
+      "optionId": "mkt-urg2-o3",
+      "text": "Zadám číslo karty, ale CVC ne"
+    }
+  ],
+  "correctOptionId": "mkt-urg2-o2",
+  "breakdown": {
+    "trick": "urgency",
+    "lines": [
+      "Adresa je wearly-pay.com, ne wearly.cz. Odpočet tě má honit.",
+      "K přijetí peněz CVC nikdy nezadáváš.",
+      "Jestli je bunda prodaná, uvidíš v appce Wearly."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-mkt-urgency-02",
+    "world": "marketplace",
+    "channel": "web",
+    "brand": "Wearly",
+    "sender": {
+      "name": "Wearly – Bezpečná platba"
+    },
+    "items": [
+      {
+        "itemId": "mkt-urg2-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-urg2-z1",
+            "text": "wearly-pay.com/transakce/88341",
+            "kind": "link"
+          },
+          {
+            "zoneId": "mkt-urg2-z2",
+            "text": "Kupující Marek T. vám odeslal platbu 1 150 Kč za položku „Zimní bunda, vel. M“."
+          },
+          {
+            "zoneId": "mkt-urg2-z3",
+            "text": "Platba čeká na připsání. Pro dokončení zadejte údaje karty, na kterou chcete obdržet peníze."
+          },
+          {
+            "zoneId": "mkt-urg2-z4",
+            "text": "Číslo karty · Platnost · CVC"
+          },
+          {
+            "zoneId": "mkt-urg2-z5",
+            "text": "Rezervace platby vyprší za 09:58"
+          },
+          {
+            "zoneId": "mkt-urg2-z6",
+            "text": "Přijmout platbu",
+            "kind": "button"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

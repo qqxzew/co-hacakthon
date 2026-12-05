@@ -1,0 +1,30 @@
+{
+  "scenarioId": "sc-sms-legit-01",
+  "world": "sms",
+  "channel": "sms",
+  "brand": "DPX",
+  "sender": {
+    "name": "DPX"
+  },
+  "items": [
+    {
+      "itemId": "dpxok-i1",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "dpxok-z1",
+          "text": "DPX: Zásilka 51734 od prodejce z Wearly dorazí zítra mezi 8:00 a 12:00."
+        },
+        {
+          "zoneId": "dpxok-z2",
+          "text": "Stav najdete v aplikaci DPX nebo na"
+        },
+        {
+          "zoneId": "dpxok-z3",
+          "text": "dpx.cz",
+          "kind": "link"
+        }
+      ]
+    }
+  ]
+}

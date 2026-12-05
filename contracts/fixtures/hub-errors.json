@@ -1,0 +1,28 @@
+{
+  "comment": "HubErrorCode values each hub method (PlayerHub + HostHub in realtime.ts) can reject with, in HubErrorCode declaration order. Every method except React can reject with 'invalid'; every method that runs inside a room can reject with 'roomEnded'. 'kicked' is returned only by Join: a kicked connection gets the Kicked event and is removed from the room, so its other calls fail as 'invalid'. While paused, only Pause, Resume, Kick, EndLesson, React, HelpRequest and the lobby/setup methods (Join, HostJoin, RerollNick, SetAvatar, SetWorlds) are accepted; every other method rejects with 'paused'. React never rejects (over the rate limit it is dropped silently). Clients treat any code not listed here as 'invalid'.",
+  "methods": {
+    "Join": ["roomNotFound", "roomEnded", "notAccepting", "kicked", "badToken", "rateLimited", "invalid"],
+    "RerollNick": ["roomEnded", "wrongPhase", "noRerollsLeft", "rateLimited", "invalid"],
+    "SetAvatar": ["roomEnded", "wrongPhase", "rateLimited", "invalid"],
+    "SetWorlds": ["roomEnded", "wrongPhase", "rateLimited", "invalid"],
+    "Answer": ["roomEnded", "wrongPhase", "paused", "roundOver", "notUnlocked", "locked", "alreadyAnswered", "rateLimited", "invalid"],
+    "Verify": ["roomEnded", "wrongPhase", "paused", "roundOver", "rateLimited", "invalid"],
+    "AskFriend": ["roomEnded", "wrongPhase", "paused", "roundOver", "rateLimited", "invalid"],
+    "RespondAsk": ["roomEnded", "paused", "expired", "rateLimited", "invalid"],
+    "OpenChest": ["roomEnded", "wrongPhase", "paused", "expired", "rateLimited", "invalid"],
+    "Buy": ["roomEnded", "wrongPhase", "paused", "notEnoughPoints", "shopClosed", "rateLimited", "invalid"],
+    "ProbeAction": ["roomEnded", "paused", "expired", "rateLimited", "invalid"],
+    "React": [],
+    "HelpRequest": ["roomEnded", "rateLimited", "invalid"],
+    "HostJoin": ["roomNotFound", "roomEnded", "badToken", "rateLimited", "invalid"],
+    "StartVideo": ["roomEnded", "wrongPhase", "paused", "invalid"],
+    "StartQuiz": ["roomEnded", "wrongPhase", "paused", "invalid"],
+    "Pause": ["roomEnded", "wrongPhase", "invalid"],
+    "Resume": ["roomEnded", "wrongPhase", "invalid"],
+    "SkipRound": ["roomEnded", "wrongPhase", "paused", "invalid"],
+    "RevealNow": ["roomEnded", "wrongPhase", "paused", "invalid"],
+    "StartWarm": ["roomEnded", "wrongPhase", "paused", "invalid"],
+    "Kick": ["roomEnded", "invalid"],
+    "EndLesson": ["roomEnded", "invalid"]
+  }
+}

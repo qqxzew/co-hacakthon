@@ -1,0 +1,118 @@
+{
+  "id": "sc-easy-reward-01",
+  "isScam": true,
+  "trigger": "reward",
+  "world": "easyMoney",
+  "level": 1,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "liveChat"
+  ],
+  "flagZoneIds": [
+    "easy-lik-z2",
+    "easy-lik-z5",
+    "easy-lik-z6",
+    "easy-lik-z7"
+  ],
+  "options": [
+    {
+      "optionId": "easy-lik-o1",
+      "text": "jasně, posílám 500, ať mám VIP 💪"
+    },
+    {
+      "optionId": "easy-lik-o2",
+      "text": "ne, díky. za brigádu se předem neplatí ✋"
+    },
+    {
+      "optionId": "easy-lik-o3",
+      "text": "pošli mi nejdřív dalších 90 Kč a pak uvidíme"
+    }
+  ],
+  "correctOptionId": "easy-lik-o2",
+  "breakdown": {
+    "trick": "reward",
+    "lines": [
+      "Prvních 90 Kč je návnada.",
+      "Podvod je až vklad 500 Kč „na VIP“.",
+      "Za práci se předem neplatí. Ukaž to doma."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-easy-reward-01",
+    "world": "easyMoney",
+    "channel": "chat",
+    "brand": "Instaglam",
+    "sender": {
+      "name": "Brigady_Z_Mobilu 💸",
+      "handle": "@brigady.z.mobilu_cz",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "easy-lik-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-lik-z1",
+            "text": "Ahojky 👋 mas chvilku? mame pro tebe nabidku 😊"
+          }
+        ]
+      },
+      {
+        "itemId": "easy-lik-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-lik-z2",
+            "text": "Brigada z mobilu!! jen das like na fotky a za kazdej dostanes 30 Kc 🤑🤑"
+          }
+        ],
+        "delayMs": 2000
+      },
+      {
+        "itemId": "easy-lik-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-lik-z3",
+            "text": "Tak co, prvni ukol hotovej? posilame ti 90 Kc ✅ vidis ze to funguje 😉"
+          }
+        ],
+        "delayMs": 4500
+      },
+      {
+        "itemId": "easy-lik-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-lik-z4",
+            "text": "Ted muzes do VIP ukolu, tam je to 10x vic 💰"
+          },
+          {
+            "zoneId": "easy-lik-z5",
+            "text": "jen musis vlozit 500 Kc a do hodiny se ti vrati 1500 Kc!!"
+          },
+          {
+            "zoneId": "easy-lik-z6",
+            "text": "revoluto-secure.net/vip-vklad",
+            "kind": "link"
+          }
+        ],
+        "delayMs": 7000
+      },
+      {
+        "itemId": "easy-lik-i5",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "easy-lik-z7",
+            "text": "VIP mista jsou jen dneska, rychle at ti to neutece ⏰⏰"
+          }
+        ],
+        "delayMs": 9500
+      }
+    ]
+  },
+  "approved": true
+}

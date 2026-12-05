@@ -1,0 +1,26 @@
+# Build context = repo root (infra/*.Dockerfile). Keep secrets and build output out.
+.git
+.github
+.idea
+.vscode
+# docs/: only research.md (RAG source for the api image)
+docs/*
+!docs/research.md
+CLAUDE.local.md
+**/.env
+**/*.env
+infra/.env
+
+# .NET
+**/bin
+**/obj
+**/TestResults
+**/*.user
+
+# node / svelte
+**/node_modules
+**/.svelte-kit
+**/build
+
+# rust
+engine/target

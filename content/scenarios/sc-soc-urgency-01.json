@@ -1,0 +1,61 @@
+{
+  "id": "sc-soc-urgency-01",
+  "isScam": true,
+  "trigger": "urgency",
+  "world": "social",
+  "level": 1,
+  "kinds": [
+    "tapFlag",
+    "blitz"
+  ],
+  "flagZoneIds": [
+    "socturbo-z2",
+    "socturbo-z4"
+  ],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": {
+    "trick": "urgency",
+    "lines": [
+      "Odpočet 09:59 tě má donutit kliknout hned.",
+      "disko-turbo.gift není disko.gg.",
+      "Turbo hledej jen v appce Disko."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-soc-urgency-01",
+    "world": "social",
+    "channel": "notification",
+    "brand": "Disko",
+    "sender": {
+      "name": "Disko Turbo 🎁",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "socturbo-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "socturbo-z1",
+            "text": "⚡⚡ TURBO ZDARMA NA 3 MESICE!!! ⚡⚡"
+          },
+          {
+            "zoneId": "socturbo-z2",
+            "text": "Nabidka konci za 09:59 ⏰ pak uz NIKDY!!"
+          },
+          {
+            "zoneId": "socturbo-z3",
+            "text": "Aktivuj hned 👉"
+          },
+          {
+            "zoneId": "socturbo-z4",
+            "text": "disko-turbo.gift/aktivace",
+            "kind": "link"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

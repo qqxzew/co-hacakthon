@@ -1,0 +1,66 @@
+{
+  "id": "sc-sms-crowd-01",
+  "isScam": true,
+  "trigger": "crowd",
+  "world": "sms",
+  "level": 1,
+  "kinds": [
+    "tapFlag",
+    "blitz"
+  ],
+  "flagZoneIds": [
+    "sms-cr1-z2",
+    "sms-cr1-z3",
+    "sms-cr1-z4",
+    "sms-cr1-z5"
+  ],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": {
+    "trick": "crowd",
+    "lines": [
+      "„12 480 lidí“ si může napsat kdokoli.",
+      "Nikdo nerozdává peníze za číslo karty.",
+      "Bonusy hledej jen v appce Revoluto."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-sms-crowd-01",
+    "world": "sms",
+    "channel": "sms",
+    "brand": "Revoluto",
+    "sender": {
+      "name": "+420 7XX XXX 207"
+    },
+    "items": [
+      {
+        "itemId": "sms-cr1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "sms-cr1-z1",
+            "text": "🔥🔥 REVOLUTO BONUS 1000 Kc ZDARMA 🔥🔥"
+          },
+          {
+            "zoneId": "sms-cr1-z2",
+            "text": "Uz 12 480 lidi z CR si bonus vybralo!!!"
+          },
+          {
+            "zoneId": "sms-cr1-z3",
+            "text": "Zbyva poslednich 37 mist ⏰"
+          },
+          {
+            "zoneId": "sms-cr1-z4",
+            "text": "Staci zadat cislo karty:"
+          },
+          {
+            "zoneId": "sms-cr1-z5",
+            "text": "revoluto-secure.net/bonus",
+            "kind": "link"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

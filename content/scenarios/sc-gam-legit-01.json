@@ -1,0 +1,46 @@
+{
+  "id": "sc-gam-legit-01",
+  "isScam": false,
+  "trigger": null,
+  "world": "gaming",
+  "level": 2,
+  "kinds": [
+    "blitz"
+  ],
+  "flagZoneIds": [],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": null,
+  "scenario": {
+    "scenarioId": "sc-gam-legit-01",
+    "world": "gaming",
+    "channel": "email",
+    "brand": "Vapor",
+    "sender": {
+      "name": "Vapor",
+      "handle": "noreply@vapor.com",
+      "verified": true
+    },
+    "items": [
+      {
+        "itemId": "gam-lg1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "gam-lg1-z1",
+            "text": "Nové přihlášení k účtu Vapor"
+          },
+          {
+            "zoneId": "gam-lg1-z2",
+            "text": "Zařízení: počítač · Brno · dnes 16:42"
+          },
+          {
+            "zoneId": "gam-lg1-z3",
+            "text": "Pokud ses přihlásil(a) ty, nemusíš nic dělat. Pokud ne, změň si heslo v aplikaci Vapor."
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

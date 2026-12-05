@@ -1,0 +1,51 @@
+{
+  "id": "sc-fam-legit-02",
+  "isScam": false,
+  "trigger": null,
+  "world": "family",
+  "level": 3,
+  "kinds": [
+    "blitz"
+  ],
+  "flagZoneIds": [],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": null,
+  "scenario": {
+    "scenarioId": "sc-fam-legit-02",
+    "world": "family",
+    "channel": "email",
+    "brand": "Bloxy",
+    "sender": {
+      "name": "Bloxy",
+      "handle": "no-reply@bloxy.com",
+      "verified": true
+    },
+    "items": [
+      {
+        "itemId": "famok2-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "famok2-z1",
+            "text": "Tvoje žádost o nákup 800 Bloxbucks čeká na schválení rodičem."
+          },
+          {
+            "zoneId": "famok2-z2",
+            "text": "Pokud ji rodič neschválí do 48 hodin, žádost automaticky vyprší."
+          },
+          {
+            "zoneId": "famok2-z3",
+            "text": "Rodič ji schválí nebo zamítne ve svém účtu na"
+          },
+          {
+            "zoneId": "famok2-z4",
+            "text": "bloxy.com/rodice",
+            "kind": "link"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

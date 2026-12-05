@@ -1,0 +1,38 @@
+{
+  "slug": "nove-cislo-kod",
+  "world": "social",
+  "title": "Kamarád s novým číslem chce kód",
+  "lead": "Z nového čísla píše „kamarád“, že ti omylem poslal kód, a ať mu ho přepošleš. Je to přihlašovací kód k tvému účtu ChatApp a kdo ho dostane, přihlásí se místo tebe.",
+  "trick": "friend",
+  "example": {
+    "scenarioId": "ex-soc-friend-01",
+    "world": "social",
+    "channel": "chat",
+    "brand": "ChatApp",
+    "sender": { "name": "Neznámé číslo" },
+    "items": [
+      { "itemId": "i1", "from": "them", "parts": [
+        { "zoneId": "z1", "text": "čau to jsem já Adam," },
+        { "zoneId": "z2", "text": "mam novy cislo, starej mobil mi ukradli 😩" }
+      ] },
+      { "itemId": "i2", "from": "them", "delayMs": 2000, "parts": [
+        { "zoneId": "z3", "text": "hele omylem sem ti poslal kod z ChatAppu" },
+        { "zoneId": "z4", "text": "pls přepošli mi ho, fakt spěchám" }
+      ] }
+    ]
+  },
+  "flagZoneIds": ["z2", "z4"],
+  "whyItWorks": [
+    "Píše někdo, koho znáš, takže nečekáš podraz.",
+    "Kód vypadá jako maličkost, kterou jen vracíš.",
+    "Píše, že spěchá, takže mu nezavoláš na staré číslo."
+  ],
+  "whatToDo": [
+    "Kód z SMS nikomu neposílej, ani kamarádovi.",
+    "Zavolej na staré číslo nebo se zeptej osobně.",
+    "Pokud už jsi kód poslal, řekni to dospělému, změň heslo a zapni dvoufázové ověření."
+  ],
+  "realCase": null,
+  "updatedAt": "2026-12-04T22:10:00.000Z",
+  "approved": false
+}

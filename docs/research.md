@@ -41,7 +41,7 @@ Urgency/countdown · asks for a code ("nikomu nesdělujte" codes) · link to a d
 - **Don't:** promise the money will come back (police only say fast action "může pomoci"). Don't moralize or scare.
 
 ## Help contacts
-158 Policie ČR · 112 emergency · 116 111 Linka bezpečí (kids/young people up to 26, nonstop, anonymous, chat) · 116 006 Bílý kruh bezpečí (victims) · SMS 7726 "Podvod" + number + time (operators' spam report).
+158 Policie ČR · 112 emergency · 116 111 Linka bezpečí ("děti a studenti do 26 let"; phone nonstop, free, anonymous; chat only daily 9–13 and 15–19 h, NOT nonstop) · 116 006 Bílý kruh bezpečí (victims) · SMS 7726 (free, all operators: forward a spam SMS; reporting scam calls as "Podvod (číslo volajícího, čas volání)" works only with some operators). 3Z = ZASTAV – ZAVĚS – ZKONTROLUJ (Policie ČR); NÚKIB uses "Zastavit. Zkontrolovat. Ověřit." — never mix them.
 
 ## Numbers (for /statistiky and the reveal; always show the source)
 - 21,137 cybercrimes in CZ in 2025, +14.3 %, 12.4 % of all crime — https://policie.gov.cz/clanek/vyvoj-registrovane-kriminality-v-roce-2025.aspx

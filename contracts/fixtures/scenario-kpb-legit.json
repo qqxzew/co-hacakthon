@@ -1,0 +1,25 @@
+{
+  "scenarioId": "sc-sms-legit-02",
+  "world": "sms",
+  "channel": "sms",
+  "brand": "KPB banka",
+  "sender": {
+    "name": "KPB banka"
+  },
+  "items": [
+    {
+      "itemId": "kpb-i1",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "kpb-z1",
+          "text": "KPB banka: Platba kartou *4821 ve výši 349 Kč u VAPOR byla schválena."
+        },
+        {
+          "zoneId": "kpb-z2",
+          "text": "Neprováděli jste ji? Zavolejte na číslo ze zadní strany karty."
+        }
+      ]
+    }
+  ]
+}

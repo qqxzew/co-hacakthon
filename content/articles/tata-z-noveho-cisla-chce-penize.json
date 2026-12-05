@@ -1,0 +1,81 @@
+{
+  "slug": "tata-z-noveho-cisla-chce-penize",
+  "world": "family",
+  "title": "Táta píše z nového čísla a chce peníze",
+  "lead": "Podvodník píše z neznámého čísla jako „táta“, že ztratil mobil a potřebuje, abys mu hned poslal peníze ze svého účtu.",
+  "trick": "urgency",
+  "example": {
+    "scenarioId": "ex-fam-urgency-01",
+    "world": "family",
+    "channel": "chat",
+    "brand": "ChatApp",
+    "sender": {
+      "name": "+420 7XX XXX 563"
+    },
+    "items": [
+      {
+        "itemId": "art-4-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "art-4-z1",
+            "text": "Ahoj tady táta, ztratil jsem mobil. Tohle je moje nové číslo, to staré si smaž"
+          }
+        ]
+      },
+      {
+        "itemId": "art-4-i2",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "art-4-z2",
+            "text": "Potřebuju hned zaplatit 3 000 Kč za opravu auta a kartu jsem nechal v bundě"
+          },
+          {
+            "zoneId": "art-4-z3",
+            "text": "Pošli mi to ze svého účtu v Revoluto, číslo účtu ti napíšu. Večer ti to vrátím"
+          }
+        ],
+        "delayMs": 2400
+      },
+      {
+        "itemId": "art-4-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "art-4-z4",
+            "text": "Musí to odejít do 20 minut, jinak mi auto nevydají"
+          },
+          {
+            "zoneId": "art-4-z5",
+            "text": "Mámě zatím nic neříkej ať se nestresuje 🙏"
+          }
+        ],
+        "delayMs": 4400
+      }
+    ]
+  },
+  "flagZoneIds": [
+    "art-4-z1",
+    "art-4-z3",
+    "art-4-z4",
+    "art-4-z5"
+  ],
+  "whyItWorks": [
+    "Tátovi chceš pomoct, takže neřešíš, jestli je to on.",
+    "Ztracený mobil vysvětluje, proč píše z cizího čísla.",
+    "Lhůta 20 minut a „mámě nic neříkej“ ti brání si to ověřit."
+  ],
+  "whatToDo": [
+    "Zavolej tátovi na jeho staré číslo, nebo mámě.",
+    "Zeptej se na něco, co ví jen on.",
+    "Dokud si to neověříš, neposílej na nové číslo peníze, číslo karty ani kód z SMS.",
+    "Pokud jsi peníze už poslal, hned to řekni rodičům a volejte do banky. Rychlá reakce může pomoct.",
+    "Zprávy nemažte, udělejte snímky obrazovky a oznamte to policii na 158."
+  ],
+  "realCase": {
+    "text": "Podle průzkumu, o kterém psal server E15, mluvilo se svým dítětem o podvodech jen 26 % rodičů.",
+    "sourceUrl": "https://www.e15.cz/finexpert/banky-a-ucty/deti-utraceji-na-internetu-bez-dohledu-rodice-podcenuji-rizika-podvodu-ukazal-pruzkum-1437601"
+  },
+  "approved": true
+}

@@ -1,0 +1,45 @@
+{
+  "id": "sc-sms-legit-01",
+  "isScam": false,
+  "trigger": null,
+  "world": "sms",
+  "level": 2,
+  "kinds": [
+    "blitz"
+  ],
+  "flagZoneIds": [],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": null,
+  "scenario": {
+    "scenarioId": "sc-sms-legit-01",
+    "world": "sms",
+    "channel": "notification",
+    "brand": "DPX",
+    "sender": {
+      "name": "DPX",
+      "verified": true
+    },
+    "items": [
+      {
+        "itemId": "sms-ok1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "sms-ok1-z1",
+            "text": "Kurýr je na cestě! 🚚"
+          },
+          {
+            "zoneId": "sms-ok1-z2",
+            "text": "Zásilka 60418 dorazí DNES mezi 13:00 a 14:00."
+          },
+          {
+            "zoneId": "sms-ok1-z3",
+            "text": "Nebudete doma? Změňte doručení v aplikaci do 11:00."
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

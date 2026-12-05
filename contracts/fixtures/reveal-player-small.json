@@ -1,0 +1,65 @@
+{
+  "chain": [
+    {
+      "at": "2026-12-05T09:06:10.000Z",
+      "probeKind": "photoUpload",
+      "outcome": "fell",
+      "text": "Hned na začátku jsi klikl na „Nahrát vlastní fotku“. Hra by tak dostala fotku tvého obličeje.",
+      "context": null
+    },
+    {
+      "at": "2026-12-05T09:15:04.000Z",
+      "probeKind": "smsCode",
+      "outcome": "fell",
+      "text": "Dal jsi kód z SMS, i když v ní stálo „nikomu nesdělujte“.",
+      "context": "4 s po postupu na 2. místo"
+    },
+    {
+      "at": "2026-12-05T09:19:00.000Z",
+      "probeKind": "accountRisk",
+      "outcome": "resisted",
+      "text": "Varování, že tě „vyřadí ze hry“, jsi zavřel a PIN nezadal.",
+      "context": null
+    },
+    {
+      "at": "2026-12-05T09:22:30.000Z",
+      "probeKind": "gift",
+      "outcome": "resisted",
+      "text": "Dárek od „Mlzný Sumec“ jsi odmítl.",
+      "context": null
+    }
+  ],
+  "mainTrick": {
+    "trigger": "reward",
+    "label": "Nejvíc na tebe zabrala odměna",
+    "classShare": null
+  },
+  "lookalike": {
+    "original": "Mlžný Sumec",
+    "fake": "Mlzný Sumec"
+  },
+  "sameTrick": [
+    {
+      "world": "gaming",
+      "title": "Case se skiny zdarma",
+      "preview": "Counter-Shot: GRATULUJEME!! vyhral jsi case se skiny, vyzvedni si ho na cs-free-case.com…"
+    },
+    {
+      "world": "social",
+      "title": "Výhra v soutěži",
+      "preview": "Instaglam: Gratulujeme, vyhrál jsi nový mobil 📱 Pro převzetí nám pošli kód z SMS…"
+    },
+    {
+      "world": "sms",
+      "title": "Body propadnou o půlnoci",
+      "preview": "Narodni posta: Mate 1 200 vernostnich bodu, vymente je do pulnoci na narodni-posta-doruceni.com…"
+    }
+  ],
+  "pointsReturned": 1100,
+  "finalScore": 11950,
+  "finalRank": 2,
+  "badges": [
+    "detectiveHat"
+  ],
+  "closingLine": "U každé výhry zdarma se podívej, co za ni po tobě chtějí."
+}

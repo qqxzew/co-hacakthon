@@ -1,0 +1,27 @@
+{
+  "roundId": "r7",
+  "result": "wrong",
+  "flagZoneIds": [
+    "dpx-z2",
+    "dpx-z3",
+    "blx-z2",
+    "blx-z4"
+  ],
+  "correctOptionId": null,
+  "correctItemId": null,
+  "fakeCardIds": [
+    "c1",
+    "c3"
+  ],
+  "cardResults": {
+    "c1": true,
+    "c2": false,
+    "c3": true,
+    "c4": true
+  },
+  "teamScores": null,
+  "pointsGained": 600,
+  "total": 5630,
+  "rank": 3,
+  "chest": null
+}

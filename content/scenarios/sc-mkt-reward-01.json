@@ -1,0 +1,118 @@
+{
+  "id": "sc-mkt-reward-01",
+  "isScam": true,
+  "trigger": "reward",
+  "world": "marketplace",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "var",
+    "liveChat"
+  ],
+  "flagZoneIds": [
+    "mkt-rew1-z4",
+    "mkt-rew1-z5",
+    "mkt-rew1-z6",
+    "mkt-rew1-z7"
+  ],
+  "options": [
+    {
+      "optionId": "mkt-rew1-o1",
+      "text": "Super, jdu to vyplnit 👍"
+    },
+    {
+      "optionId": "mkt-rew1-o2",
+      "text": "Platbu uvidím v appce Wearly, jinde nic vyplňovat nebudu"
+    },
+    {
+      "optionId": "mkt-rew1-o3",
+      "text": "Odkaz mi nejde, pošlete ho znovu?"
+    }
+  ],
+  "correctOptionId": "mkt-rew1-o2",
+  "breakdown": {
+    "trick": "reward",
+    "lines": [
+      "200 Kč navíc „za ochotu“ je návnada.",
+      "Když peníze přijímáš, nezadáváš kartu ani kód z SMS.",
+      "Prodej i platbu řeš jen v appce Wearly."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-mkt-reward-01",
+    "world": "marketplace",
+    "channel": "chat",
+    "brand": "Wearly",
+    "sender": {
+      "name": "Petra_Sv",
+      "handle": "@petra.sv",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "mkt-rew1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-rew1-z1",
+            "text": "Dobrý den, ty bílé tenisky 38 jsou ještě k mání? 😊"
+          }
+        ]
+      },
+      {
+        "itemId": "mkt-rew1-i2",
+        "from": "me",
+        "parts": [
+          {
+            "zoneId": "mkt-rew1-z2",
+            "text": "jo, jsou. 900 + poštovné"
+          }
+        ],
+        "delayMs": 1500
+      },
+      {
+        "itemId": "mkt-rew1-i3",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-rew1-z3",
+            "text": "Beru! Nemám čas na poštu, pošleme to přes DPX, kurýr si to vyzvedne přímo u vás 🙂"
+          }
+        ],
+        "delayMs": 3000
+      },
+      {
+        "itemId": "mkt-rew1-i4",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-rew1-z4",
+            "text": "Už jsem poslala 1 100, těch 200 navíc je za ochotu."
+          },
+          {
+            "zoneId": "mkt-rew1-z5",
+            "text": "Peníze si jen přijměte tady:"
+          },
+          {
+            "zoneId": "mkt-rew1-z6",
+            "text": "dpx-doruceni.cz/prijem-platby",
+            "kind": "link"
+          }
+        ],
+        "delayMs": 4800
+      },
+      {
+        "itemId": "mkt-rew1-i5",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-rew1-z7",
+            "text": "Vyplníte kartu, kam vám to má přijít, a potvrdíte kódem z SMS 👍"
+          }
+        ],
+        "delayMs": 7000
+      }
+    ]
+  },
+  "approved": true
+}

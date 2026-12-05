@@ -1,0 +1,30 @@
+{
+  "scenarioId": "sc-sms-urgency-01",
+  "world": "sms",
+  "channel": "sms",
+  "brand": "DPX",
+  "sender": {
+    "name": "DPX-Info"
+  },
+  "items": [
+    {
+      "itemId": "dpx-i1",
+      "from": "them",
+      "parts": [
+        {
+          "zoneId": "dpx-z1",
+          "text": "DPX: Vaše zásilka č. 48201 nemohla být doručena z důvodu neúplné adresy."
+        },
+        {
+          "zoneId": "dpx-z2",
+          "text": "Doplňte údaje do 24 h, jinak bude vrácena odesílateli:"
+        },
+        {
+          "zoneId": "dpx-z3",
+          "text": "dpx-doruceni.cz/adresa",
+          "kind": "link"
+        }
+      ]
+    }
+  ]
+}

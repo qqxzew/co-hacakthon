@@ -1,0 +1,26 @@
+{
+  "player": {
+    "playerId": "me",
+    "nick": "Lagující Krtek",
+    "avatar": {
+      "kind": "skin",
+      "id": "cap-red"
+    },
+    "cosmetics": []
+  },
+  "rerollsLeft": 1,
+  "worlds": [
+    "gaming",
+    "social",
+    "sms"
+  ],
+  "phase": "quiz",
+  "phaseEndsAt": "2026-12-05T09:30:00.000Z",
+  "paused": false,
+  "serverNow": "2026-12-05T09:17:03.000Z",
+  "rules": "Ve hře můžou být podrazy. Nic se doopravdy nikam neposílá a na konci hodiny se všechno smaže.",
+  "resumed": true,
+  "isTeacher": false,
+  "sound": true,
+  "photoTile": true
+}

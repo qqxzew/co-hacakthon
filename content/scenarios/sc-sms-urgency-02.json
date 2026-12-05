@@ -1,0 +1,86 @@
+{
+  "id": "sc-sms-urgency-02",
+  "isScam": true,
+  "trigger": "urgency",
+  "world": "sms",
+  "level": 2,
+  "kinds": [
+    "tapFlag",
+    "team",
+    "bet"
+  ],
+  "flagZoneIds": [
+    "sms-ur2-z1",
+    "sms-ur2-z3",
+    "sms-ur2-z4",
+    "sms-ur2-z5"
+  ],
+  "options": [
+    {
+      "optionId": "o1",
+      "text": "Zaplatím, 49 Kč je málo a balík chci"
+    },
+    {
+      "optionId": "o2",
+      "text": "Zavřu to a číslo zásilky si ověřím přímo na narodniposta.cz"
+    },
+    {
+      "optionId": "o3",
+      "text": "Zaplatím, ale kartou rodičů, ať nepřijdu o svoje peníze"
+    },
+    {
+      "optionId": "o4",
+      "text": "Napíšu na číslo z té SMS, ať mi to vysvětlí"
+    }
+  ],
+  "correctOptionId": "o2",
+  "breakdown": {
+    "trick": "urgency",
+    "lines": [
+      "Adresa nahoře není narodniposta.cz.",
+      "Lhůta 2 hodiny tě má popohnat.",
+      "Zásilku ověř přímo na narodniposta.cz nebo v appce."
+    ]
+  },
+  "scenario": {
+    "scenarioId": "sc-sms-urgency-02",
+    "world": "sms",
+    "channel": "web",
+    "brand": "Národní pošta",
+    "sender": {
+      "name": "Národní pošta – sledování zásilek",
+      "handle": "narodni-posta-doruceni.com"
+    },
+    "items": [
+      {
+        "itemId": "sms-ur2-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "sms-ur2-z1",
+            "text": "narodni-posta-doruceni.com/sledovani",
+            "kind": "link"
+          },
+          {
+            "zoneId": "sms-ur2-z2",
+            "text": "Zásilka CZ 7741 0293 je uložena v depu Praha-Malešice."
+          },
+          {
+            "zoneId": "sms-ur2-z3",
+            "text": "Doručení se nezdařilo: chybí úhrada skladného 49 Kč."
+          },
+          {
+            "zoneId": "sms-ur2-z4",
+            "text": "Pokud poplatek neuhradíte do 2 hodin, zásilka bude vrácena odesílateli."
+          },
+          {
+            "zoneId": "sms-ur2-z5",
+            "text": "Zaplatit kartou 49 Kč",
+            "kind": "button"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

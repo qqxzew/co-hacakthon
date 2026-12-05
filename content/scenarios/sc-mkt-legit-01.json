@@ -1,0 +1,42 @@
+{
+  "id": "sc-mkt-legit-01",
+  "isScam": false,
+  "trigger": null,
+  "world": "marketplace",
+  "level": 2,
+  "kinds": [
+    "blitz"
+  ],
+  "flagZoneIds": [],
+  "options": null,
+  "correctOptionId": null,
+  "breakdown": null,
+  "scenario": {
+    "scenarioId": "sc-mkt-legit-01",
+    "world": "marketplace",
+    "channel": "chat",
+    "brand": "Wearly",
+    "sender": {
+      "name": "tomik_77",
+      "handle": "@tomik_77",
+      "verified": false
+    },
+    "items": [
+      {
+        "itemId": "mkt-ok1-i1",
+        "from": "them",
+        "parts": [
+          {
+            "zoneId": "mkt-ok1-z1",
+            "text": "dobry den, muzete poslat jeste fotku ty mikiny zezadu??"
+          },
+          {
+            "zoneId": "mkt-ok1-z2",
+            "text": "kdyz bude bez fleku hned ji kupuju pres appku, specha to, bracha ma v sobotu narozky 🙏"
+          }
+        ]
+      }
+    ]
+  },
+  "approved": true
+}

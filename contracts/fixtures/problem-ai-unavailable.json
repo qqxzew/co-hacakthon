@@ -1,0 +1,7 @@
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.6.4",
+  "title": "Služba je nedostupná",
+  "status": 503,
+  "detail": "AI kontrola teď nefunguje. Zkus to za chvíli.",
+  "code": "aiUnavailable"
+}

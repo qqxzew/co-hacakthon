@@ -1,0 +1,86 @@
+{
+  "entries": [
+    {
+      "playerId": "p2",
+      "nick": "Mlžný Sumec",
+      "avatar": {
+        "kind": "animal",
+        "id": "catfish"
+      },
+      "cosmetics": [
+        "detectiveHat"
+      ],
+      "team": "red",
+      "score": 8400,
+      "rank": 1
+    },
+    {
+      "playerId": "me",
+      "nick": "Lagující Krtek",
+      "avatar": {
+        "kind": "skin",
+        "id": "cap-red"
+      },
+      "cosmetics": [
+        "detectiveHat"
+      ],
+      "team": "blue",
+      "score": 8120,
+      "rank": 2
+    },
+    {
+      "playerId": "p3",
+      "nick": "Rychlý Tapír",
+      "avatar": {
+        "kind": "skin",
+        "id": "glasses-gold"
+      },
+      "cosmetics": [],
+      "team": "blue",
+      "score": 7950,
+      "rank": 3
+    },
+    {
+      "playerId": "p6",
+      "nick": "Zlatý Rys",
+      "avatar": {
+        "kind": "animal",
+        "id": "lynx"
+      },
+      "cosmetics": [],
+      "team": "yellow",
+      "score": 7300,
+      "rank": 4
+    },
+    {
+      "playerId": "p4",
+      "nick": "Turbo Jezevec",
+      "avatar": {
+        "kind": "animal",
+        "id": "badger"
+      },
+      "cosmetics": [],
+      "team": "green",
+      "score": 6900,
+      "rank": 5
+    },
+    {
+      "playerId": "p5",
+      "nick": "Tichý Lemur",
+      "avatar": {
+        "kind": "animal",
+        "id": "lemur"
+      },
+      "cosmetics": [],
+      "team": "red",
+      "score": 6650,
+      "rank": 6
+    }
+  ],
+  "teams": {
+    "red": 3200,
+    "blue": 4100,
+    "green": 2800,
+    "yellow": 3650
+  }
+}

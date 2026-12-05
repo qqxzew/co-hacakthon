@@ -1,0 +1,40 @@
+[
+  {
+    "kind": "tap",
+    "zoneId": "z5"
+  },
+  {
+    "kind": "option",
+    "optionId": "o2"
+  },
+  {
+    "kind": "stop",
+    "itemId": "i2"
+  },
+  {
+    "kind": "swipe",
+    "marks": [
+      {
+        "cardId": "c1",
+        "fake": true
+      },
+      {
+        "cardId": "c2",
+        "fake": false
+      },
+      {
+        "cardId": "c3",
+        "fake": true
+      },
+      {
+        "cardId": "c4",
+        "fake": false
+      }
+    ]
+  },
+  {
+    "kind": "bet",
+    "optionId": "o2",
+    "percent": 70
+  }
+]

@@ -1,0 +1,31 @@
+Hodina s háčkem is deploying as release "{{ .Release.Name }}" in namespace "{{ .Release.Namespace }}".
+
+{{- if .Values.ingress.enabled }}
+
+Site:  {{ include "hacek.publicOrigin" . }}/
+       /api and /hub go to the api, everything else to web.
+{{- else }}
+
+Ingress is disabled. Port-forward the web service:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "hacek.fullname" . }}-web 3000:{{ .Values.web.port }}
+{{- end }}
+
+Watch the pods:
+  kubectl -n {{ .Release.Namespace }} get pods -l app.kubernetes.io/instance={{ .Release.Name }} -w
+
+Admin password for the web admin (generated if you did not set secrets.adminPassword):
+  kubectl -n {{ .Release.Namespace }} get secret {{ include "hacek.secretName" . }} -o jsonpath='{.data.PRIVATE_ADMIN_PASSWORD}' | base64 -d; echo
+
+Demo: kill one api pod mid-lesson. Its rooms move to the surviving replica (Redis lease + snapshot)
+and clients reconnect over the SignalR Redis backplane:
+  kubectl -n {{ .Release.Namespace }} get pods -l app.kubernetes.io/instance={{ .Release.Name }},app.kubernetes.io/component=api \
+    --field-selector=status.phase=Running -o name | head -n 1 | xargs kubectl -n {{ .Release.Namespace }} delete
+{{- if and (not .Values.secrets.existingSecret) (not .Values.secrets.llmApiKey) }}
+
+NOTE: secrets.llmApiKey is empty. The AI check will answer "služba je nedostupná" until you run:
+  helm upgrade {{ .Release.Name }} <chart> --reuse-values --set-string secrets.llmApiKey="$Llm__ApiKey"
+{{- end }}
+{{- if .Values.api.hpa.enabled }}
+
+The api HPA ({{ .Values.api.hpa.minReplicas }}-{{ .Values.api.hpa.maxReplicas }} replicas, CPU {{ .Values.api.hpa.targetCPUUtilizationPercentage }} %) needs metrics-server.
+{{- end }}

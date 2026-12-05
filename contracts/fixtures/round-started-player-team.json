@@ -1,0 +1,36 @@
+{
+  "roundId": "r10",
+  "index": 10,
+  "total": 14,
+  "kind": "team",
+  "mode": "common",
+  "modifiers": [],
+  "content": {
+    "kind": "team",
+    "scenario": {
+      "$ref": "scenario-easymoney-likes.json"
+    },
+    "options": [
+      {
+        "optionId": "o1",
+        "text": "Pošlu číslo účtu, 10 % je fajn"
+      },
+      {
+        "optionId": "o2",
+        "text": "Nejdu do toho a řeknu to doma, tohle je bílý kůň"
+      },
+      {
+        "optionId": "o3",
+        "text": "Nejdřív chci vidět první výplatu"
+      }
+    ]
+  },
+  "card": null,
+  "team": "blue",
+  "secretLabel": false,
+  "canVerify": true,
+  "verifyCostMs": 3000,
+  "answered": false,
+  "unlockAt": "2026-12-05T09:21:46.500Z",
+  "endsAt": "2026-12-05T09:22:55.000Z"
+}

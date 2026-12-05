@@ -1,0 +1,41 @@
+{
+  "id": "sc-gam-friend-02",
+  "isScam": true,
+  "trigger": "friend",
+  "world": "gaming",
+  "level": 2,
+  "kinds": ["liveChat", "tapFlag"],
+  "flagZoneIds": ["z3", "z4", "z5"],
+  "options": [
+    { "optionId": "o1", "text": "jasně, jdu se tam přihlásit" },
+    { "optionId": "o2", "text": "napíšu Tomovi na jeho starej Disko, jestli jsi to fakt ty" },
+    { "optionId": "o3", "text": "pošlu ti heslo, zaregistruj mě sám 👍" }
+  ],
+  "correctOptionId": "o2",
+  "breakdown": {
+    "trick": "friend",
+    "lines": ["Tom píše z nového účtu, starý má prý zabanovaný.", "vapor-login.net není Vapor. Kdo tam zadá heslo, přijde o účet.", "Zeptej se Toma osobně nebo na jeho starém účtu."]
+  },
+  "scenario": {
+    "scenarioId": "sc-gam-friend-02",
+    "world": "gaming",
+    "channel": "chat",
+    "brand": "Vapor",
+    "sender": { "name": "tomas_cz2", "handle": "@tomas.cz2", "verified": false },
+    "items": [
+      { "itemId": "i1", "from": "them", "parts": [
+        { "zoneId": "z1", "text": "čau brácho v sobotu jedem turnaj v Counter-Shotu a chybí nám pátej 😎" }
+      ] },
+      { "itemId": "i2", "from": "me", "delayMs": 1500, "parts": [
+        { "zoneId": "z2", "text": "jo? kdo tam hraje" }
+      ] },
+      { "itemId": "i3", "from": "them", "delayMs": 3000, "parts": [
+        { "zoneId": "z3", "text": "celá parta, jen se musíš do 10 min registrovat přes Vapor tady:" },
+        { "zoneId": "z4", "text": "vapor-login.net/turnaj", "kind": "link" }
+      ] },
+      { "itemId": "i4", "from": "them", "delayMs": 4500, "parts": [
+        { "zoneId": "z5", "text": "btw tohle je můj novej účet, starej mi zabanovali lol" }
+      ] }
+    ]
+  }
+}

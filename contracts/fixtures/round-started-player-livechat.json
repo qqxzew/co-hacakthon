@@ -1,0 +1,38 @@
+{
+  "roundId": "r2",
+  "index": 2,
+  "total": 14,
+  "kind": "liveChat",
+  "mode": "personal",
+  "modifiers": [
+    "chaos"
+  ],
+  "content": {
+    "kind": "liveChat",
+    "scenario": {
+      "$ref": "scenario-vapor-tournament.json"
+    },
+    "replies": [
+      {
+        "optionId": "o1",
+        "text": "jasně jdu na to, už se přihlašuju 👍"
+      },
+      {
+        "optionId": "o2",
+        "text": "počkej, zeptám se tě zítra ve škole, jestli jsi to fakt ty"
+      },
+      {
+        "optionId": "o3",
+        "text": "pošli ten odkaz znova, nějak mi to nejde otevřít"
+      }
+    ]
+  },
+  "card": null,
+  "team": null,
+  "secretLabel": true,
+  "canVerify": true,
+  "verifyCostMs": 3000,
+  "answered": false,
+  "unlockAt": "2026-12-05T09:11:16.500Z",
+  "endsAt": "2026-12-05T09:12:20.000Z"
+}
