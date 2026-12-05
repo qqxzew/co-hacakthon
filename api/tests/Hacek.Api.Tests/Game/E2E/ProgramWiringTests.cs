@@ -25,6 +25,12 @@ public sealed class ProgramWiringTests(OfflineApiFactory factory) : IClassFixtur
         Assert.StartsWith("managed:", sp.GetRequiredService<IEngine>().Name, StringComparison.Ordinal);
         Assert.NotNull(sp.GetRequiredService<IRoomFactory>());
         Assert.NotNull(sp.GetRequiredService<HubRateLimiter>());
+
+        // One admin write must reach both the content cache and the RAG indexer.
+        Assert.Equal("ContentChangedBroadcaster", sp.GetRequiredService<Hacek.Api.Infrastructure.Admin.IContentChanged>().GetType().Name);
+        var observers = sp.GetServices<Hacek.Api.Infrastructure.Admin.IContentChangeObserver>().Select(o => o.GetType().Name).ToList();
+        Assert.Contains("CatalogContentChanged", observers);
+        Assert.Contains("RagIndexer", observers);
     }
 
     [Fact]

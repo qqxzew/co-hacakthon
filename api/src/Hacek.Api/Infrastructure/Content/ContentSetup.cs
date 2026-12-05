@@ -11,7 +11,7 @@ public static class ContentSetup
 {
     /// <summary>Binds ContentOptions; registers JsonContentCatalog, DbContentCatalog, IContentCatalog =
     /// FallbackContentCatalog (singletons) and the ContentSeeder hosted service (it does nothing unless
-    /// Content:Seed). Binds IContentChanged so admin writes drop the content cache.
+    /// Content:Seed). Registers a content-change observer so admin writes drop the content cache.
     /// Needs AddHacekDatabase (HacekDbContext, MigrationState).</summary>
     public static IServiceCollection AddHacekContent(this IServiceCollection services)
     {
@@ -39,9 +39,10 @@ public static class ContentSetup
             sp.GetRequiredService<ILogger<FallbackContentCatalog>>()));
         services.TryAddSingleton<IContentCatalog>(sp => sp.GetRequiredService<FallbackContentCatalog>());
 
-        // Replaces the admin's no-op default whether AddAdmin ran before or after (it uses TryAdd).
-        services.RemoveAll<IContentChanged>();
-        services.AddSingleton<IContentChanged, CatalogContentChanged>();
+        // An observer, not the IContentChanged itself: the broadcaster fans one admin write out to every
+        // observer (this cache and the RAG indexer). Replacing it would silently stop the RAG reindex.
+        services.TryAddSingleton<IContentChanged, ContentChangedBroadcaster>();
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<IContentChangeObserver, CatalogContentChanged>());
 
         services.AddHostedService<ContentSeeder>();
         return services;
@@ -49,7 +50,7 @@ public static class ContentSetup
 }
 
 /// <summary>Admin writes (create, update, approve) drop the content cache; running rooms keep their snapshot.</summary>
-internal sealed class CatalogContentChanged(IContentCatalog catalog) : IContentChanged
+internal sealed class CatalogContentChanged(IContentCatalog catalog) : IContentChangeObserver
 {
-    public void Notify() => catalog.Invalidate();
+    public void OnContentChanged() => catalog.Invalidate();
 }

@@ -61,6 +61,7 @@ public sealed class RoomTestHost : IAsyncDisposable
         services.Configure<GameOptions>(o =>
         {
             o.PublicBaseUrl = "https://hacek.example";
+            o.VideoUrl = "/media/test.mp4";   // production default is null (no video shipped)
             configure?.Invoke(o);
         });
         services.AddSingleton<IClock, SystemClock>();

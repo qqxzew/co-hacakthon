@@ -59,6 +59,7 @@ public sealed class E2EApp : WebApplicationFactory<Program>
                 ["Engine:Policy"] = "thompson",
                 ["Engine:Native"] = "false",
                 ["Game:PublicBaseUrl"] = "https://hacek.example",
+                ["Game:VideoUrl"] = "/media/test.mp4",
             }));
         builder.ConfigureTestServices(services =>
         {

@@ -24,7 +24,8 @@ public sealed class GameOptions
     public int ShopGapMs { get; set; } = 2000;
     /// <summary>Video phase length; the quiz starts automatically at its end (the teacher may start earlier).</summary>
     public int VideoSeconds { get; set; } = 90;
-    public string VideoUrl { get; set; } = "/media/intro.mp4";
+    /// <summary>Null (default): no video is shipped, videoUrl is omitted and the web plays its CSS cinematic.</summary>
+    public string? VideoUrl { get; set; }
     /// <summary>Late joiners enter the open round only if at least this much of it remains.</summary>
     public int LateJoinCutoffSeconds { get; set; } = 10;
 

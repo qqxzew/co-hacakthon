@@ -46,7 +46,7 @@ internal sealed class LessonHarness : IAsyncDisposable
 
     public static async Task<LessonHarness> StartAsync(bool traps = true, int quizMinutes = 10, ulong seed = 7, GameOptions? options = null)
     {
-        options ??= new GameOptions();
+        options ??= new GameOptions { VideoUrl = "/media/test.mp4" };
         var clock = new FakeClock(TestKit.LessonStart);
         var state = RoomStateFactory.New(Code, HostToken, TeacherToken, new HostSettings(8, quizMinutes, traps, true),
             clock.UtcNow, seed, options);
