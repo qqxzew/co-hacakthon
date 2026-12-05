@@ -31,7 +31,7 @@ export const portal = {
 				links: [
 					{ href: '/start', label: 'Začít hodinu' },
 					{ href: '/jak-to-funguje', label: 'Jak hra funguje' },
-					{ href: '/pro-skoly#navod', label: 'Návod na hodinu' },
+					{ href: '/pro-skoly#navod', label: 'Metodika hodiny' },
 					{ href: '/pro-skoly#dopis', label: 'Dopis rodičům' }
 				]
 			},
@@ -235,7 +235,7 @@ export const portal = {
 			title: 'Před hodinou',
 			links: [
 				{ href: '/pro-skoly#dopis', label: 'Dopis rodičům k vytištění' },
-				{ href: '/pro-skoly#navod', label: 'Návod na hodinu pro učitele' }
+				{ href: '/pro-skoly#navod', label: 'Metodika hodiny pro učitele' }
 			]
 		}
 	}

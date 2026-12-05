@@ -1,12 +1,12 @@
-/** /pro-skoly: parent letter, teacher guide, processing terms. Rules: web/COPY.md. */
+/** /pro-skoly: parent letter, one-page teacher methodology, processing terms. Rules: web/COPY.md. */
 export const schools = {
 	title: 'Pro školy · Hodina s háčkem',
-	description: 'Dopis rodičům k vytištění, návod na hodinu pro učitele a podmínky zpracování údajů.',
+	description: 'Dopis rodičům a metodika hodiny k vytištění, podmínky zpracování údajů.',
 	h1: 'Podklady pro školy',
 	tocLabel: 'Obsah stránky',
 	toc: [
 		{ id: 'dopis', label: 'Dopis rodičům' },
-		{ id: 'navod', label: 'Návod na hodinu' },
+		{ id: 'navod', label: 'Metodika hodiny' },
 		{ id: 'zpracovani', label: 'Podmínky zpracování' }
 	],
 	letter: {
@@ -36,33 +36,98 @@ export const schools = {
 		signature: 'podpis vyučujícího'
 	},
 	guide: {
-		title: 'Návod na hodinu',
-		steps: [
+		title: 'Metodika hodiny',
+		hint: 'Jedna strana A4. Vytiskne se jen metodika.',
+		print: 'Vytisknout metodiku',
+		subtitle: 'Metodika pro vyučující',
+		meta: [
+			{ k: 'Pro koho', v: '7.–9. třída, žáci 13–15 let' },
+			{ k: 'Délka', v: '45 minut, z toho kvíz 10–25 minut' },
 			{
-				t: 'Před hodinou',
-				d: 'Na počítači u projektoru otevřete stránku Založit hodinu a zvolte třídu a délku kvízu. Žákům předem neříkejte, o čem hodina bude.'
+				k: 'Kam zařadit',
+				v: 'Informatika, výchova k občanství nebo třídnická hodina. RVP ZV: digitální kompetence.'
 			},
 			{
-				t: 'Připojení, 0–3 min',
-				d: 'Na projektoru je kód a QR kód. Žáci se připojí telefonem a dostanou přezdívku. Pokud chcete hrát s nimi, klikněte na „Připojit se jako hráč“ a naskenujte svůj QR kód.'
-			},
-			{
-				t: 'Video a kvíz, 3–25 min',
-				d: 'Hru ovládáte mezerníkem nebo panelem v rohu obrazovky. Když se žák zeptá, jestli je hra rozbitá, odpovězte, že nevíte a hrajete taky.'
-			},
-			{
-				t: 'Odhalení, 25–33 min',
-				d: 'Projektor ukáže, kolik podvodných zpráv hra poslala. Žáci si na telefonu projdou, jak na ně reagovali, a ztracené body dostanou zpět.'
-			},
-			{
-				t: 'Závěr, 33–38 min',
-				d: 'Projektor ukáže pravidlo Zastav – Zavěs – Zkontroluj, čísla 158 a 116 111 a QR kód na stránku Pomoc.'
-			},
-			{
-				t: 'Po hodině',
-				d: 'Na konci hodiny klikněte na projektoru na „Report“ a vytiskněte si ho. Otevře se jen v prohlížeči, ve kterém jste hodinu založili.'
+				k: 'Potřebujete',
+				v: 'Počítač s projektorem a internetem. Žáci hrají na svých telefonech, kdo telefon nemá, hraje ve dvojici.'
 			}
 		],
+		goals: {
+			title: 'Cíle',
+			lead: 'Žák po hodině:',
+			items: [
+				'pozná, čím na něj zpráva tlačí: spěchem, odměnou, autoritou, strachem ze ztráty, falešným kamarádem nebo tím, že „to už udělali všichni“,',
+				'ověří zprávu jinou cestou, než kterou přišla, například zavolá na číslo, které zná,',
+				'použije pravidlo Policie ČR Zastav – Zavěs – Zkontroluj,',
+				'ví, že to má hned říct dospělému, a zná čísla 158 a 116 111.'
+			]
+		},
+		plan: {
+			title: 'Průběh',
+			head: { time: 'Čas', what: 'Co se děje', you: 'Co děláte vy' },
+			rows: [
+				{
+					time: 'Předem',
+					what: 'Rodiče dostanou dopis. Žáci téma hodiny neznají.',
+					you: 'Na stránce Založit hodinu zvolte ročník a délku kvízu. Vyzkoušejte projektor a zvuk.'
+				},
+				{
+					time: '0–3 min',
+					what: 'Žáci se připojí přes QR kód a dostanou přezdívku. Hra je upozorní, že v ní mohou být podrazy.',
+					you: 'Počkejte, až počet hráčů odpovídá třídě. Můžete se připojit jako hráč.'
+				},
+				{
+					time: '3–25 min',
+					what: 'Video a kvíz. Mezi koly hra posílá žákům zprávy, které napodobují podvody.',
+					you: 'Zprávy nekomentujte a neraďte. Na otázku, jestli je hra rozbitá, odpovězte, že nevíte. Pauza je klávesa P.'
+				},
+				{
+					time: '25–33 min',
+					what: 'Odhalení. Projektor ukáže, kolik takových zpráv přišlo. Každý žák vidí v telefonu, na co reagoval, a body dostane zpět.',
+					you: 'Kroky posouvejte mezerníkem. Nechte žákům čas projít si karty v telefonu. Nikoho nejmenujte.'
+				},
+				{
+					time: '33–38 min',
+					what: 'Pravidlo 3Z, čísla 158 a 116 111 a QR kód na stránku Pomoc.',
+					you: 'Přečtěte pravidlo nahlas. Nechte čas na vyfocení QR kódu.'
+				},
+				{
+					time: '38–45 min',
+					what: 'Rozhovor ve třídě.',
+					you: 'Použijte otázky níže. Ptejte se na triky, ne na to, kdo naletěl.'
+				}
+			]
+		},
+		questions: {
+			title: 'Otázky do rozhovoru',
+			items: [
+				'Která zpráva vás nachytala? Čím byla věrohodná?',
+				'Co jste mohli udělat, než jste odpověděli?',
+				'Kamarád vám píše z nového čísla a chce kód z SMS. Jak ověříte, že je to on?',
+				'Co uděláte, když už jste kód nebo peníze poslali?'
+			],
+			answer:
+				'K poslední otázce: hned to říct dospělému a s ním kontaktovat banku, nic nemazat a udělat snímky obrazovky, změnit hesla, nahlásit to Policii ČR na 158. Rychlá reakce může pomoct.'
+		},
+		rules: {
+			title: 'Jak hodinu vést',
+			items: [
+				'„Podlehnout podvodu není otázkou inteligence, ale nepřipravenosti a zbrklosti.“ (Policie ČR) Nikoho nezesměšňujte.',
+				'Chvalte ověřování, ne rychlost. Ve hře se ověření vždy vyplatí.',
+				'Když je žák rozrušený, připomeňte mu, že body dostal zpět a ve hře o nic nepřišel.'
+			]
+		},
+		after: {
+			title: 'Po hodině',
+			items: [
+				'Vytiskněte si report. Server ho po konci hodiny smaže.',
+				'Doporučení v reportu navrhne téma navazující hodiny podle triků, které ve třídě nejvíc zabraly.',
+				'Články na webu ukazují každý trik na příkladu s cvičením Najdi háčky. Hodí se na navazující hodinu i za domácí úkol.',
+				'Když report ukáže žádost o pomoc, řekněte třídě, že se mohou ozvat vám nebo Lince bezpečí 116 111.',
+				'Reporty jednotlivých tříd si schovejte. Porovnáte, které triky zabírají v kterém ročníku.'
+			],
+			grading: 'Hra nehodnotí jednotlivé žáky a report neobsahuje jména. Na známky ji nepoužívejte.'
+		},
 		disclosure: {
 			title: 'Když se žák svěří',
 			text: 'Když žák řekne, že se mu něco podobného skutečně stalo, dejte mu číslo Linky bezpečí 116 111.'
