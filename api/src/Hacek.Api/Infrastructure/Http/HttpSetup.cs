@@ -55,7 +55,8 @@ public static class HttpSetup
             var cors = app.Services.GetRequiredService<IOptions<CorsSettings>>();
             app.Use((context, next) =>
             {
-                if (context.WebSockets.IsWebSocketRequest
+                // The WebSocket feature only exists inside the hub's own pipeline, so match the path, not IsWebSocketRequest.
+                if (context.Request.Path.StartsWithSegments(Realtime.RealtimeSetup.GameHubPath)
                     && context.Request.Headers.Origin is { Count: > 0 } origin
                     && !cors.Value.IsAllowed(origin.ToString(), development: true))
                 {
