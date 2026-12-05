@@ -246,6 +246,13 @@ export class MockLesson {
 		if (mark) this.jump(Math.max(mark.atMs, 0));
 	}
 
+	/** Dev only: freeze the timeline where it is, without a Paused event (to inspect one state). */
+	hold() {
+		this.reanchor();
+		this.frozen = true;
+		this.broadcastClock();
+	}
+
 	nextAfter(event: string): number | undefined {
 		return this.entries.find((e, i) => i >= this.cursor && e.event === event)?.atMs;
 	}
