@@ -57,6 +57,22 @@
 	</div>
 </section>
 
+<section class="border-b border-rule" aria-label="Ukázkové video">
+	<div class="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
+		<div class="card mx-auto aspect-video w-full max-w-4xl overflow-hidden bg-black">
+			<iframe
+				src="https://www.youtube-nocookie.com/embed/mI1s8W6Q0gg"
+				title="Hodina s háčkem – video"
+				class="h-full w-full border-0"
+				loading="lazy"
+				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+				referrerpolicy="strict-origin-when-cross-origin"
+				allowfullscreen
+			></iframe>
+		</div>
+	</div>
+</section>
+
 <section class="border-b border-rule bg-paper-2" aria-labelledby="prubeh">
 	<div class="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
 		<div class="text-center">
