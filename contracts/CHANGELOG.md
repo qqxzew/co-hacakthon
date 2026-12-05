@@ -2,6 +2,10 @@
 
 Newest first. Every contract PR adds an entry: date, what changed, who must act.
 
+## v1.3.1 — 2026-12-05 (doc fix)
+- `realtime.ts`: `RoundEndedHost.blitzCounts` counts **students only**: `null` when fewer than 10 students took part (was "`players` < 10", which counted a teacher who joined with `teacherToken`), and the teacher's own swipe is excluded from the counts. Same base as `RevealHost` and `Report` (root CLAUDE.md rule 7). Shape unchanged. Version headers → v1.3.1.
+- **Frontend:** nothing to change (still: draw bars only when `blitzCounts` is an object). **Backend:** count students only.
+
 ## v1.3 — 2026-12-05 (additive)
 - `openapi.yaml`: `Report.endedAt` (required `Iso`): when the lesson ended (EndLesson); a report fetched in reveal/warm before EndLesson carries the time it was built. `POST /api/rooms` documents **429** (`rateLimited` + `retryAfter`, per-client create limit) and **503** (`unavailable`, server room cap reached). `Problem.code` lists `unavailable`.
 - `realtime.ts`: `RoundEndedHost.blitzCounts?: Record<Id, { fake: Int; real: Int }> | null`: blitz rounds only (key omitted on other kinds), cardId → players who marked the card fake/real; `null` when `players` < 10 (privacy rule) and on personal blitz rounds. Resync header: `paused` also rejects `StartVideo`, `StartQuiz`, `StartWarm` (matches `hub-errors.json` and the server; doc fix only). Version header → v1.3.
