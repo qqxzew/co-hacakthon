@@ -44,6 +44,8 @@ screens build their panels from lake tokens (`bg-ink-2`, `rounded-2xl`) and neve
 - The projector (`/host`) is read from 8 m away: `text-4xl` minimum for anything important; the scenario uses `ScenarioView size="projector"`. The teacher's controls are small and quiet in a corner, not in the class's face.
 - **Probes must not look like quiz questions.** They imitate the phone (iOS/Android-style banners in `font-phone`, system blur) or the game shell (reward popups, connection errors, a "support" dialog in our own game style). They overlay the current screen; they don't replace it.
 - Colours carry meaning: `lure` = go/correct/primary, `blaze` = verify/attention, `alarm` = stop/wrong/time running out, `ok` = success. Team colours: `team-red/blue/green/yellow`.
+- A disabled `.btn` is a flat navy slab (`ink-3`, `mute` text) in every variant and lights up when it unlocks. Never fade or desaturate lure/blaze over ink: it turns olive and brown.
+- `ScenarioView` tap zones get invisible hit slop (40+ px) from `::before`/`::after`. Don't put a `filter` or `z-index` on `.zone-btn`: it would lift the slop over the neighbouring zones.
 - Sound only through `$lib/game/sound` (respects the room setting and the gesture rule).
 - `.eyebrow` (small spaced caps) is a game label. Portal headings don't get one.
 - `Countdown` fits its own digits ("7", "45", "1:02") at any `size`. Don't restyle its number from outside.
@@ -89,7 +91,7 @@ Read `COPY.md` before writing any Czech string. It lists the patterns that make 
 
 ## Accessibility
 
-- WCAG AA contrast. `lure` on `ink` and `print` on `paper` are both fine; don't put `mute` text on `ink-3`.
+- WCAG AA contrast. `lure` on `ink` and `print` on `paper` are both fine; `mute` on `ink-3` is 6.7:1.
 - Lake text colours (`bone`, `mute`, `lure`, `blaze`, `ok`, `pop`, `sky`, team colours) pass on `ink` and `ink-2`.
   `alarm` text only on `ink`/`ink-2` (4.1:1 on `ink-3`). On a bright fill (`lure`, `blaze`, `alarm`, `ok`, `pop`,
   `sky`) the text is `ink`; white on `alarm` is only 3.4:1.

@@ -51,6 +51,7 @@
 			<button class="btn btn-blaze">Ověřit <Icon name="eye" /></button>
 			<button class="btn btn-ghost">Zeptat se</button>
 			<button class="btn btn-alarm">STOP</button>
+			<button class="btn btn-blaze" disabled>Ověřit −3 s</button>
 		</div>
 	</header>
 

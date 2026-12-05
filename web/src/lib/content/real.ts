@@ -222,22 +222,19 @@ export const helplines: Helpline[] = [
 	{
 		number: '158',
 		name: 'Policie ČR',
-		who: 'Kdokoli. Při ohrožení života, zdraví nebo majetku a k oznámení podvodu.',
-		when: 'Nonstop',
+		who: 'Při ohrožení života, zdraví nebo majetku a k oznámení podvodu.',
+		when: 'Telefon nonstop, zdarma; osobně na kterékoli policejní služebně.',
 		how: ['Telefon 158 (zdarma)', 'Osobně na kterékoli policejní služebně'],
-		note: 'Policie přijímá oznámení internetových a bazarových podvodů i falešných bankéřů a policistů.',
 		source: PORTAL_GOV,
 		extraSources: [PCR_PODVODY_DIG, KT_POMOC]
 	},
 	{
 		number: '112',
-		name: 'Jednotné evropské číslo tísňového volání',
+		name: 'Tísňová linka',
 		who: 'Kdokoli v akutním ohrožení.',
 		when: 'Nonstop',
 		how: ['Telefon 112 (zdarma)'],
-		note: 'Když ti někdo vyhrožuje napadením, zná tvoji adresu nebo se s tebou chce hned setkat, volej 158 nebo 112.',
-		source: PORTAL_GOV,
-		extraSources: [LB_ONLINE]
+		source: PORTAL_GOV
 	},
 	{
 		number: '116 111',
@@ -290,7 +287,7 @@ export const alreadyHappened: Step[] = [
 	},
 	{
 		title: 'Zastav se a už nic neposílej',
-		body: 'Neposílej další peníze, kódy ani hesla a přeruš komunikaci s podvodníkem. Nenech se tlačit k další „rychlé“ akci.',
+		body: 'Neposílej další peníze, kódy ani hesla a přeruš komunikaci s podvodníkem. Nenech se dotlačit k dalšímu „rychlému“ kroku.',
 		source: PCR_POMOC
 	},
 	{
@@ -330,7 +327,7 @@ export const alreadyHappened: Step[] = [
 	},
 	{
 		title: 'Když ti někdo vyhrožuje nebo tě vydírá',
-		body: 'Nic neplať a nic dalšího neposílej, vydírání tím většinou nepřestane. Nejdřív si ulož důkazy, pak kontakt zablokuj a řekni to dospělému; při přímém ohrožení volej 158 nebo 112.',
+		body: 'Nic neplať a nic dalšího neposílej, vydírání tím většinou nepřestane. Nejdřív si ulož důkazy, pak kontakt zablokuj a řekni to dospělému. Když ti někdo vyhrožuje napadením, zná tvoji adresu nebo se s tebou chce hned setkat, volej 158 nebo 112.',
 		source: LB_ONLINE,
 		extraSources: [EB_SEXTORTION, PCR_HRAJU]
 	}
@@ -382,7 +379,7 @@ export const redFlags: Tip[] = [
 	},
 	{
 		term: 'Tajnost',
-		text: 'Chce, aby to zůstalo mezi vámi, třeba „Nikomu nic neříkejte.“ nebo „Máte povinnost mlčenlivosti.“ Podvodník nechce, aby ses s někým poradil.',
+		text: 'Volající nebo pisatel chce, abys o tom nikomu neřekl, třeba „Nikomu nic neříkejte.“ nebo „Máte povinnost mlčenlivosti.“ Nechce, aby ses s někým poradil.',
 		source: PCR_TELEFONATY
 	},
 	{
@@ -446,7 +443,7 @@ export const parentTips: Tip[] = [
 		source: PCR_HRY
 	},
 	{
-		text: 'Dítě, které se nebojí trestu ani výčitek, se vám svěří včas. Podle Policie ČR je to lepší prevence než zákaz internetu nebo her.',
+		text: 'Dítě, které se nebojí trestu ani výčitek, se svěří včas. Podle Policie ČR je to lepší prevence než zákaz internetu nebo her.',
 		source: PCR_HRAJU
 	},
 	{
@@ -454,11 +451,11 @@ export const parentTips: Tip[] = [
 		source: PCR_HRY
 	},
 	{
-		text: 'Když je dítě vydíráno nebo pod tlakem, nečekejte. Zachovejte důkazy, přerušte kontakt s pachatelem a obraťte se na Policii ČR.',
+		text: 'Když je dítě vydíráno nebo pod tlakem, je potřeba jednat hned: zachovat důkazy, přerušit kontakt s pachatelem a obrátit se na Policii ČR.',
 		source: PCR_HRAJU
 	},
 	{
-		text: 'Intimní materiály dál nešiřte, ani jako důkaz. Uchovejte komunikaci, požádejte platformu o odstranění obsahu a obraťte se na policii.',
+		text: 'Intimní fotky ani videa dítěte se nesmí dál šířit, ani jako důkaz. Komunikaci je potřeba uchovat, platformu požádat o odstranění obsahu a obrátit se na policii.',
 		source: PCR_POMOC,
 		extraSources: [LB_ONLINE]
 	},
@@ -471,7 +468,7 @@ export const parentTips: Tip[] = [
 		source: PCR_HRY
 	},
 	{
-		text: 'U operátora si můžete nechat omezit nebo úplně zablokovat platby účtované přes mobilní číslo.',
+		text: 'U operátora jde omezit nebo úplně zablokovat platby účtované přes mobilní číslo.',
 		source: KT_MPLATBY
 	},
 	{
@@ -646,7 +643,7 @@ export const reportChannels: ReportChannel[] = [
 	},
 	{
 		what: 'Podezřelý český bankovní účet',
-		where: 'Banka, která účet vede. Poznáš ji podle koncovky čísla účtu.',
+		where: 'Banka, která účet vede. Poznáš ji podle čtyřmístného kódu banky za lomítkem v čísle účtu.',
 		source: PCR_PODEZRELA
 	},
 	{

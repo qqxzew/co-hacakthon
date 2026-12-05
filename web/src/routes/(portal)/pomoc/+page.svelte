@@ -1,6 +1,7 @@
 <!--
   /pomoc: opened from the reveal QR, often right after something went wrong. Phone numbers first,
   then numbered steps. Every fact comes from $lib/content/real; the sources are listed at the bottom.
+  Kids are addressed with "ty"; the parents block is written without a direct address.
 -->
 <script lang="ts">
 	import {
@@ -14,7 +15,9 @@
 	} from '$lib/content/real';
 	import { portal } from '$lib/i18n/cs';
 	import Icon from '$lib/ui/Icon.svelte';
+	import { h2, section } from '$lib/ui/portal/classes';
 	import { nbsp } from '$lib/ui/portal/nbsp';
+	import PageHead from '$lib/ui/portal/PageHead.svelte';
 
 	const t = portal.pomoc;
 	const digits = (n: string) => n.replace(/\s/g, '');
@@ -29,10 +32,11 @@
 	const steps = alreadyHappened.filter((s) => !isThreat(s.title));
 	const threat = alreadyHappened.find((s) => isThreat(s.title));
 
-	// Police and bank are covered by the cards and the steps; 7726 is not on the facts allowlist.
-	const report = reportChannels.filter((r) => !/^Policie ČR|^Banka, hned|7726/.test(r.where));
+	// Police and bank are covered by the cards and the steps; 7726 is not on the facts allowlist;
+	// OSPOD is for adults, and /pro-skoly tells teachers about it.
+	const report = reportChannels.filter((r) => !/^Policie ČR|^Banka, hned|7726|OSPOD/.test(r.where));
 	const flags = redFlags.filter((f) => f.term);
-	const parentKeys = ['Dítě, které se nebojí', 'Když je dítě vydíráno', 'Intimní materiály', 'U operátora'];
+	const parentKeys = ['Dítě, které se nebojí', 'Když je dítě vydíráno', 'Intimní fotky', 'U operátora'];
 	const parents = parentTips.filter((p) => parentKeys.some((k) => p.text.startsWith(k)));
 
 	interface Row {
@@ -55,13 +59,6 @@
 				const addr = how?.match(/[\w.+-]+@[\w-]+\.[a-z]{2,}|(?:[a-z0-9-]+\.)+cz(?:\/[\w/-]*)?/)?.[0];
 				return { dt, dd: addr ? `${addr}, ${rest.join(' ')}` : rest.join(' ') };
 			});
-	}
-	/** "how" items other than the phone call, without the hours already given in "when". */
-	function channels(h: Helpline): string[] {
-		return h.how
-			.filter((x) => !/^Telefon\b/.test(x))
-			.map((x) => x.replace(/\s*\([^)]*\)\s*$/, ''))
-			.filter((x) => x.includes(' '));
 	}
 
 	interface Part {
@@ -94,12 +91,9 @@
 	const fmtDate = (iso: string) =>
 		new Date(iso)
 			.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' })
-			.replace(/ /g, ' ');
+			.replace(/ /g, ' ');
 	// Every source was read on the same day in practice: say the date once.
 	const sameDate = new Set(sources.map((s) => s.retrievedAt)).size === 1 ? sources[0]?.retrievedAt : null;
-
-	const sectionH = 'text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem]';
-	const section = 'mx-auto grid max-w-7xl gap-8 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-12 lg:gap-10';
 </script>
 
 <svelte:head>
@@ -120,11 +114,7 @@
 	{/each}
 {/snippet}
 
-<section class="mx-auto max-w-7xl px-5 pt-8 pb-12 md:px-8 md:pt-10 md:pb-16" aria-labelledby="pomoc-h">
-	<h1 id="pomoc-h" class="text-[2rem] leading-tight font-semibold tracking-[-0.015em] md:text-[2.5rem]">
-		{t.h1}
-	</h1>
-
+<PageHead title={t.h1}>
 	<div class="mt-6 grid gap-4 md:grid-cols-2">
 		{#each primary as h (h.number)}
 			{@const rows = hours(h)}
@@ -155,9 +145,6 @@
 						</dl>
 					{:else}
 						<p class="mt-1 font-medium text-print">{nbsp(h.when)}</p>
-						{#each channels(h) as c (c)}
-							<p class="mt-1">{@render rich(c)}</p>
-						{/each}
 					{/if}
 					{#if h.note}<p class="mt-2 text-[14px] text-print-3">{nbsp(h.note)}</p>{/if}
 				</div>
@@ -183,27 +170,33 @@
 			</li>
 		{/each}
 	</ul>
-</section>
+</PageHead>
 
-<section class="border-t border-rule" aria-labelledby="kroky-h">
+<section aria-labelledby="kroky-h">
 	<div class={section}>
-		<h2 id="kroky-h" class="{sectionH} lg:col-span-4">{t.steps.title}</h2>
+		<h2 id="kroky-h" class="{h2} lg:col-span-4">{t.steps.title}</h2>
 		<div class="space-y-6 lg:col-span-8">
 			<ol class="card divide-y divide-rule">
 				{#each steps as s, i (s.title)}
 					<li class="grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-4">
 						<span class="num pt-px font-semibold text-signal">{i + 1}.</span>
 						<div>
-							<h3 class="font-semibold">{s.title}</h3>
-							<p class="mt-1 text-[15.5px] leading-relaxed text-print-2">{nbsp(s.body)}</p>
+							<h3 class="font-semibold">{nbsp(s.title)}</h3>
+							<p class="mt-1 max-w-[68ch] text-[15.5px] leading-relaxed text-print-2">{nbsp(s.body)}</p>
+							{#if i === 0}
+								<p class="mt-3 rounded-md bg-paper-2 px-3.5 py-2.5 text-[15.5px] leading-relaxed text-print">
+									<span class="block text-[13px] text-print-3">{t.firstSentence.label}</span>
+									{nbsp(t.firstSentence.text)}
+								</p>
+							{/if}
 						</div>
 					</li>
 				{/each}
 			</ol>
 			{#if threat}
 				<div class="card border-l-4 border-l-warn p-5" id="vyhruzky">
-					<h3 class="font-semibold">{t.threat.title}</h3>
-					<p class="mt-1 text-[15.5px] leading-relaxed text-print-2">{nbsp(threat.body)}</p>
+					<h3 class="font-semibold">{nbsp(t.threat.title)}</h3>
+					<p class="mt-1 max-w-[68ch] text-[15.5px] leading-relaxed text-print-2">{nbsp(threat.body)}</p>
 				</div>
 			{/if}
 		</div>
@@ -212,7 +205,7 @@
 
 <section class="border-t border-rule" aria-labelledby="nahlasit-h">
 	<div class={section}>
-		<h2 id="nahlasit-h" class="{sectionH} lg:col-span-4">{t.report.title}</h2>
+		<h2 id="nahlasit-h" class="{h2} lg:col-span-4">{t.report.title}</h2>
 		<div class="card overflow-hidden lg:col-span-8">
 			<table class="w-full text-left text-[15px] leading-snug">
 				<thead class="border-b border-rule bg-paper-2 text-[13px] text-print-3">
@@ -237,8 +230,8 @@
 <section class="border-t border-rule" aria-labelledby="znaky-h">
 	<div class={section}>
 		<div class="lg:col-span-4">
-			<h2 id="znaky-h" class={sectionH}>{t.flags.title}</h2>
-			<a href="/kontrola" class="plink mt-3 inline-flex min-h-11 items-center gap-1.5 font-medium">
+			<h2 id="znaky-h" class={h2}>{t.flags.title}</h2>
+			<a href="/kontrola" class="plink mt-2 inline-flex min-h-11 items-center gap-1.5 font-medium">
 				{t.flags.check}
 				<Icon name="arrow-right" size={16} />
 			</a>
@@ -256,7 +249,7 @@
 
 <section class="border-y border-rule bg-paper-2" aria-labelledby="rodice-h">
 	<div class={section}>
-		<h2 id="rodice-h" class="{sectionH} lg:col-span-4">{t.parents.title}</h2>
+		<h2 id="rodice-h" class="{h2} lg:col-span-4">{t.parents.title}</h2>
 		<div class="max-w-[65ch] space-y-3 text-[16px] leading-relaxed text-print-2 lg:col-span-8">
 			{#each parents as p (p.text)}
 				<p>{nbsp(p.text)}</p>
@@ -277,7 +270,7 @@
 		{#each sources as s (s.url)}
 			<li class="mb-1.5 break-inside-avoid leading-snug">
 				<a class="plink" href={s.url} target="_blank" rel="noopener noreferrer">
-					{s.name}
+					{nbsp(s.name)}
 				</a>{#if !sameDate}<span class="text-print-3">
 						, {t.sources.retrieved}
 						{fmtDate(s.retrievedAt)}

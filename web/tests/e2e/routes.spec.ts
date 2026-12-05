@@ -99,7 +99,7 @@ test.describe('/kontrola check', () => {
 			// the state where a "safe" verdict would most likely slip in.
 			const samples = [
 				{ label: 'Kupující z bazaru', result: 'Nalezené triky' },
-				{ label: 'Zpráva od trenéra', result: 'Žádný známý trik jsme nenašli' }
+				{ label: 'Zpráva od trenéra', result: 'AI ve zprávě nenašla žádný známý trik' }
 			];
 			for (const sample of samples) {
 				const again = page.getByRole('button', { name: 'Zkontrolovat jinou zprávu' });
@@ -166,7 +166,7 @@ test.describe('error states', () => {
 		{
 			path: `/host/${CODE}?mocktoken=0`,
 			viewport: 'desktop',
-			text: 'Tuhle hodinu můžete řídit jen z prohlížeče, kde jste ji založili.'
+			text: 'Hodinu lze řídit jen z okna, ve kterém jste ji založili.'
 		},
 		{ path: '/host/HHHHHH/report', viewport: 'desktop', text: 'Hodina ještě běží.' },
 		{ path: '/host/ZZZZZZ/report', viewport: 'desktop', text: 'Report už není k dispozici.' },
@@ -191,10 +191,8 @@ test.describe('error states', () => {
 	}
 
 	test('/play code entry: unknown code, the input keeps focus', async ({ page }) => {
-		// BUG (play): the code input is disabled while the code is checked, so it loses focus; after
-		// "Hra s tímhle kódem neexistuje." the phone keyboard is gone and the kid has to tap the tiles
-		// again. Remove test.fail() once focus returns to the input after a failed check.
-		test.fail();
+		// After "Hra s tímhle kódem neexistuje." focus must return to the input, so the phone keyboard
+		// stays up and the kid can retype without tapping the tiles again.
 		await page.setViewportSize({ width: 360, height: 780 });
 		const w = watch(page, '/play entry');
 		await page.goto('/play', { waitUntil: 'networkidle' });

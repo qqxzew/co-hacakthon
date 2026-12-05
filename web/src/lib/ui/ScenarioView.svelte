@@ -135,7 +135,7 @@
 			data-zone={z.zoneId}
 			onclick={() => tapZone(z)}
 		>
-			{z.text}
+			{#if fogged}<span class="fog-text">{z.text}</span>{:else}{z.text}{/if}
 		</button>
 	{:else}
 		<span
@@ -701,6 +701,7 @@
 		font-style: italic;
 	}
 	.zone-btn {
+		position: relative;
 		font: inherit;
 		color: inherit;
 		text-align: inherit;
@@ -711,6 +712,24 @@
 		cursor: pointer;
 		box-shadow: inset 0 -0.12em 0 rgba(214, 243, 61, 0.28);
 		-webkit-tap-highlight-color: transparent;
+	}
+	/* Hit slop: a one-line zone is ~22 px tall on a phone, so invisible pseudo-elements grow the target
+	   to 40+ px without moving the text. Both sit on negative layers inside the zone's own container, so
+	   a neighbouring zone's real box always wins over slop. ::before (sideways) beats ::after (up and
+	   down), so the space beside a line belongs to that line, not to the zone stacked below it. */
+	:has(> .zone-btn) {
+		isolation: isolate;
+	}
+	.zone-btn::before,
+	.zone-btn::after {
+		content: '';
+		position: absolute;
+		inset: 0 -8px;
+		z-index: -1;
+	}
+	.zone-btn::after {
+		inset: -10px -8px;
+		z-index: -2;
 	}
 	.zone-btn:hover:not(:disabled) {
 		background: rgba(214, 243, 61, 0.14);
@@ -725,7 +744,10 @@
 		box-shadow: 0 0 0 0.15em var(--color-lure);
 		text-decoration-color: var(--color-ink);
 	}
-	.zone.is-fogged {
+	/* Blur the text, not the button: a filter on the button would make it its own stacking context
+	   and lift its hit slop above the neighbouring zones. */
+	.fog-text {
+		display: inline-block;
 		filter: blur(0.32em);
 		user-select: none;
 	}

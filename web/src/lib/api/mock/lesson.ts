@@ -51,6 +51,22 @@ function readSpeed(): number {
 	}
 }
 
+/**
+ * The backend ships no intro video by default (GameOptions.VideoUrl = null), so the projector plays
+ * its built-in cinematic. The fixture's "/media/intro.mp4" isn't in web/static: drop it like the
+ * server does instead of logging a 404 on every mock lesson.
+ */
+function dropVideoUrl(lesson: Lesson) {
+	for (const e of lesson.timeline) {
+		if (e.event === 'PhaseChanged' && e.payload && typeof e.payload === 'object') {
+			delete (e.payload as { videoUrl?: string }).videoUrl;
+		}
+	}
+	for (const r of Object.values(lesson.responses)) {
+		if (r && typeof r === 'object' && 'videoUrl' in r) (r as { videoUrl: string | null }).videoUrl = null;
+	}
+}
+
 export class MockLesson {
 	readonly role: Role;
 	readonly lesson: Lesson;
@@ -81,6 +97,7 @@ export class MockLesson {
 	constructor(role: Role) {
 		this.role = role;
 		this.lesson = fixture<Lesson>('mock-lesson');
+		dropVideoUrl(this.lesson);
 		this.entries = this.lesson.timeline
 			.filter((e) => e.to === 'both' || e.to === role)
 			.map((e) => ({ ...e, payload: resolveRefs(e.payload) }))

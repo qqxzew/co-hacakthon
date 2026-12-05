@@ -207,9 +207,13 @@
 		transform: translateY(4px);
 		box-shadow: 0 1px 0 0 var(--btn-edge);
 	}
+	/* Disabled = a flat navy slab in every variant (0,2,0 beats .btn-blaze etc.). Desaturating lure
+	   or blaze over ink reads olive/brown; this turns bright the moment the button unlocks. */
 	.btn:disabled {
-		opacity: 0.45;
-		filter: saturate(0.4);
+		--btn-bg: var(--color-ink-3);
+		--btn-edge: var(--color-ink-2);
+		--btn-fg: var(--color-mute);
+		filter: none;
 	}
 	.btn-blaze {
 		--btn-bg: var(--color-blaze);

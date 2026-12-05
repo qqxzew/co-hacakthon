@@ -7,8 +7,11 @@
 	import { portal } from '$lib/i18n/cs';
 	import Icon from '$lib/ui/Icon.svelte';
 	import { nbsp } from '$lib/ui/portal/nbsp';
+	import PageHead from '$lib/ui/portal/PageHead.svelte';
 
 	const t = portal.start;
+	const cut = t.dpa.link.lastIndexOf(' ') + 1;
+	const dpaLink = { head: t.dpa.link.slice(0, cut), tail: t.dpa.link.slice(cut) };
 
 	let grade = $state<7 | 8 | 9>(8);
 	let quizMinutes = $state(20);
@@ -55,12 +58,7 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<div class="border-b border-rule bg-paper-2">
-	<div class="mx-auto max-w-7xl px-5 py-8 md:px-8 md:py-10">
-		<h1 class="text-[2rem] leading-tight font-semibold tracking-[-0.015em] md:text-[2.5rem]">{t.h1}</h1>
-		<p class="mt-2 max-w-[60ch] text-[17px] leading-relaxed text-print-2">{nbsp(t.lead)}</p>
-	</div>
-</div>
+<PageHead title={t.h1} lead={t.lead} />
 
 <form
 	class="mx-auto grid max-w-7xl gap-8 px-5 pt-8 md:px-8 md:pt-10 lg:grid-cols-12 lg:gap-10"
@@ -105,33 +103,22 @@
 					<span>10 {t.minutes.unit}</span><span>25 {t.minutes.unit}</span>
 				</div>
 				<p class="mt-5 text-[13px] text-print-3">{t.plan.label}</p>
-				<div
-					class="mt-1.5 hidden h-9 overflow-hidden rounded border border-rule text-xs font-medium sm:flex"
-					aria-hidden="true"
-				>
-					{#each plan as p, i (p.k)}
+				<!-- Proportional bar; the legend under it names every part, so narrow parts need no label. -->
+				<div class="mt-2 flex h-2.5 gap-0.5 overflow-hidden rounded-sm" aria-hidden="true">
+					{#each plan as p (p.k)}
 						{#if p.min > 0}
-							<div
-								class="flex items-center overflow-hidden whitespace-nowrap transition-[width] duration-300 {p.min >=
-								5
-									? 'px-1.5'
-									: 'num justify-center px-1 text-[11px]'} {i > 0 ? 'border-l border-rule' : ''} {p.k ===
-								'quiz'
-									? 'bg-mark text-signal-deep'
-									: 'bg-paper text-print-2'}"
+							<span
+								class="transition-[width] duration-300 {p.k === 'quiz' ? 'bg-signal' : 'bg-paper-3'}"
 								style="width: {(p.min / 45) * 100}%"
-								title="{t.plan[p.k]} · {p.min} min"
-							>
-								<span class="truncate">{p.min >= 5 ? `${t.plan[p.k]} ${p.min}` : p.min}</span>
-							</div>
+							></span>
 						{/if}
 					{/each}
 				</div>
-				<ul class="num mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-print-2 sm:hidden">
+				<ul class="num mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-print-2">
 					{#each plan as p (p.k)}
 						{#if p.min > 0}
 							<li class={p.k === 'quiz' ? 'font-semibold text-signal-deep' : ''}>
-								{t.plan[p.k]}&nbsp;{p.min}
+								{t.plan[p.k]}&nbsp;{p.min}&nbsp;{t.minutes.unit}
 							</li>
 						{/if}
 					{/each}
@@ -175,16 +162,17 @@
 						aria-describedby={dpaError ? 'dpa-error' : undefined}
 					/>
 					<span class="font-medium">
-						{nbsp(t.dpa.label)}
-						<a
-							class="plink inline-flex items-baseline gap-1"
+						<!-- An inline link (not inline-flex), so the no-break space keeps "s" with it;
+						     the last word holds the icon, so the icon never wraps alone. -->
+						{nbsp(t.dpa.label)}&nbsp;<a
+							class="plink"
 							href="/pro-skoly#zpracovani"
 							target="_blank"
 							rel="noopener"
 						>
-							{t.dpa.link}<Icon name="external" size={13} class="self-center" /><span class="sr-only">
-								({t.dpa.newTab})
-							</span>
+							{dpaLink.head}<span class="whitespace-nowrap">
+								{dpaLink.tail}<Icon name="external" size={13} class="ml-1 inline-block align-[-0.05em]" />
+							</span><span class="sr-only">{` (${t.dpa.newTab})`}</span>
 						</a>
 					</span>
 				</label>
@@ -208,7 +196,7 @@
 		</button>
 	</div>
 
-	<aside class="lg:col-span-4">
+	<aside class="order-first lg:order-none lg:col-span-4">
 		<div class="card p-5 md:p-6">
 			<h2 class="font-semibold">{t.checklist.title}</h2>
 			<ul class="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-snug text-print-2 marker:text-print-3">

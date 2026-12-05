@@ -17,11 +17,12 @@ export const schools = {
 		greeting: 'Vážení rodiče,',
 		blanks: { date: 'dne', klass: 've třídě' },
 		paragraphs: [
-			'proběhne preventivní hodina o podvodech na internetu a v mobilu. Budeme hrát hru Hodina s háčkem.',
-			'Děti budou na svých telefonech hrát kvíz. Hra jim mezitím pošle několik zpráv, jaké píšou podvodníci, třeba žádost o kód z SMS. Při připojení se dozvědí, že ve hře můžou být podrazy. Na konci každý uvidí, na co reagoval, a společně probereme, jak takovou zprávu poznat a co dělat.',
-			'Do hry děti nepíšou jméno. Závěrečná zpráva pro mě obsahuje jen souhrn za třídu, bez jmen a přezdívek. Po hodině se všechno smaže.',
-			'Prosím, neříkejte dětem předem, o čem hodina bude. Hra funguje jen tehdy, když to nevědí.'
+			'proběhne preventivní hodina o podvodech na internetu a v mobilu. Použijeme při ní hru Hodina s háčkem.',
+			'Děti budou na svých telefonech hrát kvíz. Hra jim mezitím pošle několik zpráv, které napodobují podvody, třeba žádost o kód z SMS. Při připojení hra upozorní, že v ní mohou být podrazy. Na konci každý uvidí, na které zprávy reagoval, a společně probereme, jak takovou zprávu poznat a co dělat.',
+			'Prosím, neříkejte dětem předem, že hodina bude o podvodech.'
 		],
+		/** The letter is printed, so the data terms are referenced by address, not repeated. */
+		dataNote: (address: string) => `Podmínky zpracování údajů jsou na adrese ${address}.`,
 		talk: {
 			title: 'Jak o hodině mluvit doma',
 			items: [
@@ -39,15 +40,15 @@ export const schools = {
 		steps: [
 			{
 				t: 'Před hodinou',
-				d: 'Na stránce Začít hodinu zvolte ročník a délku kvízu. Stránku otevřete na počítači u projektoru. Žákům předem neříkejte, o čem hodina bude.'
+				d: 'Na počítači u projektoru otevřete stránku Založit hodinu a zvolte třídu a délku kvízu. Žákům předem neříkejte, o čem hodina bude.'
 			},
 			{
 				t: 'Připojení, 0–3 min',
-				d: 'Na projektoru je kód a QR kód. Žáci se připojí telefonem a dostanou přezdívku. Sami se připojíte tlačítkem Připojit se jako hráč.'
+				d: 'Na projektoru je kód a QR kód. Žáci se připojí telefonem a dostanou přezdívku. Pokud chcete hrát s nimi, klikněte na „Připojit se jako hráč“ a naskenujte svůj QR kód.'
 			},
 			{
 				t: 'Video a kvíz, 3–25 min',
-				d: 'Hru ovládáte mezerníkem nebo panelem v rohu projektoru. Když se žák zeptá, jestli je hra rozbitá, odpovězte, že nevíte a hrajete taky.'
+				d: 'Hru ovládáte mezerníkem nebo panelem v rohu obrazovky. Když se žák zeptá, jestli je hra rozbitá, odpovězte, že nevíte a hrajete taky.'
 			},
 			{
 				t: 'Odhalení, 25–33 min',
@@ -59,12 +60,12 @@ export const schools = {
 			},
 			{
 				t: 'Po hodině',
-				d: 'Souhrnnou zprávu za třídu si vytiskněte hned po hodině. Smaže se spolu s ostatními údaji, nejpozději po 3 hodinách.'
+				d: 'Na konci hodiny klikněte na projektoru na „Report“ a vytiskněte si ho. Otevře se jen v prohlížeči, ve kterém jste hodinu založili.'
 			}
 		],
 		disclosure: {
 			title: 'Když se žák svěří',
-			text: 'Pokud žák řekne, že se mu něco podobného skutečně stalo, dejte mu číslo Linky bezpečí 116 111.'
+			text: 'Když žák řekne, že se mu něco podobného skutečně stalo, dejte mu číslo Linky bezpečí 116 111.'
 		}
 	},
 	terms: {
@@ -79,14 +80,14 @@ export const schools = {
 				k: 'Co hra nezjišťuje',
 				v: 'Jméno, e-mail, telefonní číslo, polohu, fotografie, kontakty, volný text, číslice napsané na herní klávesnici ani rychlost reakcí.'
 			},
-			{ k: 'Uložení', v: 'V operační paměti serveru, ne v databázi.' },
+			{ k: 'Uložení', v: 'V operační paměti serveru, bez zápisu na disk.' },
 			{ k: 'Doba', v: 'Údaje se smažou po skončení hodiny, nejpozději po 3 hodinách.' },
 			{
 				k: 'Cookies',
 				v: 'Hra cookies nepoužívá. Telefon si do zavření karty prohlížeče pamatuje jen to, do které hry patří.'
 			},
 			{
-				k: 'Zpráva pro učitele',
+				k: 'Report pro učitele',
 				v: 'Souhrn za třídu, podíly zaokrouhlené na desítky procent. Při méně než 10 hráčích bez čísel.'
 			},
 			{

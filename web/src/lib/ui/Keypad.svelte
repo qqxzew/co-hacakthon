@@ -139,4 +139,10 @@
 	.tone-light .key:active:not(:disabled) {
 		background: rgba(0, 0, 0, 0.16);
 	}
+	/* On a light sheet (fake brand login) the lake's navy disabled slab would be the loudest thing. */
+	.tone-light .btn:disabled {
+		--btn-bg: #e6e9ef;
+		--btn-edge: #cdd2dc;
+		--btn-fg: #6b7385;
+	}
 </style>

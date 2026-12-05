@@ -6,6 +6,7 @@
 <script lang="ts">
 	import type { Id, Scenario } from '$lib/api/types';
 	import ScenarioView from '$lib/ui/ScenarioView.svelte';
+	import { nbsp } from './nbsp';
 
 	interface Note {
 		zone: Id;
@@ -36,7 +37,7 @@
 </script>
 
 <figure class="fig @container {klass}">
-	<div class="grid gap-6 @xl:grid-cols-[1fr_320px] @xl:items-center @xl:gap-10">
+	<div class="grid gap-6 @xl:grid-cols-[1fr_320px] @xl:items-start @xl:gap-10">
 		<div
 			bind:this={phone}
 			class="screen mx-auto w-full max-w-[320px] overflow-hidden rounded-xl border border-rule bg-paper shadow-sm @xl:col-start-2 @xl:row-start-1"
@@ -46,7 +47,7 @@
 		<ol class="mx-auto w-full max-w-[320px] space-y-3 @xl:col-start-1 @xl:row-start-1 @xl:max-w-none">
 			{#each ordered as n, i (n.zone)}
 				<li class="flex items-start gap-2.5 text-[15px] leading-snug font-medium text-print">
-					<span class="pin num mt-px shrink-0">{i + 1}</span>{n.note}
+					<span class="pin num mt-px shrink-0">{i + 1}</span>{nbsp(n.note)}
 				</li>
 			{/each}
 		</ol>
@@ -54,7 +55,7 @@
 
 	{#if caption}
 		<figcaption class="mx-auto mt-4 max-w-[320px] text-[13px] leading-snug text-print-3 @xl:mr-0">
-			{caption}
+			{nbsp(caption)}
 		</figcaption>
 	{/if}
 </figure>

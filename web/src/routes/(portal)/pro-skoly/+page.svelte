@@ -1,13 +1,18 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { teacherTips } from '$lib/content/real';
 	import { common, schools as t } from '$lib/i18n/cs';
 	import Icon from '$lib/ui/Icon.svelte';
 	import Logo from '$lib/ui/Logo.svelte';
+	import { h2 } from '$lib/ui/portal/classes';
 	import { nbsp } from '$lib/ui/portal/nbsp';
+	import PageHead from '$lib/ui/portal/PageHead.svelte';
 
 	const lines = [common.help.police, common.help.linka, common.help.bilyKruh];
 	// Verified Policie ČR advice for a pupil who turns out to be a victim.
 	const victimTip = teacherTips.find((tip) => tip.text.includes('OSPOD'));
+	// The printed letter points to this page by address instead of repeating the data terms.
+	const termsAddress = $derived(`${page.url.host}/pro-skoly`);
 </script>
 
 <svelte:head>
@@ -15,34 +20,31 @@
 	<meta name="description" content={t.description} />
 </svelte:head>
 
-<div class="border-b border-rule bg-paper-2 print:hidden">
-	<div class="mx-auto max-w-7xl px-5 py-8 md:px-8 md:py-10">
-		<h1 class="text-[2rem] leading-tight font-semibold tracking-[-0.015em] md:text-[2.5rem]">{t.h1}</h1>
-		<nav class="mt-5" aria-label={t.tocLabel}>
-			<ul class="flex flex-wrap gap-x-6">
-				{#each t.toc as item (item.id)}
-					<li>
-						<a href="#{item.id}" class="plink inline-flex min-h-11 items-center text-[16px] font-medium">
-							{item.label}
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</nav>
-	</div>
-</div>
+<PageHead title={t.h1} class="print:hidden">
+	<nav class="mt-4" aria-label={t.tocLabel}>
+		<ul class="flex flex-wrap gap-x-6">
+			{#each t.toc as item (item.id)}
+				<li>
+					<a href="#{item.id}" class="plink inline-flex min-h-11 items-center text-[16px] font-medium">
+						{item.label}
+					</a>
+				</li>
+			{/each}
+		</ul>
+	</nav>
+</PageHead>
 
 <section
 	id="dopis"
 	class="mx-auto max-w-7xl scroll-mt-24 px-5 py-12 md:px-8 md:py-16"
 	aria-labelledby="dopis-h"
 >
-	<div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
+	<div class="grid gap-5 lg:grid-cols-12 lg:gap-10">
 		<div class="lg:sticky lg:top-24 lg:col-span-4 lg:self-start print:hidden">
-			<h2 id="dopis-h" class="text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem]">
+			<h2 id="dopis-h" class={h2}>
 				{t.letter.title}
 			</h2>
-			<p class="mt-2 text-[16px] leading-relaxed text-print-2">{t.letter.hint}</p>
+			<p class="mt-2 text-[16px] leading-relaxed text-print-2">{nbsp(t.letter.hint)}</p>
 			<button class="pbtn mt-5" onclick={() => window.print()}>
 				<Icon name="printer" size={18} />{t.letter.print}
 			</button>
@@ -62,11 +64,11 @@
 				<span class="blank">{t.letter.blanks.klass}</span>
 				{nbsp(t.letter.paragraphs[0])}
 			</p>
-			{#each t.letter.paragraphs.slice(1) as p (p)}
-				<p class="mt-4">{nbsp(p)}</p>
-			{/each}
+			<p class="mt-4">{nbsp(t.letter.paragraphs[1])}</p>
+			<p class="mt-4">{nbsp(t.letter.dataNote(termsAddress))}</p>
+			<p class="mt-4">{nbsp(t.letter.paragraphs[2])}</p>
 
-			<h3 class="mt-8 font-semibold">{t.letter.talk.title}</h3>
+			<h3 class="mt-8 font-semibold">{nbsp(t.letter.talk.title)}</h3>
 			<ul class="mt-2 list-disc space-y-1.5 pl-5 marker:text-print-3">
 				{#each t.letter.talk.items as it (it)}
 					<li>{nbsp(it)}</li>
@@ -104,8 +106,8 @@
 	class="scroll-mt-24 border-y border-rule bg-paper-2 print:hidden"
 	aria-labelledby="navod-h"
 >
-	<div class="mx-auto grid max-w-7xl gap-8 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-12 lg:gap-10">
-		<h2 id="navod-h" class="text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem] lg:col-span-4">
+	<div class="mx-auto grid max-w-7xl gap-5 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-12 lg:gap-10">
+		<h2 id="navod-h" class="{h2} lg:col-span-4">
 			{t.guide.title}
 		</h2>
 		<div class="space-y-6 lg:col-span-8">
@@ -114,8 +116,8 @@
 					<li class="grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-4">
 						<span class="num pt-px font-semibold text-print-3">{i + 1}.</span>
 						<div>
-							<h3 class="font-semibold">{s.t}</h3>
-							<p class="mt-1 text-[15.5px] leading-relaxed text-print-2">{nbsp(s.d)}</p>
+							<h3 class="font-semibold">{nbsp(s.t)}</h3>
+							<p class="mt-1 max-w-[68ch] text-[15.5px] leading-relaxed text-print-2">{nbsp(s.d)}</p>
 						</div>
 					</li>
 				{/each}
@@ -123,14 +125,16 @@
 
 			<div class="card border-l-4 border-l-signal p-5">
 				<h3 class="font-semibold">{t.guide.disclosure.title}</h3>
-				<p class="mt-1 text-[15.5px] leading-relaxed text-print-2">{nbsp(t.guide.disclosure.text)}</p>
+				<p class="mt-1 max-w-[68ch] text-[15.5px] leading-relaxed text-print-2">
+					{nbsp(t.guide.disclosure.text)}
+				</p>
 				{#if victimTip}
-					<p class="mt-2 text-[15.5px] leading-relaxed text-print-2">{nbsp(victimTip.text)}</p>
+					<p class="mt-2 max-w-[68ch] text-[15.5px] leading-relaxed text-print-2">{nbsp(victimTip.text)}</p>
 					<a
 						href={victimTip.source.url}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="mt-2 inline-flex min-h-11 items-center gap-1 text-[13px] text-print-3 hover:text-signal md:min-h-0"
+						class="plink mt-2 inline-flex min-h-11 items-center gap-1 text-[13px] md:min-h-0"
 					>
 						{victimTip.source.name}
 						<Icon name="external" size={13} />
@@ -146,12 +150,12 @@
 	class="mx-auto max-w-7xl scroll-mt-24 px-5 pt-12 md:px-8 md:pt-16 print:hidden"
 	aria-labelledby="zpracovani-h"
 >
-	<div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
+	<div class="grid gap-5 lg:grid-cols-12 lg:gap-10">
 		<div class="lg:col-span-4">
-			<h2 id="zpracovani-h" class="text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem]">
+			<h2 id="zpracovani-h" class={h2}>
 				{t.terms.title}
 			</h2>
-			<p class="mt-2 text-[16px] leading-relaxed text-print-2">{t.terms.intro}</p>
+			<p class="mt-2 text-[16px] leading-relaxed text-print-2">{nbsp(t.terms.intro)}</p>
 		</div>
 		<div class="lg:col-span-8">
 			<dl class="card divide-y divide-rule">

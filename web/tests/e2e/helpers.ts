@@ -142,18 +142,31 @@ export interface SmallTarget {
 	inline: boolean;
 }
 
-/** Visible buttons and links smaller than 40×40 px (inline text links flagged separately). */
+/**
+ * Visible buttons and links smaller than 40×40 px (inline text links flagged separately). The size
+ * includes hit slop declared as an absolutely positioned ::before/::after with negative insets
+ * (ScenarioView zones), since that is the area a finger can actually hit.
+ */
 export function smallTargets(page: Page): Promise<SmallTarget[]> {
 	return page.evaluate(() => {
 		const out: { label: string; w: number; h: number; inline: boolean }[] = [];
+		const slop = (v: string) => (v.endsWith('px') ? Math.max(0, -parseFloat(v)) : 0);
 		for (const el of Array.from(document.querySelectorAll<HTMLElement>('button, a[href], [role="button"]'))) {
 			const r = el.getBoundingClientRect();
 			const cs = getComputedStyle(el);
 			if (r.width === 0 || r.height === 0 || cs.visibility === 'hidden' || cs.display === 'none') continue;
 			if (el.closest('[aria-hidden="true"]') || el.closest('.sr-only')) continue;
-			if (r.width >= 40 && r.height >= 40) continue;
+			let w = r.width;
+			let h = r.height;
+			for (const pseudo of ['::before', '::after']) {
+				const ps = getComputedStyle(el, pseudo);
+				if (ps.content === 'none' || ps.position !== 'absolute') continue;
+				w = Math.max(w, r.width + slop(ps.left) + slop(ps.right));
+				h = Math.max(h, r.height + slop(ps.top) + slop(ps.bottom));
+			}
+			if (w >= 40 && h >= 40) continue;
 			const label = (el.getAttribute('aria-label') || el.innerText || el.tagName).trim().slice(0, 40);
-			out.push({ label, w: Math.round(r.width), h: Math.round(r.height), inline: cs.display === 'inline' });
+			out.push({ label, w: Math.round(w), h: Math.round(h), inline: cs.display === 'inline' });
 		}
 		return out;
 	});

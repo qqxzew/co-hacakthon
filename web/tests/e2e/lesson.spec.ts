@@ -187,7 +187,7 @@ test.describe('mock lesson: projector + 3 phones', () => {
 		await tiles.nth(5).click();
 		await expect(tiles.nth(5)).toHaveAttribute('aria-pressed', 'true');
 		await p1.getByRole('button', { name: /Hotovo/ }).click();
-		await expect(p1.getByRole('heading', { name: 'Aspoň jeden.' })).toBeVisible();
+		await expect(p1.getByRole('heading', { name: 'Vyber svoje světy' })).toBeVisible();
 		await expect(p1.getByRole('button', { name: /^Dál/ })).toBeDisabled();
 		await noPoliceYet(p1, 'p1 onboarding worlds');
 		await reportSmallTargets(p1, 'onboarding worlds');
@@ -235,7 +235,7 @@ test.describe('mock lesson: projector + 3 phones', () => {
 		await expect(toQuiz).toBeVisible();
 		await noPoliceYet(host, 'host intro');
 		await toQuiz.click();
-		await expect(host.getByText('Klepni na háček.')).toBeVisible();
+		await expect(host.getByText('Klepni na podezřelé místo.')).toBeVisible();
 	});
 
 	test('round 1 (tapFlag): tap a zone, result, chest', async () => {
@@ -353,8 +353,8 @@ test.describe('mock lesson: projector + 3 phones', () => {
 			[p3, true]
 		] as const) {
 			await expect(p.getByText('Rychlý Tapír se ptá')).toBeVisible({ timeout: 15_000 });
-			await expect(p.getByText('Posílal jsi mi tohle?')).toBeVisible();
-			await p.getByRole('button', { name: yes ? 'Jo, to jsem já' : 'Ne, to jsem nebyl já' }).click();
+			await expect(p.getByText('Jsi to ty?')).toBeVisible();
+			await p.getByRole('button', { name: yes ? 'Jo, to jsem já' : 'Ne, to nejsem já' }).click();
 		}
 		await expect(toast(p2, /^\+\d+$/)).toBeVisible();
 		await expect(p2.getByText('Rychlý Tapír se ptá')).toBeHidden();
@@ -383,8 +383,8 @@ test.describe('mock lesson: projector + 3 phones', () => {
 		await sms2.getByRole('button', { name: 'Zavřít' }).click();
 		await expect(sms2).toBeHidden();
 
-		await expect(host.getByText('Kde jsi měl zastavit?')).toBeVisible({ timeout: 15_000 });
-		await expect(p1.getByRole('heading', { name: 'Klepni, kde zastavit' })).toBeVisible();
+		await expect(host.getByText('Zastav ve správnou chvíli.')).toBeVisible({ timeout: 15_000 });
+		await expect(p1.getByRole('heading', { name: 'Klepni, kde to utneš' })).toBeVisible();
 		// The resync after the pause re-sends the SMS probe; p1 already acted, so it must not come back.
 		await expect(sms).toBeHidden();
 		await checkNoScenarioLinks(p1, 'round 5');
@@ -403,14 +403,14 @@ test.describe('mock lesson: projector + 3 phones', () => {
 			await expect(p1.getByText(/^Odesláno/)).toBeVisible({ timeout: 800 });
 		}).toPass({ timeout: 6000 });
 
-		const gift = (p: Page) => p.getByRole('dialog').filter({ hasText: 'ti poslal dárek' });
+		const gift = (p: Page) => p.getByRole('dialog').filter({ hasText: 'Dárek od hráče' });
 		await expect(gift(p1)).toBeVisible({ timeout: 20_000 });
-		await expect(gift(p1).getByText('Mlzný Sumec ti poslal dárek')).toBeVisible();
+		await expect(gift(p1).getByText('Dárek od hráče Mlzný Sumec')).toBeVisible();
 		await gift(p2).getByRole('button', { name: 'Zeptat se' }).click();
 		await gift(p3).getByRole('button', { name: 'Odmítnout' }).click();
 		await gift(p1).getByRole('button', { name: 'Přijmout' }).click();
 		await expect(toast(p1, 'Hotovo')).toBeVisible();
-		await expect(toast(p2, 'Mlžný Sumec: „To jsem neposílal.“ +150')).toBeVisible({ timeout: 10_000 });
+		await expect(toast(p2, 'Mlžný Sumec: „To nejsem já.“ +150')).toBeVisible({ timeout: 10_000 });
 		await noPoliceYet(p1, 'p1 quiz end');
 		await noPoliceYet(host, 'host quiz end');
 	});
@@ -428,14 +428,14 @@ test.describe('mock lesson: projector + 3 phones', () => {
 			'Učitelský účet',
 			'Body ztracené kvůli podrazům vracíme.',
 			'Konečné pořadí',
-			'Žádný podraz nezabral'
+			'Bez jediného naletění'
 		];
 		for (const heading of steps) {
 			await next.click();
 			await expect(host.getByText(heading, { exact: true })).toBeVisible();
 		}
 		await next.click();
-		await expect(host.getByText('Podívej se do mobilu.')).toBeVisible();
+		await expect(host.getByText('Podívejte se do mobilu.')).toBeVisible();
 		await expect(host.getByText('Preventivní program pro Policii ČR')).toBeVisible();
 
 		await expect(p1.getByText('Během hry ti přišlo')).toBeVisible();
@@ -445,9 +445,9 @@ test.describe('mock lesson: projector + 3 phones', () => {
 		const cards: (string | RegExp)[] = [
 			'Co ti přišlo',
 			'Tvůj háček',
-			'Tohle nebyl Mlžný Sumec.',
-			'Jeden a ten samý trik',
-			'vrácené body',
+			'Tohle nepsal hráč Mlžný Sumec.',
+			'Stejný trik',
+			'vrácených bodů',
 			/Venku ti to nikdo dopředu neřekne/,
 			'Co dál'
 		];
@@ -460,7 +460,7 @@ test.describe('mock lesson: projector + 3 phones', () => {
 			'href',
 			'/pomoc'
 		);
-		await expect(p1.getByRole('button', { name: /Stalo se mi to \/ chci si promluvit/ })).toBeVisible();
+		await expect(p1.getByRole('button', { name: /Chci si promluvit/ })).toBeVisible();
 		await reportSmallTargets(p1, 'reveal story, last card');
 		await expect(p1.getByText('Hodina s háčkem · preventivní hodina Policie ČR')).toBeVisible();
 
@@ -477,7 +477,7 @@ test.describe('mock lesson: projector + 3 phones', () => {
 		await expect(host.getByText('Kam volat', { exact: true })).toBeVisible();
 		await expect(host.getByText('116 111').first()).toBeVisible();
 		await expect(
-			host.getByText('Když už se to stalo, řekni to dospělému. Rychlá reakce může pomoct.')
+			host.getByText('Když naletíte, řekněte to hned dospělému. Rychlá reakce může pomoct.')
 		).toBeVisible();
 
 		for (const p of players()) {
@@ -489,7 +489,7 @@ test.describe('mock lesson: projector + 3 phones', () => {
 
 		await reportSmallTargets(p1, 'warm');
 		await p1.getByRole('button', { name: 'Chci si promluvit' }).click();
-		await expect(p1.getByText('Učitel uvidí jen to, že někdo chce pomoct. Ne kdo.')).toBeVisible();
+		await expect(p1.getByText('Učitel uvidí jen to, že někdo chce pomoct, ne kdo.')).toBeVisible();
 		await p1.getByRole('button', { name: 'Zpět' }).click();
 		await expect(p1.getByText('Zastav.', { exact: true })).toBeVisible();
 	});
@@ -553,10 +553,6 @@ test.describe('mock lesson: projector + 3 phones', () => {
 	});
 
 	test('no page or console errors on the projector', async () => {
-		// BUG (host): the mock lesson's PhaseChanged(video) carries videoUrl "/media/intro.mp4", which
-		// web/static/media doesn't have. VideoPhase falls back to the cinematic, but the 404 lands in the
-		// console on every lesson. Remove test.fail() once the file ships or the URL is dropped.
-		test.fail();
 		expect(watches.filter((w) => w.label === 'host').flatMap((w) => w.errors)).toEqual([]);
 	});
 });

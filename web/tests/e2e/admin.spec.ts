@@ -58,7 +58,7 @@ test('admin: login, scenario edit with brand validation, approve, logout', async
 			/Příliš mnoho|zkuste to za/i.test(await msg.innerText()),
 			'Admin login is rate-limited for this client (another run locked it for 15 min).'
 		);
-		await expect(msg).toContainText('Heslo nesedí');
+		await expect(msg).toContainText('Nesprávné heslo');
 		expect(await context.cookies()).toEqual([]);
 
 		await page.locator('#password').fill(PASSWORD);
@@ -158,10 +158,8 @@ test('admin: login, scenario edit with brand validation, approve, logout', async
 });
 
 test('admin: a choice made before the editor hydrates is kept', async ({ page }) => {
-	// BUG (admin): on /admin/scenarios/new the "Trik" <select> (bind:value) is reset to "–" when the
-	// page hydrates, so a choice made while the JS is still loading is silently dropped and the save
-	// fails with "Vyberte trik." Text inputs survive. Remove test.fail() once the select keeps it.
-	test.fail();
+	// Regression: the "Trik" <select> (bind:value) used to reset to "–" on hydration, dropping a choice
+	// made while the JS was still loading.
 	await login(page);
 	// Hold the editor module back so the server-rendered form is usable before hydration.
 	await page.route(/ScenarioEditor\.svelte/, async (route) => {
