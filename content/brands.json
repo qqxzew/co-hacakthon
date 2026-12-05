@@ -7,7 +7,7 @@
     { "id": "fortbite", "name": "Fortbite", "parodyOf": "battle royale", "domain": "fortbite.com", "fakeDomains": ["fortbite-vbucks.cz"] },
     { "id": "disko", "name": "Disko", "premium": "Turbo", "parodyOf": "chat for gamers", "domain": "disko.gg", "fakeDomains": ["disko-turbo.gift", "dlsko.gg"] },
     { "id": "wearly", "name": "Wearly", "parodyOf": "second-hand clothes app", "domain": "wearly.cz", "fakeDomains": ["wearly-platby.cz", "wearly-pay.com"] },
-    { "id": "instaglam", "name": "Instaglam", "parodyOf": "photo social network", "domain": "instaglam.com", "fakeDomains": ["instaglam-verify.com", "lnstaglam.com"] },
+    { "id": "instaglam", "name": "Instaglam", "parodyOf": "photo social network", "domain": "instaglam.com", "fakeDomains": ["instaglam-verify.com", "instaglam.com.podpora-overeni.cz", "lnstaglam.com"] },
     { "id": "chatapp", "name": "ChatApp", "parodyOf": "messenger", "domain": "chatapp.com", "fakeDomains": ["chatapp-vote.cz"] },
     { "id": "dpx", "name": "DPX", "parodyOf": "courier", "domain": "dpx.cz", "fakeDomains": ["dpx-doruceni.cz", "dpx-cz.info"] },
     { "id": "zasilkarna", "name": "Zásilkárna", "parodyOf": "parcel points", "domain": "zasilkarna.cz", "fakeDomains": ["zasilkarna-platba.cz"] },

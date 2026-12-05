@@ -4,7 +4,7 @@
   to the real classmate when the sender looks like one.
 -->
 <script lang="ts">
-	import type { Id } from '$lib/api/types';
+	import type { Answer, Id } from '$lib/api/types';
 	import { clock } from '$lib/game/clock.svelte';
 	import type { PlayerGame } from '$lib/game/player.svelte';
 	import { play as t } from '$lib/i18n/cs/play';
@@ -38,13 +38,15 @@
 	const final = $derived(!!game.answer?.final);
 	const interactive = $derived(open && unlocked && !game.paused && !game.isLocked && !game.busy && !final);
 
-	const a = $derived(game.answer?.value ?? null);
-	const pickedZone = $derived(a?.kind === 'tap' ? a.zoneId : null);
-	const pickedOption = $derived(a?.kind === 'option' || a?.kind === 'bet' ? a.optionId : null);
-	const stoppedItem = $derived(a?.kind === 'stop' ? a.itemId : null);
-
+	let draft = $state<Answer | null>(null);
 	let betOption = $state<Id | null>(null);
 	let stake = $state(50);
+
+	const a = $derived(game.answer?.value ?? null);
+	const shown = $derived(draft ?? a);
+	const pickedZone = $derived(shown?.kind === 'tap' ? shown.zoneId : null);
+	const pickedOption = $derived(shown?.kind === 'option' || shown?.kind === 'bet' ? shown.optionId : null);
+	const stoppedItem = $derived(shown?.kind === 'stop' ? shown.itemId : null);
 
 	const readFrom = $derived(Date.parse(r.unlockAt) - 1500);
 	const readFromIso = $derived(new Date(readFrom).toISOString());
@@ -56,6 +58,8 @@
 	const verifyCostSec = $derived(Math.max(1, Math.round(game.verifyCostMs / 1000)));
 	const showVerify = $derived(r.canVerify && r.kind !== 'blitz' && r.kind !== 'domain');
 	const betReady = $derived(c.kind === 'bet' && !a && !final && !!betOption);
+	const hasUnsentDraft = $derived(draft !== null && JSON.stringify(draft) !== JSON.stringify(a));
+	const submitReady = $derived(c.kind !== 'bet' && c.kind !== 'blitz' && !final && hasUnsentDraft);
 	const verifyLeft = $derived(Math.max(0, game.verifyBusyUntil - clock.now));
 	const lockLeft = $derived(game.locked ? Math.max(0, clock.until(game.locked.until)) : 0);
 
@@ -68,13 +72,30 @@
 		if (!open) return final || a ? t.round.waitResult : t.round.timeUp;
 		if (game.answer?.pending) return '…';
 		if (final) return game.answer?.value === null ? t.round.sentFinal : t.round.sentWaiting;
-		if (a) return t.round.sent;
+		if (a && !hasUnsentDraft) return t.round.sent;
 		return null;
 	});
 
-	function answerOption(id: Id) {
+	function selectOption(id: Id) {
 		if (!interactive) return;
-		void game.submitAnswer({ kind: 'option', optionId: id });
+		draft = { kind: 'option', optionId: id };
+	}
+
+	function selectZone(zoneId: Id) {
+		if (!interactive) return;
+		draft = { kind: 'tap', zoneId };
+	}
+
+	function selectStop(itemId: Id) {
+		if (!interactive) return;
+		draft = { kind: 'stop', itemId };
+	}
+
+	function submitDraft() {
+		if (!interactive || !draft) return;
+		const next = draft;
+		draft = null;
+		void game.submitAnswer(next);
 	}
 
 	function placeBet() {
@@ -156,7 +177,7 @@
 					{fog}
 					unfogged={game.unfogged}
 					disabled={!interactive}
-					onTapZone={(z) => interactive && game.submitAnswer({ kind: 'tap', zoneId: z })}
+					onTapZone={selectZone}
 					onUnfog={(z) => game.unfog(z)}
 				/>
 			{:else if c.kind === 'liveChat'}
@@ -174,7 +195,7 @@
 						variant="chat"
 						selected={pickedOption}
 						disabled={!interactive}
-						onPick={answerOption}
+						onPick={selectOption}
 					/>
 				</div>
 			{:else if c.kind === 'var'}
@@ -184,7 +205,7 @@
 					{revealFrom}
 					stoppedItemId={stoppedItem}
 					disabled={!interactive}
-					onStopItem={(id) => interactive && game.submitAnswer({ kind: 'stop', itemId: id })}
+					onStopItem={selectStop}
 				/>
 			{:else if c.kind === 'domain'}
 				<OptionList
@@ -194,7 +215,7 @@
 					disabled={!interactive}
 					{fog}
 					unfogged={game.unfogged}
-					onPick={answerOption}
+					onPick={selectOption}
 					onUnfog={(id) => game.unfog(id)}
 				/>
 			{:else if c.kind === 'blitz'}
@@ -258,7 +279,7 @@
 						options={c.options}
 						selected={pickedOption}
 						disabled={!interactive}
-						onPick={answerOption}
+						onPick={selectOption}
 					/>
 				</div>
 			{/if}
@@ -280,8 +301,13 @@
 		{/if}
 
 		<!-- One row of actions; a third one wraps to its own line instead of squeezing the others. -->
-		{#if (betReady || showVerify || askable) && open}
+		{#if (submitReady || betReady || showVerify || askable) && open}
 			<div class="actions">
+				{#if submitReady}
+					<button type="button" class="btn" disabled={!interactive} onclick={submitDraft}>
+						<Icon name="check" />{t.round.submit}
+					</button>
+				{/if}
 				{#if betReady}
 					<button type="button" class="btn" disabled={!interactive} onclick={placeBet}>
 						{t.round.bet.place(stake)}

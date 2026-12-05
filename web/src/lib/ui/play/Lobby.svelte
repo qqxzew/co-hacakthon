@@ -88,6 +88,11 @@
 					<span class="pulse-dot" aria-hidden="true"></span>{t.lobby.players(players)}
 				</p>
 			{/if}
+			{#if mode === 'lobby'}
+				<p class="mt-5 max-w-[34ch] rounded-2xl border border-line bg-ink-2/70 px-4 py-3 text-xs leading-relaxed text-mute">
+					{t.lobby.fictionalNote}
+				</p>
+			{/if}
 		</div>
 		<div class="sticky bottom-0 px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
 			<EmojiBar {game} />

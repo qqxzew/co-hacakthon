@@ -37,6 +37,8 @@ public static class Shop
         var price = Price(itemId, ctx.Options);
         Guard.Ensure(player.Score >= price, HubErrorCode.NotEnoughPoints);
         Guard.Ensure(!(itemId == ShopItemId.CheapVerify && player.Inventory.CheapVerify), HubErrorCode.Invalid);
+        Guard.Ensure(!(itemId == ShopItemId.Shield && player.Inventory.Shields >= ctx.Options.MaxShields), HubErrorCode.Invalid);
+        Guard.Ensure(!(itemId == ShopItemId.X2 && player.Inventory.X2 >= ctx.Options.MaxX2), HubErrorCode.Invalid);
 
         player.Score -= price;
         switch (itemId)

@@ -258,7 +258,7 @@
 	</div>
 </section>
 
-<section class="mx-auto max-w-7xl px-5 pt-12 md:px-8" aria-labelledby="zdroje-h">
+<section class="mx-auto max-w-7xl px-5 pt-12 text-center md:px-8" aria-labelledby="zdroje-h">
 	<h2 id="zdroje-h" class="text-base font-semibold">
 		{t.sources.title}
 		{#if sameDate}<span class="font-normal text-print-3">
@@ -266,7 +266,7 @@
 				{fmtDate(sameDate)})
 			</span>{/if}
 	</h2>
-	<ul class="mt-3 gap-x-10 text-sm sm:columns-2">
+	<ul class="mx-auto mt-3 max-w-3xl gap-x-10 text-sm sm:columns-2">
 		{#each sources as s (s.url)}
 			<li class="mb-1.5 break-inside-avoid leading-snug">
 				<a class="plink" href={s.url} target="_blank" rel="noopener noreferrer">

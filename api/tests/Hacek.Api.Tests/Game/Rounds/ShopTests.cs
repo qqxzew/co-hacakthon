@@ -22,9 +22,9 @@ public class ShopTests
         Assert.Equal(
             new[]
             {
-                new ShopItem(ShopItemId.CheapVerify, 200, "Levnější ověření"),
-                new ShopItem(ShopItemId.Shield, 300, "Štít"),
-                new ShopItem(ShopItemId.X2, 400, "Dvojnásobek"),
+                new ShopItem(ShopItemId.CheapVerify, 1200, "Levnější ověření"),
+                new ShopItem(ShopItemId.Shield, 1500, "Štít"),
+                new ShopItem(ShopItemId.X2, 2000, "Dvojnásobek"),
             },
             Shop.Items(new GameOptions()));
         Assert.Equal(999, Shop.Items(new GameOptions { PriceShield = 999 })[1].Price);
@@ -33,10 +33,10 @@ public class ShopTests
     [Fact]
     public void Buying_deducts_the_price_and_sends_the_inventory()
     {
-        var h = OpenShop(1000);
-        Assert.Equal(new BuyResult(700), Shop.Buy(h.Ctx(), h.P(1), ShopItemId.Shield));
-        Assert.Equal(new BuyResult(300), Shop.Buy(h.Ctx(), h.P(1), ShopItemId.X2));
-        Assert.Equal(new BuyResult(100), Shop.Buy(h.Ctx(), h.P(1), ShopItemId.CheapVerify));
+        var h = OpenShop(5000);
+        Assert.Equal(new BuyResult(3500), Shop.Buy(h.Ctx(), h.P(1), ShopItemId.Shield));
+        Assert.Equal(new BuyResult(1500), Shop.Buy(h.Ctx(), h.P(1), ShopItemId.X2));
+        Assert.Equal(new BuyResult(300), Shop.Buy(h.Ctx(), h.P(1), ShopItemId.CheapVerify));
         Assert.Equal(new Inventory(1, 1, true), h.P(1).Inventory.ToContract());
         Assert.Equal(
             new[] { new Inventory(1, 0, false), new Inventory(1, 1, false), new Inventory(1, 1, true) },
@@ -64,15 +64,17 @@ public class ShopTests
     }
 
     [Fact]
-    public void Several_shields_and_x2_can_be_stacked()
+    public void Several_shields_and_x2_can_be_stacked_up_to_cap()
     {
-        var h = OpenShop(2000);
+        var h = OpenShop(10000);
         Shop.Buy(h.Ctx(), h.P(1), ShopItemId.Shield);
         Shop.Buy(h.Ctx(), h.P(1), ShopItemId.Shield);
+        Assert.Equal(HubErrorCode.Invalid, Code(() => Shop.Buy(h.Ctx(), h.P(1), ShopItemId.Shield)));
         Shop.Buy(h.Ctx(), h.P(1), ShopItemId.X2);
         Shop.Buy(h.Ctx(), h.P(1), ShopItemId.X2);
+        Assert.Equal(HubErrorCode.Invalid, Code(() => Shop.Buy(h.Ctx(), h.P(1), ShopItemId.X2)));
         Assert.Equal(new Inventory(2, 2, false), h.P(1).Inventory.ToContract());
-        Assert.Equal(2000 - 600 - 800, h.P(1).Score);
+        Assert.Equal(10000 - 3000 - 4000, h.P(1).Score);
     }
 
     [Fact]

@@ -19,9 +19,16 @@
 		x2: { color: 'var(--color-pop)', icon: 'bolt' }
 	};
 
+	const MAX_STACK = 2;
+
 	function owned(id: ShopItemId): number | boolean {
 		if (id === 'cheapVerify') return game.inventory.cheapVerify;
 		return id === 'shield' ? game.inventory.shields : game.inventory.x2;
+	}
+
+	function isSoldOut(id: ShopItemId, have: number | boolean): boolean {
+		if (id === 'cheapVerify') return have === true;
+		return typeof have === 'number' && have >= MAX_STACK;
 	}
 
 	async function buy(id: ShopItemId) {
@@ -53,7 +60,7 @@
 		{#each shop.items as item, i (item.itemId)}
 			{@const s = style[item.itemId]}
 			{@const have = owned(item.itemId)}
-			{@const soldOut = item.itemId === 'cheapVerify' && have === true}
+			{@const soldOut = isSoldOut(item.itemId, have)}
 			{@const tooPoor = game.score < item.price}
 			<li class="item" class:pulse={bought === item.itemId} style="--c:{s.color}; --i:{i}">
 				<span class="ico"><Icon name={s.icon} size={26} stroke={2.4} /></span>
@@ -62,7 +69,7 @@
 					<p class="mt-0.5 text-sm leading-snug text-mute">{t.shop.desc[item.itemId]}</p>
 					{#if have}
 						<p class="mt-1.5 text-xs font-black tracking-wider text-[var(--c)] uppercase">
-							{t.shop.bought}{typeof have === 'number' ? ` ${have}×` : ''}
+							{t.shop.bought}{typeof have === 'number' ? ` ${have}/${MAX_STACK}` : ''}
 						</p>
 					{/if}
 				</div>

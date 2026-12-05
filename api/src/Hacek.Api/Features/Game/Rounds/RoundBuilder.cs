@@ -107,7 +107,7 @@ public static class RoundBuilder
     }
 
     /// <summary>Domain round from ctx.Content.Brands: the brand's real domain + 2–3 of its fakeDomains, shuffled,
-    /// all with the same path suffix (e.g. "/login"); prompt "Kde se doopravdy přihlásíš do účtu {name}?".</summary>
+    /// all with the same path suffix (e.g. "/login"); prompt "Chceš se přihlásit do aplikace {name}. Která adresa je pravá?".</summary>
     public static (RoundContent Content, AnswerKey Key) BuildDomain(RoomContext ctx, PlayerState player)
     {
         ArgumentNullException.ThrowIfNull(ctx);
@@ -151,7 +151,7 @@ public static class RoundBuilder
             IsScam = false,
             CorrectOptionId = options.First(o => o.Text == real).OptionId,
         };
-        return (new DomainContent($"Kde se doopravdy přihlásíš do účtu {brand.Name}?", options), key);
+        return (new DomainContent($"Chceš se přihlásit do aplikace {brand.Name}. Která adresa je pravá?", options), key);
     }
 
     /// <summary>Difficulty card ("looks like a random drop"): level 3 → {"⚡ Těžká", 2}; otherwise null.</summary>
