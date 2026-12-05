@@ -47,17 +47,23 @@ public sealed class CheckLimiter : IDisposable
         });
     }
 
-    /// <summary>A held lease, or null when the request must get 429. Dispose the lease when done.</summary>
-    public async Task<RateLimitLease?> TryAcquireAsync(CancellationToken ct)
+    /// <summary>Seconds a client should wait when the slot queue (not the per-minute budget) is full.</summary>
+    public const int QueueFullRetryAfterSeconds = 10;
+
+    /// <summary>A held slot, or a refusal carrying how long to wait (429 retryAfter). Dispose the slot when done.</summary>
+    public async Task<CheckSlot> TryAcquireAsync(CancellationToken ct)
     {
         using var rate = _rate.AttemptAcquire();
         if (!rate.IsAcquired)
-            return null;
+        {
+            var wait = rate.TryGetMetadata(MetadataName.RetryAfter, out var retryAfter) ? retryAfter : TimeSpan.FromMinutes(1);
+            return CheckSlot.Refused(CheckProblems.ClampRetryAfter(wait));
+        }
         var lease = await _concurrency.AcquireAsync(1, ct);
         if (lease.IsAcquired)
-            return lease;
+            return new CheckSlot(lease, 0);
         lease.Dispose();
-        return null;
+        return CheckSlot.Refused(QueueFullRetryAfterSeconds);
     }
 
     public void Dispose()
@@ -65,6 +71,14 @@ public sealed class CheckLimiter : IDisposable
         _rate.Dispose();
         _concurrency.Dispose();
     }
+}
+
+/// <summary>The result of <see cref="CheckLimiter.TryAcquireAsync"/>: a held lease, or a refusal with retryAfter seconds.</summary>
+public readonly record struct CheckSlot(RateLimitLease? Lease, int RetryAfterSeconds) : IDisposable
+{
+    public bool Acquired => Lease is not null;
+    public static CheckSlot Refused(int retryAfterSeconds) => new(null, retryAfterSeconds);
+    public void Dispose() => Lease?.Dispose();
 }
 
 public static class CheckSetup
@@ -89,8 +103,29 @@ public static class CheckProblems
     public static IResult AiUnavailable() => Problems.Create(StatusCodes.Status503ServiceUnavailable, ProblemCodes.AiUnavailable,
         "Služba je nedostupná", "Kontrola pomocí AI teď nefunguje. Zkus to později.");
 
-    public static IResult RateLimited() => Problems.Create(StatusCodes.Status429TooManyRequests, ProblemCodes.RateLimited,
-        "Příliš mnoho požadavků", "Zkus to za chvíli znovu.");
+    /// <summary>Wait suggested when the upstream model itself is rate limited (its window is short).</summary>
+    public const int UpstreamRetryAfterSeconds = 20;
+
+    /// <summary>429 rateLimited with <c>retryAfter</c> in the body (contract v1.2) and the same value in Retry-After.</summary>
+    public static IResult RateLimited(int retryAfterSeconds)
+    {
+        var seconds = Math.Clamp(retryAfterSeconds, 1, 300);
+        var problem = TypedResults.Problem(detail: "Teď to zkouší moc lidí naráz. Zkus to znovu za chvíli.",
+            statusCode: StatusCodes.Status429TooManyRequests, title: "Příliš mnoho požadavků",
+            extensions: new Dictionary<string, object?> { ["code"] = ProblemCodes.RateLimited, ["retryAfter"] = seconds });
+        return new RetryAfterResult(problem, seconds);
+    }
+
+    internal static int ClampRetryAfter(TimeSpan wait) => Math.Clamp((int)Math.Ceiling(wait.TotalSeconds), 1, 300);
+
+    private sealed class RetryAfterResult(IResult inner, int seconds) : IResult
+    {
+        public Task ExecuteAsync(HttpContext httpContext)
+        {
+            httpContext.Response.Headers.RetryAfter = seconds.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            return inner.ExecuteAsync(httpContext);
+        }
+    }
 
     public static IResult TooLarge() => Problems.Create(StatusCodes.Status413PayloadTooLarge, ProblemCodes.TooLarge,
         "Soubor je moc velký", "Obrázek může mít nejvýš 5 MB.");
@@ -102,5 +137,5 @@ public static class CheckProblems
         TypedResults.ValidationProblem(new Dictionary<string, string[]> { [field] = [message] }, title: "Neplatný požadavek",
             extensions: new Dictionary<string, object?> { ["code"] = ProblemCodes.Invalid });
 
-    public static IResult FromLlm(LlmUnavailableException ex) => ex.RateLimited ? RateLimited() : AiUnavailable();
+    public static IResult FromLlm(LlmUnavailableException ex) => ex.RateLimited ? RateLimited(UpstreamRetryAfterSeconds) : AiUnavailable();
 }

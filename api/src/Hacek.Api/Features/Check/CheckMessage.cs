@@ -45,9 +45,9 @@ public sealed class CheckMessage : IEndpoint
             return CheckProblems.AiUnavailable();
 
         // Limits first: the body (up to 6 MB) is read only by a request that holds a slot.
-        using var lease = await limiter.TryAcquireAsync(ct);
-        if (lease is null)
-            return CheckProblems.RateLimited();
+        using var slot = await limiter.TryAcquireAsync(ct);
+        if (!slot.Acquired)
+            return CheckProblems.RateLimited(slot.RetryAfterSeconds);
 
         IFormCollection form;
         try

@@ -290,7 +290,10 @@ public sealed class CheckEndpointTests : IClassFixture<CheckApiFactory>, IAsyncL
         _factory.Llm.StreamFailRateLimited = false;
 
         Assert.Equal(HttpStatusCode.TooManyRequests, response.StatusCode);
-        Assert.Equal("rateLimited", (await Json(response)).GetProperty("code").GetString());
+        var problem = await Json(response);
+        Assert.Equal("rateLimited", problem.GetProperty("code").GetString());
+        Assert.Equal(CheckProblems.UpstreamRetryAfterSeconds, problem.GetProperty("retryAfter").GetInt32());
+        Assert.Equal(TimeSpan.FromSeconds(CheckProblems.UpstreamRetryAfterSeconds), response.Headers.RetryAfter?.Delta);
     }
 
     [Fact]

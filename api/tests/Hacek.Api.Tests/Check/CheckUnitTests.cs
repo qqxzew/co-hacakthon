@@ -255,3 +255,17 @@ public sealed class ChunkerTests
         Assert.Empty(index.Search(new float[4], 6));
     }
 }
+
+public class CheckLimiterTests
+{
+    [Fact]
+    public async Task Refusal_carries_retry_after_within_the_minute()
+    {
+        using var limiter = new CheckLimiter(Microsoft.Extensions.Options.Options.Create(new CheckOptions { RequestsPerMinute = 1 }));
+        using (var first = await limiter.TryAcquireAsync(CancellationToken.None))
+            Assert.True(first.Acquired);
+        using var second = await limiter.TryAcquireAsync(CancellationToken.None);
+        Assert.False(second.Acquired);
+        Assert.InRange(second.RetryAfterSeconds, 1, 60);
+    }
+}

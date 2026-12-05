@@ -36,9 +36,9 @@ public sealed class AskFollowUp : IEndpoint
         if (llm is null || search is null || limiter is null || !llm.IsAvailableFor(LlmCircuitKind.Chat))
             return CheckProblems.AiUnavailable();
 
-        using var lease = await limiter.TryAcquireAsync(ct);
-        if (lease is null)
-            return CheckProblems.RateLimited();
+        using var slot = await limiter.TryAcquireAsync(ct);
+        if (!slot.Acquired)
+            return CheckProblems.RateLimited(slot.RetryAfterSeconds);
 
         var question = request.Messages[^1].Content;
         var ctxText = request.Context.ExtractedText;
