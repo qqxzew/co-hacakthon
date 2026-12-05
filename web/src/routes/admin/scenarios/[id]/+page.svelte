@@ -26,7 +26,7 @@
 		<a class="plink" href="/admin/scenarios">{t.scenarios.title}</a>
 	</nav>
 	<div class="mt-1 mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-		<h1 class="text-[1.6rem] font-bold tracking-tight">{r.scenario.sender.name}</h1>
+		<h1 class="ah1">{r.scenario.sender.name}</h1>
 		<span class="font-mono text-[13px] text-print-3">{r.id}</span>
 		<span class="text-[13.5px] text-print-2">
 			{common.worlds[r.world]} · {r.isScam && r.trigger ? common.triggers[r.trigger] : t.scenarios.legit}

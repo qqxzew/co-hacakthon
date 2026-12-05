@@ -4,12 +4,14 @@
   buttons (add/remove/reorder) run locally with JS and fall back to the `?/op` action without it.
 -->
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
 	import { enhance } from '$app/forms';
+	import type { ScenarioItem, Trigger, World } from '$lib/api/types';
 	import { brands } from '$lib/content/catalog';
 	import { common } from '$lib/i18n/cs/common';
 	import { admin as t } from '$lib/i18n/cs/admin';
-	import { canon, fieldId } from '$lib/admin/form';
+	import { canon, fieldId, replayEarlyChoices } from '$lib/admin/form';
 	import { applyScenarioOp, encodeOp, needsOptions, type Op, type ScenarioDraft } from '$lib/admin/draft';
 	import {
 		CHANNELS,
@@ -48,6 +50,8 @@
 	const dirty = $derived(canon(draft) !== initial);
 	let saving = $state(false);
 	let tab = $state<'edit' | 'preview'>('edit');
+	let formEl = $state<HTMLFormElement>();
+	onMount(() => formEl && replayEarlyChoices(formEl));
 
 	const brand = $derived(brands.find((b) => b.name === draft.scenario.brand));
 	const hints = $derived(realBrandHints(draft.scenario));
@@ -141,6 +145,7 @@
 	class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(320px,400px)] xl:grid-cols-[minmax(0,1fr)_420px]"
 >
 	<form
+		bind:this={formEl}
 		id="scenario-form"
 		method="post"
 		action="?/save"
@@ -158,13 +163,12 @@
 		<ErrorSummary {errors} {message} {labels} />
 		{#if record?.approved}
 			<p class="rounded-md border border-[#e3c46f] bg-[#fdf6e0] px-4 py-2.5 text-[14px] text-[#5c4400]">
-				{t.editor.approvedEditWarn}
+				{t.editor.approvedEditWarn.scenario}
 			</p>
 		{/if}
 
-		<!-- 1 Základ -->
 		<section class="card p-4 md:p-5">
-			<h2 class="sec"><span>1</span>{f.s1}</h2>
+			<h2 class="ah2">{f.s1}</h2>
 			<div class="mt-4 grid gap-4 md:grid-cols-2">
 				<div>
 					<label class="alabel" for={fieldId('id')}>{f.id}</label>
@@ -202,22 +206,33 @@
 							</span>
 						</label>
 					</div>
-					{#if !draft.isScam}<p class="ahint">{f.legitHint}</p>{/if}
 					<FieldError {errors} path="isScam" />
 				</fieldset>
 				<div>
 					<label class="alabel" for={fieldId('world')}>{f.world}</label>
-					<select class="ainput" {...a('world')} bind:value={draft.world}>
-						{#each WORLDS as w (w)}<option value={w}>{common.worlds[w]}</option>{/each}
+					<select
+						class="ainput"
+						{...a('world')}
+						onchange={(e) => (draft.world = e.currentTarget.value as World)}
+					>
+						{#each WORLDS as w (w)}
+							<option value={w} selected={draft.world === w}>{common.worlds[w]}</option>
+						{/each}
 					</select>
 					<FieldError {errors} path="world" />
 				</div>
 				{#if draft.isScam}
 					<div>
 						<label class="alabel" for={fieldId('trigger')}>{f.trigger}</label>
-						<select class="ainput" {...a('trigger')} bind:value={draft.trigger}>
-							<option value={null} disabled>–</option>
-							{#each TRIGGERS as tr (tr)}<option value={tr}>{triggerLabel(tr)}</option>{/each}
+						<select
+							class="ainput"
+							{...a('trigger')}
+							onchange={(e) => (draft.trigger = (e.currentTarget.value || null) as Trigger | null)}
+						>
+							<option value="" disabled selected={!draft.trigger}>–</option>
+							{#each TRIGGERS as tr (tr)}
+								<option value={tr} selected={draft.trigger === tr}>{triggerLabel(tr)}</option>
+							{/each}
 						</select>
 						<FieldError {errors} path="trigger" />
 					</div>
@@ -251,9 +266,8 @@
 			</div>
 		</section>
 
-		<!-- 2 Kanál a odesílatel -->
 		<section class="card p-4 md:p-5">
-			<h2 class="sec"><span>2</span>{f.s2}</h2>
+			<h2 class="ah2">{f.s2}</h2>
 			<div class="mt-4 grid gap-4 md:grid-cols-2">
 				<fieldset class="md:col-span-2" id={fieldId('scenario.channel')}>
 					<legend class="alabel">{f.channel}</legend>
@@ -273,11 +287,22 @@
 				</fieldset>
 				<div class="md:col-span-2">
 					<label class="alabel" for={fieldId('scenario.brand')}>{f.brand}</label>
-					<select class="ainput md:max-w-sm" {...a('scenario.brand')} bind:value={draft.scenario.brand}>
-						<option value="">{f.noBrand}</option>
-						{#each brands as b (b.id)}<option value={b.name}>{b.name} ({b.parodyOf})</option>{/each}
+					<select
+						class="ainput md:max-w-sm"
+						{...a('scenario.brand')}
+						onchange={(e) => {
+							const v = e.currentTarget.value;
+							if (v) draft.scenario.brand = v;
+							else delete draft.scenario.brand;
+						}}
+					>
+						<option value="" selected={!draft.scenario.brand}>{f.noBrand}</option>
+						{#each brands as b (b.id)}
+							<option value={b.name} selected={draft.scenario.brand === b.name}>
+								{b.name}{t.brandKinds[b.id] ? ` (${t.brandKinds[b.id]})` : ''}
+							</option>
+						{/each}
 					</select>
-					<p class="ahint">{f.brandRule}</p>
 					{#if brand}
 						<p class="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[12.5px] text-print-2">
 							<span><span class="font-sans text-print-3">{f.brandReal}:</span> {brand.domain}</span>
@@ -297,7 +322,6 @@
 						bind:value={draft.scenario.sender.name}
 						autocomplete="off"
 					/>
-					<p class="ahint">{f.senderNameHint}</p>
 					<FieldError {errors} path="scenario.sender.name" />
 				</div>
 				<div>
@@ -335,9 +359,8 @@
 			</div>
 		</section>
 
-		<!-- 3 Zprávy -->
 		<section class="card p-4 md:p-5" id={fieldId('scenario.items')}>
-			<h2 class="sec"><span>3</span>{f.s3}</h2>
+			<h2 class="ah2">{f.s3}</h2>
 			<p class="ahint">{f.partsHint}</p>
 			<FieldError {errors} path="scenario.items" />
 			<ol class="mt-4 grid gap-4">
@@ -350,17 +373,19 @@
 							<label class="flex items-center gap-1.5 text-[13px] text-print-2">
 								{f.from}
 								<select
-									class="ainput !min-h-9 !w-auto !py-1 text-[13.5px]"
+									class="ainput !min-h-9 pointer-coarse:!min-h-11 !w-auto !py-1 text-[13.5px]"
 									name="{ip}.from"
-									bind:value={item.from}
+									onchange={(e) => (item.from = e.currentTarget.value as ScenarioItem['from'])}
 								>
-									{#each FROMS as fr (fr)}<option value={fr}>{f.fromOpts[fr]}</option>{/each}
+									{#each FROMS as fr (fr)}
+										<option value={fr} selected={item.from === fr}>{f.fromOpts[fr]}</option>
+									{/each}
 								</select>
 							</label>
 							<label class="flex items-center gap-1.5 text-[13px] text-print-2">
 								{f.delay}
 								<input
-									class="ainput num !min-h-9 !w-24 !py-1 text-[13.5px]"
+									class="ainput num !min-h-9 pointer-coarse:!min-h-11 !w-24 !py-1 text-[13.5px]"
 									type="number"
 									min="0"
 									step="100"
@@ -410,21 +435,22 @@
 									<div class="flex flex-wrap items-center gap-2">
 										<span class="text-[12.5px] font-semibold text-print-3">{f.part(j + 1)}</span>
 										<select
-											class="ainput !min-h-9 !w-auto !py-1 text-[13.5px]"
+											class="ainput !min-h-9 pointer-coarse:!min-h-11 !w-auto !py-1 text-[13.5px]"
 											name="{zp}.kind"
 											aria-label={f.partKind}
-											value={part.kind ?? 'text'}
 											onchange={(e) => {
 												const v = e.currentTarget.value as (typeof ZONE_KINDS)[number];
 												if (v === 'text') delete part.kind;
 												else part.kind = v;
 											}}
 										>
-											{#each ZONE_KINDS as zk (zk)}<option value={zk}>{f.partKinds[zk]}</option>{/each}
+											{#each ZONE_KINDS as zk (zk)}
+												<option value={zk} selected={(part.kind ?? 'text') === zk}>{f.partKinds[zk]}</option>
+											{/each}
 										</select>
 										{#if draft.isScam}
 											<label
-												class="flag-toggle ml-1 flex min-h-9 items-center gap-1.5 rounded px-2 text-[13.5px] font-semibold"
+												class="flag-toggle ml-1 flex min-h-9 pointer-coarse:min-h-11 items-center gap-1.5 rounded px-2 text-[13.5px] font-semibold"
 											>
 												<input
 													type="checkbox"
@@ -488,9 +514,8 @@
 			<button class="abtn mt-4" {...op({ op: 'addItem' })}><Icon name="plus" size={16} />{f.addItem}</button>
 		</section>
 
-		<!-- 4 Háčky -->
 		<section class="card p-4 md:p-5" id={fieldId('flagZoneIds')}>
-			<h2 class="sec"><span>4</span>{f.s4}</h2>
+			<h2 class="ah2">{f.s4}</h2>
 			{#if draft.isScam}
 				<p class="ahint">{f.flagsLead}</p>
 				{#if flagged.length}
@@ -512,10 +537,9 @@
 			<FieldError {errors} path="flagZoneIds" />
 		</section>
 
-		<!-- 5 Odpovědi -->
 		{#if withOptions}
 			<section class="card p-4 md:p-5" id={fieldId('options')}>
-				<h2 class="sec"><span>5</span>{f.s5}</h2>
+				<h2 class="ah2">{f.s5}</h2>
 				<p class="ahint">{f.optionsLead}</p>
 				<FieldError {errors} path="options" />
 				<FieldError {errors} path="correctOptionId" />
@@ -564,10 +588,9 @@
 			{/each}
 		{/if}
 
-		<!-- 6 Vysvětlení -->
 		{#if draft.isScam}
 			<section class="card p-4 md:p-5" id={fieldId('breakdown')}>
-				<h2 class="sec"><span>{withOptions ? 6 : 5}</span>{f.s6}</h2>
+				<h2 class="ah2">{f.s6}</h2>
 				<p class="ahint">{f.breakdownLead}</p>
 				<FieldError {errors} path="breakdown.lines" />
 				<ol class="mt-3 grid gap-2" id={fieldId('breakdown.lines')}>
@@ -628,7 +651,7 @@
 </div>
 
 <div
-	class="sticky bottom-0 z-30 -mx-4 mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule bg-paper/95 px-4 py-3 backdrop-blur-[2px] lg:-mx-8 lg:px-8"
+	class="sticky bottom-0 z-30 -mx-4 mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule bg-paper/95 px-4 py-3 sm:backdrop-blur-[2px] lg:-mx-8 lg:px-8"
 >
 	<div class="mr-auto flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[13.5px]" aria-live="polite">
 		{#if record}<StatusChip approved={record.approved} />{/if}
@@ -650,29 +673,11 @@
 		{saving ? t.editor.saving : t.editor.save}
 	</button>
 	{#if record}
-		<ApprovePanel approved={record.approved} checks={t.approve.checks.scenario} {dirty} />
+		<ApprovePanel kind="scenario" approved={record.approved} checks={t.approve.checks.scenario} {dirty} />
 	{/if}
 </div>
 
 <style>
-	.sec {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-		font-size: 1.05rem;
-		font-weight: 700;
-	}
-	.sec span {
-		display: inline-grid;
-		place-items: center;
-		width: 1.5rem;
-		height: 1.5rem;
-		border-radius: 0.3rem;
-		background: var(--color-paper-3);
-		font-size: 0.8rem;
-		font-variant-numeric: tabular-nums;
-		color: var(--color-print-2);
-	}
 	.seg {
 		display: flex;
 		gap: 0.375rem;
@@ -735,7 +740,9 @@
 		background: #fdf1f0;
 	}
 	.tab-on {
-		background: var(--color-print);
-		color: #fff;
+		background: var(--color-mark);
+		color: var(--color-print);
+		font-weight: 600;
+		box-shadow: inset 0 0 0 1px var(--color-signal);
 	}
 </style>

@@ -12,17 +12,17 @@
 
 <svelte:head><title>{t.login.title} · {t.titleSuffix}</title></svelte:head>
 
-<div class="paper flex min-h-screen flex-col bg-paper-2">
+<div class="paper flex min-h-screen flex-col bg-paper">
 	<header class="border-b border-rule bg-paper">
-		<div class="mx-auto flex h-14 max-w-5xl items-center px-5">
+		<!-- Same column as the form below (max-w-sm + px-4), so the wordmark lines up with the heading. -->
+		<div class="mx-auto flex h-14 w-full max-w-[26rem] items-center px-4">
 			<a href="/" aria-label={t.toPortal}><Logo tone="paper" class="text-[1.25rem]" /></a>
 		</div>
 	</header>
 
 	<main class="flex flex-1 items-start justify-center px-4 pt-[12vh] pb-16">
 		<div class="w-full max-w-sm">
-			<h1 class="text-[1.6rem] font-bold tracking-tight">{t.login.title}</h1>
-			<p class="mt-1.5 text-[15px] text-print-2">{t.login.lead}</p>
+			<h1 class="ah1">{t.login.title}</h1>
 
 			{#if data.bye && !form}
 				<p class="chip-ok mt-5 flex items-center gap-2 rounded-md px-3 py-2 text-[14px]" role="status">

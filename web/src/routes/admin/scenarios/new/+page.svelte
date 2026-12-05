@@ -14,7 +14,7 @@
 	<nav class="text-[13.5px] text-print-3">
 		<a class="plink" href="/admin/scenarios">{t.scenarios.title}</a>
 	</nav>
-	<h1 class="mt-1 mb-5 text-[1.6rem] font-bold tracking-tight">{t.scenarios.new}</h1>
+	<h1 class="ah1 mt-1 mb-5">{t.scenarios.new}</h1>
 	<ScenarioEditor
 		{start}
 		isNew

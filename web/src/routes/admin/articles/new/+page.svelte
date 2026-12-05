@@ -12,7 +12,7 @@
 
 <div class="px-4 pt-5 lg:px-8 lg:pt-7">
 	<nav class="text-[13.5px] text-print-3"><a class="plink" href="/admin/articles">{t.articles.title}</a></nav>
-	<h1 class="mt-1 mb-5 text-[1.6rem] font-bold tracking-tight">{t.articles.new}</h1>
+	<h1 class="ah1 mt-1 mb-5">{t.articles.new}</h1>
 	<ArticleEditor
 		{start}
 		isNew

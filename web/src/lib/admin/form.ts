@@ -186,3 +186,17 @@ export function canon(value: unknown): string {
 		v === false || v === null || v === '' || v === undefined ? undefined : v
 	);
 }
+
+/**
+ * Keeps a <select> choice made before hydration. Svelte's `bind:value` on a select writes the bound
+ * value back into the DOM when the page hydrates, so the editors render selects with `selected`
+ * attributes plus `onchange` instead (an attribute never overrides a choice the user already made).
+ * Call once on mount: every select whose value differs from its server-rendered default gets its
+ * change handler run, so the draft catches up with what is on screen.
+ */
+export function replayEarlyChoices(root: HTMLElement) {
+	for (const sel of root.querySelectorAll('select')) {
+		const initial = Array.from(sel.options).find((o) => o.defaultSelected) ?? sel.options[0];
+		if (initial && sel.value !== initial.value) sel.dispatchEvent(new Event('change', { bubbles: true }));
+	}
+}

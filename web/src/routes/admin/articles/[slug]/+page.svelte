@@ -23,7 +23,7 @@
 <div class="px-4 pt-5 lg:px-8 lg:pt-7">
 	<nav class="text-[13.5px] text-print-3"><a class="plink" href="/admin/articles">{t.articles.title}</a></nav>
 	<div class="mt-1 mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-		<h1 class="text-[1.6rem] font-bold tracking-tight">{r.title}</h1>
+		<h1 class="ah1">{r.title}</h1>
 		<span class="font-mono text-[13px] text-print-3">/clanky/{r.slug}</span>
 	</div>
 	{#key `${r.updatedAt}|${r.approved}`}

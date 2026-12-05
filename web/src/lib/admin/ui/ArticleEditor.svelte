@@ -4,11 +4,13 @@
   Right column: the example preview and a plain preview of the article text.
 -->
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { beforeNavigate } from '$app/navigation';
 	import { enhance } from '$app/forms';
+	import type { Trigger, World } from '$lib/api/types';
 	import { common } from '$lib/i18n/cs/common';
 	import { admin as t } from '$lib/i18n/cs/admin';
-	import { canon, fieldId } from '$lib/admin/form';
+	import { canon, fieldId, replayEarlyChoices } from '$lib/admin/form';
 	import {
 		applyArticleOp,
 		encodeOp,
@@ -54,6 +56,8 @@
 	let saving = $state(false);
 	let tab = $state<'edit' | 'preview'>('edit');
 	let sourceTouched = $state(false);
+	let formEl = $state<HTMLFormElement>();
+	onMount(() => formEl && replayEarlyChoices(formEl));
 
 	const exampleId = $derived(draft.example?.scenarioId ?? '');
 	const inList = $derived(scenarios.some((s) => s.id === exampleId));
@@ -194,6 +198,7 @@
 	class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(320px,400px)] xl:grid-cols-[minmax(0,1fr)_420px]"
 >
 	<form
+		bind:this={formEl}
 		id="article-form"
 		method="post"
 		action="?/save"
@@ -211,12 +216,12 @@
 		<ErrorSummary {errors} {message} {labels} />
 		{#if record?.approved}
 			<p class="rounded-md border border-[#e3c46f] bg-[#fdf6e0] px-4 py-2.5 text-[14px] text-[#5c4400]">
-				{t.editor.approvedEditWarn}
+				{t.editor.approvedEditWarn.article}
 			</p>
 		{/if}
 
 		<section class="card p-4 md:p-5">
-			<h2 class="sec"><span>1</span>{f.s1}</h2>
+			<h2 class="ah2">{f.s1}</h2>
 			<div class="mt-4 grid gap-4 md:grid-cols-2">
 				<div class="md:col-span-2">
 					<label class="alabel" for={fieldId('slug')}>{f.slug}</label>
@@ -249,15 +254,27 @@
 				</div>
 				<div>
 					<label class="alabel" for={fieldId('world')}>{f.world}</label>
-					<select class="ainput" {...a('world')} bind:value={draft.world}>
-						{#each WORLDS as w (w)}<option value={w}>{common.worlds[w]}</option>{/each}
+					<select
+						class="ainput"
+						{...a('world')}
+						onchange={(e) => (draft.world = e.currentTarget.value as World)}
+					>
+						{#each WORLDS as w (w)}
+							<option value={w} selected={draft.world === w}>{common.worlds[w]}</option>
+						{/each}
 					</select>
 					<FieldError {errors} path="world" />
 				</div>
 				<div>
 					<label class="alabel" for={fieldId('trick')}>{f.trick}</label>
-					<select class="ainput" {...a('trick')} bind:value={draft.trick}>
-						{#each TRIGGERS as tr (tr)}<option value={tr}>{common.triggers[tr]}</option>{/each}
+					<select
+						class="ainput"
+						{...a('trick')}
+						onchange={(e) => (draft.trick = e.currentTarget.value as Trigger)}
+					>
+						{#each TRIGGERS as tr (tr)}
+							<option value={tr} selected={draft.trick === tr}>{common.triggers[tr]}</option>
+						{/each}
 					</select>
 					<FieldError {errors} path="trick" />
 				</div>
@@ -275,21 +292,22 @@
 		</section>
 
 		<section class="card p-4 md:p-5" id={fieldId('flagZoneIds')}>
-			<h2 class="sec"><span>2</span>{f.s2}</h2>
+			<h2 class="ah2">{f.s2}</h2>
 			<div class="mt-4">
 				<label class="alabel" for={fieldId('example')}>{f.example}</label>
 				<select
 					class="ainput"
 					id={fieldId('example')}
 					name="_exampleId"
-					value={exampleId}
 					onchange={(e) => pick(e.currentTarget.value)}
 					aria-invalid={errors?.example ? 'true' : undefined}
 				>
-					{#if !draft.example}<option value="" disabled>{f.exampleNone}</option>{/if}
-					{#if draft.example && !inList}<option value={exampleId}>{f.exampleCurrent(exampleId)}</option>{/if}
+					{#if !draft.example}<option value="" disabled selected>{f.exampleNone}</option>{/if}
+					{#if draft.example && !inList}
+						<option value={exampleId} selected>{f.exampleCurrent(exampleId)}</option>
+					{/if}
 					{#each scenarios as s (s.id)}
-						<option value={s.id}>
+						<option value={s.id} selected={s.id === exampleId}>
 							{s.name} · {s.id}{s.approved ? '' : ` (${t.states.draft.toLowerCase()})`}
 						</option>
 					{/each}
@@ -328,17 +346,17 @@
 		</section>
 
 		<section class="card p-4 md:p-5">
-			<h2 class="sec"><span>3</span>{f.s3}</h2>
+			<h2 class="ah2">{f.s3}</h2>
 			{@render list('whyItWorks', f.reason, f.addReason)}
 		</section>
 
 		<section class="card p-4 md:p-5">
-			<h2 class="sec"><span>4</span>{f.s4}</h2>
+			<h2 class="ah2">{f.s4}</h2>
 			{@render list('whatToDo', f.step, f.addStep)}
 		</section>
 
 		<section class="card p-4 md:p-5">
-			<h2 class="sec"><span>5</span>{f.s5}</h2>
+			<h2 class="ah2">{f.s5}</h2>
 			<label class="mt-3 flex min-h-11 items-center gap-2.5 text-[14.5px] font-semibold">
 				<input
 					type="checkbox"
@@ -349,7 +367,6 @@
 				{f.hasCase}
 			</label>
 			{#if draft.hasRealCase}
-				<p class="ahint">{f.caseRule}</p>
 				<div class="mt-3 grid gap-4">
 					<div>
 						<label class="alabel" for={fieldId('realCase.text')}>{f.caseText}</label>
@@ -392,16 +409,16 @@
 			<p class="text-[12.5px] font-semibold text-print-3">
 				{f.proof} · {common.worlds[draft.world]} · {common.triggers[draft.trick]}
 			</p>
-			<h3 class="mt-2 text-[1.25rem]/[1.25] font-bold">{draft.title || '…'}</h3>
+			<h3 class="mt-2 text-[1.25rem]/[1.25] font-semibold">{draft.title || '…'}</h3>
 			{#if draft.lead}<p class="mt-2 text-[14.5px]/[1.5] text-print-2">{draft.lead}</p>{/if}
 			{#if draft.whyItWorks.some((x) => x.trim())}
-				<h4 class="mt-4 text-[13.5px] font-bold">{f.proofWhy}</h4>
+				<h4 class="mt-4 text-[13.5px] font-semibold">{f.proofWhy}</h4>
 				<ul class="mt-1 list-disc pl-5 text-[14px]/[1.5] text-print-2">
 					{#each draft.whyItWorks.filter((x) => x.trim()) as x, i (i)}<li>{x}</li>{/each}
 				</ul>
 			{/if}
 			{#if draft.whatToDo.some((x) => x.trim())}
-				<h4 class="mt-4 text-[13.5px] font-bold">{f.proofWhat}</h4>
+				<h4 class="mt-4 text-[13.5px] font-semibold">{f.proofWhat}</h4>
 				<ol class="mt-1 list-decimal pl-5 text-[14px]/[1.5] text-print-2">
 					{#each draft.whatToDo.filter((x) => x.trim()) as x, i (i)}<li>{x}</li>{/each}
 				</ol>
@@ -419,7 +436,7 @@
 </div>
 
 <div
-	class="sticky bottom-0 z-30 -mx-4 mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule bg-paper/95 px-4 py-3 backdrop-blur-[2px] lg:-mx-8 lg:px-8"
+	class="sticky bottom-0 z-30 -mx-4 mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule bg-paper/95 px-4 py-3 sm:backdrop-blur-[2px] lg:-mx-8 lg:px-8"
 >
 	<div class="mr-auto flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[13.5px]" aria-live="polite">
 		{#if record}<StatusChip approved={record.approved} />{/if}
@@ -441,29 +458,11 @@
 		{saving ? t.editor.saving : t.editor.save}
 	</button>
 	{#if record}
-		<ApprovePanel approved={record.approved} checks={t.approve.checks.article} {dirty} />
+		<ApprovePanel kind="article" approved={record.approved} checks={t.approve.checks.article} {dirty} />
 	{/if}
 </div>
 
 <style>
-	.sec {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-		font-size: 1.05rem;
-		font-weight: 700;
-	}
-	.sec span {
-		display: inline-grid;
-		place-items: center;
-		width: 1.5rem;
-		height: 1.5rem;
-		border-radius: 0.3rem;
-		background: var(--color-paper-3);
-		font-size: 0.8rem;
-		font-variant-numeric: tabular-nums;
-		color: var(--color-print-2);
-	}
 	.zone {
 		border-color: var(--color-rule);
 		cursor: pointer;
@@ -473,7 +472,9 @@
 		background: #fdf1f0;
 	}
 	.tab-on {
-		background: var(--color-print);
-		color: #fff;
+		background: var(--color-mark);
+		color: var(--color-print);
+		font-weight: 600;
+		box-shadow: inset 0 0 0 1px var(--color-signal);
 	}
 </style>

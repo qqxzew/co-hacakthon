@@ -16,7 +16,7 @@
 <div class="px-4 py-5 lg:px-8 lg:py-7">
 	<div class="flex flex-wrap items-end justify-between gap-3">
 		<div>
-			<h1 class="text-[1.6rem] font-bold tracking-tight">{t.articles.title}</h1>
+			<h1 class="ah1">{t.articles.title}</h1>
 			<p class="mt-1 text-[14.5px] text-print-2">{t.articles.lead}</p>
 		</div>
 		<a href="/admin/articles/new" class="pbtn"><Icon name="plus" size={18} />{t.articles.new}</a>
@@ -28,7 +28,7 @@
 		<p class="border-b border-rule px-4 py-2 text-[13px] text-print-3">{t.list.count(data.list.length)}</p>
 		{#if data.list.length === 0}
 			<div class="px-4 py-10 text-center text-[14.5px] text-print-2">
-				{data.filtered ? t.list.empty : t.list.emptyAll}
+				{data.filtered ? t.list.empty : t.articles.empty}
 				{#if data.filtered}<a class="plink ml-2" href="/admin/articles">{t.list.reset}</a>{/if}
 			</div>
 		{:else}

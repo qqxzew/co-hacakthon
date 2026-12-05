@@ -55,7 +55,7 @@
 				<input
 					id={p('value')}
 					name="value"
-					class="inline num w-full text-[1.65rem] leading-tight font-bold"
+					class="inline num w-full text-[1.65rem] leading-tight font-semibold"
 					bind:value={v.value}
 					aria-invalid={errors?.value ? 'true' : undefined}
 					aria-describedby={err('value')}
@@ -76,7 +76,7 @@
 				{#if failed?.message}<p class="aerr">{failed.message}</p>{/if}
 			</div>
 			<div class="min-w-0 md:col-span-2">
-				<div class="mt-1 flex items-center gap-2">
+				<div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5">
 					<label class="shrink-0 text-[12.5px] font-semibold text-print-3" for={p('src')}>
 						{t.stats.source}
 					</label>
@@ -85,7 +85,7 @@
 						name="sourceUrl"
 						type="url"
 						pattern="https://.+"
-						class="inline min-w-0 flex-1 font-mono text-[12.5px] text-print-2"
+						class="inline order-last w-full font-mono text-[12.5px] text-print-2 md:order-none md:w-auto md:min-w-0 md:flex-1"
 						bind:value={v.sourceUrl}
 						onblur={() => (touched = true)}
 						aria-invalid={sourceBad ? 'true' : undefined}
@@ -96,7 +96,7 @@
 							href={v.sourceUrl}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="flex shrink-0 items-center gap-1 text-[12.5px] text-signal hover:underline"
+							class="flex shrink-0 items-center gap-1 text-[12.5px] text-signal hover:underline max-md:ml-auto"
 						>
 							{sourceHost(v.sourceUrl)}<Icon name="external" size={13} />
 						</a>
@@ -107,7 +107,11 @@
 			</div>
 			{#if dirty || errors}
 				<div class="mt-2 flex items-center gap-3 md:col-start-2">
-					<button class="pbtn !min-h-9 !px-3 !py-1 text-[13.5px]" type="submit" disabled={saving}>
+					<button
+						class="pbtn !min-h-9 pointer-coarse:!min-h-11 !px-3 !py-1 text-[13.5px]"
+						type="submit"
+						disabled={saving}
+					>
 						{t.stats.save}
 					</button>
 					{#if record.approved}<span class="text-[12.5px] text-print-3">{t.stats.editHint}</span>{/if}
@@ -120,6 +124,7 @@
 		<div class="flex shrink-0 flex-wrap items-center gap-3 md:flex-col md:items-end">
 			<StatusChip approved={record.approved} />
 			<ApprovePanel
+				kind="stat"
 				approved={record.approved}
 				checks={[t.stats.approveCheck]}
 				{dirty}

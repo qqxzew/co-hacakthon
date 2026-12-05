@@ -36,7 +36,7 @@
 			{#each states as [v, label] (label)}
 				<a
 					href={href('approved', v)}
-					class="flex min-h-9 items-center rounded px-3 text-[14px] text-print-2"
+					class="flex min-h-9 pointer-coarse:min-h-11 items-center rounded px-3 text-[14px] text-print-2"
 					class:is-on={approved === v}
 					aria-current={approved === v ? 'true' : undefined}
 				>
@@ -57,7 +57,7 @@
 			>
 				<a
 					href={href('world', null)}
-					class="flex min-h-9 shrink-0 items-center rounded px-3 text-[14px] text-print-2"
+					class="flex min-h-9 pointer-coarse:min-h-11 shrink-0 items-center rounded px-3 text-[14px] text-print-2"
 					class:is-on={!world}
 					aria-current={!world ? 'true' : undefined}
 				>
@@ -66,7 +66,7 @@
 				{#each WORLDS as w (w)}
 					<a
 						href={href('world', w)}
-						class="flex min-h-9 shrink-0 items-center rounded px-3 text-[14px] whitespace-nowrap text-print-2"
+						class="flex min-h-9 pointer-coarse:min-h-11 shrink-0 items-center rounded px-3 text-[14px] whitespace-nowrap text-print-2"
 						class:is-on={world === w}
 						aria-current={world === w ? 'true' : undefined}
 					>
@@ -85,8 +85,9 @@
 	}
 	.is-on,
 	.is-on:hover {
-		background: var(--color-print);
-		color: #fff;
+		background: var(--color-mark);
+		color: var(--color-print);
 		font-weight: 600;
+		box-shadow: inset 0 0 0 1px var(--color-signal);
 	}
 </style>

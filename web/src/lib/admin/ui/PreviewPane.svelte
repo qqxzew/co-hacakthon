@@ -58,7 +58,7 @@
 				{#each modes as m (m)}
 					<button
 						type="button"
-						class="min-h-9 rounded px-2.5 font-medium text-print-2"
+						class="min-h-9 pointer-coarse:min-h-11 rounded px-2.5 font-medium text-print-2"
 						class:is-on={shown === m}
 						aria-pressed={shown === m}
 						onclick={() => (mode = m)}
@@ -90,7 +90,9 @@
 
 <style>
 	.is-on {
-		background: var(--color-print);
-		color: #fff;
+		background: var(--color-mark);
+		color: var(--color-print);
+		font-weight: 600;
+		box-shadow: inset 0 0 0 1px var(--color-signal);
 	}
 </style>

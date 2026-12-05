@@ -54,7 +54,7 @@
 
 <div class="px-4 py-5 lg:px-8 lg:py-7">
 	<div>
-		<h1 class="text-[1.6rem] font-bold tracking-tight">{s.title}</h1>
+		<h1 class="ah1">{s.title}</h1>
 		<p class="mt-1 text-[14.5px] text-print-2">{s.lead}</p>
 	</div>
 
@@ -86,7 +86,7 @@
 		</div>
 
 		<section class="card min-w-0 p-4 md:p-5 xl:col-span-4" id="nove" aria-labelledby="new-h">
-			<h2 id="new-h" class="text-[1.05rem] font-bold">{s.newTitle}</h2>
+			<h2 id="new-h" class="ah2">{s.newTitle}</h2>
 			<form
 				method="post"
 				action="?/save"
@@ -122,7 +122,7 @@
 				<div>
 					<label class="alabel" for={fieldId('value')}>{s.value}</label>
 					<input
-						class="ainput num text-[1.1rem] font-bold"
+						class="ainput num text-[1.1rem] font-semibold"
 						id={fieldId('value')}
 						name="value"
 						bind:value={nv.value}

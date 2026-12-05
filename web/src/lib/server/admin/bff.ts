@@ -60,7 +60,7 @@ export async function loadOr<T>(fn: () => Promise<T>): Promise<T> {
 		if (e instanceof RestError) {
 			if (e.status === 404) error(404, t.errors.notFound);
 			if (e.status === 401 || e.status === 403) error(502, t.errors.unauthorized);
-			error(503, t.errors.network);
+			error(503, t.errors.networkLoad);
 		}
 		throw e;
 	}

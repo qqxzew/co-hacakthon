@@ -1,5 +1,5 @@
 <!--
-  Admin shell ("redakce"). White/grey office surface. Desktop: a left rail with sections, draft counts,
+  Admin shell ("redakce"). White civic surface. Desktop: a left rail with sections, draft counts,
   session time and logout. Phone: a top bar with a tab strip. The login page renders without the shell.
   Shared form-control styles for every admin page are defined here (:global .ainput etc.).
 -->
@@ -31,16 +31,14 @@
 {#if !data.admin}
 	{@render children()}
 {:else}
-	<div class="paper min-h-screen bg-paper-2 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+	<div class="paper min-h-screen bg-paper lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
 		<aside
 			class="sticky top-0 hidden h-screen flex-col border-r border-rule bg-paper px-4 pt-5 pb-4 lg:flex"
 			aria-label={t.title}
 		>
 			<a href="/admin" class="block w-fit px-2" aria-label={t.title}>
 				<Logo tone="paper" short class="text-[1.45rem]" />
-				<span class="mt-0.5 block text-[12px] font-semibold tracking-wide text-print-3 uppercase">
-					{t.desk}
-				</span>
+				<span class="mt-0.5 block text-[13.5px] font-medium text-print-3">{t.title}</span>
 			</a>
 
 			<nav class="mt-7" aria-label={t.title}>
@@ -93,23 +91,23 @@
 			<div class="flex h-14 items-center justify-between gap-3 px-4">
 				<a href="/admin" class="flex items-baseline gap-2" aria-label={t.title}>
 					<Logo tone="paper" short class="text-[1.25rem]" />
-					<span class="text-[12px] font-semibold tracking-wide text-print-3 uppercase">{t.desk}</span>
+					<span class="text-[13.5px] font-medium text-print-3">{t.title}</span>
 				</a>
 				<form method="post" action="/admin/logout">
 					<button class="min-h-11 px-1 text-[15px] font-semibold text-print" type="submit">{t.logout}</button>
 				</form>
 			</div>
-			<nav class="scrollbar-none flex gap-1 overflow-x-auto px-2" aria-label={t.title}>
+			<nav class="scrollbar-none flex overflow-x-auto px-1.5" aria-label={t.title}>
 				{#each t.nav as l (l.href)}
 					{@const n = drafts(l.href)}
 					<a
 						href={l.href}
-						class="tab relative flex min-h-11 shrink-0 items-center gap-1.5 px-3 text-[15px] whitespace-nowrap text-print-2"
+						class="tab relative flex min-h-11 shrink-0 items-center gap-1 px-2.5 text-[14.5px] whitespace-nowrap text-print-2"
 						class:is-active={isActive(l.href)}
 						aria-current={isActive(l.href) ? 'page' : undefined}
 					>
 						{l.label}
-						{#if n > 0}<span class="chip-draft num rounded px-1 text-[11px] font-bold">{n}</span>{/if}
+						{#if n > 0}<span class="chip-draft num rounded px-1 text-[11px] font-semibold">{n}</span>{/if}
 					</a>
 				{/each}
 			</nav>
@@ -147,13 +145,31 @@
 	.tab.is-active::after {
 		content: '';
 		position: absolute;
-		inset: auto 0.6rem 0 0.6rem;
-		height: 3px;
+		inset: auto 0.5rem 0 0.5rem;
+		height: 2px;
 		border-radius: 2px 2px 0 0;
 		background: var(--color-signal);
 	}
 
-	/* Shared admin form controls and chips (used by every admin page). */
+	/* Shared admin headings, form controls and chips (used by every admin page, login included). */
+	:global(.ah1) {
+		font-size: 1.75rem;
+		line-height: 1.2;
+		font-weight: 600;
+		letter-spacing: -0.015em;
+		color: var(--color-print);
+	}
+	@media (min-width: 768px) {
+		:global(.ah1) {
+			font-size: 2rem;
+		}
+	}
+	:global(.ah2) {
+		font-size: 1.0625rem;
+		line-height: 1.3;
+		font-weight: 600;
+		color: var(--color-print);
+	}
 	:global(.chip-draft) {
 		border: 1px solid #e3c46f;
 		background: #fdf6e0;
