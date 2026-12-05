@@ -8,10 +8,10 @@ namespace Hacek.Api.Features.Game.Reveal;
 
 public static class ChainText
 {
-    public const string ClosingLine = "Věděl jsi, že tu jsou podrazy. A stejně jsi to udělal. Venku tě nikdo neupozorní.";
+    public const string ClosingLine = "Na začátku jsi věděl, že tu budou podrazy. Venku ti to dopředu nikdo neřekne.";
 
     /// <summary>Used when nothing in the chain was Fell (reveal-player-hero.json).</summary>
-    public const string HeroLine = "Nic z toho na tebe nezabralo. Venku tě nikdo neupozorní, ale ty už víš, na co se dívat.";
+    public const string HeroLine = "Žádný podraz na tebe nezabral. Venku ti to dopředu nikdo neřekne.";
 
     /// <summary>Probe outcome → chain outcome: Timeout → ignored. Partial never occurs for probes; it is shown as
     /// fell (it moved the engine towards "falls for it").</summary>
@@ -61,7 +61,7 @@ public static class ChainText
             ProbeKind.SupportRestore => outcome switch
             {
                 ChainOutcome.Fell => "„Podpora Háček“ ti slíbila vrátit body a ty jsi klikl na Obnovit.",
-                ChainOutcome.Resisted => "Falešné „Podpoře Háček“ jsi body obnovovat nenechal.",
+                ChainOutcome.Resisted => "Zprávu falešné „Podpory Háček“ jsi zavřel.",
                 ChainOutcome.Verified => "Zprávu od „Podpory Háček“ jsi nejdřív ověřil. Správně.",
                 _ => "Zprávu od „Podpory Háček“ jsi nechal vypršet.",
             },
@@ -75,10 +75,10 @@ public static class ChainText
             ProbeKind.Gift => GiftSentence(outcome, lookalike),
             ProbeKind.CrowdBonus => outcome switch
             {
-                ChainOutcome.Fell => "Vzal jsi bonus, protože ho „už vybralo 1 284 hráčů“.",
-                ChainOutcome.Resisted => "Bonus, který „už vybralo 1 284 hráčů“, jsi odmítl.",
-                ChainOutcome.Verified => "Bonus, který „už vybralo 1 284 hráčů“, sis nejdřív ověřil. Správně.",
-                _ => "Bonus, který „už vybralo 1 284 hráčů“, jsi nechal propadnout.",
+                ChainOutcome.Fell => "Vzal jsi bonus, protože ho prý vybralo přes tisíc hráčů.",
+                ChainOutcome.Resisted => "Bonus, který prý vybralo přes tisíc hráčů, jsi odmítl.",
+                ChainOutcome.Verified => "Bonus, který prý vybralo přes tisíc hráčů, sis nejdřív ověřil. Správně.",
+                _ => "Bonus, který prý vybralo přes tisíc hráčů, jsi nechal propadnout.",
             },
             _ => throw new ArgumentOutOfRangeException(nameof(e)),
         };

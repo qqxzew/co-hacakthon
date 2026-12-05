@@ -48,7 +48,7 @@ public class SeedLessonTests
             }
 
             h.Close();
-            Serialize(RoundViews.EndedHost(round));
+            Serialize(RoundViews.EndedHost(round, h.State));
             foreach (var p in h.State.Players)
             {
                 var ended = RoundViews.EndedPlayer(round, p, h.State);

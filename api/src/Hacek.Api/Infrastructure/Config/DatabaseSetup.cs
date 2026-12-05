@@ -1,5 +1,6 @@
 using Hacek.Database;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Options;
 
@@ -31,8 +32,9 @@ public sealed class MigrationState(IOptions<DatabaseOptions> options)
 
 /// <summary>Applies EF migrations in the background when Database:Migrate is true, retrying with backoff
 /// until they succeed or the host stops. An unreachable database never crashes the app: liveness stays up
-/// and readiness reports the database/migrations until the schema exists. EF Core takes a migration lock,
-/// so concurrent replicas are safe.</summary>
+/// and readiness reports the database/migrations until the schema exists. Several replicas starting at once:
+/// the migration runs under <see cref="StartupLock"/> (one Postgres advisory lock shared with the content seeder),
+/// on top of EF Core's own migration lock, so exactly one replica migrates and the others find nothing to do.</summary>
 internal sealed class DatabaseMigrationService(
     IOptions<DatabaseOptions> options,
     MigrationState state,
@@ -52,8 +54,11 @@ internal sealed class DatabaseMigrationService(
         {
             try
             {
-                await using var db = CreateMigrationContext();
-                await db.Database.MigrateAsync(stoppingToken);
+                await using (await StartupLock.AcquireAsync(options.Value.ConnectionString, stoppingToken))
+                {
+                    await using var db = CreateMigrationContext();
+                    await db.Database.MigrateAsync(stoppingToken);
+                }
                 state.MarkApplied();
                 logger.LogInformation("Database migrations applied");
                 return;
@@ -94,5 +99,68 @@ internal sealed class DatabaseMigrationService(
                 (RelationalEventId.CommandError, LogLevel.Debug),
                 (RelationalEventId.ConnectionError, LogLevel.Debug)));
         return new HacekDbContext(builder.Options);
+    }
+}
+
+/// <summary>
+/// The cluster-wide startup lock (Postgres advisory lock <see cref="Key"/>): migrations (session lock on a dedicated
+/// connection) and content seeding (transaction lock, <see cref="LockTransactionAsync"/>) never run concurrently on
+/// two replicas. Released when the connection/transaction ends, also if the replica dies.
+/// </summary>
+public static class StartupLock
+{
+    /// <summary>"Hacek" + 1: unique to this app within the database.</summary>
+    public const long Key = 0x4861_6365_6B00_0001;
+
+    /// <summary>Blocks until the lock is ours; dispose to release it (explicit unlock: a pooled connection keeps
+    /// its session, and with it the lock, after Close).</summary>
+    public static async Task<IAsyncDisposable> AcquireAsync(string connectionString, CancellationToken ct)
+    {
+        var connection = new NpgsqlConnection(connectionString);
+        try
+        {
+            await connection.OpenAsync(ct);
+            await using (var command = new NpgsqlCommand("SELECT pg_advisory_lock(@key)", connection))
+            {
+                command.Parameters.AddWithValue("key", Key);
+                await command.ExecuteNonQueryAsync(ct);
+            }
+            return new Held(connection);
+        }
+        catch
+        {
+            await connection.DisposeAsync();
+            throw;
+        }
+    }
+
+    private sealed class Held(NpgsqlConnection connection) : IAsyncDisposable
+    {
+        public async ValueTask DisposeAsync()
+        {
+            try
+            {
+                await using var command = new NpgsqlCommand("SELECT pg_advisory_unlock(@key)", connection);
+                command.Parameters.AddWithValue("key", Key);
+                await command.ExecuteNonQueryAsync();
+            }
+            catch (Exception) when (connection.FullState != System.Data.ConnectionState.Open)
+            {
+                // The session is gone, and the lock with it.
+            }
+            finally
+            {
+                await connection.DisposeAsync();
+            }
+        }
+    }
+
+    /// <summary>Takes the lock for the current transaction of <paramref name="db"/> (Postgres only; other providers,
+    /// e.g. the in-memory test provider, have no concurrency to guard against and skip it).</summary>
+    public static async Task LockTransactionAsync(HacekDbContext db, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(db);
+        if (db.Database.IsNpgsql())
+            await db.Database.ExecuteSqlAsync($"SELECT pg_advisory_xact_lock({Key})", ct);
     }
 }

@@ -214,7 +214,7 @@ public sealed class CheckEndpointTests : IClassFixture<CheckApiFactory>, IAsyncL
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
         var json = await Json(response);
         Assert.Equal("aiUnavailable", json.GetProperty("code").GetString());
-        Assert.Equal("Služba je nedostupná", json.GetProperty("title").GetString());
+        Assert.Equal("Kontrola je nedostupná", json.GetProperty("title").GetString());
         Assert.Equal(calls, _factory.Llm.ChatCalls.Count);
     }
 

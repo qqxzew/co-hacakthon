@@ -22,7 +22,8 @@ public sealed class ProgramWiringTests(OfflineApiFactory factory) : IClassFixtur
         Assert.NotNull(sp.GetRequiredService<RoomRegistry>());
         Assert.Same(sp.GetRequiredService<RoomRegistry>(), sp.GetRequiredService<IRoomLifetime>());
         Assert.IsType<ResilientSnapshotStore>(sp.GetRequiredService<ISnapshotStore>());
-        Assert.StartsWith("managed:", sp.GetRequiredService<IEngine>().Name, StringComparison.Ordinal);
+        // Native when libhacek_engine.so sits next to Hacek.Engine.dll (the API image), else the managed fallback.
+        Assert.Matches("^(managed|native):", sp.GetRequiredService<IEngine>().Name);
         Assert.NotNull(sp.GetRequiredService<IRoomFactory>());
         Assert.NotNull(sp.GetRequiredService<HubRateLimiter>());
 

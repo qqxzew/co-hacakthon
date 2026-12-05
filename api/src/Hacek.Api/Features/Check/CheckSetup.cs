@@ -101,7 +101,7 @@ public static class CheckSetup
 public static class CheckProblems
 {
     public static IResult AiUnavailable() => Problems.Create(StatusCodes.Status503ServiceUnavailable, ProblemCodes.AiUnavailable,
-        "Služba je nedostupná", "Kontrola pomocí AI teď nefunguje. Zkus to později.");
+        "Kontrola je nedostupná", "Kontrola pomocí AI teď nefunguje. Zkus to později.");
 
     /// <summary>Wait suggested when the upstream model itself is rate limited (its window is short).</summary>
     public const int UpstreamRetryAfterSeconds = 20;
@@ -110,7 +110,7 @@ public static class CheckProblems
     public static IResult RateLimited(int retryAfterSeconds)
     {
         var seconds = Math.Clamp(retryAfterSeconds, 1, 300);
-        var problem = TypedResults.Problem(detail: "Teď to zkouší moc lidí naráz. Zkus to znovu za chvíli.",
+        var problem = TypedResults.Problem(detail: "Kontrolu teď používá moc lidí naráz. Zkus to za chvíli.",
             statusCode: StatusCodes.Status429TooManyRequests, title: "Příliš mnoho požadavků",
             extensions: new Dictionary<string, object?> { ["code"] = ProblemCodes.RateLimited, ["retryAfter"] = seconds });
         return new RetryAfterResult(problem, seconds);

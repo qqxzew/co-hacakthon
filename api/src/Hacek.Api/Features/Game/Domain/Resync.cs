@@ -25,7 +25,7 @@ public static class Resync
         if (s.Phase == Phase.Quiz && q.Current is { } round)
         {
             events.Add(round.Ended
-                ? HostEvent.RoundEndedHost(RoundViews.EndedHost(round))
+                ? HostEvent.RoundEndedHost(RoundViews.EndedHost(round, s))
                 : HostEvent.RoundStartedHost(RoundViews.StartedHost(round)));
         }
         events.Add(HostEvent.Leaderboard(Scorer.Leaderboard(s)));

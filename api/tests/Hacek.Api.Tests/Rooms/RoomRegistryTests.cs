@@ -176,7 +176,7 @@ public sealed class RoomRegistryTests : IAsyncLifetime
     public async Task The_frozen_report_outlives_the_room_for_the_linger_only()
     {
         var created = await _registry.CreateAsync(Request(), CancellationToken.None);
-        var report = new Hacek.Api.Features.Reports.Report(6, false, [], [], "x", false);
+        var report = new Hacek.Api.Features.Reports.Report(6, false, [], [], "x", false, DateTimeOffset.UnixEpoch);
 
         _registry.RoomClosed(new RoomClosure(created.Code, Task.CompletedTask, report, RoomTokens.Hash(created.HostToken)));
 

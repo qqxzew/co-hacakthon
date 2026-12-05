@@ -401,7 +401,7 @@ public sealed partial class Room
         if (s.Phase == Phase.Ended)
         {
             // A restored old snapshot that was already 'ended'.
-            ctx.ClosingReport = ReportBuilder.Build(s);
+            ctx.ClosingReport = ReportBuilder.Build(s, ctx.Now);
             ctx.CloseRequested = true;
             return Unit.Value;
         }
@@ -426,7 +426,7 @@ public sealed partial class Room
         s.PhaseEndsAt = null;
         s.EndedAt = ctx.Now;
         SendPhase(ctx);
-        ctx.ClosingReport = ReportBuilder.Build(s);
+        ctx.ClosingReport = ReportBuilder.Build(s, ctx.Now);
         ctx.CloseRequested = true;
         return Unit.Value;
     }
@@ -529,7 +529,7 @@ public sealed partial class Room
         var s = ctx.State;
         Guard.Ensure(RoomTokens.Matches(c.HostToken, s.HostTokenHash), HubErrorCode.BadToken);
         EnsurePhase(ctx, Phase.Reveal, Phase.Warm, Phase.Ended);
-        return ReportBuilder.Build(s);
+        return ReportBuilder.Build(s, ctx.Now);
     }
 
     /// <summary>Records the connection (newest last). Over the per-player cap the oldest connection is detached:
@@ -686,7 +686,7 @@ public sealed partial class Room
     private static void SendRoundEnded(RoomContext ctx, RoundState round)
     {
         var s = ctx.State;
-        ctx.Out.ToHost(HostEvent.RoundEndedHost(RoundViews.EndedHost(round)));
+        ctx.Out.ToHost(HostEvent.RoundEndedHost(RoundViews.EndedHost(round, s)));
         foreach (var player in Participants(s, round))
             ctx.Out.ToPlayer(player.PlayerId, PlayerEvent.RoundEndedPlayer(RoundViews.EndedPlayer(round, player, s)));
     }

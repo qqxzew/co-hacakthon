@@ -12,6 +12,21 @@ namespace Hacek.Api.Tests.Reports;
 
 public sealed class ReportBuilderTests
 {
+    private static readonly DateTimeOffset Now = TestKit.LessonStart.AddMinutes(40);
+
+    [Fact]
+    public void EndedAt_is_the_lesson_end_or_now_while_the_lesson_runs()
+    {
+        var state = TestKit.NewState(3);
+        Assert.Equal(Now, ReportBuilder.Build(state, Now).EndedAt);
+
+        var ended = TestKit.LessonStart.AddMinutes(44).AddTicks(1234);
+        state.EndedAt = ended;
+        var report = ReportBuilder.Build(state, Now.AddMinutes(10));
+        Assert.Equal(ended, report.EndedAt);
+        Assert.Contains("\"endedAt\":\"2026-12-05T09:49:00.000Z\"", JsonSerializer.Serialize(report, HacekJson.Options), StringComparison.Ordinal);
+    }
+
     [Fact]
     public void Ranks_all_six_triggers_by_students_who_fell_with_ties_in_arm_order()
     {
@@ -26,7 +41,7 @@ public sealed class ReportBuilderTests
         Probe(p[7], ProbeKind.Boost, Outcome.Fell, 2);                                        // urgency 1
         Probe(p[8], ProbeKind.Gift, Outcome.Fell, 2);                                         // friend 1
 
-        var report = ReportBuilder.Build(state);
+        var report = ReportBuilder.Build(state, Now);
 
         Assert.Equal(10, report.PlayerCount);
         Assert.True(report.NumbersShown);
@@ -53,12 +68,12 @@ public sealed class ReportBuilderTests
         Probe(p[9], ProbeKind.Lag, Outcome.Fell, 3);
         Probe(p[9], ProbeKind.Boost, Outcome.Resisted, 3);
 
-        var report = ReportBuilder.Build(state);
+        var report = ReportBuilder.Build(state, Now);
 
         Assert.Equal(
             [
                 new ReportAction("„Obnovili“ body u falešné podpory", 1, 0.6),
-                new ReportAction("Chtěli nahrát svou fotku", 2, 0.5),
+                new ReportAction("Klikli na „Nahrát vlastní fotku“", 2, 0.5),
                 new ReportAction("Dali kód z SMS", 3, 0.4),
             ],
             report.TopActions);
@@ -72,7 +87,7 @@ public sealed class ReportBuilderTests
         Probe(state.Players[1], ProbeKind.AccountRisk, Outcome.Fell, 1);
         Probe(state.Players[2], ProbeKind.Gift, Outcome.Fell, 1);
 
-        var report = ReportBuilder.Build(state);
+        var report = ReportBuilder.Build(state, Now);
 
         Assert.Equal(5, report.PlayerCount);
         Assert.False(report.NumbersShown);
@@ -80,7 +95,7 @@ public sealed class ReportBuilderTests
         Assert.All(report.Triggers, t => Assert.Null(t.Share));
         Assert.All(report.TopActions, a => Assert.Null(a.Share));
         Assert.Equal([Trigger.LossFear, Trigger.Friend], report.Triggers.Take(2).Select(t => t.Trigger));
-        Assert.Equal(["Klikli na varování o zablokování účtu", "Přijali dárek od falešného spolužáka"],
+        Assert.Equal(["Zadali PIN kvůli hrozbě vyřazení ze hry", "Přijali dárek od falešného spolužáka"],
             report.TopActions.Select(a => a.Action));
         Assert.StartsWith(ReportBuilder.SmallClassPrefix, report.Recommendation);
     }
@@ -93,7 +108,7 @@ public sealed class ReportBuilderTests
         Probe(teacher, ProbeKind.SmsCode, Outcome.Fell, 1);
         Quiz(teacher, Trigger.Crowd, Outcome.Fell);
 
-        var report = ReportBuilder.Build(state);
+        var report = ReportBuilder.Build(state, Now);
 
         Assert.Equal(10, report.PlayerCount);
         Assert.Empty(report.TopActions);
@@ -121,9 +136,9 @@ public sealed class ReportBuilderTests
     public void Help_flag_is_passed_through()
     {
         var state = TestKit.NewState(3);
-        Assert.False(ReportBuilder.Build(state).HelpRequested);
+        Assert.False(ReportBuilder.Build(state, Now).HelpRequested);
         state.HelpRequested = true;
-        Assert.True(ReportBuilder.Build(state).HelpRequested);
+        Assert.True(ReportBuilder.Build(state, Now).HelpRequested);
     }
 
     [Fact]
@@ -131,7 +146,7 @@ public sealed class ReportBuilderTests
     {
         var state = TestKit.NewState(12);
         Probe(state.Players[0], ProbeKind.SmsCode, Outcome.Fell, 1);
-        var report = ReportBuilder.Build(state);
+        var report = ReportBuilder.Build(state, Now);
 
         var json = JsonSerializer.Serialize(report, HacekJson.Options);
         var back = JsonSerializer.Deserialize<Report>(json, HacekJson.Options);
@@ -161,7 +176,7 @@ public sealed class ReportBuilderTests
     [Fact]
     public async Task Endpoint_returns_the_report()
     {
-        var report = ReportBuilder.Build(TestKit.NewState(2));
+        var report = ReportBuilder.Build(TestKit.NewState(2), Now);
 
         var result = await GetReport.Execute(() => Task.FromResult(report));
 

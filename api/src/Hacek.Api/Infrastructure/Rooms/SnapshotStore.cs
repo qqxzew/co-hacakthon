@@ -33,27 +33,56 @@ public sealed class InMemorySnapshotStore(IClock clock) : ISnapshotStore
 }
 
 /// <summary>room:{code}:state with an absolute expiry (SET … PXAT RoomState.ExpiresAt, one command).
-/// Short timeouts; on a Redis error it throws so <see cref="ResilientSnapshotStore"/> can fall back.</summary>
+/// With a replica id the write is fenced: a Lua script writes only while room:{code}:owner is this replica (or
+/// unowned), so a replica that lost the lease can never overwrite the new owner's state
+/// (<see cref="SnapshotFencedException"/>). Short timeouts; on a Redis error it throws so
+/// <see cref="ResilientSnapshotStore"/> can fall back.</summary>
 public sealed class RedisSnapshotStore : ISnapshotStore
 {
     /// <summary>Per-operation budget; a slow Redis must not stall the room loop.</summary>
     public static readonly TimeSpan Timeout = TimeSpan.FromMilliseconds(500);
 
+    // KEYS[1] = state, KEYS[2] = owner; ARGV[1] = json, ARGV[2] = replica id, ARGV[3] = expiry (unix ms). 0 = fenced.
+    private const string FencedSetScript = """
+        local o = redis.call('GET', KEYS[2])
+        if o and o ~= ARGV[2] then return 0 end
+        redis.call('SET', KEYS[1], ARGV[1], 'PXAT', ARGV[3])
+        return 1
+        """;
+
     private readonly IConnectionMultiplexer _redis;
+    private readonly string? _replicaId;
 
     public RedisSnapshotStore(IConnectionMultiplexer redis)
+        : this(redis, null)
+    {
+    }
+
+    /// <param name="replicaId">Fence writes on the room lease of this replica (null: unfenced).</param>
+    public RedisSnapshotStore(IConnectionMultiplexer redis, string? replicaId)
     {
         ArgumentNullException.ThrowIfNull(redis);
         _redis = redis;
+        _replicaId = replicaId;
     }
 
     public async Task SaveAsync(string code, byte[] json, DateTimeOffset expiresAt, CancellationToken ct)
     {
         EnsureConnected();
-        // SET … PXAT: value and absolute expiry in one command (the TTL never extends past the room's ExpiresAt).
-        await _redis.GetDatabase()
-            .StringSetAsync(RoomKeys.State(code), json, new Expiration(expiresAt.UtcDateTime))
+        if (_replicaId is null)
+        {
+            // SET … PXAT: value and absolute expiry in one command (the TTL never extends past the room's ExpiresAt).
+            await _redis.GetDatabase()
+                .StringSetAsync(RoomKeys.State(code), json, new Expiration(expiresAt.UtcDateTime))
+                .WaitAsync(Timeout, ct).ConfigureAwait(false);
+            return;
+        }
+        var written = (int)await _redis.GetDatabase()
+            .ScriptEvaluateAsync(FencedSetScript, [RoomKeys.State(code), RoomKeys.Owner(code)],
+                [json, _replicaId, expiresAt.ToUnixTimeMilliseconds()])
             .WaitAsync(Timeout, ct).ConfigureAwait(false);
+        if (written == 0)
+            throw new SnapshotFencedException();
     }
 
     public async Task<byte[]?> LoadAsync(string code, CancellationToken ct)
@@ -69,11 +98,12 @@ public sealed class RedisSnapshotStore : ISnapshotStore
         return _redis.GetDatabase().KeyExistsAsync(RoomKeys.State(code)).WaitAsync(Timeout, ct);
     }
 
+    /// <summary>Deletes the room's data keys. The owner key is the lease's (released compare-and-delete).</summary>
     public Task DeleteAsync(string code, CancellationToken ct)
     {
         EnsureConnected();
         return _redis.GetDatabase()
-            .KeyDeleteAsync([RoomKeys.State(code), RoomKeys.Owner(code), RoomKeys.Commands(code)])
+            .KeyDeleteAsync([RoomKeys.State(code), RoomKeys.Commands(code)])
             .WaitAsync(Timeout, ct);
     }
 
@@ -85,6 +115,9 @@ public sealed class RedisSnapshotStore : ISnapshotStore
             throw new InvalidOperationException("Redis is not connected.");
     }
 }
+
+/// <summary>Another replica owns the room: this replica's snapshot write was refused.</summary>
+public sealed class SnapshotFencedException() : Exception("Another replica owns the room.");
 
 /// <summary>The registered ISnapshotStore: Redis first (timeout ~500 ms), in-memory on failure; never throws.
 /// Writes always go to memory too, so a Redis outage mid-lesson loses nothing on this replica. Logs room code
@@ -111,6 +144,12 @@ public sealed class ResilientSnapshotStore : ISnapshotStore
         try
         {
             await _redis.SaveAsync(code, json, expiresAt, ct).ConfigureAwait(false);
+        }
+        catch (SnapshotFencedException)
+        {
+            // Not ours any more: the local copy must not outlive the room here either.
+            await _memory.DeleteAsync(code, ct).ConfigureAwait(false);
+            _logger.LogWarning("Room {Code}: snapshot not saved, another replica owns the room", code);
         }
         catch (Exception ex) when (IsRedisFailure(ex, ct))
         {

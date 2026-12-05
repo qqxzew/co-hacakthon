@@ -30,9 +30,14 @@ public sealed class CreateRoomEndpoint : IEndpoint
         if (!body.DpaAccepted)
             return Problems.Create(StatusCodes.Status400BadRequest, ProblemCodes.DpaRequired,
                 "Před spuštěním hry je potřeba potvrdit zpracování údajů.");
-        if (!limiter.TryAcquire(http.Connection.RemoteIpAddress?.ToString()))
-            return Problems.Create(StatusCodes.Status429TooManyRequests, ProblemCodes.RateLimited,
-                "Příliš mnoho nových hodin. Zkus to za chvíli.");
+        if (!limiter.TryAcquire(http.Connection.RemoteIpAddress?.ToString(), out var retryAfter))
+        {
+            // Contract v1.3: retryAfter in the body and the same value in the Retry-After header.
+            http.Response.Headers.RetryAfter = retryAfter.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            return TypedResults.Problem(statusCode: StatusCodes.Status429TooManyRequests,
+                title: "Z této sítě vzniklo příliš mnoho hodin. Zkuste to za chvíli.",
+                extensions: new Dictionary<string, object?> { ["code"] = ProblemCodes.RateLimited, ["retryAfter"] = retryAfter });
+        }
 
         try
         {
@@ -42,7 +47,7 @@ public sealed class CreateRoomEndpoint : IEndpoint
         catch (RoomLimitException)
         {
             return Problems.Create(StatusCodes.Status503ServiceUnavailable, ProblemCodes.Unavailable,
-                "Server je teď plný. Zkus to za chvíli.");
+                "Server je plný. Zkuste to za pár minut.");
         }
     }
 }
@@ -64,18 +69,30 @@ public sealed class RoomCreateLimiter : IDisposable
             {
                 TokenLimit = perMinute,
                 TokensPerPeriod = perMinute,
-                ReplenishmentPeriod = TimeSpan.FromMinutes(1),
+                ReplenishmentPeriod = Period,
                 QueueLimit = 0,
                 AutoReplenishment = true,
             }), StringComparer.Ordinal);
     }
 
-    public bool TryAcquire(string? clientAddress)
+    /// <summary>Refill period of a bucket: the fallback wait when the lease carries no RetryAfter metadata.</summary>
+    internal static readonly TimeSpan Period = TimeSpan.FromMinutes(1);
+
+    public bool TryAcquire(string? clientAddress) => TryAcquire(clientAddress, out _);
+
+    /// <summary>Takes one creation token. When refused, <paramref name="retryAfterSeconds"/> is the wait in whole
+    /// seconds (≥ 1) the limiter suggests, else one refill period.</summary>
+    public bool TryAcquire(string? clientAddress, out int retryAfterSeconds)
     {
+        retryAfterSeconds = 0;
         if (_limiter is null)
             return true;
         using var lease = _limiter.AttemptAcquire(clientAddress ?? "local");
-        return lease.IsAcquired;
+        if (lease.IsAcquired)
+            return true;
+        var wait = lease.TryGetMetadata(MetadataName.RetryAfter, out var ra) && ra > TimeSpan.Zero ? ra : Period;
+        retryAfterSeconds = Math.Max(1, (int)Math.Ceiling(wait.TotalSeconds));
+        return false;
     }
 
     public void Dispose() => _limiter?.Dispose();

@@ -2,14 +2,17 @@ using Hacek.Api.Infrastructure.Config;
 using Hacek.Api.Infrastructure.Json;
 using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.SignalR;
+using Microsoft.AspNetCore.SignalR.StackExchangeRedis;
 using Microsoft.Extensions.Options;
+using StackExchange.Redis;
+using RedisHubOptions = Microsoft.AspNetCore.SignalR.StackExchangeRedis.RedisOptions;
 
 namespace Hacek.Api.Infrastructure.Realtime;
 
 /// <summary>
 /// SignalR: JSON protocol with the shared contract options, WebSockets only (no sticky sessions,
-/// no cookies). The hub itself is mapped in build step 3 (Rooms) with
-/// <c>app.MapGameHub&lt;GameHub&gt;()</c>; the Redis backplane is added in step 11.
+/// no cookies). The hub itself is mapped with <c>app.MapGameHub&lt;GameHub&gt;()</c>; the Redis backplane is
+/// switched on by Redis:Backplane (<see cref="AddHacekBackplane{THub}"/>, ARCHITECTURE.md "Multi-replica").
 /// </summary>
 public static class RealtimeSetup
 {
@@ -30,6 +33,28 @@ public static class RealtimeSetup
             foreach (var origin in cors.Value.OriginList)
                 ws.AllowedOrigins.Add(origin);
         });
+        return services;
+    }
+
+    /// <summary>
+    /// The hub's lifetime manager: the SignalR Redis backplane when Redis:Backplane is true (several replicas: group
+    /// sends, per-connection sends and group membership work across replicas), else the in-process default. Decided
+    /// when the hub is first used. The backplane has its own Redis connection (channel prefix "hacek-signalr").
+    /// </summary>
+    public static IServiceCollection AddHacekBackplane<THub>(this IServiceCollection services) where THub : Hub
+    {
+        services.AddOptions<RedisHubOptions>()
+            .Configure<IOptions<Hacek.Api.Infrastructure.Config.RedisOptions>>((o, redis) =>
+            {
+                var configuration = ConfigurationOptions.Parse(redis.Value.Connection);
+                configuration.AbortOnConnectFail = false;
+                configuration.ChannelPrefix = RedisChannel.Literal("hacek-signalr");
+                o.Configuration = configuration;
+            });
+        services.AddSingleton<HubLifetimeManager<THub>>(sp =>
+            sp.GetRequiredService<IOptions<Hacek.Api.Infrastructure.Config.RedisOptions>>().Value.Backplane
+                ? ActivatorUtilities.CreateInstance<RedisHubLifetimeManager<THub>>(sp)
+                : ActivatorUtilities.CreateInstance<DefaultHubLifetimeManager<THub>>(sp));
         return services;
     }
 

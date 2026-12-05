@@ -62,6 +62,12 @@ public sealed class RoomEndpointTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.TooManyRequests, refused.StatusCode);
         Assert.Equal("rateLimited", await ProblemCode(refused));
         Assert.Equal(2, host.Registry.Count);
+
+        // Contract v1.3: retryAfter (whole seconds, ≥ 1) in the body and the same value in Retry-After.
+        var body = System.Text.Json.Nodes.JsonNode.Parse(await refused.Content.ReadAsStringAsync())!;
+        var retryAfter = body["retryAfter"]!.GetValue<int>();
+        Assert.InRange(retryAfter, 1, 60);
+        Assert.Equal(TimeSpan.FromSeconds(retryAfter), refused.Headers.RetryAfter?.Delta);
     }
 
     [Fact]

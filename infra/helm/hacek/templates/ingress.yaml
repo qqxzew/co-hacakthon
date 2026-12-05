@@ -1,7 +1,9 @@
 {{- if .Values.ingress.enabled }}
 {{- $fullname := include "hacek.fullname" . }}
-# One origin for the browser: /api + /hub (SignalR, WebSockets only, no sticky sessions) -> api,
-# everything else -> web. Same routing as infra/Caddyfile.
+# One origin for the browser: /api + /hub (SignalR, WebSockets only) -> api, everything else -> web.
+# Same routing as infra/Caddyfile. No sticky sessions or affinity cookies (no cookies in the kid-facing game,
+# root CLAUDE.md rule 10): any api replica can take any request; a call for a room owned by another replica is
+# forwarded to it over Redis (api/ARCHITECTURE.md "Multi-replica").
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:

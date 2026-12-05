@@ -12,16 +12,17 @@ public static class ReportBuilder
     /// <summary>Report.topActions: at most this many probe kinds.</summary>
     public const int MaxActions = 3;
 
-    public const string SmallClassPrefix = "Ve třídě bylo méně než 10 hráčů, proto ukazujeme jen pořadí.";
+    public const string SmallClassPrefix = "Hrálo méně než 10 žáků, proto zpráva ukazuje jen pořadí bez procent.";
 
     public const string NobodyFell =
-        "Třída prokoukla všechny triky. Doporučujeme navazující hodinu o tom, jak ověřovat zprávy i mimo hru: zastavit se, zeptat se jiným kanálem a říct to dospělému.";
+        "Ve hře nikdo nenaletěl na žádný trik. Na navazující hodinu doporučujeme pravidlo Policie ČR Zastav – Zavěs – Zkontroluj (3Z).";
 
     /// <summary>Class aggregate from room state (teacher excluded). playerCount = students; numbersShown = ≥ 10;
     /// triggers: all 6 by rank (share = students who fell for the trigger at least once, probe or quiz, via
     /// Shares.Of); topActions: up to 3 probe kinds by fell count (shares via Shares.Of); recommendation from the
-    /// top two triggers; helpRequested.</summary>
-    public static Report Build(RoomState state)
+    /// top two triggers; helpRequested; endedAt = state.EndedAt, or <paramref name="now"/> while the lesson still runs
+    /// (a report fetched in reveal/warm).</summary>
+    public static Report Build(RoomState state, DateTimeOffset now)
     {
         ArgumentNullException.ThrowIfNull(state);
         var students = state.Students().ToList();
@@ -53,7 +54,8 @@ public static class ReportBuilder
             triggers,
             actions,
             Recommendation(top, n >= Shares.MinPlayers),
-            state.HelpRequested);
+            state.HelpRequested,
+            state.EndedAt ?? now);
     }
 
     /// <summary>Fixed Czech template from the top (at most two) triggers that anyone fell for.</summary>
@@ -73,24 +75,24 @@ public static class ReportBuilder
     /// <summary>"Třída nejvíc reaguje na …" (accusative, with the in-game example).</summary>
     private static string ReactsTo(Trigger t) => t switch
     {
-        Trigger.Urgency => "spěch (odpočty a „platí jen 5 minut“)",
+        Trigger.Urgency => "spěch (odpočty a lhůty typu „do 2 minut“)",
         Trigger.Reward => "odměnu (výhry a bonusy zdarma)",
         Trigger.Authority => "autoritu (falešná podpora a „úřední“ zprávy)",
-        Trigger.LossFear => "strach ze ztráty (hrozby zablokováním účtu)",
+        Trigger.LossFear => "strach ze ztráty (hrozba, že přijdou o účet nebo body)",
         Trigger.Friend => "zprávy od „kamarádů“ (falešné účty spolužáků)",
-        Trigger.Crowd => "dav („všichni už to mají“)",
+        Trigger.Crowd => "dav (tvrzení, že to už udělali ostatní)",
         _ => throw new ArgumentOutOfRangeException(nameof(t)),
     };
 
     /// <summary>"Doporučujeme navazující hodinu o …" (locative).</summary>
     private static string Topic(Trigger t) => t switch
     {
-        Trigger.Urgency => "tom, proč se vyplatí zastavit, když zpráva tlačí na čas",
-        Trigger.Reward => "tom, proč se kód z SMS nikomu nedává",
+        Trigger.Urgency => "pravidle Policie ČR Zastav – Zavěs – Zkontroluj (3Z)",
+        Trigger.Reward => "tom, proč se kód z SMS nikomu nedává, ani za výhru",
         Trigger.Authority => "falešné podpoře a „úředních“ zprávách",
         Trigger.LossFear => "výhrůžkách zablokováním účtu",
         Trigger.Friend => "ověřování zpráv od kamarádů jiným kanálem, třeba zavoláním",
-        Trigger.Crowd => "tom, že „všichni to dělají“ není důkaz",
+        Trigger.Crowd => "tom, proč počet lidí, kteří už něco udělali, nic nedokazuje",
         _ => throw new ArgumentOutOfRangeException(nameof(t)),
     };
 }

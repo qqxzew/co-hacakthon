@@ -17,9 +17,11 @@ public static class GameSetup
     /// <summary>
     /// Registers (singletons): GameOptions (section "Game"), ITimerFactory = SystemTimerFactory,
     /// IEngine = EngineSelector.Select(...), IRoomFactory = RoomFactory, IRoomOutputFactory = SignalRRoomOutputFactory,
-    /// ConnectionMap, HubRateLimiter, ReactRateLimiter, RoomCreateLimiter, InMemorySnapshotStore, RedisSnapshotStore, ISnapshotStore = ResilientSnapshotStore,
-    /// IRoomLease = SingleReplicaLease, ICommandBus = LocalCommandBus, RoomRegistry (+ as IRoomLifetime), and the hub
-    /// error protocol (exact HubErrorCode messages). Call after AddHacekRealtime() and AddHacekRedis().
+    /// ConnectionMap, HubRateLimiter, ReactRateLimiter, RoomCreateLimiter, InMemorySnapshotStore, ISnapshotStore = ResilientSnapshotStore,
+    /// the multi-replica services (AddHacekReplicas: RedisRoomLease, RedisCommandBus, fenced RedisSnapshotStore,
+    /// graceful shutdown), the hub lifetime manager (Redis backplane when Redis:Backplane), RoomRegistry (+ as
+    /// IRoomLifetime), and the hub error protocol (exact HubErrorCode messages). Call after AddHacekRealtime() and
+    /// AddHacekRedis().
     /// Content (AddHacekContent) is registered separately.
     /// </summary>
     public static IServiceCollection AddHacekGame(this IServiceCollection services)
@@ -43,10 +45,9 @@ public static class GameSetup
         services.AddSingleton(_ => new ReactRateLimiter());
         services.AddSingleton<Rooms.RoomCreateLimiter>();
         services.AddSingleton<InMemorySnapshotStore>();
-        services.AddSingleton<RedisSnapshotStore>();
         services.AddSingleton<ISnapshotStore, ResilientSnapshotStore>();
-        services.AddSingleton<IRoomLease, SingleReplicaLease>();
-        services.AddSingleton<ICommandBus, LocalCommandBus>();
+        services.AddHacekReplicas();
+        services.AddHacekBackplane<GameHub>();
         services.AddSingleton<IRoomOutputFactory, SignalRRoomOutputFactory>();
         services.AddSingleton<IRoomFactory, RoomFactory>();
         services.AddSingleton<RoomRegistry>();

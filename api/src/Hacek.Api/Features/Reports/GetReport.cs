@@ -26,6 +26,7 @@ public sealed class GetReport : IEndpoint
         string code,
         [FromHeader(Name = HostTokenHeader)] string? hostToken,
         [FromServices] RoomRegistry registry,
+        [FromServices] ICommandBus bus,
         CancellationToken ct)
     {
         var normalized = code.ToUpperInvariant();
@@ -36,7 +37,11 @@ public sealed class GetReport : IEndpoint
         if (registry.GetFrozenReport(normalized, hostToken ?? "", out var tokenOk) is { } frozen)
             return tokenOk ? TypedResults.Ok(frozen) : ProblemFor(HubErrorCode.BadToken);
 
-        var room = await registry.GetOrRestoreAsync(normalized, ct);
+        // Owned by another replica (also its frozen report): ask it (ARCHITECTURE.md "Multi-replica").
+        var (remote, room) = await bus.QueryOrRestoreAsync<Report>(registry, normalized, HubCallCodec.ReportQuery, hostToken ?? "", ct);
+        if (remote.Forwarded)
+            return remote.Error is { } error ? ProblemFor(error) : TypedResults.Ok(remote.Value!);
+
         if (room is null)
             return NotFound();
 

@@ -218,7 +218,7 @@ public class RoundCloseTests
         Assert.Equal(4, scores.Count);
         Assert.All(red, n => Assert.Equal(1000 + h.Options.TeamBonus, h.Entry(n).PointsGained));
         Assert.Equal(1000, h.Entry(someoneElse).PointsGained);
-        Assert.Equal(scores, RoundViews.EndedHost(round).TeamScores);
+        Assert.Equal(scores, RoundViews.EndedHost(round, h.State).TeamScores);
     }
 
     [Fact]

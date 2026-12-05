@@ -103,13 +103,18 @@ public sealed class ContentSeeder(
         TimeSpan.FromSeconds(Math.Min(MaxDelay.TotalSeconds, FirstDelay.TotalSeconds * Math.Pow(2, Math.Min(attempt - 1, 10))));
 
     /// <summary>One pass: inserts the missing approved, valid seed items in a single SaveChanges.
-    /// Existing rows (same id/slug) are never touched.</summary>
+    /// Existing rows (same id/slug) are never touched. On Postgres the pass is one transaction under the startup
+    /// advisory lock (<see cref="StartupLock"/>): replicas starting together seed one after another, and the later
+    /// ones find every key present and insert nothing (no unique-key conflicts).</summary>
     public static async Task<SeedResult> SeedAsync(HacekDbContext db, ContentSeed seed, ContentReport report,
         DateTimeOffset now, CancellationToken ct)
     {
         ArgumentNullException.ThrowIfNull(db);
         ArgumentNullException.ThrowIfNull(seed);
         ArgumentNullException.ThrowIfNull(report);
+
+        await using var transaction = db.Database.IsRelational() ? await db.Database.BeginTransactionAsync(ct) : null;
+        await StartupLock.LockTransactionAsync(db, ct);
 
         var brandIds = (await db.Brands.AsNoTracking().Select(x => x.Id).ToListAsync(ct)).ToHashSet(StringComparer.Ordinal);
         var scenarioIds = (await db.Scenarios.AsNoTracking().Select(x => x.Id).ToListAsync(ct)).ToHashSet(StringComparer.Ordinal);
@@ -150,6 +155,8 @@ public sealed class ContentSeeder(
 
         if (brands + scenarios + articles + stats > 0)
             await db.SaveChangesAsync(ct);
+        if (transaction is not null)
+            await transaction.CommitAsync(ct);
         return new SeedResult(brands, scenarios, articles, stats);
     }
 }

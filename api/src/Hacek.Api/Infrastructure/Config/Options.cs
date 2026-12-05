@@ -35,6 +35,10 @@ public sealed class RedisOptions
     public const string Section = "Redis";
     /// <summary>StackExchange.Redis configuration string, e.g. "redis:6379".</summary>
     public string Connection { get; set; } = "";
+
+    /// <summary>SignalR Redis backplane (Redis:Backplane): required with more than one api replica, so events reach
+    /// connections on every replica. Off with one replica: hub events then never depend on Redis.</summary>
+    public bool Backplane { get; set; }
 }
 
 public sealed class DatabaseOptions

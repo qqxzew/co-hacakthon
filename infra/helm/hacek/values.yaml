@@ -55,8 +55,12 @@ api:
     # true = try libhacek_engine.so first, fall back to the managed policy when it is missing.
     Engine__Native: "true"
     Content__Path: /app/content
-    # EF migrations + seed at startup (EF Core takes a migration lock, so parallel replicas are safe).
+    # EF migrations + seed at startup. Parallel replicas are safe: both run under one Postgres advisory lock
+    # (plus EF Core's own migration lock); later replicas find nothing to migrate or insert.
     Database__Migrate: "true"
+    # SignalR Redis backplane: required with more than one api replica (hub events reach connections on every
+    # replica; hub calls are forwarded to the room's owner replica, see api/ARCHITECTURE.md "Multi-replica").
+    Redis__Backplane: "true"
     # Read-only root filesystem: no diagnostics IPC socket.
     DOTNET_EnableDiagnostics: "0"
   # "" = <scheme>://<host>. Comma-separated. Required: the hub's Origin check relies on it.
@@ -75,6 +79,8 @@ api:
     limits: { cpu: "1", memory: 768Mi }
   # Lets the ingress drop the pod from its endpoints before the process stops.
   preStopSleepSeconds: 5
+  # preStop (5 s) + graceful shutdown (HostOptions.ShutdownTimeout 25 s: close hub connections, final room
+  # snapshots, release room leases so another replica takes the rooms over at once). Keep >= preStop + 25.
   terminationGracePeriodSeconds: 30
   podSecurityContext:
     runAsNonRoot: true

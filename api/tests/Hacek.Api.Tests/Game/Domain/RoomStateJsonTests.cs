@@ -96,7 +96,7 @@ public sealed class RoomStateJsonTests
             BuiltAt = T,
             Host = new RevealHost(4, [new RevealCounter("Dalo kód z SMS", null)], [new RevealStat("21 137", "činů", "https://policie.gov.cz/")],
                 new TeacherCaught("Turbo Jezevec", 1), null, 200, [new LeaderboardEntry("p1", "Lagující Krtek", new Avatar(AvatarKind.Skin, "cap-red"), [], 1200, 1)], [new RevealHero("Mlžný Sumec", "cleanSheet")]),
-            Players = { ["p1"] = new RevealPlayer([new ChainStep(T, ProbeKind.Gift, ChainOutcome.Verified, "Ověřil jsi.", null)], new MainTrick(Trigger.Friend, "Nachytal tě trik: kamarád", null), new RevealLookalike("Mlžný Sumec", "Mlzný Sumec"), [new SameTrick(World.Sms, "T", "P")], 200, 1400, 1, ["detectiveHat"], "x") },
+            Players = { ["p1"] = new RevealPlayer([new ChainStep(T, ProbeKind.Gift, ChainOutcome.Verified, "Ověřil jsi.", null)], new MainTrick(Trigger.Friend, "Nejvíc na tebe zabírá kamarád", null), new RevealLookalike("Mlžný Sumec", "Mlzný Sumec"), [new SameTrick(World.Sms, "T", "P")], 200, 1400, 1, ["detectiveHat"], "x") },
         };
         return s;
     }

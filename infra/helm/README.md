@@ -76,10 +76,14 @@ kubectl get pods -l app.kubernetes.io/instance=hacek,app.kubernetes.io/component
 kubectl get pods -l app.kubernetes.io/component=api -w
 ```
 
-The lesson keeps going: the dead replica's room lease (`room:{code}:owner`, TTL 15 s) expires, the next replica
-that gets a command restores `room:{code}:state` from Redis, and clients reconnect over the SignalR Redis
-backplane. The PDB keeps at least one api pod during voluntary disruptions (node drains); the Deployment
-replaces the killed pod.
+The lesson keeps going. A normal delete is graceful: after the preStop sleep the pod closes its hub connections,
+writes a final `room:{code}:state` snapshot of each room it owns and releases the room leases; another replica
+restores each room at once (handoff) and the clients reconnect and resume with their sessionId. A crash
+(`--grace-period=0 --force`, OOM kill) skips that: the dead replica's lease (`room:{code}:owner`, TTL 15 s) expires
+and the next replica that gets a command for the room restores it; calls for the room wait up to that long.
+Calls arriving at a replica that does not own the room are forwarded to the owner over Redis pub/sub, and events
+reach every replica over the SignalR Redis backplane (`Redis__Backplane=true`). The PDB keeps at least one api
+pod during voluntary disruptions (node drains); the Deployment replaces the killed pod.
 
 ## Logging and client IPs
 Root CLAUDE.md rule 6: no IP addresses in logs. The Ingress sets `nginx.ingress.kubernetes.io/enable-access-log: "false"`.

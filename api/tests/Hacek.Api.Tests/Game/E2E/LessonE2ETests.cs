@@ -120,6 +120,7 @@ public sealed class LessonE2ETests
         Assert.Equal(Phase.Warm, h.HostPhase);
         // EndLesson: PhaseChanged{ended} to everyone, then the room closes at once (player data gone, keys
         // deleted); only the class-aggregate report is handed to the registry.
+        var endedAt = h.Clock.UtcNow;
         await h.SendAsync(new EndLessonCmd());
         Assert.Equal(Phase.Ended, h.HostPhase);
         Assert.Equal(new PhaseChanged(Phase.Ended, null), h.Out.PlayerEvents(bot.PlayerIds[0]).Select(e => e.Payload).OfType<PhaseChanged>().Last());
@@ -127,6 +128,7 @@ public sealed class LessonE2ETests
         Assert.Equal([LessonHarness.Code], h.Lifetime.Closed);
         var closure = Assert.Single(h.Lifetime.Closures);
         Assert.Equal(12, closure.Report!.PlayerCount);
+        Assert.Equal(endedAt, closure.Report.EndedAt);   // contract v1.3: the frozen report carries the end time
         Assert.True(RoomTokens.Matches(LessonHarness.HostToken, closure.HostTokenHash!));
         Assert.Equal(Target.Close, h.Out.Log[^1].Target);
         Assert.Equal(HubErrorCode.RoomEnded, await h.RejectAsync(new RerollNickCmd(bot.PlayerIds[0])));

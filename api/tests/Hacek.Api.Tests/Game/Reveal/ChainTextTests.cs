@@ -84,8 +84,8 @@ public sealed class ChainTextTests
     [Fact]
     public void Labels_cover_every_trigger_and_kind()
     {
-        Assert.Equal("Nachytal tě trik: strach ze ztráty", TriggerLabels.MainTrickLabel(Trigger.LossFear));
-        Assert.Equal("Nachytal tě trik: odměna", TriggerLabels.MainTrickLabel(Trigger.Reward));
+        Assert.Equal("Nejvíc na tebe zabírá strach ze ztráty", TriggerLabels.MainTrickLabel(Trigger.LossFear));
+        Assert.Equal("Nejvíc na tebe zabírá odměna", TriggerLabels.MainTrickLabel(Trigger.Reward));
         Assert.Equal(6, Enum.GetValues<Trigger>().Select(TriggerLabels.Label).Distinct().Count());
         Assert.Equal(8, Enum.GetValues<ProbeKind>().Select(TriggerLabels.CounterLabel).Distinct().Count());
         Assert.Equal(8, Enum.GetValues<ProbeKind>().Select(TriggerLabels.ActionLabel).Distinct().Count());

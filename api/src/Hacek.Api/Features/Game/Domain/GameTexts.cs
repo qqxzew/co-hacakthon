@@ -5,5 +5,5 @@ namespace Hacek.Api.Features.Game.Domain;
 public static class GameTexts
 {
     /// <summary>JoinResult.rules (product.md "Rule screen at join").</summary>
-    public const string Rules = "Nikomu nevěř. Ve hře můžou být podrazy. Nic skutečného neodchází a všechno se smaže na konci hodiny.";
+    public const string Rules = "Ve hře můžou být podrazy. Nic, co zadáš, nikam neodchází a po hodině se všechno smaže.";
 }

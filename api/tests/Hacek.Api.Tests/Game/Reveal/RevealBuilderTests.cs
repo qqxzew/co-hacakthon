@@ -54,7 +54,7 @@ public sealed class RevealBuilderTests
             [
                 ("„Obnovilo“ body u falešné podpory", 0.4),
                 ("Dalo kód z SMS", 0.3),
-                ("Chtělo nahrát svou fotku", 0.2),
+                ("Kliklo na „Nahrát vlastní fotku“", 0.2),
                 ("Přihlásilo se při „výpadku“", 0.1),
             ],
             host.Counters.Select(c => (c.Label, c.Share!.Value)).ToList());
@@ -210,7 +210,7 @@ public sealed class RevealBuilderTests
         var ctx = Ctx(state);
         var deck = RevealBuilder.ForPlayer(ctx, withTrick, 0);
 
-        Assert.Equal(new MainTrick(Trigger.Authority, "Nachytal tě trik: autorita", 0.2), deck.MainTrick);
+        Assert.Equal(new MainTrick(Trigger.Authority, "Nejvíc na tebe zabírá autorita", 0.2), deck.MainTrick);
         Assert.Null(RevealBuilder.ForPlayer(ctx, oneEvent, 0).MainTrick);
         Assert.Null(RevealBuilder.ForPlayer(ctx, neverFell, 0).MainTrick);
         Assert.Equal(Trigger.Authority, RevealBuilder.ForPlayer(ctx, sameTrick, 0).MainTrick?.Trigger);

@@ -21,8 +21,8 @@ public sealed record CheckImage(ReadOnlyMemory<byte> Bytes, string MediaType);
 public sealed partial class CheckAnalyzer(ILlmClient llm, IVectorSearch search, ILogger<CheckAnalyzer> logger)
 {
     public const int MaxFindings = 8;
-    private const string FallbackExplanation = "Takhle často začínají podvody.";
-    private const string FallbackVerify = "Ověř si to jinou cestou: zavolej na známé číslo nebo otevři aplikaci napřímo.";
+    private const string FallbackExplanation = "Tohle se v podvodných zprávách objevuje často.";
+    private const string FallbackVerify = "Zavolej odesílateli na číslo, které znáš, nebo otevři aplikaci sám, ne přes odkaz.";
 
     public async Task<CheckResult> AnalyzeAsync(string? text, CheckImage? image, CancellationToken ct)
     {

@@ -13,7 +13,7 @@ public static partial class SafetyFilter
 {
     // "bezpečné/á/ý/ě/o…" or "safe" as a verdict; "bezpečný účet" (a scam phrase) is not a verdict.
     // "bezpečí" ("jsi v bezpečí") too, except in the help line names "Linka bezpečí" / "Bílý kruh bezpečí".
-    [GeneratedRegex(@"\b(safe|bezpečn(é|á|ý|ě|ou|ého|ém|ých|ým|ými|o))\b(?!\s+(účet|účtu|účtem|účty|účtů))|(?<!\b(link(a|y|e|u|ou)|kruh(u|em)?)\s+)\bbezpečí\b",
+    [GeneratedRegex(@"\b(safe|bezpečn(é|á|ý|ě|ou|ého|ém|ých|ým|ými|o))\b(?!\s+(účet|účtu|účtem|účty|účtů))|(?<!\b(link(a|y|e|u|ou)|lince|kruh(u|em)?)\s+)\bbezpečí\b",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex SafeWord();
 

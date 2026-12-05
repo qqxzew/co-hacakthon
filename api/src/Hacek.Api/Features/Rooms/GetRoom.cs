@@ -18,10 +18,16 @@ public sealed class GetRoomEndpoint : IEndpoint
         app.MapGet("/api/rooms/{code}", Handle);
 
     internal static async Task<Results<Ok<RoomInfo>, ProblemHttpResult>> Handle(
-        string code, [FromServices] RoomRegistry registry, CancellationToken ct)
+        string code, [FromServices] RoomRegistry registry, [FromServices] ICommandBus bus, CancellationToken ct)
     {
         var normalized = HubValidation.NormalizeCode(code);
-        if (normalized is null || await registry.GetOrRestoreAsync(normalized, ct) is not { } room)
+        if (normalized is null)
+            return NotFound();
+        // Owned by another replica: ask it (ARCHITECTURE.md "Multi-replica").
+        var (remote, room) = await bus.QueryOrRestoreAsync<RoomInfo>(registry, normalized, HubCallCodec.RoomInfoQuery, null, ct);
+        if (remote.Forwarded)
+            return remote.Value is { } info ? TypedResults.Ok(info) : NotFound();
+        if (room is null)
             return NotFound();
 
         try

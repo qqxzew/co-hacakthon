@@ -20,7 +20,7 @@ public sealed class ListNews : IEndpoint
         var take = DefaultLimit;
         if (limit is not null && (!int.TryParse(limit, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out take)
                                   || take is < 1 or > MaxLimit))
-            return ContentQuery.Invalid("limit", $"limit musí být celé číslo 1 až {MaxLimit}.");
+            return ContentQuery.Invalid("limit", $"Parametr limit musí být celé číslo 1 až {MaxLimit}.");
 
         var snapshot = await content.GetAsync(ct);
         List<NewsItem> list = [.. snapshot.News

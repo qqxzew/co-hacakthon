@@ -469,7 +469,9 @@ Resisted→resisted, Verified→verified, Timeout→ignored.
   that filled the last 2 picks), ties → lowest index; appends to `LastPicks`.
 - Policies (config `Engine:Policy`): `thompson` (default), `rule` (θ ignored: warm-up, then highest observed fall
   rate), `classBandit` (θ from the pooled class arms; no per-child targeting). `EngineSelector.Select`: native
-  (`NativeEngine.TryLoad`, step 8, returns null now) else `ManagedEngine.Create(policy)`.
+  (`NativeEngine.TryLoad`: `libhacek_engine.so` next to `Hacek.Engine.dll`, shipped in the API image; `Engine:Native`
+  default true) when the library loads, else the managed fallback `ManagedEngine.Create(policy)`. The two draw θ
+  differently, so a seeded room replays the same picks only on the same engine.
 - **Level** from p̄ = mean PosteriorMean over arms: p̄ ≥ 0.6 → 1 (falls a lot → easier), p̄ < 0.4 → 3, else 2.
 - **MainArm**: argmax PosteriorMean over all arms; null unless that arm has ≥ 2 events (api/CLAUDE.md).
 - `contracts/fixtures/engine-golden.json` must pass for the managed policy (updates + the 3 picks) in
@@ -531,14 +533,89 @@ room memory; gone when the room is disposed.
   `IRoomFactory.Create(state, content, registry)`, `Start`, first snapshot; `joinUrl = {Game:PublicBaseUrl}/play/{code}`.
 - Snapshots: `ResilientSnapshotStore` = Redis `room:{code}:state` (absolute expiry = `ExpiresAt`) with an
   in-memory mirror; never throws. Tests use `InMemorySnapshotStore` (done).
-- Lease/command bus: `SingleReplicaLease`, `LocalCommandBus` (done, no-ops; real ones in step 11).
+- Lease/command bus: `RedisRoomLease`, `RedisCommandBus` in production (section "Multi-replica");
+  `SingleReplicaLease`, `LocalCommandBus` in tests.
 - Lifetime: EndLesson, `ExpiresAt` (3 h), or `EndedAt + 30 min` (only a restored old 'ended' snapshot) → room
   closes itself → `RoomRegistry.RoomClosed`: remove, tombstone until `ExpiresAt`, keep the frozen class report (if
-  any), `ISnapshotStore.DeleteAsync` (state, owner, cmd) once the last in-flight snapshot write settled.
+  any), `ISnapshotStore.DeleteAsync` (state, cmd) once the last in-flight snapshot write settled, then the
+  cross-replica ended marker and the lease release (kept while the frozen report lingers).
 - **Privacy:** player data only in process memory and Redis (TTL). Logs: room code, command/event names, counts,
   error types. Never nicks, session ids, connection ids, answers, IPs or exception messages. No Postgres writes from
   the game. No free text from kids anywhere (nicks generated, answers are ids). No reaction times or coordinates
   reach the engine.
+
+---
+
+## Multi-replica (rooms-hub)
+
+The Helm chart runs the api with an HPA (2–10 replicas) behind a plain, non-sticky ingress. **Implemented model:
+room-owner leases + a Redis pub/sub command bus + the SignalR Redis backplane.** Sticky routing was rejected: the
+hub URL carries no room code (`contracts/realtime.ts`: `/hub/game`), the code arrives inside `Join`, so an ingress
+can't hash on it, and affinity cookies would pin a client, not a room (and the kid-facing game has no cookies, root
+rule 10). Every replica can therefore take any request; exactly one replica runs each room.
+
+**Ownership (`Infrastructure/Rooms/RoomLease.cs`, `RedisRoomLease`).**
+- `room:{code}:owner` = replica id (`ReplicaIdentity`: env `POD_NAME` from the Downward API; elsewhere machine name
+  + random suffix). Acquire `SET NX PX 15000` (or extend when already ours), renew every 5 s with a Lua
+  compare-and-extend (a vanished key is taken again), release with a Lua compare-and-delete.
+- Taken on create and on restore; a restore that finds no usable snapshot gives it back. A renew that finds another
+  id raises `Lost` → `RoomRegistry.Evict` (local room dropped, nothing deleted in Redis) and its local connections
+  are closed, so they rejoin through the new owner.
+- Snapshot writes are fenced (`RedisSnapshotStore` with the replica id: Lua writes `room:{code}:state` only while the
+  owner key is this replica or absent), so a replica that lost its lease never overwrites the new owner's state.
+- `room:{code}:ended` (value `1`, expires at the room's `ExpiresAt`, no data) makes every replica answer
+  `roomEnded` for a closed code and keeps it from being reused.
+- Redis down: the lease degrades to "this replica owns it" (logged once, and once when Redis is back), the bus is
+  inactive, snapshots fall back to memory: the single-replica behaviour.
+
+**Forwarding (`CommandBus.cs` `RedisCommandBus`, `RemoteRoomCalls.cs`, `HubCallCodec.cs`, `GameHub.cs`).**
+- Each replica subscribes `hacek:replica:{id}`. A replica that gets a hub call for a room it does not own (lease
+  held by another id) publishes `{correlation id, own id, code, connectionId, method, args as contract JSON}` to the
+  owner and awaits the reply (10 s → `invalid`). `PUBLISH` = 0 receivers (owner process gone) or a `NotOwned`
+  reply (owner mid-restore / shutting down) → retry every 200 ms until the lease moves (≤ TTL), then the room is
+  free and this replica restores it locally.
+- The owner runs the **same `GameHub` method** with a stand-in caller context for the remote connection
+  (`RemoteRoomCalls`): same validation, rate limit, `ConnectionMap` identity rules and error codes; the owner's map is
+  authoritative for every connection of its rooms. The caller's replica only remembers which room the connection
+  joined (`Context.Items["hacek.route"]`); a connection stays in that room unless it ended (as locally).
+- Results/errors travel back as contract JSON / `HubErrorCode` wire names. React and the disconnect are fire and
+  forget. Join/HostJoin replies are held on the owner until the caller's replica reports them written
+  (`$ack` → `AfterAck.Written`), so the resync still follows the ack on the wire.
+- Ownership moved (owner died, room restored elsewhere): the new owner has never seen the connection → `Unknown`
+  (or the lease is free → restored here) → the call fails `invalid` and the connection is closed 250 ms later; the
+  client reconnects and joins with its sessionId (resume). Ended → `roomEnded`.
+- REST reads: `GET /api/rooms/{code}` and `GET …/report` (incl. the frozen report: the owner keeps the lease while
+  it lingers) are forwarded the same way (`RemoteQueries.QueryAsync`).
+- Events: rooms push through `IHubContext`; with `Redis:Backplane=true` (Helm) the SignalR Redis backplane
+  (`Microsoft.AspNetCore.SignalR.StackExchangeRedis`, own connection, channel prefix `hacek-signalr`) delivers group
+  and per-connection sends and group membership to every replica. Off by default (one replica: hub events never
+  depend on Redis).
+- Bus messages carry codes, connection ids and contract JSON (ids only); logs carry codes, method names and error
+  types only (rule 6). Nothing is persisted beyond the existing TTL keys (rule 1).
+
+**Graceful shutdown (`ReplicaLifecycle`, SIGTERM → `IHostedLifecycleService.StoppingAsync`, the async form of
+`ApplicationStopping`; `HostOptions.ShutdownTimeout` = 25 s; k8s preStop sleep 5 s + `terminationGracePeriodSeconds`
+30).** Stop accepting forwarded calls and stop renewing → close every hub connection on this replica → dispose every
+room (loop stops, final snapshot written) → release the leases → announce the codes on `hacek:handoff`, where the
+other replicas race to restore them (the lease lets one win). Senders waiting on this replica's rooms retry until the
+release, then restore. A crash skips all of it: the lease expires after 15 s.
+
+**Concurrent startup.** `DatabaseMigrationService` migrates under `StartupLock` (Postgres advisory lock on a
+dedicated connection, explicit unlock) on top of EF Core's migration lock; `ContentSeeder.SeedAsync` runs one
+transaction under `pg_advisory_xact_lock` of the same key, so later replicas find every key and insert nothing.
+
+**Data Protection.** The api sets no cookies and uses no antiforgery/auth handlers, so Data Protection is never
+registered and no key ring is written (read-only root filesystem); a test asserts it stays unregistered. If a
+feature ever needs it, use ephemeral or Redis-persisted keys, never files.
+
+**Known limits.** A replica that crashes leaves its remote connections in the owner's `ConnectionMap` until they
+rejoin (they resume by sessionId) or the room closes. A request forwarded and timed out may still run on the owner.
+A Redis partition long enough to lose leases can briefly run a room twice; fencing keeps the newer owner's state.
+
+**Tests.** `tests/…/Replicas/`: `RedisRoomLeaseTests` (lease, renew/lost, ended marker, fencing, Redis-down
+fallback), `MultiReplicaTests` (two in-process replicas on one Redis: forwarded hub calls + REST, ended rooms,
+graceful shutdown → restore elsewhere, lost lease), `ConcurrentStartupTests` (parallel migrate + seed; needs
+`HACEK_TEST_POSTGRES`). Redis tests return early when 127.0.0.1:6379 is unreachable.
 
 ---
 
@@ -549,7 +626,7 @@ room memory; gone when the room is disposed.
 | `Game` | all of `GameOptions` (timing, rules, scoring, probes, lifetime, `PublicBaseUrl`) |
 | `Engine` | `Policy` (thompson \| rule \| classBandit), `Native` |
 | `Content` | `Directory`, `CacheSeconds`, `DbTimeoutMs`, `Seed` |
-| `Redis` | `Connection` (existing) |
+| `Redis` | `Connection` (existing), `Backplane` (SignalR Redis backplane; true with more than one replica) |
 
 ---
 
@@ -640,7 +717,9 @@ classmates (rule 9) although the scenario text may name a fictional person.
       "api/src/Hacek.Api/Features/Game/HubValidation.cs",
       "api/src/Hacek.Api/Infrastructure/Rooms/**",
       "api/src/Hacek.Api/Infrastructure/Realtime/HubGroups.cs",
+      "api/src/Hacek.Api/Infrastructure/Realtime/LiveConnections.cs",
       "api/tests/Hacek.Api.Tests/Rooms/**",
+      "api/tests/Hacek.Api.Tests/Replicas/**",
       "api/tests/Hacek.Api.Tests/Game/Hub/**",
       "api/tests/Hacek.Api.Tests/Hacek.Api.Tests.csproj"
     ],

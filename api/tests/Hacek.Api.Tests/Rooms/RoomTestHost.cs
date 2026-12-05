@@ -70,6 +70,7 @@ public sealed class RoomTestHost : IAsyncDisposable
         services.AddSingleton<ISnapshotStore>(sp => sp.GetRequiredService<InMemorySnapshotStore>());
         services.AddSingleton<IRoomLease, SingleReplicaLease>();
         services.AddSingleton<ICommandBus, LocalCommandBus>();
+        services.AddSingleton<LiveConnections>();
         services.AddSingleton<ITimerFactory, SystemTimerFactory>();
         services.AddSingleton<IEngine>(new TestEngine());
         services.AddSingleton<ConnectionMap>();

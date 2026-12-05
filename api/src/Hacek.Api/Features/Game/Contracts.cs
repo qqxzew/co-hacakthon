@@ -1,13 +1,15 @@
-// C# mirror of contracts/realtime.ts (contract v1). Names match the contract exactly;
+// C# mirror of contracts/realtime.ts (contract v1.3). Names match the contract exactly;
 // anonymous nested TS objects become named records. JSON shape is defined by HacekJson:
 // camelCase, enums as camelCase strings, Iso = DateTimeOffset as "yyyy-MM-ddTHH:mm:ss.fffZ".
-// `field?: T` => nullable + omitted when null; `field: T | null` => nullable, key always present.
+// `field?: T` => nullable + omitted when null; `field: T | null` => nullable, key always present;
+// `field?: T | null` => Omittable<T> + omitted when default (see Omittable<T>).
 // Proven against contracts/fixtures by tests/Hacek.Api.Tests/Contract.
 
 // Types shared with other features (Phase, Trigger, World, Scenario, Option, Breakdown, ...) live in
 // Infrastructure/Contracts/SharedContracts.cs.
 
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using Hacek.Api.Infrastructure.Contracts;
 
@@ -194,7 +196,12 @@ public sealed record RoundEndedHost(
     IReadOnlyDictionary<string, int>? StopCounts,
     IReadOnlyDictionary<string, int>? OptionCounts,
     IReadOnlyDictionary<TeamColor, int>? TeamScores,
-    Breakdown? Breakdown);
+    Breakdown? Breakdown,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    Omittable<IReadOnlyDictionary<string, BlitzCount>> BlitzCounts = default);
+
+/// <summary>RoundEndedHost.blitzCounts value (v1.3): players who marked one card fake / real.</summary>
+public sealed record BlitzCount(int Fake, int Real);
 
 /// <summary>Chest offer: pick 1 of 3.</summary>
 public sealed record ChestOffer(string ChestId);
@@ -533,4 +540,51 @@ public static class HubEvents
         nameof(IPlayerClient.Locked), nameof(IPlayerClient.RevealPlayer), nameof(IPlayerClient.Kicked),
         nameof(IPlayerClient.Paused),
     ];
+}
+
+// ───────────────────────── Omittable (`field?: T | null`) ─────────────────────────
+
+/// <summary>A key with three states (realtime.ts <c>field?: T | null</c>): <c>default</c> = key omitted (the
+/// property needs <c>[JsonIgnore(Condition = WhenWritingDefault)]</c>), <see cref="Omittable.Null{T}"/> = explicit
+/// <c>null</c>, <see cref="Omittable.Of{T}"/> = a value. Reading: a missing key stays <c>default</c>; a present key
+/// (also <c>null</c>) sets <see cref="IsPresent"/>.</summary>
+[JsonConverter(typeof(OmittableConverterFactory))]
+public readonly record struct Omittable<T>(bool IsPresent, T? Value) where T : class;
+
+public static class Omittable
+{
+    public static Omittable<T> Of<T>(T value) where T : class => new(true, value ?? throw new ArgumentNullException(nameof(value)));
+
+    public static Omittable<T> Null<T>() where T : class => new(true, null);
+}
+
+public sealed class OmittableConverterFactory : JsonConverterFactory
+{
+    public override bool CanConvert(Type typeToConvert) =>
+        typeToConvert.IsGenericType && typeToConvert.GetGenericTypeDefinition() == typeof(Omittable<>);
+
+    public override JsonConverter CreateConverter(Type typeToConvert, JsonSerializerOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(typeToConvert);
+        return (JsonConverter)Activator.CreateInstance(
+            typeof(OmittableConverter<>).MakeGenericType(typeToConvert.GetGenericArguments()[0]))!;
+    }
+}
+
+internal sealed class OmittableConverter<T> : JsonConverter<Omittable<T>> where T : class
+{
+    public override bool HandleNull => true;
+
+    public override Omittable<T> Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+        reader.TokenType == JsonTokenType.Null
+            ? Omittable.Null<T>()
+            : Omittable.Of(JsonSerializer.Deserialize<T>(ref reader, options) ?? throw new JsonException($"{typeof(T).Name} expected."));
+
+    public override void Write(Utf8JsonWriter writer, Omittable<T> value, JsonSerializerOptions options)
+    {
+        if (value.Value is null)
+            writer.WriteNullValue();
+        else
+            JsonSerializer.Serialize(writer, value.Value, options);
+    }
 }

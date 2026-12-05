@@ -1,6 +1,7 @@
 // Owner: rounds-scoring. The single place that maps round state to contract events (live and resync).
 
 using Hacek.Api.Features.Game.Domain;
+using Hacek.Api.Infrastructure.Contracts;
 
 namespace Hacek.Api.Features.Game.Rounds;
 
@@ -39,13 +40,19 @@ public static class RoundViews
     }
 
     /// <summary>Common: flags, correct ids, heatmap/stopCounts/optionCounts from final answers, teamScores,
-    /// breakdown. Personal: flagZoneIds [] and every content field null (realtime.ts Semantics).</summary>
-    public static RoundEndedHost EndedHost(RoundState round)
+    /// breakdown, blitzCounts (blitz only; null when fewer than 10 students took part). Personal: flagZoneIds [] and
+    /// every content field null (realtime.ts Semantics); blitzCounts is then null on blitz rounds. Non-blitz:
+    /// blitzCounts omitted. <paramref name="state"/> identifies the teacher, who never counts toward class numbers.</summary>
+    public static RoundEndedHost EndedHost(RoundState round, RoomState state)
     {
         ArgumentNullException.ThrowIfNull(round);
+        ArgumentNullException.ThrowIfNull(state);
         var answered = RoundFlow.AnsweredCount(round);
         if (round.Mode != RoundMode.Common || round.CommonKey is null || round.CommonContent is null)
-            return new RoundEndedHost(round.RoundId, answered, round.Players.Count, [], null, null, null, null, null, null, null, null);
+        {
+            return new RoundEndedHost(round.RoundId, answered, round.Players.Count, [], null, null, null, null, null, null, null, null,
+                round.Kind == RoundKind.Blitz ? Omittable.Null<IReadOnlyDictionary<string, BlitzCount>>() : default);
+        }
 
         var key = round.CommonKey;
         var kind = AnswerEvaluator.KindOf(round.CommonContent);
@@ -76,7 +83,37 @@ public static class RoundViews
             FakeCards(key),
             heatmap, stops, options,
             TeamScores(round),
-            key.Breakdown);
+            key.Breakdown,
+            kind == RoundKind.Blitz ? BlitzCounts(round, key, state) : default);
+    }
+
+    /// <summary>realtime.ts RoundEndedHost.blitzCounts: every card of the key → students' final swipes marking it
+    /// fake / real (a card a swipe leaves out counts as neither). Explicit null when fewer than Shares.MinPlayers
+    /// students took part: class numbers are shown only from 10 students (root CLAUDE.md rule 7), the same base as
+    /// RevealHost and Report. The teacher's entry and swipe are excluded (they could subtract their own swipe).</summary>
+    public static Omittable<IReadOnlyDictionary<string, BlitzCount>> BlitzCounts(
+        RoundState round, AnswerKey key, RoomState state)
+    {
+        ArgumentNullException.ThrowIfNull(round);
+        ArgumentNullException.ThrowIfNull(key);
+        ArgumentNullException.ThrowIfNull(state);
+        var teachers = state.Players.Where(p => p.IsTeacher).Select(p => p.PlayerId).ToHashSet(StringComparer.Ordinal);
+        var students = round.Players.Where(kv => !teachers.Contains(kv.Key)).Select(kv => kv.Value).ToList();
+        if (students.Count < Shares.MinPlayers || key.Cards is null)
+            return Omittable.Null<IReadOnlyDictionary<string, BlitzCount>>();
+
+        var fake = new Dictionary<string, int>(StringComparer.Ordinal);
+        var real = new Dictionary<string, int>(StringComparer.Ordinal);
+        var finals = students.Where(e => e.Submissions.Count > 0).Select(e => e.Submissions[^1].Answer);
+        foreach (var mark in finals.OfType<SwipeAnswer>().SelectMany(a => a.Marks))
+        {
+            var counts = mark.Fake ? fake : real;
+            counts[mark.CardId] = counts.GetValueOrDefault(mark.CardId) + 1;
+        }
+        return Omittable.Of<IReadOnlyDictionary<string, BlitzCount>>(key.Cards.ToDictionary(
+            c => c.CardId,
+            c => new BlitzCount(fake.GetValueOrDefault(c.CardId), real.GetValueOrDefault(c.CardId)),
+            StringComparer.Ordinal));
     }
 
     /// <summary>The player's own result, key fields, points, total, rank, chest offer (if unopened).</summary>

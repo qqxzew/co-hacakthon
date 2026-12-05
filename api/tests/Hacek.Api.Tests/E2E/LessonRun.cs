@@ -71,9 +71,17 @@ public sealed class LessonRun(E2EApp app, RoomCreated room, E2EClient host)
         var token = Guid.NewGuid().ToString("N");
         var bots = Active.ToList();
         App.Outputs.Mark(Code, token, bots.Select(b => b.PlayerId));
-        await Host.WaitFlushAsync(token);
-        foreach (var bot in bots)
-            await bot.Client.WaitFlushAsync(token);
+        try
+        {
+            await Host.WaitFlushAsync(token);
+            foreach (var bot in bots)
+                await bot.Client.WaitFlushAsync(token);
+        }
+        catch (TimeoutException) when (App.Registry.TryGet(Code) is null)
+        {
+            // The room closed (EndLesson) between the check above and the marker: its connections left the groups,
+            // so the marker can't arrive; there is nothing more to flush.
+        }
         InvalidateSnapshot();
     }
 
