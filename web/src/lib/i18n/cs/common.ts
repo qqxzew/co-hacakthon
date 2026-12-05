@@ -59,7 +59,7 @@ export const common = {
 		linka: {
 			number: '116 111',
 			label: 'Linka bezpečí',
-			note: 'pro děti a mladé do 26 let, nonstop, anonymně'
+			note: 'pro děti a studenty do 26 let, telefon nonstop'
 		},
 		bilyKruh: { number: '116 006', label: 'Bílý kruh bezpečí', note: 'pomoc obětem trestných činů' }
 	},

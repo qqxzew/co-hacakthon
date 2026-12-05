@@ -5,6 +5,7 @@ Every Czech string must read like a person wrote it for this product: a teacher 
 Why model text sounds generic: models pick the most probable phrasing. The specific, odd, true detail drops out. Common, positive filler comes in, the claims get louder, and the content gets vaguer. The fix is always the same: say the concrete thing once and stop.
 
 ## The rules
+
 1. **Say a fact once, in one place.** The privacy facts ("nic se neukládá", "žádné cookies", "bez účtů") live on `/pro-skoly#zpracovani` and in one short block on the landing page. Don't repeat them in badges, footers, hints and checkboxes on every page.
 2. **No slogans or punchlines.** Not "Hodina, ve které se dá naletět nanečisto", not "Ověřit se vyplatí. Ve hře i venku.", not "Pětačtyřicet minut, které se nedají prospat". Headings are plain labels: "Průběh hodiny", "Kam volat", "Data", "Pro rodiče".
 3. **No rule of three by default.** Not "Bez účtů, bez instalace, bez starostí", not three parallel bullets of equal length. List what's actually there: two items, four items, one sentence.
@@ -19,12 +20,14 @@ Why model text sounds generic: models pick the most probable phrasing. The speci
 12. **Formatting:** sentence case, no emoji in headings or bullets, bold only for the one thing that matters, no "Label: text" bullets repeated in every item.
 
 ## Voice per audience
+
 - **Kids (game, `/play`):** game UI language. Short labels and verbs: "Ověřit", "Zeptat se", "Hotovo", "+120". Casual "ty". No lessons and no moralising during the game. At the reveal: direct and specific ("Napsal jsi kód 4 s po postupu na 2. místo"), never blaming.
 - **Projector (`/host`):** big, few words, readable at 8 m. Teacher controls are terse ("Pauza", "Přeskočit kolo").
 - **Teachers and parents (portal):** formal "vy", factual and short, like a good school or police leaflet. One idea per paragraph. No storytelling.
 - **Help (`/pomoc`):** imperative, numbered steps, numbers first. No intro paragraph before the phone numbers.
 
 ## Quick check before you commit copy
+
 - Could this sentence appear on any other product's site? If yes, rewrite it with a specific detail or delete it.
 - Did I already say this somewhere on the page or in the app? If yes, delete it.
 - Is this a heading that tries to be clever? Make it a plain label.

@@ -4,6 +4,7 @@
 	import { portal } from '$lib/i18n/cs';
 	import Icon from '$lib/ui/Icon.svelte';
 	import AnnotatedPhone from '$lib/ui/portal/AnnotatedPhone.svelte';
+	import { nbsp } from '$lib/ui/portal/nbsp';
 
 	let { data } = $props();
 	const t = portal.home;
@@ -15,40 +16,36 @@
 
 	const total = 45;
 	const ticks = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45];
-
-	function host(url: string): string {
-		try {
-			return new URL(url).hostname.replace(/^www\./, '');
-		} catch {
-			return url;
-		}
-	}
 </script>
 
 <svelte:head>
 	<title>{t.title}</title>
-	<meta name="description" content={t.lead} />
+	<meta name="description" content={t.description} />
 </svelte:head>
 
-<!-- Hero: headline left, a real scam message marked by hand on the right. -->
-<section class="mx-auto max-w-7xl px-5 pt-10 pb-16 md:px-8 md:pt-16 lg:pb-24">
-	<div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-8">
-		<div class="lg:col-span-6 lg:pt-6">
-			<p class="eyebrow text-print-3">{t.eyebrow}</p>
-			<h1
-				class="mt-5 font-serif text-[2.6rem] leading-[1.04] font-medium tracking-[-0.015em] text-balance sm:text-6xl lg:text-[3.6rem] xl:text-[3.9rem]"
-			>
-				{t.h1a} <span class="mark">{t.h1mark}</span>{t.h1b}
+<section class="border-b border-rule">
+	<div
+		class="mx-auto grid max-w-7xl items-start gap-12 px-5 py-10 md:px-8 md:py-16 lg:grid-cols-12 lg:gap-10"
+	>
+		<div class="lg:col-span-6 lg:pt-2">
+			<h1 class="text-[2rem] leading-[1.15] font-semibold tracking-[-0.015em] text-balance md:text-[2.5rem]">
+				{nbsp(t.h1)}
 			</h1>
-			<p class="mt-7 max-w-[56ch] text-[17px] leading-relaxed text-print-2 md:text-lg">{t.lead}</p>
-			<div class="mt-9 flex flex-wrap items-center gap-4">
-				<a href="/start" class="pbtn text-base">{portal.cta} <Icon name="arrow-right" size={18} /></a>
-				<a href="/jak-to-funguje" class="pbtn pbtn-outline text-base">{t.ctaSecondary}</a>
+			{#each t.lead as p (p)}
+				<p class="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-print-2">{nbsp(p)}</p>
+			{/each}
+			<div class="mt-7 flex flex-wrap gap-3">
+				<a href="/start" class="pbtn">{portal.cta} <Icon name="arrow-right" size={18} /></a>
+				<a href="/jak-to-funguje" class="pbtn pbtn-outline">{t.ctaSecondary}</a>
 			</div>
-			<p class="mt-5 flex items-center gap-2 text-sm text-print-3">
-				<Icon name="check" size={16} class="text-signal" />
-				{t.needs}
-			</p>
+			<dl class="mt-10 grid overflow-hidden rounded-lg border border-rule sm:grid-cols-[auto_1fr]">
+				{#each t.facts as f, i (f.k)}
+					<div class="px-4 py-3 {i > 0 ? 'border-t border-rule sm:border-t-0 sm:border-l' : ''}">
+						<dt class="text-[13px] text-print-3">{f.k}</dt>
+						<dd class="mt-0.5 text-[15px] leading-snug font-medium">{nbsp(f.v)}</dd>
+					</div>
+				{/each}
+			</dl>
 		</div>
 		<div class="lg:col-span-6">
 			<AnnotatedPhone {scenario} notes={t.annotations} caption={t.phoneCaption} />
@@ -56,214 +53,156 @@
 	</div>
 </section>
 
-<!-- Timeline: a 45-minute ruler, segment widths are real minutes. -->
-<section class="border-y border-rule bg-paper-2/60">
-	<div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
-		<div class="flex flex-wrap items-end justify-between gap-4">
-			<div>
-				<p class="eyebrow text-print-3">{t.timeline.eyebrow}</p>
-				<h2 class="mt-3 max-w-2xl font-serif text-3xl leading-tight md:text-[2.6rem]">{t.timeline.title}</h2>
-			</div>
-		</div>
+<section class="border-b border-rule bg-paper-2" aria-labelledby="prubeh">
+	<div class="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
+		<h2 id="prubeh" class="text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem]">
+			{t.timeline.title}
+		</h2>
+		<p class="mt-2 max-w-[68ch] text-[16px] leading-relaxed text-print-2">{nbsp(t.timeline.lead)}</p>
 
-		<!-- Desktop ruler -->
-		<div class="mt-12 hidden md:block" aria-hidden="true">
-			<div class="relative flex h-14 overflow-hidden rounded-md border-2 border-print">
-				{#each t.timeline.phases as ph, i (ph.name)}
-					<div
-						class="seg relative flex items-center border-print px-2 text-sm font-bold"
-						class:border-l-2={i > 0}
-						class:quiz={ph.name === 'Kvíz'}
-						class:reveal={ph.name === 'Odhalení'}
-						style="width: {((ph.to - ph.from) / total) * 100}%"
-					>
-						<span class="truncate">{ph.to - ph.from >= 5 ? ph.name : ''}</span>
-					</div>
-				{/each}
-			</div>
-			<div class="relative mt-2 h-5 font-mono text-xs text-print-3">
-				{#each ticks as m (m)}
-					<span class="num absolute -translate-x-1/2" style="left: {(m / total) * 100}%">{m}′</span>
-				{/each}
-			</div>
-		</div>
-
-		<ol class="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 md:mt-8 lg:grid-cols-6">
-			{#each t.timeline.phases as ph, i (ph.name)}
-				<li class="relative border-l-2 border-print pl-4 md:border-l-0 md:border-t-2 md:pt-4 md:pl-0">
-					<p class="num font-mono text-xs text-print-3">{ph.from}–{ph.to} min</p>
-					<p class="mt-1 text-lg font-bold" class:text-signal={ph.name === 'Odhalení'}>
-						<span class="mr-1 font-mono text-xs font-normal text-print-3">
-							{String(i + 1).padStart(2, '0')}
+		<div class="card mt-8 overflow-hidden">
+			<div class="hidden border-b border-rule px-5 pt-5 pb-2 md:block" aria-hidden="true">
+				<div class="flex h-9 overflow-hidden rounded border border-rule text-[13px] font-medium">
+					{#each t.timeline.phases as ph, i (ph.name)}
+						{@const len = ph.to - ph.from}
+						<div
+							class="flex items-center truncate {len >= 5 ? 'px-2' : 'num justify-center px-1'} {i > 0
+								? 'border-l border-rule'
+								: ''} {i === 2 ? 'bg-mark text-signal-deep' : 'bg-paper text-print-2'}"
+							style="width: {(len / total) * 100}%"
+							title="{ph.name} · {len} min"
+						>
+							{len >= 5 ? ph.name : len}
+						</div>
+					{/each}
+				</div>
+				<div class="relative mt-1.5 h-5 text-xs text-print-3">
+					{#each ticks as m (m)}
+						<span
+							class="num absolute {m === 0 ? '' : m === total ? '-translate-x-full' : '-translate-x-1/2'}"
+							style="left: {(m / total) * 100}%"
+						>
+							{m}
 						</span>
-						{ph.name}
-					</p>
-					<p class="mt-1.5 text-[15px] leading-snug text-print-2">{ph.text}</p>
-				</li>
-			{/each}
-		</ol>
+					{/each}
+				</div>
+			</div>
+			<ol class="divide-y divide-rule">
+				{#each t.timeline.phases as ph (ph.name)}
+					<li class="grid gap-x-6 gap-y-1 px-5 py-3.5 sm:grid-cols-[6.5rem_8rem_1fr] sm:items-baseline">
+						<div class="flex items-baseline gap-2.5 sm:contents">
+							<p class="num text-sm text-print-3">{ph.from}–{ph.to}&nbsp;min</p>
+							<p class="font-semibold">{ph.name}</p>
+						</div>
+						<p class="text-[15px] leading-relaxed text-print-2">{nbsp(ph.text)}</p>
+					</li>
+				{/each}
+			</ol>
+		</div>
 	</div>
 </section>
 
-<!-- Under the surface: the one dark block on the page, a glimpse of the game's lake. -->
-<section class="lake ripple relative overflow-hidden">
-	<div class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-		<p class="eyebrow text-mute">{t.hidden.eyebrow}</p>
-		<div class="mt-8 grid gap-14 lg:grid-cols-12">
-			<div class="lg:col-span-4">
-				<p class="flex items-end gap-4">
-					<span class="wide text-[9rem] leading-[0.8] font-black text-lure">{t.hidden.count}</span>
-					<span class="pb-3 text-2xl leading-tight font-bold">{t.hidden.countLabel}</span>
-				</p>
-				<p class="mt-8 max-w-sm text-[17px] leading-relaxed text-mute">{t.hidden.intro}</p>
-			</div>
-			<ul class="divide-y divide-line border-y border-line lg:col-span-8">
-				{#each t.hidden.probes as p, i (p.trick)}
-					<li
-						class="grid grid-cols-[2.2rem_1fr] gap-x-3 py-4 sm:grid-cols-[2.2rem_11rem_1fr] sm:items-baseline"
-					>
-						<span class="num font-mono text-xs text-mute">{String(i + 1).padStart(2, '0')}</span>
-						<span class="eyebrow text-blaze">{p.trick}</span>
-						<span class="col-start-2 mt-1 font-phone text-[17px] sm:col-start-3 sm:mt-0">{p.what}</span>
-					</li>
-				{/each}
-			</ul>
+<section class="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16" aria-labelledby="zpravy">
+	<div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
+		<div class="lg:col-span-4">
+			<h2 id="zpravy" class="text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem]">
+				{t.probes.title}
+			</h2>
+			<p class="mt-3 text-[16px] leading-relaxed text-print-2">{nbsp(t.probes.lead)}</p>
+			<p class="mt-3 text-[16px] leading-relaxed text-print-2">{nbsp(t.probes.engine)}</p>
+			<a href="/jak-to-funguje" class="plink mt-4 inline-flex min-h-11 items-center gap-1.5 font-medium">
+				{t.probes.engineLink}
+				<Icon name="arrow-right" size={16} />
+			</a>
 		</div>
+		<div class="card overflow-hidden lg:col-span-8">
+			<table class="w-full text-left">
+				<thead class="border-b border-rule bg-paper-2 text-[13px] text-print-3">
+					<tr>
+						<th scope="col" class="px-4 py-2.5 font-medium sm:px-5">{t.probes.colTrick}</th>
+						<th scope="col" class="px-4 py-2.5 font-medium sm:px-5">{t.probes.colExample}</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-rule">
+					{#each t.probes.items as p (p.trick)}
+						<tr class="align-baseline">
+							<th scope="row" class="w-[38%] px-4 py-3 text-[15px] font-semibold sm:w-48 sm:px-5">
+								{p.trick}
+							</th>
+							<td class="px-4 py-3 text-[15px] leading-snug text-print-2 sm:px-5">{nbsp(p.what)}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</section>
 
-		<figure class="mt-20 grid gap-8 lg:grid-cols-12">
-			<Icon name="hook" size={56} class="text-lure lg:col-span-1" />
-			<blockquote class="font-serif text-[2rem] leading-[1.15] text-balance italic md:text-5xl lg:col-span-9">
-				„{t.hidden.quote}“
-			</blockquote>
-			<figcaption class="-mt-3 text-sm text-mute lg:col-span-9 lg:col-start-2">
-				{t.hidden.quoteNote}
-			</figcaption>
-		</figure>
+<section class="mx-auto max-w-7xl px-5 md:px-8" aria-labelledby="overovani">
+	<div class="grid gap-8 border-t border-rule py-12 md:py-16 lg:grid-cols-12 lg:gap-10">
+		<h2 id="overovani" class="text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem] lg:col-span-4">
+			{t.verify.title}
+		</h2>
+		<div class="grid gap-8 md:grid-cols-[1fr_17rem] md:items-start lg:col-span-8">
+			<dl class="space-y-6">
+				{#each t.verify.points as pt (pt.k)}
+					<div>
+						<dt class="text-lg font-semibold">{pt.k}</dt>
+						<dd class="mt-1 max-w-[60ch] text-[16px] leading-relaxed text-print-2">{nbsp(pt.text)}</dd>
+					</div>
+				{/each}
+			</dl>
+			<div class="card p-4 font-phone text-[15px]" aria-hidden="true">
+				<p class="max-w-[85%] rounded-2xl rounded-bl-md bg-paper-2 px-3.5 py-2">{t.verify.chat.q}</p>
+				<p class="mt-2 ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-signal px-3.5 py-2 text-white">
+					{t.verify.chat.a}
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
 
-		<div
-			class="mt-16 flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between"
-		>
-			<p class="max-w-2xl text-[17px] leading-relaxed">{t.hidden.engine}</p>
-			<a href="/jak-to-funguje" class="btn btn-sm shrink-0">
-				{t.hidden.engineLink}
-				<Icon name="arrow-right" />
+<section class="border-y border-rule bg-paper-2" aria-labelledby="data">
+	<div class="mx-auto grid max-w-7xl gap-8 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-12 lg:gap-10">
+		<h2 id="data" class="text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem] lg:col-span-4">
+			{t.data.title}
+		</h2>
+		<div class="lg:col-span-8">
+			<div class="max-w-[62ch] space-y-3 text-[17px] leading-relaxed text-print-2">
+				{#each t.data.paragraphs as p (p)}
+					<p>{nbsp(p)}</p>
+				{/each}
+			</div>
+			<a
+				href="/pro-skoly#zpracovani"
+				class="plink mt-4 inline-flex min-h-11 items-center gap-1.5 font-medium"
+			>
+				{t.data.link}
+				<Icon name="arrow-right" size={16} />
 			</a>
 		</div>
 	</div>
 </section>
 
-<!-- What they take away: three points, three different weights. -->
-<section class="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-	<p class="eyebrow text-print-3">{t.verify.eyebrow}</p>
-	<h2 class="mt-3 max-w-3xl font-serif text-4xl leading-tight md:text-5xl">{t.verify.title}</h2>
-
-	<div class="mt-14 grid gap-12 lg:grid-cols-12">
-		<div class="lg:col-span-6">
-			<p class="flex items-baseline gap-3">
-				<span class="wide text-8xl leading-none font-black">3</span>
-				<span class="font-mono text-2xl">s</span>
-			</p>
-			<h3 class="mt-4 text-2xl font-bold">{t.verify.points[0].k}</h3>
-			<p class="mt-2 max-w-md text-[17px] leading-relaxed text-print-2">{t.verify.points[0].text}</p>
-		</div>
-
-		<div class="lg:col-span-4">
-			<div
-				class="rounded-xl border border-rule bg-white/60 p-4 font-phone text-[15px] shadow-[4px_4px_0_0_var(--color-paper-3)]"
-			>
-				<p class="max-w-[80%] rounded-2xl rounded-bl-md bg-paper-2 px-3.5 py-2">Posílal jsi to?</p>
-				<p class="mt-2 ml-auto max-w-[80%] rounded-2xl rounded-br-md bg-print px-3.5 py-2 text-paper">
-					Ne, to nejsem já!
-				</p>
-				<p class="mt-3 text-center text-xs text-print-3">+ body pro oba</p>
-			</div>
-			<h3 class="mt-6 text-2xl font-bold">{t.verify.points[1].k}</h3>
-			<p class="mt-2 text-[17px] leading-relaxed text-print-2">{t.verify.points[1].text}</p>
-		</div>
-
-		<div class="border-t-2 border-print pt-6 lg:col-span-3 lg:border-t-0 lg:border-l-2 lg:pt-0 lg:pl-8">
-			<ol class="space-y-1 font-serif text-3xl">
-				{#each ['Zastav', 'Zavěs', 'Zkontroluj'] as w, i (w)}
-					<li><span class="mr-2 font-mono text-sm text-print-3">{i + 1}</span>{w}</li>
-				{/each}
-			</ol>
-			<p class="mt-5 text-[15px] leading-relaxed text-print-2">{t.verify.points[2].text}</p>
-		</div>
-	</div>
-</section>
-
-<!-- Data: what the game needs vs. what it never does. -->
-<section class="border-y border-rule bg-paper-2/60">
-	<div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:px-8 md:py-20 lg:grid-cols-12">
-		<div class="lg:col-span-4">
-			<p class="eyebrow text-print-3">{t.data.eyebrow}</p>
-			<h2 class="mt-3 font-serif text-4xl leading-tight">{t.data.title}</h2>
-		</div>
-		<div class="grid gap-10 sm:grid-cols-2 lg:col-span-8">
-			<div>
-				<h3 class="border-b-2 border-print pb-2 font-bold">{t.data.kept.title}</h3>
-				<ul class="mt-4 space-y-3">
-					{#each t.data.kept.items as it (it)}
-						<li class="flex gap-3 text-[16px] leading-snug">
-							<Icon name="check" size={18} class="mt-0.5 shrink-0" />{it}
-						</li>
-					{/each}
-				</ul>
-				<p class="mt-5 text-sm text-print-3">{t.data.kept.note}</p>
-			</div>
-			<div>
-				<h3 class="border-b-2 border-signal pb-2 font-bold text-signal">{t.data.never.title}</h3>
-				<ul class="mt-4 space-y-3">
-					{#each t.data.never.items as it (it)}
-						<li class="flex gap-3 text-[16px] leading-snug">
-							<Icon name="cross" size={18} class="mt-0.5 shrink-0 text-signal" />{it}
-						</li>
-					{/each}
-				</ul>
-			</div>
-		</div>
-	</div>
-</section>
-
-{#if data.stats.length}
-	<section class="mx-auto max-w-7xl px-5 py-20 md:px-8">
-		<div class="flex flex-wrap items-baseline justify-between gap-4">
-			<p class="eyebrow text-print-3">{t.numbers.eyebrow}</p>
-			<a href="/statistiky" class="plink text-sm font-semibold">{t.numbers.more} →</a>
-		</div>
-		<div class="mt-8 grid gap-10 md:grid-cols-3">
-			{#each data.stats as s, i (s.id)}
-				<div class:md:pt-10={i === 1} class:md:pt-4={i === 2}>
-					<p class="wide num text-5xl leading-none font-black md:text-6xl">{s.value}</p>
-					<p class="mt-3 max-w-xs text-[16px] leading-snug">{s.label}</p>
-					<a
-						href={s.sourceUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="mt-3 inline-flex items-center gap-1 text-[13px] text-print-3 hover:text-signal"
-					>
-						{host(s.sourceUrl)}
-						<Icon name="external" size={13} />
-					</a>
-				</div>
-			{/each}
-		</div>
-	</section>
-{/if}
-
 {#if data.faq.length}
-	<section class="mx-auto max-w-7xl px-5 pb-8 md:px-8" aria-labelledby="faq-h">
-		<div class="grid gap-10 lg:grid-cols-12">
+	<section class="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16" aria-labelledby="faq-h">
+		<div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
 			<div class="lg:col-span-4">
-				<h2 id="faq-h" class="eyebrow text-print-3">{t.faq.eyebrow}</h2>
-				<div class="mt-5 inline-flex rounded-md border-2 border-print p-0.5" role="tablist">
+				<h2 id="faq-h" class="text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem]">{t.faq.title}</h2>
+				<div
+					class="mt-5 inline-flex rounded-md border border-rule bg-paper-2 p-1"
+					role="tablist"
+					aria-label={t.faq.tabsLabel}
+				>
 					{#each audiences as a (a)}
 						<button
 							role="tab"
+							id="faq-tab-{a}"
 							aria-selected={audience === a}
-							class="min-h-10 rounded-[3px] px-4 text-sm font-semibold transition-colors"
-							class:bg-print={audience === a}
-							class:text-paper={audience === a}
+							aria-controls="faq-panel"
+							class="min-h-11 rounded px-4 text-sm font-medium transition-colors {audience === a
+								? 'bg-paper text-print shadow-[0_1px_2px_rgb(15_29_54/0.12)]'
+								: 'text-print-2 hover:text-print'}"
 							onclick={() => (audience = a)}
 						>
 							{t.faq[a]}
@@ -271,22 +210,26 @@
 					{/each}
 				</div>
 			</div>
-			<div class="divide-y divide-rule border-y border-rule lg:col-span-8" role="tabpanel">
+			<div
+				id="faq-panel"
+				class="card divide-y divide-rule lg:col-span-8"
+				role="tabpanel"
+				aria-labelledby="faq-tab-{audience}"
+			>
 				{#each faqFor as f (f.id)}
-					<details class="group py-1">
+					<details class="group">
 						<summary
-							class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-3 text-lg font-semibold"
+							class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 px-5 py-3 text-[16px] font-semibold"
 						>
-							{f.question}
-							<span
-								class="grid size-8 shrink-0 place-items-center rounded-full border border-print/30 transition-transform group-open:rotate-45"
-								aria-hidden="true"
-							>
-								<Icon name="close" size={14} class="rotate-45" />
-							</span>
+							{nbsp(f.question)}
+							<Icon
+								name="chevron-down"
+								size={18}
+								class="shrink-0 text-print-3 transition-transform group-open:rotate-180"
+							/>
 						</summary>
-						<p class="max-w-[68ch] pb-5 text-[16px] leading-relaxed whitespace-pre-line text-print-2">
-							{f.answer}
+						<p class="max-w-[68ch] px-5 pb-5 text-[16px] leading-relaxed whitespace-pre-line text-print-2">
+							{nbsp(f.answer)}
 						</p>
 					</details>
 				{/each}
@@ -295,38 +238,20 @@
 	</section>
 {/if}
 
-<section class="mx-auto mt-16 max-w-7xl px-5 md:px-8">
-	<div class="relative overflow-hidden rounded-xl bg-mark px-6 py-12 md:px-14 md:py-16">
-		<div class="relative grid items-end gap-8 md:grid-cols-[1fr_auto]">
-			<div>
-				<h2 class="font-serif text-4xl leading-tight md:text-5xl">{t.closing.title}</h2>
-				<p class="mt-3 max-w-xl text-[17px] text-print-2">{t.closing.text}</p>
-			</div>
-			<div class="flex flex-wrap gap-4">
-				<a href="/start" class="pbtn !shadow-[3px_3px_0_0_var(--color-print)]">
-					{portal.cta}
-					<Icon name="arrow-right" />
-				</a>
-				<a href="/pro-skoly" class="pbtn pbtn-outline">{t.closing.secondary}</a>
-			</div>
-		</div>
-		<Icon
-			name="hook"
-			size={220}
-			class="pointer-events-none absolute -top-10 -right-8 text-print/[0.07] md:right-6"
-		/>
+<section class="mx-auto max-w-7xl px-5 md:px-8" aria-labelledby="pred">
+	<div class="grid gap-4 border-t border-rule pt-10 md:pt-12 lg:grid-cols-12 lg:gap-10">
+		<h2 id="pred" class="text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem] lg:col-span-4">
+			{t.before.title}
+		</h2>
+		<ul class="flex flex-wrap gap-x-8 lg:col-span-8 lg:items-center">
+			{#each t.before.links as l (l.href)}
+				<li>
+					<a href={l.href} class="plink inline-flex min-h-11 items-center gap-1.5 text-[16px] font-medium">
+						{l.label}
+						<Icon name="arrow-right" size={16} />
+					</a>
+				</li>
+			{/each}
+		</ul>
 	</div>
 </section>
-
-<style>
-	.seg {
-		background: var(--color-paper);
-	}
-	.seg.quiz {
-		background: var(--color-ink);
-		color: var(--color-lure);
-	}
-	.seg.reveal {
-		background: var(--color-mark);
-	}
-</style>

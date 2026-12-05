@@ -41,6 +41,16 @@ export interface RealCase {
 }
 export interface Tip {
 	text: string;
+	/** Short label, used when the tip is shown in a definition list. */
+	term?: string;
+	source: Source;
+	extraSources?: Source[];
+}
+export interface ReportChannel {
+	/** What to report. */
+	what: string;
+	/** Where to report it. */
+	where: string;
 	source: Source;
 	extraSources?: Source[];
 }
@@ -239,7 +249,7 @@ export const helplines: Helpline[] = [
 			'Chat na linkabezpeci.cz/chat (denně 9–13 a 15–19 h)',
 			'E-mail pomoc@linkabezpeci.cz (odpověď do 3 pracovních dnů)'
 		],
-		note: 'Nemusíš říkat jméno ani jiné osobní údaje, jsi anonymní. Služba je zdarma.',
+		note: 'Je to zdarma a nemusíš říkat, kdo jsi.',
 		source: LB_POMOC,
 		extraSources: [PCR_DETI]
 	},
@@ -247,7 +257,7 @@ export const helplines: Helpline[] = [
 		number: '116 006',
 		name: 'Linka pomoci obětem (Bílý kruh bezpečí)',
 		who: 'Oběti kriminality a domácího násilí.',
-		when: 'Nonstop, 7 dní v týdnu, 365 dní v roce.',
+		when: 'Nonstop',
 		how: ['Telefon 116 006 (zdarma)'],
 		note: 'Hovory se nenahrávají a konzultantům se nezobrazuje číslo volajícího.',
 		source: LINKA_116006,
@@ -257,7 +267,7 @@ export const helplines: Helpline[] = [
 		number: '606 021 021',
 		name: 'Rodičovská linka',
 		who: 'Dospělí, kteří se starají o děti: rodiče, prarodiče, pedagogové.',
-		when: 'Telefon po–čt 9–21 h, pá 9–17 h (v pracovní dny); chat v neděli 17–21 h.',
+		when: 'Telefon v pracovní dny: po–čt 9–21 h, pá 9–17 h. Chat v neděli 17–21 h.',
 		how: [
 			'Telefon 606 021 021',
 			'Chat (v neděli 17–21 h)',
@@ -274,7 +284,7 @@ export const helplines: Helpline[] = [
 export const alreadyHappened: Step[] = [
 	{
 		title: 'Řekni to dospělému',
-		body: 'Neřeš to sám nebo sama. Svěř se rodiči, učiteli nebo jinému dospělému, kterému věříš: „Není to žalování, je to říkání o pomoc.“',
+		body: 'Rodiči, učiteli nebo jinému dospělému, kterému věříš. Když to doma říct nemůžeš, volej Linku bezpečí 116 111.',
 		source: LB_ONLINE,
 		extraSources: [PCR_POMOC]
 	},
@@ -285,7 +295,7 @@ export const alreadyHappened: Step[] = [
 	},
 	{
 		title: 'Hned do banky (s dospělým)',
-		body: 'Odešly peníze nebo jsi prozradil údaje ke kartě či bankovnictví? Zavolejte s dospělým hned do banky na číslo z karty, aplikace nebo webu banky, nikdy na číslo ze zprávy. Rychlá reakce může pomoct.',
+		body: 'Když odešly peníze nebo někdo zná údaje z tvé karty či bankovnictví, zavolej s dospělým hned do banky na číslo z karty, aplikace nebo webu banky, nikdy na číslo ze zprávy. Rychlá reakce může pomoct.',
 		source: KT_POMOC,
 		extraSources: [PCR_POMOC]
 	},
@@ -297,7 +307,7 @@ export const alreadyHappened: Step[] = [
 	},
 	{
 		title: 'Změň hesla, nejdřív e-mail',
-		body: 'Hesla měň z jiného, bezpečného zařízení a začni e-mailem, pak ostatní účty. Kde jsi měl stejné heslo, změň ho všude.',
+		body: 'Hesla měň z jiného, bezpečného zařízení a začni e-mailem, pak ostatní účty. Pokud máš stejné heslo i jinde, změň ho všude.',
 		source: KT_POMOC
 	},
 	{
@@ -313,8 +323,8 @@ export const alreadyHappened: Step[] = [
 		extraSources: [PCR_PODEZRELA]
 	},
 	{
-		title: 'Nahlas to platformě a policii',
-		body: 'Podvodný profil, inzerát nebo kopii svého účtu nahlas přímo na platformě. Podvod oznam Policii ČR na lince 158 nebo na kterékoli služebně.',
+		title: 'Oznam to policii',
+		body: 'Podvod oznam Policii ČR na lince 158 nebo na kterékoli služebně.',
 		source: PCR_PODEZRELA,
 		extraSources: [KT_POMOC]
 	},
@@ -345,10 +355,12 @@ export const rule3z: { steps: [string, string, string]; explain: string[]; sourc
 
 export const redFlags: Tip[] = [
 	{
-		text: 'Spěch a strach: „Váš účet bude zablokován.“, „Zásilka nebyla doručena.“ Naléhavost má vypnout přemýšlení.',
+		term: 'Spěch a strach',
+		text: 'Zpráva spěchá nebo straší, třeba „Váš účet bude zablokován.“ nebo „Zásilka nebyla doručena.“',
 		source: PCR_SMS
 	},
 	{
+		term: 'Odkaz ve zprávě',
 		text: 'Nečekaná zpráva s odkazem. Zkracovače adres skryjí, kam odkaz doopravdy vede.',
 		source: PCR_SMS
 	},
@@ -357,17 +369,20 @@ export const redFlags: Tip[] = [
 		source: PCR_SMS
 	},
 	{
-		text: 'Někdo chce kód z SMS, i „kamarád“, prý kvůli hlasování nebo soutěži. Kód slouží jen k potvrzení kroku, který děláš ty sám.',
+		term: 'Kód z SMS',
+		text: 'Někdo chce kód z SMS, i „kamarád“, prý kvůli hlasování nebo soutěži. Kód slouží jen k potvrzení kroku, který děláš ty.',
 		source: KT_MPLATBY,
 		extraSources: [PCR_SOCIAL]
 	},
 	{
+		term: 'Kupující z bazaru',
 		text: '„Kupující“ z bazaru pošle odkaz kvůli dopravě nebo platbě a chce údaje z karty či přihlášení do banky. K přijetí peněz stačí číslo účtu.',
 		source: PCR_INZERCE,
 		extraSources: [PAN_PROKOUKL]
 	},
 	{
-		text: 'Tlak na tajnost: „Nikomu nic neříkejte.“, „Máte povinnost mlčenlivosti.“ Podvodník nechce, aby ses s někým poradil.',
+		term: 'Tajnost',
+		text: 'Chce, aby to zůstalo mezi vámi, třeba „Nikomu nic neříkejte.“ nebo „Máte povinnost mlčenlivosti.“ Podvodník nechce, aby ses s někým poradil.',
 		source: PCR_TELEFONATY
 	},
 	{
@@ -380,10 +395,12 @@ export const redFlags: Tip[] = [
 		source: PCR_AHOJ_MAMI
 	},
 	{
-		text: 'Něco zadarmo: herní měna, vzácné předměty, levné účty, dárky nebo soutěže. Cílem bývají přihlašovací údaje nebo peníze.',
+		term: 'Něco zadarmo',
+		text: 'Herní měna, vzácné předměty, levné účty, dárky nebo soutěže. Cílem bývají přihlašovací údaje nebo peníze.',
 		source: PCR_HRY
 	},
 	{
+		term: 'Snadný výdělek',
 		text: 'Vysoká odměna za minimum práce, spěch, mlčenlivost a cizí peníze na tvém účtu. Takhle vypadá nábor „bílých koní“.',
 		source: PCR_SNADNY_VYDELEK,
 		extraSources: [PCR_BILY_KUN]
@@ -410,6 +427,7 @@ export const redFlags: Tip[] = [
 		source: PCR_JAK_NENALETET
 	},
 	{
+		term: 'Deepfake',
 		text: 'Ani videohovor nebo známý hlas nestačí jako důkaz, útočníci používají deepfake.',
 		source: PCR_TELEFONATY,
 		extraSources: [PCR_JAK_NENALETET]
@@ -428,7 +446,7 @@ export const parentTips: Tip[] = [
 		source: PCR_HRY
 	},
 	{
-		text: '„Nejdůležitější prevencí není zákaz internetu ani online her.“ Je to důvěra: dítě, které se nebojí trestu ani výčitek, se svěří včas.',
+		text: 'Dítě, které se nebojí trestu ani výčitek, se vám svěří včas. Podle Policie ČR je to lepší prevence než zákaz internetu nebo her.',
 		source: PCR_HRAJU
 	},
 	{
@@ -436,7 +454,7 @@ export const parentTips: Tip[] = [
 		source: PCR_HRY
 	},
 	{
-		text: 'Když je dítě vydíráno nebo pod tlakem, nečekejte: zachovejte důkazy, přerušte kontakt s pachatelem a obraťte se na Policii ČR.',
+		text: 'Když je dítě vydíráno nebo pod tlakem, nečekejte. Zachovejte důkazy, přerušte kontakt s pachatelem a obraťte se na Policii ČR.',
 		source: PCR_HRAJU
 	},
 	{
@@ -613,48 +631,60 @@ export const realCases: RealCase[] = [
 
 // ---------------------------------------------------------------- where to report
 
-export const reportChannels: Tip[] = [
+export const reportChannels: ReportChannel[] = [
 	{
-		text: 'Policie ČR: linka 158 nebo kterákoli služebna. Přijímá oznámení internetových, bazarových i investičních podvodů a podvodných telefonátů.',
+		what: 'Podvod',
+		where:
+			'Policie ČR: linka 158 nebo kterákoli služebna. Přijímá oznámení internetových, bazarových i investičních podvodů a podvodných telefonátů.',
 		source: PCR_PODVODY_DIG,
 		extraSources: [KT_POMOC]
 	},
 	{
-		text: 'Banka: hned, když odešly peníze nebo jsi prozradil údaje. Volej na číslo z karty, aplikace nebo webu banky.',
+		what: 'Odešly peníze nebo někdo zná údaje z karty',
+		where: 'Banka, hned. Volej na číslo z karty, aplikace nebo webu banky.',
 		source: KT_POMOC
 	},
 	{
-		text: 'Podezřelý český bankovní účet nahlas bance, která ho vede. Poznáš ji podle koncovky čísla účtu.',
+		what: 'Podezřelý český bankovní účet',
+		where: 'Banka, která účet vede. Poznáš ji podle koncovky čísla účtu.',
 		source: PCR_PODEZRELA
 	},
 	{
-		text: 'Podvodnou SMS přepošli na 7726. Číslo je společné pro všechny operátory a nahlášení je zdarma; některé telefony mají tlačítko pro nahlášení přímo u zprávy.',
+		what: 'Podvodná SMS',
+		where:
+			'Přepošli ji na 7726. Číslo je společné pro všechny operátory a nahlášení je zdarma; některé telefony mají tlačítko pro nahlášení přímo u zprávy.',
 		source: O2_7726,
 		extraSources: [VODAFONE_7726, PCR_SMS]
 	},
 	{
-		text: 'Podvodný hovor jde u některých operátorů nahlásit SMS na 7726 ve tvaru: Podvod (číslo volajícího, čas volání).',
+		what: 'Podvodný hovor',
+		where: 'U některých operátorů SMS na 7726 ve tvaru: Podvod (číslo volajícího, čas volání).',
 		source: PCR_PODEZRELA
 	},
 	{
-		text: 'Podvodný profil, reklamu nebo kopii svého účtu nahlas přímo platformě. Když profil napodobuje skutečného člověka, pomůže, když ho nahlásí víc lidí.',
+		what: 'Podvodný profil, reklama nebo kopie tvého účtu',
+		where: 'Přímo platforma. Když profil napodobuje skutečného člověka, pomůže, když ho nahlásí víc lidí.',
 		source: PCR_PODEZRELA,
 		extraSources: [PCR_SOCIAL]
 	},
 	{
-		text: 'Podezřelý e-mail označ jako spam.',
+		what: 'Podezřelý e-mail',
+		where: 'Ve schránce ho označ jako spam.',
 		source: PCR_PODEZRELA
 	},
 	{
-		text: 'Podezřelý kybernetický incident, například phishing, může veřejnost nahlásit národnímu týmu CSIRT.CZ přes formulář na csirt.cz.',
+		what: 'Phishing a jiné kybernetické útoky',
+		where: 'Národní tým CSIRT.CZ, formulář na csirt.cz.',
 		source: CSIRT
 	},
 	{
-		text: 'Intimní nebo jiný nezákonný obsah na internetu nahlas na webu Stop online (stoponline.cz).',
+		what: 'Intimní nebo jiný nezákonný obsah',
+		where: 'Stop online, stoponline.cz.',
 		source: LB_ONLINE
 	},
 	{
-		text: 'Když je obětí dítě, lze se obrátit i na orgán sociálně-právní ochrany dětí (OSPOD).',
+		what: 'Obětí je dítě',
+		where: 'Také orgán sociálně-právní ochrany dětí (OSPOD).',
 		source: PCR_POMOC
 	}
 ];

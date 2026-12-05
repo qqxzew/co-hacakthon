@@ -1,6 +1,6 @@
 <!--
-  Portal header. Desktop: wordmark, four links, one CTA. Phone: wordmark + "Menu" opens a full-height
-  paper sheet with big numbered links. A thin help strip sits on top of every portal page.
+  Portal header: a thin navy help strip, then a white bar with the wordmark, navigation and one CTA.
+  Below lg the navigation opens as a plain list under the bar.
 -->
 <script lang="ts">
 	import { page } from '$app/state';
@@ -10,9 +10,12 @@
 
 	let open = $state(false);
 	const isActive = (href: string) => page.url.pathname === href || page.url.pathname.startsWith(href + '/');
+	const tel = (n: string) => `tel:${n.replace(/\s/g, '')}`;
+	// /pomoc lists the numbers itself, in big cards.
+	const onHelp = $derived(isActive('/pomoc'));
 
 	$effect(() => {
-		// Close the sheet on navigation.
+		// Close the menu on navigation.
 		void page.url.pathname;
 		open = false;
 	});
@@ -29,39 +32,57 @@
 	{portal.skip}
 </a>
 
-<div class="border-b border-rule bg-paper-2 text-[13px] text-print-2 print:hidden">
-	<div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-1.5 md:px-8">
-		<p class="truncate">
-			{portal.helpStrip.lead}
-			<a class="plink font-semibold text-print" href="/pomoc">{portal.helpStrip.link}</a>
-		</p>
-		<p class="num flex shrink-0 gap-4 font-semibold text-print">
-			<a href="tel:158" class="hover:text-signal">{common.help.police.number}</a>
-			<a href="tel:116111" class="hidden hover:text-signal sm:inline">
-				{common.help.linka.number} <span class="font-normal text-print-2">{common.help.linka.label}</span>
+{#if !onHelp}
+	<div class="bg-print text-[13px] text-paper/80 print:hidden">
+		<div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
+			<a
+				href="/pomoc"
+				class="flex min-h-11 items-center underline-offset-2 hover:text-paper hover:underline md:min-h-9"
+			>
+				<span class="sm:hidden">{portal.helpStrip.short}</span>
+				<span class="hidden sm:inline">{portal.helpStrip.link}</span>
 			</a>
-		</p>
+			<p class="num flex shrink-0 items-center gap-4 sm:gap-5">
+				<a
+					href={tel(common.help.police.number)}
+					class="flex min-h-11 min-w-11 items-center justify-center gap-1.5 hover:text-paper md:min-h-9"
+				>
+					<span class="sm:hidden">{portal.helpStrip.police}</span>
+					<span class="hidden sm:inline">{common.help.police.label}</span>
+					<span class="font-semibold text-paper">{common.help.police.number}</span>
+				</a>
+				<a
+					href={tel(common.help.linka.number)}
+					class="flex min-h-11 min-w-11 items-center justify-center gap-1.5 hover:text-paper md:min-h-9"
+				>
+					<span>{common.help.linka.label}</span>
+					<span class="font-semibold text-paper">{common.help.linka.number}</span>
+				</a>
+			</p>
+		</div>
 	</div>
-</div>
+{/if}
 
-<header class="sticky top-0 z-40 border-b border-print/10 bg-paper/95 backdrop-blur-[2px] print:hidden">
-	<div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 md:h-[4.5rem] md:px-8">
-		<a href="/" class="shrink-0" aria-label={common.brand}>
-			<Logo tone="paper" class="text-[1.35rem] md:text-[1.6rem]" />
+<header class="sticky top-0 z-40 border-b border-rule bg-paper print:hidden">
+	<div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 md:px-8">
+		<a href="/" class="flex min-h-11 shrink-0 items-center" aria-label={common.brand}>
+			<Logo tone="paper" class="text-[1.2rem] md:text-[1.35rem]" />
 		</a>
 
-		<nav class="hidden items-center gap-7 lg:flex" aria-label="Hlavní">
+		<nav class="hidden h-full items-stretch gap-6 lg:flex" aria-label={portal.navLabel}>
 			{#each portal.nav as l (l.href)}
 				<a
 					href={l.href}
-					class="relative py-1 text-[15px] font-medium text-print-2 transition-colors hover:text-print"
+					class="navlink flex items-center border-b-2 border-transparent pt-0.5 text-[15px] font-medium text-print-2 transition-colors hover:text-print"
 					class:active={isActive(l.href)}
 					aria-current={isActive(l.href) ? 'page' : undefined}
 				>
 					{l.label}
 				</a>
 			{/each}
-			<a href="/start" class="pbtn !min-h-11 !py-2 text-[15px]">{portal.cta}</a>
+			<span class="flex items-center">
+				<a href="/start" class="pbtn !min-h-10 !py-2 text-[15px]">{portal.cta}</a>
+			</span>
 		</nav>
 
 		<button
@@ -74,50 +95,37 @@
 			<Icon name={open ? 'close' : 'menu'} size={22} />
 		</button>
 	</div>
+
+	{#if open}
+		<div
+			id="site-menu"
+			class="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-t border-rule bg-paper px-5 pt-2 pb-10 lg:hidden"
+		>
+			<nav aria-label={portal.navLabel}>
+				<ul class="divide-y divide-rule border-b border-rule">
+					{#each [...portal.nav, ...portal.navMore] as l (l.href)}
+						<li>
+							<a
+								href={l.href}
+								class="flex min-h-13 items-center justify-between text-[17px] font-medium"
+								class:text-signal={isActive(l.href)}
+								aria-current={isActive(l.href) ? 'page' : undefined}
+							>
+								{l.label}
+								<Icon name="arrow-right" size={16} class="text-print-3" />
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</nav>
+			<a href="/start" class="pbtn mt-6 w-full">{portal.cta}</a>
+		</div>
+	{/if}
 </header>
 
-{#if open}
-	<div
-		id="site-menu"
-		class="paper grain fixed inset-x-0 top-[calc(4rem+29px)] bottom-0 z-30 overflow-y-auto px-5 pt-6 pb-10 lg:hidden"
-	>
-		<nav aria-label="Menu">
-			<ol class="divide-y divide-rule border-y border-rule">
-				{#each [...portal.nav, ...portal.navMore] as l, i (l.href)}
-					<li class="animate-rise" style="animation-delay: {i * 35}ms">
-						<a href={l.href} class="flex min-h-14 items-baseline gap-4 py-3">
-							<span class="num w-6 font-mono text-xs text-print-3">{String(i + 1).padStart(2, '0')}</span>
-							<span class="font-serif text-[1.65rem] leading-tight" class:text-signal={isActive(l.href)}>
-								{l.label}
-							</span>
-						</a>
-					</li>
-				{/each}
-			</ol>
-		</nav>
-		<a href="/start" class="pbtn mt-8 w-full justify-center">{portal.cta} <Icon name="arrow-right" /></a>
-		<div class="mt-10 grid grid-cols-2 gap-3 text-sm">
-			{#each [common.help.police, common.help.linka] as h (h.number)}
-				<a href="tel:{h.number.replace(/\s/g, '')}" class="rounded-md border border-rule p-3">
-					<span class="num block font-mono text-xl font-semibold">{h.number}</span>
-					<span class="text-print-2">{h.label}</span>
-				</a>
-			{/each}
-		</div>
-	</div>
-{/if}
-
 <style>
-	.active {
+	.navlink.active {
 		color: var(--color-print);
-	}
-	.active::after {
-		content: '';
-		position: absolute;
-		inset: auto -2px -2px -2px;
-		height: 0.45em;
-		background: var(--color-mark);
-		z-index: -1;
-		transform: skewX(-12deg);
+		border-bottom-color: var(--color-signal);
 	}
 </style>

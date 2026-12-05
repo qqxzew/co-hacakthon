@@ -6,20 +6,21 @@ The living reference is `/dev/ui` (mock mode). Tokens are in `src/app.css`. This
 
 The lesson _is_ a lure. The game looks like a slick night-time mobile game played on a dark lake, in
 fishing-lure colours: chartreuse and blaze orange. Kids never feel "police lesson" until the reveal.
-The portal (for teachers, parents and the jury) is the opposite: warm paper, ink and a highlighter pen.
-It feels like a well-made public-service magazine, where someone marked the hooks in a scam message by hand.
+The portal (for teachers, parents and the jury) is the opposite: a sober civic information site, the kind
+a police force or a ministry would publish. White page, navy text, blue links, plain cards. It must not
+borrow the game look.
 
 Two surfaces:
 
-|                   | **lake** (game: `/play`, `/host`)                                                                            | **paper** (portal, `/start`, report, admin)        |
-| ----------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
-| Wrapper class     | `lake` (+ `ripple` for the background)                                                                       | `paper` (+ `grain` for texture)                    |
-| Background / text | `bg-ink` `text-bone`, muted `text-mute`                                                                      | `bg-paper` `text-print`, muted `text-print-2/3`    |
-| Accent            | `lure` (primary), `blaze` (secondary), `alarm`, `ok`                                                         | `mark` (highlighter), `signal` (links, focus)      |
-| Display type      | Archivo, `font-black wide` (expanded)                                                                        | Newsreader serif (`font-serif`) for headlines      |
-| UI type           | Archivo                                                                                                      | Archivo                                            |
-| Buttons           | `.btn` (+ `btn-blaze`, `btn-ghost`, `btn-alarm`, `btn-ok`, `btn-bone`, `btn-sm`, `btn-lg`): chunky, 3D press | `.pbtn` / `.pbtn-outline`: ink, hard offset shadow |
-| Radius            | big and soft: `rounded-2xl`, `rounded-[1.6rem]`                                                              | small: `rounded-md`, max `rounded-xl`              |
+|                   | **lake** (game: `/play`, `/host`)                                                                            | **paper** (portal, `/start`, report, admin)                    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
+| Wrapper class     | `lake` (+ `ripple` for the background)                                                                       | `paper` (`grain` is a no-op, no texture)                       |
+| Background / text | `bg-ink` `text-bone`, muted `text-mute`                                                                      | white `bg-paper`, `text-print` (navy), `text-print-2/3`        |
+| Accent            | `lure` (primary), `blaze` (secondary), `alarm`, `ok`                                                         | `signal` blue (links, buttons, focus), `warn` red, `mark` tint |
+| Display type      | Archivo, `font-black wide` (expanded)                                                                        | Archivo `font-semibold`, sentence case, no italics             |
+| UI type           | Archivo                                                                                                      | Archivo                                                        |
+| Buttons           | `.btn` (+ `btn-blaze`, `btn-ghost`, `btn-alarm`, `btn-ok`, `btn-bone`, `btn-sm`, `btn-lg`): chunky, 3D press | `.pbtn` solid blue / `.pbtn-outline` white with border         |
+| Radius            | big and soft: `rounded-2xl`, `rounded-[1.6rem]`                                                              | small: `rounded-md` / `rounded-lg` (`.card`)                   |
 
 Scenario content (`ScenarioView`) always renders in the device font (`font-phone`), so a fake message looks real.
 
@@ -28,7 +29,7 @@ Scenario content (`ScenarioView`) always renders in the device font (`font-phone
 - **No** purple/blue gradients, glassmorphism cards, glowing blobs, "✨", emoji used as section icons, or a centered hero with a pill badge above the headline.
 - **No** grid of 3 identical cards, each with an icon in a circle, a title and two lines. If you have 3 things, give them different weights: a big numeral, a pull quote, a real example.
 - **No** lorem ipsum, "Lorem", "Feature 1" or generic marketing filler ("Unlock the power of…"). Every line is real Czech copy for this product.
-- Layouts are asymmetric and editorial: use a 12-col grid, offset columns, margin notes, rules (`border-rule`), big numerals (`wide font-black`), and real content (a scam message, a number with its source).
+- Game layouts can be loud and asymmetric: big numerals (`wide font-black`), offset columns, real content (a scam message, a number with its source). The portal is calm and aligned (see below).
 - Use our own `Icon.svelte` set, sparingly. Don't add icon libraries.
 - Real data from contracts/fixtures or real sources only. Never invent numbers, cases or quotes.
 - Motion has a purpose: things arrive (`animate-rise`), wobble on a wrong answer (`animate-wobble`), the caron dangles. Svelte transitions are fine. Always respect `prefers-reduced-motion` (already global).
@@ -44,17 +45,41 @@ Scenario content (`ScenarioView`) always renders in the device font (`font-phone
 
 ## Portal (paper) specifics
 
-- Readable measure: `max-w-[68ch]` for body text, `text-[17px]/[1.6]` or larger.
-- Headlines in Newsreader, sentence case, can use `.mark` on the key phrase (one per screen, not everywhere).
-- Sources are visible and real: a small `↗` external link with the source name, e.g. "Policie ČR".
-- Calls to action: `.pbtn`. Secondary links: `.plink`.
+Think of a well-made Czech government or police information page, without copying any real branding or logo.
+
+- **Page:** white, container `max-w-7xl px-5 md:px-8`, one 12-column grid. Sections repeat one pattern: heading in
+  `lg:col-span-4`, content in `lg:col-span-8`. Light grey bands (`bg-paper-2` with `border-y border-rule`) are used
+  sparingly, for one or two sections per page.
+- **Type:** headings are plain labels in sentence case, `font-semibold`: h1 `text-[2rem] md:text-[2.5rem]`, section h2
+  `text-2xl md:text-[1.75rem]`. No italics, no eyebrows above every heading, no decorative numerals. Body
+  `text-[15.5px]`–`text-[17px]`, `text-print-2`, measure `max-w-[60ch]`–`max-w-[68ch]`.
+- **Components:** `.card` (white, 1px `border-rule`, small shadow) for grouped content; lists inside cards use
+  `divide-y divide-rule` with `px-5 py-4` rows. Tables and `dl` for facts. Numbered steps as `1.`, `2.` in a card.
+  Accent box: `.card border-l-4 border-l-signal` (or `border-l-warn` for threats).
+- **Colour:** navy text, blue (`signal`) for links, buttons, pins and focus; `warn` red only for errors and threat
+  boxes. `mark` is a quiet light-blue tint (selected states, the quiz segment of a timeline), never a highlighter.
+- **Header:** thin navy help strip (Pomoc při podvodu, 158, 116 111; hidden on `/pomoc`, which lists the numbers
+  itself), then a white bar with a bottom border: wordmark,
+  nav (active item gets a 2px blue underline), one `.pbtn`. **Footer:** navy, simple columns (Kam volat, links).
+- **Figures:** `AnnotatedPhone` is an explanatory figure: a small numbered blue marker after each signal in the
+  message (no highlight on the text) and a numbered list of short sans labels beside or under the phone, which sits
+  in a bordered screen frame. No hand-drawn marks, no leader lines across the text.
+- **Don't:** highlighter marks, sticker or hard offset shadows, rotated ornaments, watermarks, the dark lake band,
+  serif pull quotes.
+- Sources are visible and real: the source name as a link, e.g. "Policie ČR – Pomoc v nouzi". Long source lists go
+  at the bottom of the page.
+- Czech typography: glue one-letter prepositions and number+unit with `nbsp()` from `$lib/ui/portal/nbsp`.
+- Calls to action: `.pbtn`. Secondary: `.pbtn-outline`. Text links: `.plink`.
 
 ## Copy (Czech)
 
+Read `COPY.md` before writing any Czech string. It lists the patterns that make text read as generated
+(slogans, triads, "not X but Y", rhetorical questions, reassurance padding, repeated privacy facts) and bans them.
+
 - Kids (game): casual "ty", short, game slang where natural, never moralizing, never blaming ("Naletěl jsi" is fine at the reveal; "Měl jsi být opatrnější" is not).
-- Teachers/parents (portal): calm, concrete, "vy". Say what happens and why.
+- Teachers/parents (portal): formal "vy", factual and short, like a good school or police leaflet. `/pomoc`: imperative "ty", numbers first.
 - All strings live in `src/lib/i18n/cs/*.ts`, one file per area.
-- Allowed facts only: 3Z = Zastav – Zavěs – Zkontroluj; 158 police, 112 emergency, 116 111 Linka bezpečí (children and young people up to 26, nonstop, anonymous, also chat), 116 006 Bílý kruh bezpečí. Never promise money comes back ("Rychlá reakce může pomoct" is the most we say).
+- Allowed facts only: 3Z = Zastav – Zavěs – Zkontroluj; 158 police, 112 emergency, 116 111 Linka bezpečí (children and students up to 26; phone nonstop, free, can be anonymous; chat only 9–13 and 15–19 h), 116 006 Bílý kruh bezpečí. Never promise money comes back ("Rychlá reakce může pomoct" is the most we say).
 - Never render the word "bezpečné" in AI-check results.
 
 ## Accessibility

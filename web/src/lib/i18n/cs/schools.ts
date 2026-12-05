@@ -1,97 +1,99 @@
-/** /pro-skoly: parent letter, processing terms, teacher guide. */
+/** /pro-skoly: parent letter, teacher guide, processing terms. Rules: web/COPY.md. */
 export const schools = {
-	title: 'Pro školy a rodiče · Hodina s háčkem',
-	description: 'Dopis rodičům k vytištění, podmínky zpracování a krátký návod pro učitele.',
-	eyebrow: 'Podklady',
-	h1: 'Co poslat rodičům a co si přečíst před hodinou',
+	title: 'Pro školy · Hodina s háčkem',
+	description: 'Dopis rodičům k vytištění, návod na hodinu pro učitele a podmínky zpracování údajů.',
+	h1: 'Podklady pro školy',
+	tocLabel: 'Obsah stránky',
 	toc: [
 		{ id: 'dopis', label: 'Dopis rodičům' },
-		{ id: 'navod', label: 'Návod pro učitele' },
+		{ id: 'navod', label: 'Návod na hodinu' },
 		{ id: 'zpracovani', label: 'Podmínky zpracování' }
 	],
 	letter: {
-		eyebrow: 'K vytištění',
 		title: 'Dopis rodičům',
 		print: 'Vytisknout dopis',
-		hint: 'Doplňte datum a třídu ručně. Dopis se vytiskne bez webu okolo.',
+		hint: 'Datum a třídu doplňte ručně. Vytiskne se jen dopis.',
+		subtitle: 'Informace pro rodiče',
 		greeting: 'Vážení rodiče,',
-		blanks: { date: 'dne', klass: 've třídě', teacher: 'vyučující' },
+		blanks: { date: 'dne', klass: 've třídě' },
 		paragraphs: [
-			'proběhne preventivní hodina „Hodina s háčkem“ o podvodech na internetu a v telefonu. Je určená žákům od 13 do 15 let.',
-			'Navenek jde o rychlý kvíz na telefonech. Během hry žákům přijdou i zprávy, které vypadají jako skutečné podvody: falešný kód z SMS, „podpora“, která chce přihlášení, nebo spolužák s jiným písmenem v přezdívce. Žáci o tom vědí předem: hra je na začátku upozorní, že v ní můžou být podrazy. Na konci hodiny každý uvidí, čím se nechal nachytat, a proberete, jak to poznat a co dělat.',
-			'Nic skutečného z telefonu neodchází. Hra nechce jméno, e-mail ani telefonní číslo, neukládá cookies, nečte fotky ani kontakty a po konci hodiny se všechno smaže. Žádné hodnocení jednotlivých žáků nevzniká.'
+			'proběhne preventivní hodina o podvodech na internetu a v mobilu. Budeme hrát hru Hodina s háčkem.',
+			'Děti budou na svých telefonech hrát kvíz. Hra jim mezitím pošle několik zpráv, jaké píšou podvodníci, třeba žádost o kód z SMS. Při připojení se dozvědí, že ve hře můžou být podrazy. Na konci každý uvidí, na co reagoval, a společně probereme, jak takovou zprávu poznat a co dělat.',
+			'Do hry děti nepíšou jméno. Závěrečná zpráva pro mě obsahuje jen souhrn za třídu, bez jmen a přezdívek. Po hodině se všechno smaže.',
+			'Prosím, neříkejte dětem předem, o čem hodina bude. Hra funguje jen tehdy, když to nevědí.'
 		],
 		talk: {
-			title: 'Jak o tom mluvit doma',
+			title: 'Jak o hodině mluvit doma',
 			items: [
-				'Zeptejte se, co ve hře poznalo a na co skočilo. Bez výčitek: naletět může každý.',
-				'Domluvte se, že když dítěti někdo píše o penězích, kódech nebo heslech, nejdřív to řekne vám.',
-				'Ukažte mu, jak si ověřit zprávu jinou cestou: zavolat na známé číslo, otevřít aplikaci sám, zeptat se kamaráda osobně.'
+				'Zeptejte se, které zprávy dítě ve hře poznalo a na které reagovalo.',
+				'Domluvte se, že když po dítěti někdo chce peníze, kód nebo heslo, nejdřív to řekne vám.',
+				'Když vám dítě napíše z nového čísla, zavolejte mu na to staré.'
 			]
 		},
-		helpTitle: 'Kdyby se něco stalo',
+		helpTitle: 'Kam volat',
 		closing: 'S pozdravem',
 		signature: 'podpis vyučujícího'
 	},
 	guide: {
-		eyebrow: 'Pro učitele',
 		title: 'Návod na hodinu',
 		steps: [
 			{
 				t: 'Před hodinou',
-				d: 'Na stránce Začít hodinu zvolte třídu a délku kvízu. Otevřete ji na počítači u projektoru. Žákům předem neříkejte, o čem hodina je.'
+				d: 'Na stránce Začít hodinu zvolte ročník a délku kvízu. Stránku otevřete na počítači u projektoru. Žákům předem neříkejte, o čem hodina bude.'
 			},
 			{
-				t: 'Lobby (0–3 min)',
-				d: 'Na projektoru je kód a QR kód. Žáci se připojí telefonem, hra jim vylosuje přezdívku. Můžete se připojit i vy, tlačítkem Připojit se jako hráč.'
+				t: 'Připojení, 0–3 min',
+				d: 'Na projektoru je kód a QR kód. Žáci se připojí telefonem a dostanou přezdívku. Sami se připojíte tlačítkem Připojit se jako hráč.'
 			},
 			{
-				t: 'Video a kvíz (3–25 min)',
-				d: 'Hru řídíte mezerníkem a malým panelem v rohu. Když se žák zeptá, jestli se hra pokazila, stačí: „Nevím, já hraju taky.“'
+				t: 'Video a kvíz, 3–25 min',
+				d: 'Hru ovládáte mezerníkem nebo panelem v rohu projektoru. Když se žák zeptá, jestli je hra rozbitá, odpovězte, že nevíte a hrajete taky.'
 			},
 			{
-				t: 'Odhalení (25–33 min)',
-				d: 'Hra sama ukáže, kolik zpráv nebylo součástí kvízu. Každý žák si projde své karty na telefonu. Body ztracené kvůli podrazům se všem vrátí.'
+				t: 'Odhalení, 25–33 min',
+				d: 'Projektor ukáže, kolik podvodných zpráv hra poslala. Žáci si na telefonu projdou, jak na ně reagovali, a ztracené body dostanou zpět.'
 			},
 			{
-				t: 'Co dělat (33–38 min)',
-				d: 'Zastav – Zavěs – Zkontroluj a čísla, kam volat. Na projektoru je QR kód na stránku Pomoc.'
+				t: 'Závěr, 33–38 min',
+				d: 'Projektor ukáže pravidlo Zastav – Zavěs – Zkontroluj, čísla 158 a 116 111 a QR kód na stránku Pomoc.'
 			},
 			{
 				t: 'Po hodině',
-				d: 'Souhrnná zpráva za třídu je k dispozici, dokud je místnost otevřená. Můžete si ji vytisknout. Pak zmizí.'
+				d: 'Souhrnnou zprávu za třídu si vytiskněte hned po hodině. Smaže se spolu s ostatními údaji, nejpozději po 3 hodinách.'
 			}
 		],
-		note: 'Pokud žák během hodiny řekne, že se mu něco podobného opravdu stalo, nechte ho promluvit mimo třídu a nabídněte Linku bezpečí 116 111.'
+		disclosure: {
+			title: 'Když se žák svěří',
+			text: 'Pokud žák řekne, že se mu něco podobného skutečně stalo, dejte mu číslo Linky bezpečí 116 111.'
+		}
 	},
 	terms: {
-		eyebrow: 'Ochrana dat',
 		title: 'Podmínky zpracování',
-		intro: 'Hra je navržená tak, aby o dětech nic nevěděla. Tady je přesně, co zpracovává.',
+		intro: 'Platí pro hru i pro Kontrolu zprávy.',
 		rows: [
 			{
-				k: 'Co zpracováváme',
-				v: 'Vylosovanou přezdívku, vybraný avatar a odpovědi v kvízu jako čísla variant.'
+				k: 'Co hra zpracovává',
+				v: 'Přezdívku od hry, vybraného avatara, zvolené odpovědi a místa, která žák ve zprávě označil.'
 			},
 			{
-				k: 'Co nezpracováváme',
-				v: 'Jméno, e-mail, telefonní číslo, polohu, fotky, kontakty, volný text, rychlost reakcí.'
+				k: 'Co hra nezjišťuje',
+				v: 'Jméno, e-mail, telefonní číslo, polohu, fotografie, kontakty, volný text, číslice napsané na herní klávesnici ani rychlost reakcí.'
 			},
-			{ k: 'Kde to je', v: 'Jen v operační paměti serveru po dobu hodiny. Nic se nezapisuje do databáze.' },
-			{ k: 'Jak dlouho', v: 'Do konce hodiny. Nejpozději po třech hodinách se místnost smaže sama.' },
+			{ k: 'Uložení', v: 'V operační paměti serveru, ne v databázi.' },
+			{ k: 'Doba', v: 'Údaje se smažou po skončení hodiny, nejpozději po 3 hodinách.' },
 			{
 				k: 'Cookies',
-				v: 'Žádné. Telefon si pamatuje jen to, aby se po obnovení stránky vrátil do stejné hry.'
+				v: 'Hra cookies nepoužívá. Telefon si do zavření karty prohlížeče pamatuje jen to, do které hry patří.'
 			},
 			{
 				k: 'Zpráva pro učitele',
-				v: 'Jen souhrn za třídu, zaokrouhlený na desítky procent. Při méně než 10 žácích bez čísel.'
+				v: 'Souhrn za třídu, podíly zaokrouhlené na desítky procent. Při méně než 10 hráčích bez čísel.'
 			},
 			{
 				k: 'Kontrola zprávy',
-				v: 'Snímek nebo text zpracujeme jen v paměti, abychom odpověděli. Neukládáme ho.'
+				v: 'Text nebo snímek pošleme jazykovému modelu, který připraví odpověď. My ho neukládáme, provozovatel modelu ale dotazy zaznamenává. Proto do kontroly neposílejte jména, čísla účtů ani jiné osobní údaje.'
 			}
 		],
-		note: 'Prototyp vznikl na hackathonu. Před nasazením ve škole projde právní kontrolou a doplní se smluvní podmínky.'
+		note: 'Prototyp z hackathonu. Před použitím ve škole je potřeba právní kontrola a smluvní podmínky.'
 	}
 };
