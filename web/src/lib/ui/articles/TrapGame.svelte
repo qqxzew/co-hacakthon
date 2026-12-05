@@ -1,5 +1,5 @@
 <!--
-  "Najdi past": the reader marks the zones that feel off, then reveals the hooks.
+  "Najdi háčky": the reader marks the zones that feel off, then reveals the hooks.
   One button toggles reveal ↔ retry, so keyboard focus never gets lost; the result is announced
   through a live region. Nothing is sent anywhere: this is a local exercise.
 -->
@@ -8,6 +8,7 @@
 	import { articles } from '$lib/i18n/cs/articles';
 	import Icon from '$lib/ui/Icon.svelte';
 	import ScenarioView from '$lib/ui/ScenarioView.svelte';
+	import { typo } from './util';
 
 	interface Props {
 		scenario: Scenario;
@@ -46,9 +47,8 @@
 <section class="trap {klass}" class:is-revealed={revealed} aria-labelledby="trap-h">
 	<h2 id="trap-h" class="text-lg font-semibold">{t.title}</h2>
 	{#if total > 0 && !revealed}
-		<p class="mt-1 text-[15px] text-print-2">{t.intro}</p>
+		<p class="mt-1 text-[15px] leading-snug text-print-2">{typo(t.intro)}</p>
 	{/if}
-	<p class="mt-0.5 text-[13px] text-print-3">{t.linksNote}</p>
 
 	<div class="device mt-4">
 		{#if total > 0}
@@ -67,7 +67,9 @@
 	{#if total > 0}
 		{#if revealed}
 			<ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-print-2" aria-hidden="true">
-				<li class="flex items-center gap-1.5"><span class="sw sw-found"></span>{t.legendFound}</li>
+				{#if found > 0}
+					<li class="flex items-center gap-1.5"><span class="sw sw-found"></span>{t.legendFound}</li>
+				{/if}
 				{#if found < total}
 					<li class="flex items-center gap-1.5"><span class="sw sw-missed"></span>{t.legendMissed}</li>
 				{/if}
@@ -81,7 +83,6 @@
 			<div aria-live="polite" aria-atomic="true">
 				{#if revealed}
 					<p class="text-xl font-semibold">{t.result(found, total)}</p>
-					{#if found < total}<p class="sr-only">{t.missedHint}</p>{/if}
 					{#if extra > 0}<p class="mt-1 text-[15px] text-print-2">{t.extra(extra)}</p>{/if}
 				{:else}
 					<p class="num text-[15px] text-print-2">{t.picked(picked.length)}</p>
@@ -139,9 +140,10 @@
 			0 2px 8px rgb(15 29 54 / 0.08);
 	}
 
-	/* Tap mode: a quiet blue underline marks what can be tapped; a selection is solid blue. */
+	/* Tap mode: a quiet underline in the bubble's text colour marks what can be tapped (so it shows on
+	   dark bubbles too); a selection is solid blue. */
 	.trap :global(.zone-btn:not(:disabled):not(.is-selected)) {
-		box-shadow: inset 0 -0.12em 0 color-mix(in oklab, var(--color-signal) 45%, transparent);
+		box-shadow: inset 0 -0.12em 0 color-mix(in oklab, currentColor 45%, transparent);
 	}
 	.trap :global(.zone-btn:hover:not(:disabled)) {
 		background: color-mix(in oklab, var(--color-signal) 14%, transparent);

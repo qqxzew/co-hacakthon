@@ -16,12 +16,11 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<section class="mx-auto max-w-7xl px-5 pt-12 md:px-8 md:pt-20">
+<section class="mx-auto max-w-7xl px-5 pt-8 md:px-8 md:pt-10">
 	<div class="max-w-[60ch]">
-		<p class="text-[14px] font-semibold text-print-3">{t.eyebrow}</p>
-		<h1 class="mt-2 text-4xl font-semibold tracking-tight md:text-5xl">{t.title}</h1>
-		<p class="mt-4 text-lg leading-relaxed text-print-2">{t.text}</p>
-		<div class="mt-8 flex flex-wrap items-center gap-3">
+		<h1 class="text-[2rem] leading-tight font-semibold tracking-[-0.015em] md:text-[2.5rem]">{t.title}</h1>
+		<p class="mt-3 text-[17px] leading-relaxed text-print-2">{t.text}</p>
+		<div class="mt-6 flex flex-wrap items-center gap-3">
 			{#if notFound}
 				<a href="/clanky" class="pbtn">
 					{articles.detail.notFound.back}

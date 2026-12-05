@@ -12,7 +12,7 @@
 	import MessageSnippet from '$lib/ui/articles/MessageSnippet.svelte';
 	import StretchedLink from '$lib/ui/articles/StretchedLink.svelte';
 	import TrickStamp from '$lib/ui/articles/TrickStamp.svelte';
-	import { worldHref, worldOrder } from '$lib/ui/articles/util';
+	import { typo, worldHref, worldOrder } from '$lib/ui/articles/util';
 	import Icon from '$lib/ui/Icon.svelte';
 
 	let { data } = $props();
@@ -30,13 +30,15 @@
 	<meta name="description" content={t.description} />
 </svelte:head>
 
-<section class="mx-auto max-w-7xl px-5 pt-10 md:px-8 md:pt-14">
-	<h1 class="text-4xl font-semibold tracking-tight md:text-5xl">{t.h1}</h1>
-	<p class="mt-4 max-w-[68ch] text-lg leading-relaxed text-print-2">{t.lead}</p>
-	<p class="mt-2 max-w-[68ch] text-[15px] leading-relaxed text-print-3">{t.note}</p>
+<section class="mx-auto max-w-7xl px-5 pt-8 md:px-8 md:pt-10" aria-labelledby="clanky-h">
+	<h1 id="clanky-h" class="text-[2rem] leading-tight font-semibold tracking-[-0.015em] md:text-[2.5rem]">
+		{t.h1}
+	</h1>
+	<p class="mt-3 max-w-[64ch] text-[17px] leading-relaxed text-print-2">{typo(t.lead)}</p>
+	<p class="mt-2 max-w-[64ch] text-[15px] leading-relaxed text-print-3">{typo(t.note)}</p>
 
 	{#if !data.failed}
-		<nav aria-label={t.filterLabel} class="mt-8">
+		<nav aria-label={t.filterLabel} class="mt-6">
 			<ul class="flex flex-wrap gap-2">
 				<li>
 					<a
@@ -69,35 +71,40 @@
 </section>
 
 {#if data.failed}
-	<section class="mx-auto max-w-7xl px-5 pt-10 md:px-8">
+	<section class="mx-auto max-w-7xl px-5 pt-8 pb-12 md:px-8 md:pb-16">
 		<LoadError title={t.error.title} text={t.error.text} retry={t.error.retry} />
 	</section>
 {:else}
-	<div class="mx-auto max-w-7xl px-5 pt-8 transition-opacity duration-200 md:px-8" class:opacity-50={busy}>
+	<div
+		class="mx-auto max-w-7xl px-5 pt-6 pb-12 transition-opacity duration-200 md:px-8 md:pb-16"
+		class:opacity-50={busy}
+	>
 		{#if !featured}
-			<div class="card p-8">
+			<div class="card p-6 md:p-8">
 				<p class="text-lg font-semibold">{t.empty.title}</p>
 				<a href="/clanky" class="pbtn pbtn-outline mt-5">{t.empty.back}</a>
 			</div>
 		{:else}
 			<article class="card group relative grid overflow-hidden lg:grid-cols-12">
-				<div class="p-6 md:p-8 lg:col-span-7 lg:p-10">
+				<div class="p-5 md:p-8 lg:col-span-7">
 					<p class="flex flex-wrap items-center gap-2">
 						<span class="text-[14px] text-print-3">{common.worlds[featured.world]}</span>
 						<TrickStamp trick={featured.trick} />
 					</p>
-					<h2 class="mt-4 text-[1.75rem] leading-tight font-semibold tracking-tight text-balance md:text-4xl">
-						<StretchedLink href="/clanky/{featured.slug}">{featured.title}</StretchedLink>
+					<h2
+						class="mt-3 text-2xl leading-tight font-semibold tracking-[-0.01em] text-balance md:text-[1.75rem]"
+					>
+						<StretchedLink href="/clanky/{featured.slug}">{typo(featured.title)}</StretchedLink>
 					</h2>
-					<p class="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-print-2">{featured.lead}</p>
-					<p class="mt-6 inline-flex items-center gap-2 font-semibold text-signal" aria-hidden="true">
+					<p class="mt-3 max-w-[60ch] text-[17px] leading-relaxed text-print-2">{typo(featured.lead)}</p>
+					<p class="mt-5 inline-flex items-center gap-2 font-semibold text-signal" aria-hidden="true">
 						{t.read}
 						<Icon name="arrow-right" size={18} />
 					</p>
 				</div>
 				{#if featured.example}
 					<div
-						class="flex items-center border-t border-rule bg-paper-2 p-6 md:p-8 lg:col-span-5 lg:border-t-0 lg:border-l"
+						class="flex items-center border-t border-rule bg-paper-2 p-5 md:p-8 lg:col-span-5 lg:border-t-0 lg:border-l"
 					>
 						<MessageSnippet
 							scenario={featured.example}
@@ -112,12 +119,12 @@
 			</article>
 
 			{#if others.length}
-				<ul class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+				<ul class="mt-4 grid gap-4 md:grid-cols-2 {others.length >= 3 ? 'lg:grid-cols-3' : ''}">
 					{#each others as a (a.slug)}
 						<li class="card group relative flex flex-col overflow-hidden">
 							{#if a.example}
 								<div
-									class="h-[11rem] overflow-hidden border-b border-rule bg-paper-2 px-5 pt-5"
+									class="h-[11.25rem] overflow-hidden border-b border-rule bg-paper-2 px-5 pt-5"
 									aria-hidden="true"
 								>
 									<MessageSnippet scenario={a.example} height={10} class="mx-auto w-full max-w-[300px]" />
@@ -129,9 +136,9 @@
 									<TrickStamp trick={a.trick} />
 								</p>
 								<h2 class="mt-3 text-xl leading-snug font-semibold text-balance">
-									<StretchedLink href="/clanky/{a.slug}">{a.title}</StretchedLink>
+									<StretchedLink href="/clanky/{a.slug}">{typo(a.title)}</StretchedLink>
 								</h2>
-								<p class="mt-2 text-[15px] leading-relaxed text-print-2">{a.lead}</p>
+								<p class="mt-2 text-[15.5px] leading-relaxed text-print-2">{typo(a.lead)}</p>
 							</div>
 						</li>
 					{/each}
@@ -140,21 +147,23 @@
 		{/if}
 	</div>
 
-	<section class="mx-auto mt-16 max-w-7xl px-5 md:px-8" aria-labelledby="tricks-h">
-		<h2 id="tricks-h" class="text-2xl font-semibold tracking-tight md:text-3xl">{t.tricks.title}</h2>
-		<p class="mt-3 max-w-[68ch] text-[16px] leading-relaxed text-print-2">{t.tricks.lead}</p>
-		<dl class="card mt-6 grid divide-y divide-rule md:grid-cols-2 md:divide-y-0">
-			{#each triggers as tr, i (tr)}
-				<div
-					class="flex flex-col gap-1 border-rule px-5 py-4 sm:flex-row sm:gap-4"
-					class:md:border-t={i >= 2}
-					class:md:border-l={i % 2 === 1}
-				>
-					<dt class="shrink-0 font-semibold sm:w-36">{common.triggers[tr]}</dt>
-					<dd class="text-[15px] leading-relaxed text-print-2">{t.tricks.items[tr]}</dd>
-				</div>
-			{/each}
-		</dl>
+	<section class="-mb-16 border-y border-rule bg-paper-2 md:-mb-20" aria-labelledby="tricks-h">
+		<div class="mx-auto grid max-w-7xl gap-6 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-12 lg:gap-10">
+			<div class="lg:col-span-4">
+				<h2 id="tricks-h" class="text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem]">
+					{t.tricks.title}
+				</h2>
+				<p class="mt-3 max-w-[48ch] text-[15.5px] leading-relaxed text-print-2">{typo(t.tricks.lead)}</p>
+			</div>
+			<dl class="card divide-y divide-rule lg:col-span-8">
+				{#each triggers as tr (tr)}
+					<div class="grid gap-x-6 gap-y-1 px-5 py-4 sm:grid-cols-[10rem_1fr]">
+						<dt class="font-semibold">{common.triggers[tr]}</dt>
+						<dd class="text-[15.5px] leading-relaxed text-print-2">{typo(t.tricks.items[tr])}</dd>
+					</div>
+				{/each}
+			</dl>
+		</div>
 	</section>
 {/if}
 

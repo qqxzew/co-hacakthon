@@ -1,5 +1,5 @@
 <!--
-  A clipped preview of an article's example message, like a screenshot pinned in the margin.
+  A clipped preview of an article's example message for the article cards.
   Shows the scenario up to the first incoming message, fades out at the bottom. Decorative: the
   article title and lead next to it carry the meaning, so it is hidden from screen readers.
 -->
@@ -14,20 +14,11 @@
 		/** How many items to keep (default: up to and including the first incoming one). */
 		items?: number;
 		size?: 'compact' | 'phone';
-		tilt?: number;
 		/** Fade the bottom out (a clipping). Off when the whole conversation fits. */
 		fade?: boolean;
 		class?: string;
 	}
-	let {
-		scenario,
-		height = 11,
-		items,
-		size = 'compact',
-		tilt = 0,
-		fade = true,
-		class: klass = ''
-	}: Props = $props();
+	let { scenario, height = 11, items, size = 'compact', fade = true, class: klass = '' }: Props = $props();
 
 	const clipped = $derived.by(() => {
 		const firstThem = scenario.items.findIndex((i) => i.from !== 'me');
@@ -39,7 +30,7 @@
 <div
 	class="clip pointer-events-none select-none {klass}"
 	class:fade
-	style="--h: {height}rem; --tilt: {tilt}deg"
+	style="--h: {height}rem"
 	aria-hidden="true"
 >
 	<ScenarioView scenario={clipped} {size} mode="read" />
@@ -50,7 +41,6 @@
 		max-height: var(--h);
 		overflow: hidden;
 		border-radius: 1.2em;
-		transform: rotate(var(--tilt));
 	}
 	.clip.fade {
 		-webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent);

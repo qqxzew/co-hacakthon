@@ -1,6 +1,7 @@
 /**
- * Portal content pages: /clanky, /clanky/[slug], /statistiky, /novinky.
- * Formal "vy", factual and short (see web/COPY.md). Article bodies come from the API.
+ * Portal content pages: /clanky, /clanky/[slug], /statistiky, /novinky (see web/COPY.md).
+ * Register per page: the article pages use "ty", because the article bodies from the API address the
+ * pupil; /statistiky and /novinky are for teachers and parents and use formal "vy".
  */
 import type { Trigger } from '$lib/api/types';
 
@@ -16,64 +17,69 @@ function zOrZe(n: number): string {
 	return [2, 3, 4, 6, 7, 12, 13, 14, 16, 17].includes(n) ? 'ze' : 'z';
 }
 
+/** Outage text for the "ty" pages (/clanky, /clanky/[slug] and their error page). */
+const downTy = 'Server teď neodpovídá. Zkus to za chvíli znovu.';
+/** Outage text for the "vy" pages (/statistiky, /novinky). */
+const downVy = 'Server teď neodpovídá. Zkuste to za chvíli znovu.';
+
 export const articles = {
 	newTab: '(otevře se v nové záložce)',
 
+	/** /clanky ("ty") */
 	index: {
 		title: 'Články o podvodech · Hodina s háčkem',
 		description:
 			'Ukázky podvodných zpráv z her, bazarů, sociálních sítí a SMS. U každé je vysvětlení triku a postup, co dělat.',
 		h1: 'Články',
-		lead: 'Ke každému článku patří ukázková zpráva. Podezřelá místa v ní můžete nejdřív hledat sami.',
-		note: 'Značky a jména ve zprávách jsou vymyšlené. Postupy podvodníků vycházejí z případů, které popsala Policie ČR a média.',
-		filterLabel: 'Filtrovat podle oblasti',
+		lead: 'U každého článku je ukázková zpráva. Než si zobrazíš řešení, zkus v ní najít, co nesedí.',
+		note: 'Značky a jména ve zprávách jsou vymyšlené. Postupy podvodníků jsou ze skutečných případů, které popsala Policie ČR a média.',
+		filterLabel: 'Oblasti',
 		all: 'Vše',
-		count: (n: number) => `${n} ${plural(n, 'článek', 'články', 'článků')}`,
 		read: 'Číst článek',
 		trick: 'Trik',
 		empty: {
 			title: 'V této oblasti zatím žádný článek není.',
-			back: 'Zobrazit všechny články'
+			back: 'Všechny články'
 		},
 		error: {
 			title: 'Články se nepodařilo načíst.',
-			text: 'Server teď neodpovídá. Zkuste to za chvíli znovu.',
+			text: downTy,
 			retry: 'Načíst znovu'
 		},
 		tricks: {
 			title: 'Triky podvodníků',
-			lead: 'Hra Hodina s háčkem pracuje se stejnými šesti triky a zaznamenává, na který z nich žák reaguje.',
+			lead: 'Každý článek ukazuje jeden z těchto šesti triků.',
 			items: {
-				urgency: 'Zpráva chce reakci hned, například „odkaz platí jen 15 minut“.',
-				reward: 'Výhra, herní měna nebo peníze zdarma. Nejdřív se ale máte přihlásit nebo zaplatit.',
-				authority: 'Píše banka, policie, kurýr nebo správce hry a vyžaduje okamžitý krok.',
-				lossFear: 'Hrozí zablokování účtu, vrácení zásilky nebo smazání profilu.',
-				friend: 'Píše známý člověk z nového čísla nebo z účtu, který má ve jméně jiné písmeno.',
+				urgency: 'Zpráva ti dává na odpověď málo času, například „odkaz platí jen 15 minut“.',
+				reward:
+					'Slibuje výhru nebo herní měnu zdarma. Prý ji dostaneš, až se přihlásíš přes odkaz nebo zaplatíš poplatek.',
+				authority: 'Zpráva se tváří, že ji posílá banka, policie, kurýr nebo správce hry.',
+				lossFear: 'Zpráva vyhrožuje, že ti zablokují účet nebo vrátí zásilku, když hned nezareaguješ.',
+				friend:
+					'Píše „kamarád“ nebo „táta“ z nového čísla, nebo z účtu, který se od pravého liší jedním písmenem.',
 				crowd: 'Zpráva tvrdí, že to už udělali ostatní, například „1 284 hráčů už bonus vybralo“.'
 			} satisfies Record<Trigger, string>
 		}
 	},
 
+	/** /clanky/[slug] ("ty") */
 	detail: {
 		titleSuffix: ' · Články · Hodina s háčkem',
 		breadcrumbLabel: 'Drobečková navigace',
 		breadcrumb: 'Články',
-		trick: 'Trik',
 		updated: 'Aktualizováno',
 		game: {
-			title: 'Najděte háčky',
-			intro: 'Označte v ukázce místa, která vám nesedí.',
+			title: 'Najdi háčky',
+			intro: 'Označ v ukázce místa, která ti nesedí. Odkazy nikam nevedou.',
 			picked: (n: number) => (n === 0 ? 'Nic neoznačeno' : `Označeno: ${n}`),
 			reveal: 'Ukázat háčky',
 			retry: 'Zkusit znovu',
-			linksNote: 'Odkazy v ukázce nikam nevedou.',
-			result: (found: number, total: number) => `Našli jste ${found} ${zOrZe(total)} ${total}.`,
-			missedHint: 'Přehlédnutá místa mají červený rámeček.',
+			result: (found: number, total: number) => `Nalezeno ${found} ${zOrZe(total)} ${total}.`,
 			extra: (n: number) =>
-				`${n} ${plural(n, 'označené místo je', 'označená místa jsou', 'označených míst je')} v pořádku.`,
+				`Na ${n} ${plural(n, 'označeném místě', 'označených místech', 'označených místech')} háček není.`,
 			legendFound: 'nalezeno',
 			legendMissed: 'přehlédnuto',
-			legendExtra: 'v pořádku',
+			legendExtra: 'bez háčku',
 			flagsTitle: 'Háčky v této zprávě',
 			flagFound: 'nalezeno',
 			flagMissed: 'přehlédnuto',
@@ -81,86 +87,73 @@ export const articles = {
 		},
 		why: 'Proč to funguje',
 		what: 'Co dělat',
-		ruleLabel: 'Obecné pravidlo',
 		realCase: 'Skutečný případ',
 		source: 'Zdroj',
 		related: 'Další články',
-		relatedSameWorld: 'stejná oblast',
-		relatedSameTrick: 'stejný trik',
 		allArticles: 'Všechny články',
 		cta: {
 			checkTitle: 'Kontrola zprávy',
 			checkText:
-				'Vložte text nebo snímek obrazovky. Kontrola označí podezřelá místa a poradí, jak zprávu ověřit.',
+				'Vlož text nebo snímek obrazovky. Kontrola označí podezřelá místa a napíše, jak zprávu ověřit.',
 			checkBtn: 'Zkontrolovat zprávu',
-			checkNote: 'Odpovídá AI, může se mýlit.',
-			helpTitle: 'Po podvodu',
-			helpText: 'Nic dalšího neplaťte a nic nemažte. Hned volejte banku. Dítě to má říct dospělému.',
+			helpTitle: 'Pomoc při podvodu',
+			helpText: 'Kam volat a co udělat hned po podvodu.',
 			helpBtn: 'Celý postup'
 		},
 		notFound: {
-			eyebrow: 'Chyba 404',
-			title: 'Článek nebyl nalezen',
-			text: 'Adresa může být chybná, nebo byl článek přejmenován či odstraněn.',
+			title: 'Článek tu není',
+			text: 'V adrese je možná překlep, nebo článek už neexistuje.',
 			back: 'Všechny články',
 			check: 'Zkontrolovat zprávu',
 			metaTitle: 'Článek nebyl nalezen · Hodina s háčkem'
 		},
 		failed: {
-			eyebrow: 'Chyba serveru',
 			title: 'Článek se nepodařilo načíst',
-			text: 'Server teď neodpovídá. Zkuste to za chvíli znovu.',
+			text: downTy,
 			retry: 'Načíst znovu',
 			back: 'Všechny články',
 			metaTitle: 'Článek se nepodařilo načíst · Hodina s háčkem'
 		}
 	},
 
+	/** /statistiky ("vy") */
 	stats: {
 		title: 'Čísla a zdroje · Hodina s háčkem',
 		description:
 			'Počet kybernetických trestných činů v Česku, škody klientů bank a výsledky průzkumů. Každé číslo s odkazem na zdroj.',
 		h1: 'Čísla a zdroje',
-		lead: 'Údaje z policejní statistiky, od bank a z průzkumů. U každého čísla je odkaz na zdroj.',
 		source: 'Zdroj',
 		explain: {
 			title: 'Jak čísla číst',
-			text: 'Každý zdroj počítá něco jiného: policie registrované trestné činy, banky útoky na své klienty, průzkumy odpovědi dotázaných. Čísla proto nelze sčítat ani přímo porovnávat.'
-		},
-		unknown: {
-			title: 'Údaje o dětech 13–15 let',
-			value: 'neměří se',
-			label: 'kolik dětí ve věku 13–15 let v Česku naletí podvodníkům',
-			paras: [
-				'Taková data nemá projekt E-Bezpečí, Linka bezpečí ani výzkum EU Kids Online.',
-				'Učitel po Hodině s háčkem vidí souhrn za třídu: na které triky žáci reagovali a co nejčastěji udělali, například poslali kód z SMS. Souhrny z více tříd by mohly být prvním údajem tohoto druhu.'
-			]
+			text: 'Policie počítá registrované trestné činy, banky útoky na své klienty a průzkumy odpovědi dotázaných. Čísla proto nejde sčítat ani mezi sebou porovnávat.',
+			kids: 'Kolik dětí ve věku 13–15 let v Česku podvodníkům naletí, zatím nikdo neměří. Údaje o tom neuvádí E-Bezpečí, Linka bezpečí ani výzkum EU Kids Online.'
 		},
 		cta: {
 			title: 'Hodina ve vaší třídě',
-			text: 'Hodina trvá 45 minut. Žáci se připojí z vlastních telefonů bez registrace.',
+			text: 'Hodina trvá 45 minut. Žáci hrají na svých telefonech.',
 			btn: 'Začít hodinu',
 			news: 'Novinky z médií a od policie'
 		},
 		empty: 'Čísla zatím nejsou k dispozici.',
 		error: {
 			title: 'Čísla se nepodařilo načíst.',
-			text: 'Server teď neodpovídá. Zkuste to za chvíli znovu.',
+			text: downVy,
 			retry: 'Načíst znovu'
 		}
 	},
 
+	/** /novinky ("vy") */
 	news: {
 		title: 'Novinky o podvodech · Hodina s háčkem',
 		description: 'Zprávy o podvodech z českých médií a od Policie ČR. Krátké shrnutí a odkaz na celý článek.',
 		h1: 'Novinky',
-		lead: 'Zprávy o podvodech z českých médií a od Policie ČR. Shrnutí obsahuje jen údaje uvedené ve zdroji.',
+		lead: 'Zprávy o podvodech z českých médií a od Policie ČR. Shrnutí obsahují jen údaje z uvedeného článku.',
 		readAt: 'Celý článek:',
-		worldLink: (world: string) => `Články: ${world}`,
-		empty: 'Zatím zde nejsou žádné novinky.',
+		worldLink: (world: string) => `Články v oblasti ${world}`,
+		empty: 'Zatím tu nejsou žádné novinky.',
 		error: {
 			title: 'Novinky se nepodařilo načíst.',
-			text: 'Server teď neodpovídá. Zkuste to za chvíli znovu.',
+			text: downVy,
 			retry: 'Načíst znovu'
 		}
 	}

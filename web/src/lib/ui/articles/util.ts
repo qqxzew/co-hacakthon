@@ -1,5 +1,6 @@
 /** Helpers shared by the portal content pages (articles, stats, news). */
 import type { ArticleSummary, World } from '$lib/api/types';
+import { nbsp } from '$lib/ui/portal/nbsp';
 
 /** Czech URL slugs for `?svet=` so a filtered list is shareable and readable. */
 export const worldSlugs: Record<World, string> = {
@@ -120,4 +121,14 @@ export function splitStatValue(value: string): { pre: string; big: string; post:
 		big: m[0].replace(/\s/g, '\u00a0'),
 		post: value.slice(m.index + m[0].length)
 	};
+}
+
+/**
+ * Czech typography for portal text: `nbsp()` from the portal, plus digit groups glued together so
+ * "10 000 Kč" or "1 284" never breaks inside the number, and "e-šmejdi" never breaks after "e-".
+ */
+export function typo(text: string): string {
+	return nbsp(text)
+		.replace(/(\d)[ \u00a0](?=\d{3}(?!\d))/g, '$1\u00a0')
+		.replace(/(^|[\s(\u201e])([eE])-(?=\p{L})/gu, '$1$2\u2011');
 }
