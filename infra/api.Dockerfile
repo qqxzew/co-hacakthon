@@ -45,6 +45,10 @@ RUN dotnet publish api/src/Hacek.Api/Hacek.Api.csproj -c Release --no-restore \
 # /dev/tcp, so no curl/wget is needed). Runs as the image's non-root "app" user.
 # ---------------------------------------------------------------------------
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+# libgssapi-krb5-2: Npgsql/System.Net.Security probe GSSAPI at connect and log an error without it.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libgssapi-krb5-2 \
+ && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 ENV ASPNETCORE_URLS=http://+:8080 \
     ASPNETCORE_HTTP_PORTS= \
