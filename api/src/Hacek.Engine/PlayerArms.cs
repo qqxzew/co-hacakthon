@@ -21,6 +21,16 @@ public sealed class PlayerArms
     /// Shared by personal-round picks and probe picks.</summary>
     public List<Arm> LastPicks { get; set; } = [];
 
+    /// <summary>LEAN: mean of the player's learned deviation per arm (probit units; see Lean/LeanMath).</summary>
+    public double[] LeanMu { get; set; } = new double[EngineConstants.ArmCount];
+
+    /// <summary>LEAN: variance of that deviation per arm; starts at <see cref="Lean.LeanMath.KidVar"/>.</summary>
+    public double[] LeanVar { get; set; } = Filled(Lean.LeanMath.KidVar);
+
+    /// <summary>The worlds the player picked (bit w = <c>World</c> w, contract order); 0 = no preference.
+    /// Content metadata for LEAN, set by SetWorlds.</summary>
+    public int Worlds { get; set; }
+
     public bool IsTouched(Arm arm) => Events[(int)arm] > 0;
 
     public static PlayerArms Fresh(EngineConfig config) => new()

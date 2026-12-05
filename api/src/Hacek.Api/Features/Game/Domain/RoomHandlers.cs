@@ -163,6 +163,7 @@ public sealed partial class Room
         Guard.Ensure(c.Worlds is not null && c.Worlds.Distinct().Count() == c.Worlds.Count && c.Worlds.All(Enum.IsDefined),
             HubErrorCode.Invalid);
         player.Worlds = [.. c.Worlds!];
+        player.Arms.Worlds = c.Worlds!.Aggregate(0, (mask, w) => mask | (1 << (int)w));
         return Unit.Value;
     }
 
@@ -724,6 +725,8 @@ public sealed partial class Room
         SendPhase(ctx);
 
         s.Reveal = RevealBuilder.Build(ctx);
+        // Engines that learn across lessons take an anonymous class aggregate (≥ 10 students) here, once.
+        ctx.Engine.LessonEnded([.. s.Students().Select(p => p.Arms)]);
         ctx.Out.ToHost(HostEvent.RevealHost(s.Reveal.Host));
         foreach (var player in s.Players)
         {

@@ -2,6 +2,8 @@
 
 using Hacek.Api.Infrastructure.Config;
 using Hacek.Engine;
+using Hacek.Engine.Lean;
+using Hacek.Engine.Native;
 
 namespace Hacek.Api.Infrastructure.Engine;
 
@@ -11,15 +13,19 @@ namespace Hacek.Api.Infrastructure.Engine;
 /// An unknown Engine:Policy fails at startup (ArgumentException): a misconfigured engine must be visible.</summary>
 public static class EngineSelector
 {
-    public const string DefaultPolicy = "rule";
+    public const string DefaultPolicy = "lean";
 
     /// <param name="nativeLibraryPath">Explicit path to libhacek_engine.so (tests); null = probe by name.</param>
-    public static IEngine Select(EngineOptions options, ILogger logger, string? nativeLibraryPath = null)
+    /// <param name="leanPriors">Prior source for the lean policy (null = expert seed in memory).</param>
+    public static IEngine Select(EngineOptions options, ILogger logger, string? nativeLibraryPath = null,
+        ILeanPriorSource? leanPriors = null)
     {
         ArgumentNullException.ThrowIfNull(options);
         ArgumentNullException.ThrowIfNull(logger);
 
         var policy = string.IsNullOrWhiteSpace(options.Policy) ? DefaultPolicy : options.Policy.Trim();
+        if (policy.Equals("lean", StringComparison.OrdinalIgnoreCase))
+            return SelectLean(options, logger, nativeLibraryPath, leanPriors);
 
         if (options.Native)
         {
@@ -44,5 +50,24 @@ public static class EngineSelector
         var managed = ManagedEngine.Create(policy);
         logger.LogInformation("Engine: {Engine}", managed.Name);
         return managed;
+    }
+
+    /// <summary>LEAN on top of the rule engine (native or managed, as configured); the LEAN math is native when the
+    /// library has the hacek_lean_* exports.</summary>
+    private static IEngine SelectLean(EngineOptions options, ILogger logger, string? nativeLibraryPath, ILeanPriorSource? priors)
+    {
+        var inner = Select(new EngineOptions { Policy = "rule", Native = options.Native }, logger, nativeLibraryPath);
+        ILeanKernel kernel = ManagedLeanKernel.Instance;
+        if (options.Native)
+        {
+            kernel = (ILeanKernel?)NativeLeanKernel.TryLoad(nativeLibraryPath, out var failure,
+                         reason => logger.LogWarning("Engine: native LEAN call failed ({Reason})", reason))
+                     ?? ManagedLeanKernel.Instance;
+            if (kernel is ManagedLeanKernel)
+                logger.LogInformation("Engine: native LEAN not used ({Reason})", failure);
+        }
+        var engine = new LeanEngine(inner, priors ?? new InMemoryLeanPriorSource(), kernel, options.LeanMinLessons);
+        logger.LogInformation("Engine: {Engine} (LEAN decides from {MinLessons} past lessons)", engine.Name, options.LeanMinLessons);
+        return engine;
     }
 }

@@ -17,8 +17,11 @@ public sealed class LlmOptions
 public sealed class EngineOptions
 {
     public const string Section = "Engine";
-    /// <summary>rule (default) | thompson | classBandit.</summary>
-    public string Policy { get; set; } = "rule";
+    /// <summary>lean (default: the rule until enough past lessons, then LEAN) | rule | thompson | classBandit.</summary>
+    public string Policy { get; set; } = "lean";
+    /// <summary>LEAN decides only once its prior rests on at least this many past lessons (before that the rule
+    /// scores higher in the simulator).</summary>
+    public int LeanMinLessons { get; set; } = 20;
     /// <summary>Try the native Rust library first; falls back to the managed policy if it can't load.</summary>
     public bool Native { get; set; } = true;
 }

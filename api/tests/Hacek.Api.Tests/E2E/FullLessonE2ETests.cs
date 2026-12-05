@@ -36,11 +36,13 @@ public sealed class FullLessonE2ETests(ITestOutputHelper output)
         Style.Ignorer, Style.Photo, Style.Reconnector, Style.Kicked, Style.Asker, Style.Changer,
     ];
 
-    [Fact]
-    public async Task Full_lesson_over_the_hub_then_a_small_class_without_numbers()
+    [Theory]
+    [InlineData("rule", 20)]
+    [InlineData("lean", 0)] // LEAN active from the first lesson: picks, levels and the reveal come from LEAN
+    public async Task Full_lesson_over_the_hub_then_a_small_class_without_numbers(string policy, int leanMinLessons)
     {
         var watch = Stopwatch.StartNew();
-        await using var app = new E2EApp();
+        await using var app = new E2EApp(policy, leanMinLessons);
         using var http = app.CreateClient();
         (await http.GetAsync("/api/health")).EnsureSuccessStatusCode();
 

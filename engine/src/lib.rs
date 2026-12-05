@@ -7,6 +7,7 @@
 //! Input is discrete outcomes only (no timing, no coordinates). Spec: `api/CLAUDE.md`
 //! § Engine; golden fixture: `contracts/fixtures/engine-golden.json`.
 
+pub mod lean;
 pub mod rng;
 pub mod sim;
 

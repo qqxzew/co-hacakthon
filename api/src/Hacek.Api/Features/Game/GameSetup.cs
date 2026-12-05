@@ -36,9 +36,11 @@ public static class GameSetup
 
         services.TryAddSingleton<IClock, SystemClock>();
         services.AddSingleton<ITimerFactory, SystemTimerFactory>();
+        services.AddHacekLeanPriors();
         services.AddSingleton<IEngine>(sp => EngineSelector.Select(
             sp.GetRequiredService<IOptions<EngineOptions>>().Value,
-            sp.GetRequiredService<ILoggerFactory>().CreateLogger("Hacek.Engine")));
+            sp.GetRequiredService<ILoggerFactory>().CreateLogger("Hacek.Engine"),
+            leanPriors: sp.GetRequiredService<Hacek.Engine.Lean.ILeanPriorSource>()));
 
         services.AddSingleton<ConnectionMap>();
         services.AddSingleton(_ => new HubRateLimiter());

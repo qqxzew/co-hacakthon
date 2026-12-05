@@ -38,6 +38,14 @@ internal sealed unsafe class RustLibrary
     public delegate* unmanaged[Cdecl]<double*, double*, double*, int*, int*, int> MainArm { get; private init; }
     public delegate* unmanaged[Cdecl]<double*, double*, byte*, int, double*, int> ClassMean { get; private init; }
 
+    // LEAN (optional: a library without these exports still loads; LEAN then runs managed)
+    public delegate* unmanaged[Cdecl]<double*, double*, double*, int, int, uint, int, double, int> LeanUpdate { get; private init; }
+    public delegate* unmanaged[Cdecl]<double*, double*, double*, uint, double*, int> LeanMeans { get; private init; }
+    public delegate* unmanaged[Cdecl]<double*, double*, double*, uint, byte*, int*, int, int> LeanPick { get; private init; }
+    public delegate* unmanaged[Cdecl]<double*, double*, double*, int, uint, int> LeanLevel { get; private init; }
+
+    public bool HasLean => LeanUpdate != null && LeanMeans != null && LeanPick != null && LeanLevel != null;
+
     /// <summary>Loads the library from <paramref name="path"/>, or by name (libhacek_engine.so next to Hacek.Engine.dll,
     /// then the OS search path) when null. Cached per path; <paramref name="failure"/> is a fixed, data-free reason.</summary>
     public static RustLibrary? TryLoad(string? path, out string? failure)
@@ -82,6 +90,10 @@ internal sealed unsafe class RustLibrary
                 Level = (delegate* unmanaged[Cdecl]<double*, double*, double*, int>)Export(handle, "hacek_level"),
                 MainArm = (delegate* unmanaged[Cdecl]<double*, double*, double*, int*, int*, int>)Export(handle, "hacek_main_arm"),
                 ClassMean = (delegate* unmanaged[Cdecl]<double*, double*, byte*, int, double*, int>)Export(handle, "hacek_class_mean"),
+                LeanUpdate = (delegate* unmanaged[Cdecl]<double*, double*, double*, int, int, uint, int, double, int>)Export(handle, "hacek_lean_update"),
+                LeanMeans = (delegate* unmanaged[Cdecl]<double*, double*, double*, uint, double*, int>)Export(handle, "hacek_lean_means"),
+                LeanPick = (delegate* unmanaged[Cdecl]<double*, double*, double*, uint, byte*, int*, int, int>)Export(handle, "hacek_lean_pick"),
+                LeanLevel = (delegate* unmanaged[Cdecl]<double*, double*, double*, int, uint, int>)Export(handle, "hacek_lean_level"),
             };
             if (lib.Seed == null || lib.Update == null || lib.Sample == null || lib.Pick == null || lib.RulePick == null
                 || lib.PosteriorMean == null || lib.Level == null || lib.MainArm == null || lib.ClassMean == null)

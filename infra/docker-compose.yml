@@ -48,7 +48,8 @@ services:
       Llm__VisionModel: ${Llm__VisionModel:-gemma-4-31b}
       Llm__ChatModel: ${Llm__ChatModel:-gemma-4-31b}
       Llm__EmbeddingModel: ${Llm__EmbeddingModel:-qwen3-embedding-4b}
-      Engine__Policy: ${Engine__Policy:-rule}
+      Engine__Policy: ${Engine__Policy:-lean}
+      Engine__LeanMinLessons: ${Engine__LeanMinLessons:-20}
       Engine__Native: ${Engine__Native:-true}
       Admin__Token: ${Admin__Token:-}
       Cors__Origins: ${Cors__Origins:?copy infra/.env.example to infra/.env}

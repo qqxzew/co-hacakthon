@@ -4,8 +4,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Hacek.Database;
 
-/// <summary>Content only (scenarios, articles, stats, brands, later RAG chunks).
-/// Never player, answer or engine data: those live in process memory and Redis only.</summary>
+/// <summary>Content (scenarios, articles, stats, brands, RAG chunks) plus the anonymous LEAN prior: class aggregates of
+/// finished lessons (≥ 10 players, rounded, no ids). Never player, answer or per-child engine data: those live in
+/// process memory and Redis only.</summary>
 public sealed class HacekDbContext(DbContextOptions<HacekDbContext> options) : DbContext(options)
 {
     public DbSet<Scenario> Scenarios => Set<Scenario>();
@@ -14,6 +15,8 @@ public sealed class HacekDbContext(DbContextOptions<HacekDbContext> options) : D
     public DbSet<Brand> Brands => Set<Brand>();
     /// <summary>RAG chunks with a vector(2560) embedding (qwen3-embedding-4b), exact cosine search.</summary>
     public DbSet<Chunk> Chunks => Set<Chunk>();
+    /// <summary>Anonymous class aggregates of finished lessons (LEAN engine prior).</summary>
+    public DbSet<EngineLessonAggregate> EngineLessonAggregates => Set<EngineLessonAggregate>();
 
     /// <summary>The single place that configures the provider (runtime DI and design-time factory).</summary>
     public static DbContextOptionsBuilder Configure(DbContextOptionsBuilder builder, string connectionString) =>

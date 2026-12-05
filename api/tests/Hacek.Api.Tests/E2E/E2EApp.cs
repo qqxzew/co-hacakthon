@@ -31,10 +31,17 @@ public sealed class E2EApp : WebApplicationFactory<Program>
 {
     public const string FlushEvent = "E2EFlush";
 
+    private readonly string _policy;
+    private readonly int _leanMinLessons;
+
     public static readonly DateTimeOffset Start = new(2026, 12, 5, 9, 0, 0, TimeSpan.Zero);
 
-    public E2EApp()
+    /// <param name="policy">Engine:Policy for this app (the full lesson runs under the rule and under active LEAN).</param>
+    /// <param name="leanMinLessons">Engine:LeanMinLessons (0 = LEAN decides from the first lesson).</param>
+    public E2EApp(string policy = "rule", int leanMinLessons = 20)
     {
+        _policy = policy;
+        _leanMinLessons = leanMinLessons;
         Clock = new FakeClock(Start);
         Timers = new FakeTimerFactory(Clock);
         Snapshots = new InMemorySnapshotStore(Clock);
@@ -56,7 +63,8 @@ public sealed class E2EApp : WebApplicationFactory<Program>
             .AddInMemoryCollection(OfflineApiFactory.Settings)
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
-                ["Engine:Policy"] = "rule",
+                ["Engine:Policy"] = _policy,
+                ["Engine:LeanMinLessons"] = _leanMinLessons.ToString(System.Globalization.CultureInfo.InvariantCulture),
                 ["Engine:Native"] = "false",
                 ["Game:PublicBaseUrl"] = "https://hacek.example",
                 ["Game:VideoUrl"] = "/media/test.mp4",
