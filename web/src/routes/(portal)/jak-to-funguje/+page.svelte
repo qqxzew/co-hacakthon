@@ -8,10 +8,10 @@
 	import { nbsp } from '$lib/ui/portal/nbsp';
 	import SimLab from '$lib/ui/sim/SimLab.svelte';
 
-	const sectionH = 'text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem]';
+	const sectionH = 'text-center text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem]';
 	const section = 'scroll-mt-24 border-t border-rule py-12 md:py-16';
-	const grid = 'grid gap-8 lg:grid-cols-12 lg:gap-10';
-	const lead = 'mt-2 max-w-[60ch] text-[16px] leading-relaxed text-print-2';
+	const grid = 'grid gap-6';
+	const lead = 'mx-auto mt-2 max-w-[68ch] text-center text-[17.5px] leading-relaxed text-print-2';
 </script>
 
 <svelte:head>
@@ -20,34 +20,35 @@
 </svelte:head>
 
 <div class="mx-auto max-w-7xl px-5 md:px-8">
-	<header class="pt-8 pb-10 md:pt-10">
+	<header class="pt-8 pb-10 text-center md:pt-10">
 		<h1 class="text-[2rem] leading-tight font-semibold tracking-[-0.015em] md:text-[2.5rem]">
 			{t.hero.title}
 		</h1>
-		<p class="mt-3 max-w-[64ch] text-[17px] leading-relaxed text-print-2">{nbsp(t.hero.lead)}</p>
-		<nav class="mt-5 -ml-3 flex flex-wrap" aria-label={t.tocLabel}>
-			{#each t.toc as item (item.id)}
-				<a
-					href="#{item.id}"
-					class="flex min-h-11 items-center rounded-md px-3 text-[15px] font-medium text-signal underline-offset-4 hover:underline"
-				>
-					{item.label}
-				</a>
-			{/each}
+		<p class="mx-auto mt-3 max-w-[64ch] text-[18.5px] leading-relaxed text-print-2">{nbsp(t.hero.lead)}</p>
+		<nav class="mt-5" aria-label={t.tocLabel}>
+			<ul class="flex flex-wrap justify-center gap-3">
+				{#each t.toc as item (item.id)}
+					<li>
+						<a href="#{item.id}" class="pbtn pbtn-outline">
+							<Icon name="chevron-down" size={18} />{item.label}
+						</a>
+					</li>
+				{/each}
+			</ul>
 		</nav>
 	</header>
 
 	<!-- lesson -->
 	<section id="hodina" class={section} aria-labelledby="h-hodina">
 		<div class={grid}>
-			<div class="lg:col-span-4">
+			<div>
 				<h2 id="h-hodina" class={sectionH}>{t.lesson.title}</h2>
 				<p class={lead}>{nbsp(t.lesson.lead)}</p>
 			</div>
-			<div class="min-w-0 space-y-8 lg:col-span-8">
+			<div class="min-w-0 space-y-8">
 				<div class="card overflow-hidden">
 					<table class="hidden w-full text-left text-[15px] md:table">
-						<thead class="bg-paper-2 text-[13px] text-print-2">
+						<thead class="bg-paper-2 text-[17px] text-print">
 							<tr>
 								<th class="w-24 px-4 py-3 font-semibold">{t.lesson.head.time}</th>
 								<th class="w-28 px-4 py-3 font-semibold">{t.lesson.head.phase}</th>
@@ -106,14 +107,14 @@
 	<!-- probes -->
 	<section id="podrazy" class={section} aria-labelledby="h-podrazy">
 		<div class={grid}>
-			<div class="lg:col-span-4">
+			<div>
 				<h2 id="h-podrazy" class={sectionH}>{t.probes.title}</h2>
 				<p class={lead}>{nbsp(t.probes.lead)}</p>
 			</div>
-			<div class="min-w-0 space-y-8 lg:col-span-8">
+			<div class="min-w-0 space-y-8">
 				<div class="card overflow-hidden">
 					<table class="w-full text-left text-[15px]">
-						<thead class="bg-paper-2 text-[13px] text-print-2">
+						<thead class="bg-paper-2 text-[17px] text-print">
 							<tr>
 								<th class="w-[34%] px-4 py-3 font-semibold sm:w-40">{t.probes.head.trick}</th>
 								<th class="px-4 py-3 font-semibold">{t.probes.head.probe}</th>
@@ -165,11 +166,11 @@
 	<!-- engine -->
 	<section id="engine" class={section} aria-labelledby="h-engine">
 		<div class={grid}>
-			<div class="lg:col-span-4">
+			<div>
 				<h2 id="h-engine" class={sectionH}>{t.engine.title}</h2>
 				<p class={lead}>{nbsp(t.engine.lead)}</p>
 			</div>
-			<div class="min-w-0 space-y-8 lg:col-span-8">
+			<div class="min-w-0 space-y-8">
 				<ol class="card divide-y divide-rule">
 					{#each t.engine.steps as step, i (i)}
 						<li class="grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-4">
@@ -205,9 +206,9 @@
 
 	<!-- simulation: full width, the lab needs the room -->
 	<section id="simulace" class={section} aria-labelledby="h-simulace">
-		<div class="grid gap-y-2 lg:grid-cols-12 lg:gap-10">
-			<h2 id="h-simulace" class="{sectionH} lg:col-span-4">{t.lab.title}</h2>
-			<p class="max-w-[68ch] text-[16px] leading-relaxed text-print-2 lg:col-span-8">{nbsp(t.lab.lead)}</p>
+		<div class="grid justify-items-center gap-y-2 text-center">
+			<h2 id="h-simulace" class="{sectionH}">{t.lab.title}</h2>
+			<p class="max-w-[68ch] text-[17.5px] leading-relaxed text-print-2">{nbsp(t.lab.lead)}</p>
 		</div>
 		<div class="mt-8">
 			<SimLab />
@@ -218,11 +219,11 @@
 	<!-- data + AI Act -->
 	<section id="data" class={section} aria-labelledby="h-data">
 		<div class={grid}>
-			<div class="lg:col-span-4">
+			<div>
 				<h2 id="h-data" class={sectionH}>{t.data.title}</h2>
 				<p class={lead}>{nbsp(t.data.lead)}</p>
 			</div>
-			<div class="min-w-0 space-y-6 lg:col-span-8">
+			<div class="min-w-0 space-y-6">
 				<dl class="card divide-y divide-rule">
 					{#each t.data.rows as row (row.k)}
 						<div class="grid gap-1 px-5 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
@@ -249,7 +250,7 @@
 		</div>
 	</section>
 
-	<div class="flex flex-wrap gap-3 border-t border-rule pt-10">
+	<div class="flex flex-wrap justify-center gap-3 border-t border-rule pt-10">
 		<a href="/start" class="pbtn">{t.closing.cta} <Icon name="arrow-right" size={18} /></a>
 		<a href="/kontrola" class="pbtn pbtn-outline">{t.closing.secondary}</a>
 	</div>

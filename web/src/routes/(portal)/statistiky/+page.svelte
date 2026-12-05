@@ -11,8 +11,8 @@
 
 	let { data } = $props();
 	const t = articles.stats;
-	const section = 'mx-auto grid max-w-7xl gap-4 px-5 py-10 md:px-8 md:py-12 lg:grid-cols-12 lg:gap-10';
-	const sectionH = 'text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem]';
+	const section = 'mx-auto grid max-w-7xl gap-5 px-5 py-10 md:px-8 md:py-12';
+	const sectionH = 'text-center text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem]';
 
 	const n = $derived(data.stats.length);
 	/** Fill the last row: 3 per row on desktop (6-col grid), 2 per row on tablet. */
@@ -35,7 +35,10 @@
 </svelte:head>
 
 <section class="mx-auto max-w-7xl px-5 pt-8 md:px-8 md:pt-10" aria-labelledby="stats-h">
-	<h1 id="stats-h" class="text-[2rem] leading-tight font-semibold tracking-[-0.015em] md:text-[2.5rem]">
+	<h1
+		id="stats-h"
+		class="text-center text-[2rem] leading-tight font-semibold tracking-[-0.015em] md:text-[2.5rem]"
+	>
 		{t.h1}
 	</h1>
 
@@ -73,8 +76,8 @@
 
 <section class="mt-12 border-t border-rule md:mt-16" aria-labelledby="explain-h">
 	<div class={section}>
-		<h2 id="explain-h" class="{sectionH} lg:col-span-4">{t.explain.title}</h2>
-		<div class="max-w-[64ch] space-y-4 text-[16.5px] leading-[1.6] text-print-2 lg:col-span-8">
+		<h2 id="explain-h" class={sectionH}>{t.explain.title}</h2>
+		<div class="mx-auto max-w-[64ch] space-y-4 text-center text-[16.5px] leading-[1.6] text-print-2">
 			<p>{typo(t.explain.text)}</p>
 			<p>{typo(t.explain.kids)}</p>
 		</div>

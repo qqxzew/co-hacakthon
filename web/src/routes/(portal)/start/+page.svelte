@@ -58,14 +58,14 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<PageHead title={t.h1} lead={t.lead} />
+<PageHead title={t.h1} lead={t.lead} center />
 
 <form
-	class="mx-auto grid max-w-7xl gap-8 px-5 pt-8 md:px-8 md:pt-10 lg:grid-cols-12 lg:gap-10"
+	class="mx-auto grid max-w-7xl gap-8 px-5 pt-8 md:px-8 md:pt-10"
 	onsubmit={submit}
 	novalidate
 >
-	<div class="space-y-6 lg:col-span-8">
+	<div class="space-y-6">
 		<div class="card divide-y divide-rule">
 			<!-- Grade -->
 			<fieldset class="p-5 md:p-6">
@@ -196,7 +196,7 @@
 		</button>
 	</div>
 
-	<aside class="order-first lg:order-none lg:col-span-4">
+	<aside class="order-first">
 		<div class="card p-5 md:p-6">
 			<h2 class="font-semibold">{t.checklist.title}</h2>
 			<ul class="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-snug text-print-2 marker:text-print-3">

@@ -27,7 +27,7 @@
 	import CurveChart, { type ChartSeries } from './CurveChart.svelte';
 
 	type Metric = 'found' | 'hit';
-	type ClassPolicy = 'thompson' | 'random';
+	type ClassPolicy = 'rule' | 'random';
 	type ClassSim = ReturnType<Port['Simulator']['new']>;
 	interface LogEntry {
 		event: number;
@@ -40,11 +40,12 @@
 	const CROWD = 10_000;
 	const MAX_EVENTS = 40;
 	const LESSON = 13;
-	const POLICIES: readonly SimPolicy[] = ['thompson', 'random', 'rule'];
+	const LONG_RUN = 30;
+	const POLICIES: readonly SimPolicy[] = ['rule', 'thompson', 'random'];
 	const STYLE: Record<SimPolicy, Pick<ChartSeries, 'color' | 'dash' | 'width'>> = {
 		random: { color: 'var(--sim-random)', dash: '5 4' },
-		rule: { color: 'var(--sim-rule)', dash: '1 4', width: 2.25 },
-		thompson: { color: 'var(--color-signal)', width: 2.25 }
+		thompson: { color: 'var(--sim-thompson)', dash: '1 4', width: 2.25 },
+		rule: { color: 'var(--color-signal)', width: 2.5 }
 	};
 
 	let engine = $state.raw<LoadedEngine | null>(null);
@@ -57,7 +58,6 @@
 	let speed = $state(2);
 	let playing = $state(false);
 	let metric = $state<Metric>('found');
-	let showRule = $state(false);
 	let selected = $state(0);
 
 	let round = $state(0);
@@ -106,18 +106,18 @@
 			rule: E.new({ ...base, kids: CROWD, policy: 'rule' })
 		};
 		cls = {
-			thompson: port.Simulator.new({ ...base, kids, policy: 'thompson' }),
+			rule: port.Simulator.new({ ...base, kids, policy: 'rule' }),
 			random: port.Simulator.new({ ...base, kids, policy: 'random' })
 		};
 		logs = Array.from({ length: kids }, () => []);
 		if (selected >= kids) selected = 0;
 		round = 0;
 		crowdSnap = {
+			rule: crowd.rule.snapshot(),
 			thompson: crowd.thompson.snapshot(),
-			random: crowd.random.snapshot(),
-			rule: crowd.rule.snapshot()
+			random: crowd.random.snapshot()
 		};
-		view = { thompson: cls.thompson.view(), random: cls.random.view() };
+		view = { rule: cls.rule.view(), random: cls.random.view() };
 	}
 
 	function advance(n: number) {
@@ -126,10 +126,10 @@
 		let r = round;
 		for (let i = 0; i < n && r < horizon; i++) {
 			for (const p of POLICIES) snaps[p] = crowd[p].step(1);
-			cls.thompson.step(1);
+			cls.rule.step(1);
 			cls.random.step(1);
 			r++;
-			const v = cls.thompson.view();
+			const v = cls.rule.view();
 			for (let k = 0; k < v.kids; k++)
 				logs[k]?.push({
 					event: r,
@@ -140,7 +140,7 @@
 		}
 		round = r;
 		crowdSnap = snaps;
-		view = { thompson: cls.thompson.view(), random: cls.random.view() };
+		view = { rule: cls.rule.view(), random: cls.random.view() };
 		if (r >= horizon) playing = false;
 	}
 
@@ -186,9 +186,7 @@
 
 	const series = $derived.by((): ChartSeries[] => {
 		if (!crowdSnap) return [];
-		const shown = POLICIES.filter((p) => p !== 'rule' || showRule).sort(
-			(a, b) => POLICIES.indexOf(b) - POLICIES.indexOf(a)
-		);
+		const shown = [...POLICIES].reverse();
 		return shown.map((p) => {
 			const h = crowdSnap![p].history.slice(0, round + 1);
 			return {
@@ -202,13 +200,11 @@
 		});
 	});
 
-	const tableRows = $derived(
-		crowdSnap ? POLICIES.filter((p) => p !== 'rule' || showRule).map((p) => ({ p, s: crowdSnap![p] })) : []
-	);
+	const tableRows = $derived(crowdSnap ? POLICIES.map((p) => ({ p, s: crowdSnap![p] })) : []);
 
 	const kid = $derived.by(() => {
 		if (!view) return null;
-		const T = view.thompson;
+		const T = view.rule;
 		const R = view.random;
 		const A = ARMS.length;
 		const k = Math.min(selected, T.kids - 1);
@@ -231,12 +227,17 @@
 
 	function shiftKid(d: number) {
 		if (!view) return;
-		const n = view.thompson.kids;
+		const n = view.rule.kids;
 		selected = (selected + d + n) % n;
+	}
+
+	function pickHorizon(target: number) {
+		horizon = target;
+		setHorizon();
 	}
 </script>
 
-<div class="card overflow-hidden" style="--sim-random: #858fa0; --sim-rule: #c2410c">
+<div class="card overflow-hidden" style="--sim-random: #858fa0; --sim-thompson: #c2410c">
 	<!-- controls: one row above everything they drive -->
 	<div
 		class="border-b border-rule bg-paper-2/70 px-4 py-4 md:px-6"
@@ -274,23 +275,39 @@
 				</button>
 			</div>
 
-			<label class="slider">
-				<span class="flex justify-between gap-2">
-					{t.controls.events}
-					<span class="num font-normal">
-						{horizon}{horizon === LESSON ? ` · ${t.controls.lesson}` : ''}
+			<div class="slider">
+				<label class="flex flex-col gap-1">
+					<span class="flex justify-between gap-2">
+						{t.controls.events}
+						<span class="num font-normal">
+							{horizon}{horizon === LESSON ? ` · ${t.controls.lesson}` : ''}
+						</span>
 					</span>
-				</span>
-				<input
-					type="range"
-					min={LESSON}
-					max={MAX_EVENTS}
-					step="1"
-					bind:value={horizon}
-					onchange={setHorizon}
-					class="range"
-				/>
-			</label>
+					<input
+						type="range"
+						min={LESSON}
+						max={MAX_EVENTS}
+						step="1"
+						bind:value={horizon}
+						onchange={setHorizon}
+						class="range"
+					/>
+				</label>
+				<div class="flex gap-1.5">
+					{#each [{ n: LESSON, label: t.controls.preset13 }, { n: LONG_RUN, label: t.controls.preset30 }] as p (p.n)}
+						<button
+							type="button"
+							aria-pressed={horizon === p.n}
+							class="rounded border px-2 py-0.5 text-[12px] font-medium transition-colors {horizon === p.n
+								? 'border-signal bg-signal text-white'
+								: 'border-rule bg-paper text-print-2 hover:border-signal hover:text-print'}"
+							onclick={() => pickHorizon(p.n)}
+						>
+							{p.label}
+						</button>
+					{/each}
+				</div>
+			</div>
 			<label class="slider">
 				<span class="flex justify-between gap-2">
 					{t.controls.speed}<span class="num font-normal">{speed} {t.controls.speedUnit}</span>
@@ -415,17 +432,9 @@
 						{/each}
 					</tbody>
 				</table>
-				<label
-					class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border border-rule px-3 py-2 text-[15px] font-medium hover:border-signal"
-				>
-					<input type="checkbox" bind:checked={showRule} class="size-4 accent-(--color-signal)" />
-					{t.rule.toggle}
-				</label>
-				{#if showRule}
-					<p class="border-l-2 border-(--sim-rule) pl-3 text-[14px] leading-relaxed text-print-2">
-						{nbsp(t.rule.text)}
-					</p>
-				{/if}
+				<p class="border-l-2 border-signal pl-3 text-[14px] leading-relaxed text-print-2">
+					{nbsp(t.rule.text)}
+				</p>
 			</div>
 		</section>
 
@@ -434,7 +443,7 @@
 			<h3 id="sim-class" class="flex flex-wrap items-baseline gap-x-2 text-lg font-semibold">
 				{t.class.title}
 				<span class="text-[14px] font-normal text-print-2">
-					{t.class.size(view.thompson.kids)} · {t.engineTag.ts}
+					{t.class.size(view.rule.kids)} · {t.engineTag.ts}
 				</span>
 			</h3>
 			{#if engine.backend === 'wasm'}
@@ -443,11 +452,11 @@
 
 			<div class="mt-5 grid gap-x-8 gap-y-6 md:grid-cols-2">
 				<ClassGrid
-					title={t.policies.thompson}
-					kids={view.thompson.kids}
-					weakest={view.thompson.weakest}
-					estimate={view.thompson.estimate}
-					lastPick={view.thompson.lastPick}
+					title={t.policies.rule}
+					kids={view.rule.kids}
+					weakest={view.rule.weakest}
+					estimate={view.rule.estimate}
+					lastPick={view.rule.lastPick}
 					selected={kid?.k ?? 0}
 					onselect={(k) => (selected = k)}
 				/>
@@ -507,7 +516,7 @@
 						</div>
 						<p class="mt-1 mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-print-2">
 							<span class="flex items-center gap-1.5">
-								<span class="h-0.5 w-4 bg-signal"></span>{t.policiesShort.thompson}
+								<span class="h-0.5 w-4 bg-signal"></span>{t.policiesShort.rule}
 							</span>
 							<span class="flex items-center gap-1.5">
 								<span class="w-4 border-t-[1.5px] border-dashed border-(--sim-random)"></span>{t.policiesShort

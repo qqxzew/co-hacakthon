@@ -20,13 +20,13 @@
 	<meta name="description" content={t.description} />
 </svelte:head>
 
-<PageHead title={t.h1} class="print:hidden">
+<PageHead title={t.h1} center class="print:hidden">
 	<nav class="mt-4" aria-label={t.tocLabel}>
-		<ul class="flex flex-wrap gap-x-6">
+		<ul class="flex flex-wrap justify-center gap-3">
 			{#each t.toc as item (item.id)}
 				<li>
-					<a href="#{item.id}" class="plink inline-flex min-h-11 items-center text-[16px] font-medium">
-						{item.label}
+					<a href="#{item.id}" class="pbtn pbtn-outline">
+						<Icon name="chevron-down" size={18} />{item.label}
 					</a>
 				</li>
 			{/each}
@@ -39,19 +39,19 @@
 	class="mx-auto max-w-7xl scroll-mt-24 px-5 py-12 md:px-8 md:py-16"
 	aria-labelledby="dopis-h"
 >
-	<div class="grid gap-5 lg:grid-cols-12 lg:gap-10">
-		<div class="lg:sticky lg:top-24 lg:col-span-4 lg:self-start print:hidden">
+	<div class="grid gap-5">
+		<div class="text-center print:hidden">
 			<h2 id="dopis-h" class={h2}>
 				{t.letter.title}
 			</h2>
-			<p class="mt-2 text-[16px] leading-relaxed text-print-2">{nbsp(t.letter.hint)}</p>
+			<p class="mx-auto mt-2 max-w-[68ch] text-[16px] leading-relaxed text-print-2">{nbsp(t.letter.hint)}</p>
 			<button class="pbtn mt-5" onclick={() => window.print()}>
 				<Icon name="printer" size={18} />{t.letter.print}
 			</button>
 		</div>
 
 		<article
-			class="sheet card px-6 py-8 text-[15.5px] leading-relaxed sm:px-10 sm:py-10 lg:col-span-8 print:col-span-12 print:border-0 print:p-0 print:shadow-none"
+			class="sheet card mx-auto w-full max-w-3xl px-6 py-8 text-[15.5px] leading-relaxed sm:px-10 sm:py-10 print:max-w-none print:border-0 print:p-0 print:shadow-none"
 		>
 			<header class="flex flex-wrap items-start justify-between gap-4 border-b border-rule pb-5">
 				<Logo tone="paper" class="text-xl" />
@@ -106,11 +106,11 @@
 	class="scroll-mt-24 border-y border-rule bg-paper-2 print:hidden"
 	aria-labelledby="navod-h"
 >
-	<div class="mx-auto grid max-w-7xl gap-5 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-12 lg:gap-10">
-		<h2 id="navod-h" class="{h2} lg:col-span-4">
+	<div class="mx-auto grid max-w-7xl gap-5 px-5 py-12 md:px-8 md:py-16">
+		<h2 id="navod-h" class="{h2} text-center">
 			{t.guide.title}
 		</h2>
-		<div class="space-y-6 lg:col-span-8">
+		<div class="space-y-6">
 			<ol class="card divide-y divide-rule">
 				{#each t.guide.steps as s, i (s.t)}
 					<li class="grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-4">
@@ -150,14 +150,14 @@
 	class="mx-auto max-w-7xl scroll-mt-24 px-5 pt-12 md:px-8 md:pt-16 print:hidden"
 	aria-labelledby="zpracovani-h"
 >
-	<div class="grid gap-5 lg:grid-cols-12 lg:gap-10">
-		<div class="lg:col-span-4">
+	<div class="grid gap-5">
+		<div class="text-center">
 			<h2 id="zpracovani-h" class={h2}>
 				{t.terms.title}
 			</h2>
 			<p class="mt-2 text-[16px] leading-relaxed text-print-2">{nbsp(t.terms.intro)}</p>
 		</div>
-		<div class="lg:col-span-8">
+		<div>
 			<dl class="card divide-y divide-rule">
 				{#each t.terms.rows as r (r.k)}
 					<div class="grid gap-1 px-5 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">

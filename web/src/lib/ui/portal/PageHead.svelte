@@ -12,16 +12,18 @@
 		lead?: string;
 		id?: string;
 		class?: string;
+		/** Centre the title and lead (one-column pages). */
+		center?: boolean;
 		children?: Snippet;
 	}
-	let { title, lead, id, class: klass = '', children }: Props = $props();
+	let { title, lead, id, class: klass = '', center = false, children }: Props = $props();
 </script>
 
 <div class="border-b border-rule {klass}">
-	<div class="mx-auto max-w-7xl px-5 py-8 md:px-8 md:py-10">
+	<div class="mx-auto max-w-7xl px-5 py-8 md:px-8 md:py-10 {center ? 'text-center' : ''}">
 		<h1 {id} class={h1}>{nbsp(title)}</h1>
 		{#if lead}
-			<p class="mt-3 max-w-[60ch] text-[17px] leading-relaxed text-print-2">{nbsp(lead)}</p>
+			<p class="mt-3 max-w-[60ch] {center ? 'mx-auto' : ''} text-[17px] leading-relaxed text-print-2">{nbsp(lead)}</p>
 		{/if}
 		{@render children?.()}
 	</div>

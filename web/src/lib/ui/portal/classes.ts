@@ -12,3 +12,6 @@ export const h2 = 'text-2xl leading-[1.2] font-semibold tracking-[-0.01em] md:te
 
 /** A section on the 12-column grid: heading in `lg:col-span-4`, content in `lg:col-span-8`. */
 export const section = 'mx-auto grid max-w-7xl gap-5 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-12 lg:gap-10';
+
+/** A one-column section, centred: heading, lead and content stacked under each other. */
+export const section1 = 'mx-auto grid max-w-7xl gap-5 px-5 py-12 md:px-8 md:py-16';

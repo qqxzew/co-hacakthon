@@ -4,7 +4,7 @@
 	import { common, portal } from '$lib/i18n/cs';
 	import Icon from '$lib/ui/Icon.svelte';
 	import AnnotatedPhone from '$lib/ui/portal/AnnotatedPhone.svelte';
-	import { h1, h2, section } from '$lib/ui/portal/classes';
+	import { h1, h2, section1 } from '$lib/ui/portal/classes';
 	import { nbsp } from '$lib/ui/portal/nbsp';
 
 	let { data } = $props();
@@ -32,25 +32,24 @@
 
 <section class="border-b border-rule">
 	<div
-		class="mx-auto grid max-w-7xl items-start gap-10 px-5 py-10 md:px-8 md:py-16 lg:grid-cols-12 lg:gap-10"
+		class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-10 md:px-8 md:py-14 lg:grid-cols-12 lg:gap-10"
 	>
 		<div class="lg:col-span-6">
 			<h1 class={h1}>{nbsp(t.h1)}</h1>
 			{#each t.lead as p (p)}
-				<p class="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-print-2">{nbsp(p)}</p>
+				<p class="mt-4 max-w-[56ch] text-[17px] leading-relaxed text-print-2">{nbsp(p)}</p>
 			{/each}
+			<ul
+				class="mt-5 max-w-[56ch] list-disc space-y-1.5 pl-5 text-[16px] leading-relaxed text-print-2 marker:text-print-3"
+			>
+				{#each t.facts as f (f.k)}
+					<li><strong class="font-semibold text-print">{f.k}:</strong> {nbsp(f.v)}</li>
+				{/each}
+			</ul>
 			<div class="mt-7 flex flex-wrap gap-3">
 				<a href="/start" class="pbtn">{portal.cta} <Icon name="arrow-right" size={18} /></a>
 				<a href="/jak-to-funguje" class="pbtn pbtn-outline">{t.ctaSecondary}</a>
 			</div>
-			<dl class="mt-10 grid overflow-hidden rounded-lg border border-rule sm:grid-cols-[auto_1fr]">
-				{#each t.facts as f, i (f.k)}
-					<div class="px-4 py-3 {i > 0 ? 'border-t border-rule sm:border-t-0 sm:border-l' : ''}">
-						<dt class="text-[13px] text-print-3">{f.k}</dt>
-						<dd class="mt-0.5 text-[15px] leading-snug font-medium">{nbsp(f.v)}</dd>
-					</div>
-				{/each}
-			</dl>
 		</div>
 		<div class="lg:col-span-6">
 			<AnnotatedPhone {scenario} notes={t.annotations} caption={t.phoneCaption} />
@@ -60,8 +59,10 @@
 
 <section class="border-b border-rule bg-paper-2" aria-labelledby="prubeh">
 	<div class="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
-		<h2 id="prubeh" class={h2}>{t.timeline.title}</h2>
-		<p class="mt-3 max-w-[68ch] text-[16px] leading-relaxed text-print-2">{nbsp(t.timeline.lead)}</p>
+		<div class="text-center">
+			<h2 id="prubeh" class={h2}>{t.timeline.title}</h2>
+			<p class="mx-auto mt-3 max-w-[68ch] text-[16px] leading-relaxed text-print-2">{nbsp(t.timeline.lead)}</p>
+		</div>
 
 		<!-- One row per part, each with its own bar on a 0–45 min track (a small Gantt chart). -->
 		<div class="card mt-6 overflow-hidden md:mt-8">
@@ -121,17 +122,17 @@
 </section>
 
 <section aria-labelledby="zpravy">
-	<div class={section}>
-		<div class="lg:col-span-4">
+	<div class={section1}>
+		<div class="text-center">
 			<h2 id="zpravy" class={h2}>{t.probes.title}</h2>
-			<p class="mt-3 text-[16px] leading-relaxed text-print-2">{nbsp(t.probes.lead)}</p>
-			<p class="mt-3 text-[16px] leading-relaxed text-print-2">{nbsp(t.probes.engine)}</p>
+			<p class="mx-auto mt-3 max-w-[68ch] text-[16px] leading-relaxed text-print-2">{nbsp(t.probes.lead)}</p>
+			<p class="mx-auto mt-3 max-w-[68ch] text-[16px] leading-relaxed text-print-2">{nbsp(t.probes.engine)}</p>
 			<a href="/jak-to-funguje" class="plink mt-3 inline-flex min-h-11 items-center gap-1.5 font-medium">
 				{t.probes.engineLink}
 				<Icon name="arrow-right" size={16} />
 			</a>
 		</div>
-		<div class="lg:col-span-8">
+		<div>
 			<div class="card overflow-hidden">
 				<table class="w-full text-left">
 					<thead class="border-b border-rule bg-paper-2 text-[13px] text-print-3">
@@ -152,15 +153,15 @@
 					</tbody>
 				</table>
 			</div>
-			<p class="mt-3 text-[15px] leading-relaxed text-print-2">{nbsp(t.probes.join)}</p>
+			<p class="mt-3 text-center text-[15px] leading-relaxed text-print-2">{nbsp(t.probes.join)}</p>
 		</div>
 	</div>
 </section>
 
 <section class="border-t border-rule" aria-labelledby="overovani">
-	<div class={section}>
-		<h2 id="overovani" class="{h2} lg:col-span-4">{t.verify.title}</h2>
-		<div class="grid gap-8 md:grid-cols-[1fr_17rem] md:items-start lg:col-span-8">
+	<div class={section1}>
+		<h2 id="overovani" class="{h2} text-center">{t.verify.title}</h2>
+		<div class="grid gap-8 md:grid-cols-[1fr_17rem] md:items-start">
 			<dl class="space-y-6">
 				{#each t.verify.points as pt (pt.k)}
 					<div>
@@ -169,8 +170,8 @@
 					</div>
 				{/each}
 			</dl>
-			<div class="card p-4 font-phone text-[15px]" aria-hidden="true">
-				<p class="w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-paper-2 px-3.5 py-2">{t.verify.chat.q}</p>
+			<div class="card verify-chat p-4 font-phone text-[15px]" aria-hidden="true">
+				<p class="w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-white px-3.5 py-2">{t.verify.chat.q}</p>
 				<p class="mt-2 ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-signal px-3.5 py-2 text-white">
 					{t.verify.chat.a}
 				</p>
@@ -180,10 +181,10 @@
 </section>
 
 <section class="border-y border-rule bg-paper-2" aria-labelledby="data">
-	<div class={section}>
-		<h2 id="data" class="{h2} lg:col-span-4">{t.data.title}</h2>
-		<div class="lg:col-span-8">
-			<div class="max-w-[62ch] space-y-3 text-[17px] leading-relaxed text-print-2">
+	<div class={section1}>
+		<h2 id="data" class="{h2} text-center">{t.data.title}</h2>
+		<div class="text-center">
+			<div class="mx-auto max-w-[62ch] space-y-3 text-[17px] leading-relaxed text-print-2">
 				{#each t.data.paragraphs as p (p)}
 					<p>{nbsp(p)}</p>
 				{/each}
@@ -201,8 +202,8 @@
 
 {#if hasFaq}
 	<section aria-labelledby="faq-h">
-		<div class={section}>
-			<div class="lg:col-span-4">
+		<div class={section1}>
+			<div class="flex flex-col items-center text-center">
 				<h2 id="faq-h" class={h2}>{t.faq.title}</h2>
 				<div
 					class="mt-5 inline-flex rounded-md border border-rule bg-paper-2 p-1"
@@ -227,7 +228,7 @@
 			</div>
 			<div
 				id="faq-panel"
-				class="card divide-y divide-rule lg:col-span-8"
+				class="card divide-y divide-rule"
 				role="tabpanel"
 				aria-labelledby="faq-tab-{audience}"
 			>
@@ -255,9 +256,9 @@
 
 <!-- Without the FAQ this follows the grey data band, whose own bottom rule is enough. -->
 <section class={hasFaq ? 'border-t border-rule' : ''} aria-labelledby="pred">
-	<div class="mx-auto grid max-w-7xl gap-3 px-5 pt-10 md:px-8 md:pt-12 lg:grid-cols-12 lg:gap-10">
-		<h2 id="pred" class="{h2} lg:col-span-4">{t.before.title}</h2>
-		<ul class="flex flex-wrap gap-x-8 lg:col-span-8 lg:items-center">
+	<div class="mx-auto grid max-w-7xl gap-4 px-5 pt-10 text-center md:px-8 md:pt-12">
+		<h2 id="pred" class={h2}>{t.before.title}</h2>
+		<ul class="flex flex-wrap justify-center gap-x-8">
 			{#each t.before.links as l (l.href)}
 				<li>
 					<a href={l.href} class="plink inline-flex min-h-11 items-center gap-1.5 text-[16px] font-medium">
@@ -269,3 +270,10 @@
 		</ul>
 	</div>
 </section>
+
+<style>
+	/* Same screen colour as the Wearly message in the hero (ScenarioView theme-chat-wearly --bg). */
+	.verify-chat {
+		background: #f5f4f0;
+	}
+</style>
