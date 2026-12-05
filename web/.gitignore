@@ -1,0 +1,8 @@
+node_modules
+build
+.svelte-kit
+.env
+test-results
+playwright-report
+src/lib/api/openapi.d.ts
+tests/shots

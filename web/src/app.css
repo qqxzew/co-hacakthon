@@ -1,0 +1,350 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+
+/*
+ * Two surfaces (see web/DESIGN.md):
+ *  - "lake"  = the game (phones + projector): night-blue water, lure colours, chunky .btn.
+ *  - "paper" = portal + admin + report: white civic page, navy text, blue links, .card/.pbtn/.plink.
+ */
+@theme {
+	--font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+	/* Scenario content renders in the device's own font, so a fake message looks like a real one. */
+	--font-phone: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+	/* lake (game) */
+	--color-ink: #0b1238;
+	--color-ink-2: #121b4a;
+	--color-ink-3: #1c2762;
+	--color-ink-4: #28367d;
+	--color-line: #2b3a80;
+	--color-bone: #f7f5f0;
+	--color-mute: #a9b3dc;
+	--color-lure: #c6ff3a;
+	--color-lure-deep: #7fb800;
+	--color-blaze: #ff6b35;
+	--color-blaze-deep: #c2410c;
+	--color-alarm: #ff3d71;
+	--color-alarm-deep: #b3124a;
+	--color-ok: #2ee6a6;
+	--color-ok-deep: #0f9468;
+	--color-pop: #ff5cc8;
+	--color-sky: #4cc3ff;
+	--color-team-red: #ff5a5f;
+	--color-team-blue: #4ea8ff;
+	--color-team-green: #3ddc84;
+	--color-team-yellow: #ffd23f;
+
+	/* paper (portal) */
+	--color-paper: #ffffff;
+	--color-paper-2: #f3f5f9;
+	--color-paper-3: #e3e8f0;
+	--color-rule: #d6dce6;
+	--color-print: #0f1d36;
+	--color-print-2: #3a4862;
+	--color-print-3: #56637b;
+	--color-mark: #e2ecff;
+	--color-signal: #1a5bc7;
+	--color-signal-deep: #12459c;
+	--color-warn: #b42318;
+
+	--radius-chunk: 1.1rem;
+
+	--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+	--ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+	--animate-wobble: wobble 0.5s var(--ease-out-quint);
+	--animate-rise: rise 0.45s var(--ease-out-quint) both;
+}
+
+@keyframes wobble {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	20% {
+		transform: translateX(-6px) rotate(-1deg);
+	}
+	40% {
+		transform: translateX(5px) rotate(1deg);
+	}
+	60% {
+		transform: translateX(-3px);
+	}
+	80% {
+		transform: translateX(2px);
+	}
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes pulse-ring {
+	0% {
+		box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-lure) 55%, transparent);
+	}
+	100% {
+		box-shadow: 0 0 0 18px transparent;
+	}
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@layer base {
+	html {
+		-webkit-text-size-adjust: 100%;
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+	}
+	body {
+		font-family: var(--font-sans);
+		font-feature-settings: 'ss01' on;
+	}
+	:focus-visible {
+		outline: 3px solid var(--color-lure);
+		outline-offset: 3px;
+	}
+	.paper :focus-visible {
+		outline-color: var(--color-signal);
+	}
+	button {
+		cursor: pointer;
+	}
+	button:disabled {
+		cursor: not-allowed;
+	}
+	::selection {
+		background: var(--color-mark);
+		color: var(--color-print);
+	}
+}
+
+@layer components {
+	/* Surfaces */
+	.lake {
+		background: var(--color-ink);
+		color: var(--color-bone);
+		color-scheme: dark;
+	}
+	.paper {
+		background: var(--color-paper);
+		color: var(--color-print);
+		color-scheme: light;
+	}
+
+	/* Type helpers. Archivo has a width axis: wide and semiwide for game display. */
+	.wide {
+		font-stretch: 125%;
+	}
+	.semiwide {
+		font-stretch: 112%;
+	}
+	.num {
+		font-variant-numeric: tabular-nums;
+	}
+	/* Small caps label. Game only: portal headings have no eyebrow. */
+	.eyebrow {
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		font-stretch: 112%;
+	}
+
+	/* Emphasis in portal text: a quiet tint, nothing hand-drawn. */
+	.mark {
+		background: var(--color-mark);
+		border-radius: 0.2em;
+		padding-inline: 0.12em;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+
+	/* Chunky game button with a pressed-down 3D edge. */
+	.btn {
+		--btn-bg: var(--color-lure);
+		--btn-edge: var(--color-lure-deep);
+		--btn-fg: var(--color-ink);
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.55rem;
+		min-height: 3.25rem;
+		padding: 0.8rem 1.4rem;
+		border-radius: var(--radius-chunk);
+		background: var(--btn-bg);
+		color: var(--btn-fg);
+		font-weight: 800;
+		font-stretch: 112%;
+		letter-spacing: 0.01em;
+		box-shadow: 0 5px 0 0 var(--btn-edge);
+		transform: translateY(0);
+		transition:
+			transform 0.08s ease,
+			box-shadow 0.08s ease,
+			filter 0.15s ease;
+		user-select: none;
+		-webkit-tap-highlight-color: transparent;
+	}
+	.btn:hover:not(:disabled) {
+		filter: brightness(1.06);
+	}
+	.btn:active:not(:disabled) {
+		transform: translateY(4px);
+		box-shadow: 0 1px 0 0 var(--btn-edge);
+	}
+	/* Disabled = a flat navy slab in every variant (0,2,0 beats .btn-blaze etc.). Desaturating lure
+	   or blaze over ink reads olive/brown; this turns bright the moment the button unlocks. */
+	.btn:disabled {
+		--btn-bg: var(--color-ink-3);
+		--btn-edge: var(--color-ink-2);
+		--btn-fg: var(--color-mute);
+		filter: none;
+	}
+	.btn-blaze {
+		--btn-bg: var(--color-blaze);
+		--btn-edge: var(--color-blaze-deep);
+		--btn-fg: #1a0a03;
+	}
+	.btn-ghost {
+		--btn-bg: var(--color-ink-3);
+		--btn-edge: #060a24;
+		--btn-fg: var(--color-bone);
+	}
+	/* Dark text on alarm: white on #ff3d71 is only 3.4:1. */
+	.btn-alarm {
+		--btn-bg: var(--color-alarm);
+		--btn-edge: var(--color-alarm-deep);
+		--btn-fg: var(--color-ink);
+	}
+	.btn-ok {
+		--btn-bg: var(--color-ok);
+		--btn-edge: var(--color-ok-deep);
+		--btn-fg: #062016;
+	}
+	.btn-bone {
+		--btn-bg: var(--color-bone);
+		--btn-edge: var(--color-mute);
+		--btn-fg: var(--color-ink);
+	}
+	.btn-sm {
+		min-height: 2.75rem;
+		padding: 0.5rem 1rem;
+		font-size: 0.9rem;
+		border-radius: 0.85rem;
+		box-shadow: 0 4px 0 0 var(--btn-edge);
+	}
+	.btn-lg {
+		min-height: 4rem;
+		padding: 1rem 2rem;
+		font-size: 1.2rem;
+	}
+
+	/* Portal buttons: plain, solid, a normal small shadow. */
+	.pbtn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.55rem;
+		min-height: 2.875rem;
+		padding: 0.65rem 1.2rem;
+		border: 1px solid var(--color-signal);
+		border-radius: 0.375rem;
+		background: var(--color-signal);
+		color: #fff;
+		font-weight: 600;
+		line-height: 1.2;
+		box-shadow: 0 1px 2px rgb(15 29 54 / 0.12);
+		transition:
+			background-color 0.15s ease,
+			border-color 0.15s ease,
+			box-shadow 0.15s ease;
+	}
+	.pbtn:hover {
+		background: var(--color-signal-deep);
+		border-color: var(--color-signal-deep);
+		box-shadow: 0 2px 6px rgb(15 29 54 / 0.16);
+	}
+	.pbtn:active {
+		box-shadow: none;
+	}
+	.pbtn:disabled {
+		opacity: 0.55;
+		cursor: not-allowed;
+	}
+	.pbtn-outline {
+		border-color: var(--color-rule);
+		background: #fff;
+		color: var(--color-print);
+	}
+	.pbtn-outline:hover {
+		border-color: #b9c2d0;
+		background: var(--color-paper-2);
+	}
+
+	/* Portal card: white, thin border, normal shadow. Applies only inside a .paper surface. */
+	:where(.paper) .card {
+		border: 1px solid var(--color-rule);
+		border-radius: 0.5rem;
+		background: #fff;
+		box-shadow:
+			0 1px 2px rgb(15 29 54 / 0.05),
+			0 1px 3px rgb(15 29 54 / 0.08);
+	}
+
+	/* Portal text link. */
+	.plink {
+		color: var(--color-signal);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
+	}
+	.plink:hover {
+		color: var(--color-signal-deep);
+		text-decoration-thickness: 2px;
+	}
+
+	/* Lake ripple background for the game (pure CSS). */
+	.ripple {
+		background-color: var(--color-ink);
+		background-image:
+			radial-gradient(120% 70% at 50% -10%, #1d2f86 0%, transparent 62%),
+			repeating-radial-gradient(
+				circle at 50% 120%,
+				transparent 0 38px,
+				color-mix(in oklab, var(--color-line) 22%, transparent) 38px 39px
+			);
+	}
+
+	.scrollbar-none {
+		scrollbar-width: none;
+	}
+	.scrollbar-none::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
