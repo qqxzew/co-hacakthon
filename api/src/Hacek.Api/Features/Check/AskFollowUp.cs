@@ -77,7 +77,7 @@ public sealed class AskFollowUp : IEndpoint
 
         // Same serializer as JSON responses (HacekJson + ASP.NET's relaxed encoder: Czech stays readable).
         var json = context.RequestServices.GetService<IOptions<HttpJsonOptions>>()?.Value.SerializerOptions ?? HacekJson.Options;
-        var buffer = new SentenceBuffer();
+        var buffer = new SentenceBuffer(ctxText);
         var answer = new System.Text.StringBuilder();
         try
         {

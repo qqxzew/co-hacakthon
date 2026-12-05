@@ -136,8 +136,8 @@ public sealed partial class CheckAnalyzer(ILlmClient llm, IVectorSearch search, 
             result.Add(new CheckFinding(
                 quote,
                 ParseTrick(f.Trick),
-                SafetyFilter.Sanitize(f.Explanation, FallbackExplanation),
-                SafetyFilter.Sanitize(f.HowToVerify, FallbackVerify),
+                SafetyFilter.Sanitize(f.Explanation, FallbackExplanation, extracted),
+                SafetyFilter.Sanitize(f.HowToVerify, FallbackVerify, extracted),
                 slug));
             if (result.Count >= MaxFindings)
                 break;

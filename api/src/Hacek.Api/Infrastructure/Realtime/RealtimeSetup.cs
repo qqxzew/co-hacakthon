@@ -28,8 +28,12 @@ public static class RealtimeSetup
             .AddJsonProtocol(o => HacekJson.Apply(o.PayloadSerializerOptions));
 
         // Browsers don't apply CORS to WebSockets: restrict the Origin header to the same list.
-        services.AddOptions<Microsoft.AspNetCore.Builder.WebSocketOptions>().Configure<IOptions<CorsSettings>>((ws, cors) =>
+        // Development leaves the list empty (any origin passes here) and UseHacekHttp admits only listed
+        // or loopback origins, because AllowedOrigins can't express "localhost on any port".
+        services.AddOptions<Microsoft.AspNetCore.Builder.WebSocketOptions>().Configure<IOptions<CorsSettings>, IHostEnvironment>((ws, cors, env) =>
         {
+            if (env.IsDevelopment())
+                return;
             foreach (var origin in cors.Value.OriginList)
                 ws.AllowedOrigins.Add(origin);
         });

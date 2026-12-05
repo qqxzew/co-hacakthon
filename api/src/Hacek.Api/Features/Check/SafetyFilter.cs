@@ -71,12 +71,28 @@ public static partial class SafetyFilter
         return negWindow.Any(Negators.Contains) || questionWindow.Any(QuestionWords.Contains);
     }
 
-    /// <summary>Drops every sentence that declares something safe. Returns <paramref name="fallback"/> if nothing is left.</summary>
-    public static string Sanitize(string? text, string fallback)
+    /// <summary>Web addresses (domain with a letter TLD, optional scheme/path).</summary>
+    [GeneratedRegex(@"(?:https?://)?(?<host>(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24})(?![a-z0-9-])", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase)]
+    private static partial Regex Address();
+
+    /// <summary>True when the sentence names a web address that is not in <paramref name="allowedText"/> (the checked
+    /// message). The model must never point kids to a domain it made up, e.g. "oficiální stránku bloxy.com".</summary>
+    public static bool InventsAddress(string sentence, string? allowedText)
+    {
+        var allowed = allowedText is null ? "" : allowedText.ToLowerInvariant();
+        foreach (Match m in Address().Matches(sentence))
+            if (!allowed.Contains(m.Groups["host"].Value.ToLowerInvariant(), StringComparison.Ordinal))
+                return true;
+        return false;
+    }
+
+    /// <summary>Drops every sentence that declares something safe or names a web address absent from
+    /// <paramref name="allowedText"/>. Returns <paramref name="fallback"/> if nothing is left.</summary>
+    public static string Sanitize(string? text, string fallback, string? allowedText = null)
     {
         if (string.IsNullOrWhiteSpace(text))
             return fallback;
-        var kept = SentenceBreak().Split(text.Trim()).Where(s => !DeclaresSafe(s)).ToList();
+        var kept = SentenceBreak().Split(text.Trim()).Where(s => !DeclaresSafe(s) && !InventsAddress(s, allowedText)).ToList();
         var result = string.Join(" ", kept).Trim();
         return result.Length == 0 ? fallback : result;
     }
@@ -94,8 +110,8 @@ public static partial class SafetyFilter
 }
 
 /// <summary>Buffers streamed deltas and releases whole sentences only, each passed through
-/// <see cref="SafetyFilter"/>; so a "safe" verdict never reaches the client half-written.</summary>
-public sealed class SentenceBuffer
+/// <see cref="SafetyFilter"/>; so a "safe" verdict or a made-up web address never reaches the client half-written.</summary>
+public sealed class SentenceBuffer(string? allowedText = null)
 {
     private readonly StringBuilder _buffer = new();
 
@@ -129,7 +145,7 @@ public sealed class SentenceBuffer
         return -1;
     }
 
-    private static string Filter(string text)
+    private string Filter(string text)
     {
         if (text.Length == 0)
             return "";
@@ -142,7 +158,7 @@ public sealed class SentenceBuffer
             if (!end)
                 continue;
             var sentence = text[start..Math.Min(i + 1, text.Length)];
-            if (!SafetyFilter.DeclaresSafe(sentence))
+            if (!SafetyFilter.DeclaresSafe(sentence) && !SafetyFilter.InventsAddress(sentence, allowedText))
                 sb.Append(sentence);
             start = i + 1;
         }

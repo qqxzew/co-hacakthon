@@ -30,9 +30,9 @@ public static class HttpSetup
 
         // CORS from Cors:Origins. No AllowCredentials: the API uses no cookies.
         services.AddCors();
-        services.AddOptions<CorsOptions>().Configure<IOptions<CorsSettings>>((cors, settings) =>
+        services.AddOptions<CorsOptions>().Configure<IOptions<CorsSettings>, IHostEnvironment>((cors, settings, env) =>
             cors.AddDefaultPolicy(policy => policy
-                .WithOrigins(settings.Value.OriginList)
+                .SetIsOriginAllowed(origin => settings.Value.IsAllowed(origin, env.IsDevelopment()))
                 .AllowAnyHeader()
                 .AllowAnyMethod()));
         return services;
@@ -48,6 +48,23 @@ public static class HttpSetup
         });
         app.UseStatusCodePages();
         app.UseCors();
+        if (app.Environment.IsDevelopment())
+        {
+            // Development: the WebSocket middleware allows any Origin (RealtimeSetup), so check it here:
+            // listed origins or loopback on any port only.
+            var cors = app.Services.GetRequiredService<IOptions<CorsSettings>>();
+            app.Use((context, next) =>
+            {
+                if (context.WebSockets.IsWebSocketRequest
+                    && context.Request.Headers.Origin is { Count: > 0 } origin
+                    && !cors.Value.IsAllowed(origin.ToString(), development: true))
+                {
+                    context.Response.StatusCode = StatusCodes.Status403Forbidden;
+                    return Task.CompletedTask;
+                }
+                return next(context);
+            });
+        }
         return app;
     }
 }

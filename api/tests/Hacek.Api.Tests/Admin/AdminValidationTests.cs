@@ -18,7 +18,7 @@ public sealed class AdminValidationTests
     [InlineData("VINTED", "Vinted")]
     [InlineData("vinted-platby.cz/pay", "Vinted")]
     [InlineData("ceska   posta ti nese balik", "Česká pošta")]
-    [InlineData("Účet u Komercni banky?", null)] // inflected form is not the listed name
+    [InlineData("Účet u Komercni banky?", "Komerční banka")] // Czech case endings are matched too
     [InlineData("Komerční banka: ověřte účet", "Komerční banka")]
     [InlineData("pošli kód z KB", "KB")]
     [InlineData("csob.cz", "ČSOB")]

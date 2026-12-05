@@ -28,7 +28,9 @@ namespace Hacek.Api.Tests.Replicas;
 /// so the default suite stays green without it.</summary>
 internal static class LocalRedis
 {
-    public const string Connection = "127.0.0.1:6379";
+    // Database 13: keys stay apart from a dev API on the same Redis (pub/sub is global, but a dev replica
+    // that hears a test handoff finds no snapshot in its own database and leaves the room alone).
+    public const string Connection = "127.0.0.1:6379,defaultDatabase=13";
 
     public static async Task<IConnectionMultiplexer?> TryConnectAsync()
     {

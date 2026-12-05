@@ -58,4 +58,21 @@ public sealed class CorsSettings
 
     public string[] OriginList =>
         Origins.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+    /// <summary>Listed origins always; in Development also any loopback origin on any port
+    /// (http(s)://localhost, 127.0.0.1, [::1]), so dev servers on random ports can play.</summary>
+    public bool IsAllowed(string? origin, bool development)
+    {
+        if (string.IsNullOrEmpty(origin))
+            return false;
+        if (OriginList.Contains(origin, StringComparer.OrdinalIgnoreCase))
+            return true;
+        return development && IsLoopback(origin);
+    }
+
+    public static bool IsLoopback(string origin) =>
+        Uri.TryCreate(origin, UriKind.Absolute, out var uri)
+        && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)
+        && uri.AbsolutePath == "/" && string.IsNullOrEmpty(uri.Query)
+        && (uri.IsLoopback || string.Equals(uri.Host, "localhost", StringComparison.OrdinalIgnoreCase));
 }
