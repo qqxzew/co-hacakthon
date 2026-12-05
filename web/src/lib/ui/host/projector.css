@@ -1,0 +1,149 @@
+/*
+ * Projector type scale. One unit `--u` = 1 % of the width on a 16:9 screen, capped by the height
+ * on wider/shorter ones, so 1920×1080, 1280×720 and a 4:3 beamer all keep the same composition.
+ * Read from 8 m: anything the class must read is .t-md or larger.
+ */
+.projector {
+	--u: min(1vw, 1.78vh);
+	font-size: calc(var(--u) * 1.6);
+}
+.t-mega {
+	font-size: calc(var(--u) * 13);
+	line-height: 0.86;
+}
+.t-huge {
+	font-size: calc(var(--u) * 8.4);
+	line-height: 0.9;
+}
+.t-xl {
+	font-size: calc(var(--u) * 5.4);
+	line-height: 0.98;
+}
+.t-lg {
+	font-size: calc(var(--u) * 3.7);
+	line-height: 1.05;
+}
+.t-md {
+	font-size: calc(var(--u) * 2.55);
+	line-height: 1.15;
+}
+.t-sm {
+	font-size: calc(var(--u) * 1.75);
+	line-height: 1.3;
+}
+.t-xs {
+	font-size: calc(var(--u) * 1.2);
+	line-height: 1.35;
+}
+.t-eyebrow {
+	font-size: calc(var(--u) * 1.15);
+	font-weight: 800;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	font-stretch: 112%;
+}
+
+/* A fishing line hanging from the top edge: the visual thread through the projector screens. */
+.fishline {
+	position: absolute;
+	top: 0;
+	width: 2px;
+	background: linear-gradient(
+		to bottom,
+		transparent,
+		color-mix(in oklab, var(--color-bone) 35%, transparent) 30%,
+		color-mix(in oklab, var(--color-bone) 55%, transparent)
+	);
+	transform-origin: top center;
+	animation: sway 6s ease-in-out infinite;
+}
+@keyframes sway {
+	0%,
+	100% {
+		transform: rotate(0.6deg);
+	}
+	50% {
+		transform: rotate(-0.6deg);
+	}
+}
+
+@keyframes host-pop {
+	0% {
+		opacity: 0;
+		transform: scale(0.6) translateY(10%);
+	}
+	60% {
+		opacity: 1;
+		transform: scale(1.06);
+	}
+	100% {
+		transform: none;
+	}
+}
+.host-pop {
+	animation: host-pop 0.6s var(--ease-spring) both;
+}
+
+@keyframes host-slam {
+	0% {
+		opacity: 0;
+		transform: scale(1.5);
+		filter: blur(6px);
+	}
+	55% {
+		opacity: 1;
+		transform: scale(0.97);
+		filter: none;
+	}
+	100% {
+		transform: none;
+	}
+}
+.host-slam {
+	animation: host-slam 0.55s var(--ease-out-quint) both;
+}
+
+@keyframes host-grow {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
+}
+.host-grow {
+	transform-origin: left center;
+	animation: host-grow 1.1s var(--ease-out-quint) both;
+}
+
+@keyframes host-up {
+	from {
+		transform: scaleY(0);
+	}
+	to {
+		transform: scaleY(1);
+	}
+}
+.host-up {
+	transform-origin: bottom center;
+	animation: host-up 0.9s var(--ease-out-quint) both;
+}
+
+/* ScenarioView on the projector: size the phone text from the projector unit, not the viewport. */
+.projector .scn .sv-projector {
+	--fs: calc(var(--u) * 1.62);
+}
+.projector .scn.scn-sm .sv-projector {
+	--fs: calc(var(--u) * 1.36);
+}
+.projector .scn .sv-compact {
+	--fs: calc(var(--u) * 1.18);
+}
+
+/* Clipped scenario column: fade the cut edge instead of a hard crop. */
+.projector .scn.fade-b {
+	mask-image: linear-gradient(to bottom, black calc(100% - var(--u) * 6), transparent);
+}
+.projector .scn.fade-t {
+	mask-image: linear-gradient(to top, black calc(100% - var(--u) * 6), transparent);
+}

@@ -255,6 +255,7 @@ function hostClient(_code: string): HostClient {
 		async HostJoin(code: string, hostToken: string) {
 			await latency();
 			if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) throw new HubError('roomNotFound');
+			if (code === 'ZZZZZZ') throw new HubError('roomEnded');
 			if (!hostToken) throw new HubError('badToken');
 			joined = true;
 			const res = lesson.response<import('../types').HostState>(
