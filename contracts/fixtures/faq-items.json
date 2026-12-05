@@ -7,7 +7,7 @@
     "answer": "Ve hře jsou skryté podrazy, které napodobují skutečné podvody. Žáci se při připojení dozvědí, že ve hře můžou být. Na konci každý na svém telefonu uvidí, čím se nechal nachytat. Body ztracené kvůli podrazům se vrátí před vyhlášením výsledků." },
   { "id": "faq-teacher-3", "audience": "teacher", "order": 3,
     "question": "Co obsahuje závěrečná zpráva?",
-    "answer": "Souhrn za třídu: na které triky žáci reagovali nejčastěji, nejčastější chyby a doporučení na další hodinu. Jména ve zprávě nejsou. Při méně než 10 hráčích se čísla nezobrazují. Zpráva se smaže spolu s místností." },
+    "answer": "Souhrn za třídu: na které triky žáci reagovali nejčastěji, nejčastější chyby a doporučení na další hodinu. Jména ve zprávě nejsou. Zpráva se smaže spolu s místností." },
   { "id": "faq-parent-1", "audience": "parent", "order": 1,
     "question": "Ukládáte nějaká data o mém dítěti?",
     "answer": "Ne. Přezdívky generuje hra, odpovědi zůstávají jen v paměti serveru a po skončení hodiny se smažou. Hra nepoužívá cookies, nečte fotky ani hesla a žáci do ní nepíší vlastní text." },

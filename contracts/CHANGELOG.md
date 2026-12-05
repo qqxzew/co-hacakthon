@@ -2,6 +2,10 @@
 
 Newest first. Every contract PR adds an entry: date, what changed, who must act.
 
+## v1.3.2 — 2026-12-05 (fixtures copy only)
+- Fixtures: `report-small.json` `recommendation` starts with the advice (the server's real template for lossFear + friend), no longer with the under-10-players sentence, which the report page shows as its own notice from `numbersShown`. `faq-items.json` `faq-teacher-3` drops the same repeated sentence. Shapes and version headers unchanged.
+- **Frontend:** nothing to change. **Backend:** report recommendation and `content/faq.json` match.
+
 ## v1.3.1 — 2026-12-05 (doc fix)
 - `realtime.ts`: `RoundEndedHost.blitzCounts` counts **students only**: `null` when fewer than 10 students took part (was "`players` < 10", which counted a teacher who joined with `teacherToken`), and the teacher's own swipe is excluded from the counts. Same base as `RevealHost` and `Report` (root CLAUDE.md rule 7). Shape unchanged. Version headers → v1.3.1.
 - **Frontend:** nothing to change (still: draw bars only when `blitzCounts` is an object). **Backend:** count students only.
