@@ -2,6 +2,11 @@
 
 Newest first. Every contract PR adds an entry: date, what changed, who must act.
 
+## v1.2 — 2026-12-05 (additive)
+- `openapi.yaml`: `Problem.retryAfter?` (integer seconds), sent only with 429 `rateLimited` (`/api/check`, `/api/check/ask`), mirroring the `Retry-After` header.
+- Fixture: `problem-rate-limited.json`.
+- **Frontend:** show a countdown on /kontrola when `retryAfter` is present. **Backend:** emit it.
+
 ## v1.1 — 2026-12-05 (additive)
 - `openapi.yaml`: `GET /api/news` → `NewsItem[]` (real scam warnings, official sources, newest first, `limit`), `GET /api/faq` → `FaqItem[]` (`audience` filter: teacher | parent | student). Free-form questions stay on `/api/check/ask`.
 - Fixtures: `news-items.json` (NewsItem[]), `faq-items.json` (FaqItem[]).
