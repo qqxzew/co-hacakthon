@@ -25,8 +25,7 @@ export function validateImage(file: File): CheckErrorKind | null {
 export function toCheckError(err: unknown): CheckErrorState {
 	if (!(err instanceof RestError)) return { kind: 'generic', retryAfter: null };
 	const { status, code } = err;
-	// The contract has no Retry-After header; accept a numeric `retryAfter` extension if the API adds one.
-	const extra = (err.problem as unknown as Record<string, unknown>).retryAfter;
+	const extra = err.problem.retryAfter;
 	const retryAfter = typeof extra === 'number' && extra > 0 ? Math.ceil(extra) : null;
 	if (status === 413 || code === 'tooLarge') return { kind: 'tooLarge', retryAfter: null };
 	if (status === 415 || code === 'unsupportedMedia') return { kind: 'unsupported', retryAfter: null };
