@@ -9,6 +9,7 @@
 	import { PUBLIC_API_URL } from '$app/env/public';
 	import { RestError } from '$lib/api/errors';
 	import { getRestClient } from '$lib/api/rest-client';
+	import { common } from '$lib/i18n/cs/common';
 	import { play as t } from '$lib/i18n/cs/play';
 	import Icon from '$lib/ui/Icon.svelte';
 	import Logo from '$lib/ui/Logo.svelte';
@@ -60,6 +61,9 @@
 			checking = false;
 		}
 		shakeIt();
+		// The input stays readonly (not disabled) while checking, so it keeps focus and the phone
+		// keyboard stays up for the retry. Put the caret back in case something else took focus.
+		input?.focus();
 	}
 
 	function shakeIt() {
@@ -79,10 +83,10 @@
 	});
 </script>
 
-<svelte:head><title>Hodina s háčkem · zadej kód</title></svelte:head>
+<svelte:head><title>{common.brand} · {t.entry.title}</title></svelte:head>
 
 <main class="flex flex-1 flex-col px-5 pt-[max(1.25rem,env(safe-area-inset-top))]">
-	<header class="flex items-center justify-between">
+	<header class="flex items-center justify-between lg:hidden">
 		<Logo short class="text-xl" />
 	</header>
 
@@ -116,7 +120,8 @@
 				maxlength={LEN + 2}
 				aria-invalid={error ? 'true' : undefined}
 				aria-describedby="code-help"
-				disabled={checking}
+				readonly={checking}
+				aria-busy={checking}
 				oninput={onInput}
 				onfocus={() => (focused = true)}
 				onblur={() => (focused = false)}
@@ -163,12 +168,13 @@
 </main>
 
 <style>
+	/* The hook hangs beside the heading and ends above the code tiles. */
 	.line {
 		position: absolute;
 		right: 0.5rem;
 		top: -14vh;
 		width: 2.5rem;
-		height: calc(14vh + 9rem);
+		height: calc(14vh + 4.2rem);
 		color: color-mix(in oklab, var(--color-bone) 35%, transparent);
 		transform-origin: 50% 0;
 		animation: sway 5s ease-in-out infinite;
@@ -177,7 +183,7 @@
 	@media (min-width: 1024px) {
 		.line {
 			top: -4rem;
-			height: 13rem;
+			height: 8.4rem;
 		}
 	}
 	@keyframes sway {

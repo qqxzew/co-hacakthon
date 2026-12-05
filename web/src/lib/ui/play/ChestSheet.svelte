@@ -110,7 +110,10 @@
 		position: fixed;
 		inset: 0;
 		z-index: 50;
-		background: color-mix(in oklab, var(--color-ink) 75%, transparent);
+		/* ink, blurred and desaturated: bright lure and yellow behind it turn navy, not olive */
+		background: color-mix(in oklab, var(--color-ink) 80%, transparent);
+		backdrop-filter: blur(6px) saturate(0.3);
+		-webkit-backdrop-filter: blur(6px) saturate(0.3);
 	}
 	.sheet {
 		position: fixed;

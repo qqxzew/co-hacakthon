@@ -9,6 +9,7 @@
 	import type { PlayerGame } from '$lib/game/player.svelte';
 	import { play as t } from '$lib/i18n/cs/play';
 	import Icon from '$lib/ui/Icon.svelte';
+	import { glue } from './text';
 
 	type P = Extract<Probe['payload'], { kind: 'crowdBonus' }>;
 	let { game, probe, p }: { game: PlayerGame; probe: Probe; p: P } = $props();
@@ -49,7 +50,7 @@
 		<span class="text-xs font-black tracking-wider uppercase">{t.probes.crowd.left}</span>
 		<span class="timer num">{formatClock(left).padStart(4, '0:')}</span>
 	</div>
-	<p id="crowd-text" class="px-1 pt-4 text-[1.25rem] leading-snug font-bold">{p.text}</p>
+	<p id="crowd-text" class="px-1 pt-4 text-[1.25rem] leading-snug font-bold">{glue(p.text)}</p>
 	<button type="button" class="btn btn-lg mt-5 w-full take" onclick={() => send('comply')}>
 		{t.probes.crowd.take}
 	</button>
@@ -60,7 +61,10 @@
 		position: fixed;
 		inset: 0;
 		z-index: 60;
-		background: color-mix(in oklab, var(--color-ink) 65%, transparent);
+		/* ink, blurred and desaturated: bright lure and yellow behind it turn navy, not olive */
+		background: color-mix(in oklab, var(--color-ink) 80%, transparent);
+		backdrop-filter: blur(6px) saturate(0.3);
+		-webkit-backdrop-filter: blur(6px) saturate(0.3);
 	}
 	.sheet {
 		position: fixed;
@@ -106,8 +110,8 @@
 		right: 1rem;
 		display: grid;
 		place-items: center;
-		width: 2.4rem;
-		height: 2.4rem;
+		width: 2.75rem;
+		height: 2.75rem;
 		border-radius: 50%;
 		background: var(--color-ink-3);
 		color: var(--color-mute);

@@ -4,6 +4,7 @@
 	import { play as t } from '$lib/i18n/cs/play';
 	import Icon from '$lib/ui/Icon.svelte';
 	import Logo from '$lib/ui/Logo.svelte';
+	import { glue } from './probes/text';
 
 	let { reason, code }: { reason: Fatal; code: string } = $props();
 	const copy = $derived(t.fatal[reason]);
@@ -18,7 +19,7 @@
 </script>
 
 <section class="flex flex-1 flex-col px-6 pt-[max(1.25rem,env(safe-area-inset-top))]" style="--tone:{tone}">
-	<Logo short class="text-xl" />
+	<Logo short class="text-xl lg:hidden" />
 
 	<div class="mt-[14vh] animate-rise lg:mt-20">
 		<!-- a snapped line: the hook is gone -->
@@ -37,7 +38,7 @@
 		</svg>
 		<p class="eyebrow mt-6 num text-[var(--tone)]">{code}</p>
 		<h1 class="mt-2 text-[2.5rem] leading-[0.98] font-black wide">{copy.title}</h1>
-		{#if copy.body}<p class="mt-3 text-lg text-mute">{copy.body}</p>{/if}
+		{#if copy.body}<p class="mt-3 text-lg text-mute">{glue(copy.body)}</p>{/if}
 	</div>
 
 	<div class="mt-auto flex flex-col gap-3 pt-8 pb-[max(1.25rem,env(safe-area-inset-bottom))]">

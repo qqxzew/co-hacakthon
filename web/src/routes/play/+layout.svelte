@@ -5,6 +5,7 @@
 -->
 <script lang="ts">
 	import { page } from '$app/state';
+	import { play as t } from '$lib/i18n/cs/play';
 	import Logo from '$lib/ui/Logo.svelte';
 
 	let { children } = $props();
@@ -29,7 +30,7 @@
 
 	<aside class="side side-right" aria-hidden="true">
 		{#if code}
-			<p class="eyebrow text-mute">kód hry</p>
+			<p class="eyebrow text-mute">{t.entry.title}</p>
 			<p class="mt-2 font-black wide num text-5xl tracking-[0.08em] text-bone">{code}</p>
 		{/if}
 	</aside>

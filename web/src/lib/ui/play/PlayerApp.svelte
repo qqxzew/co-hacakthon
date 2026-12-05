@@ -10,7 +10,7 @@
 	import { replaceState } from '$app/navigation';
 	import { PlayerGame } from '$lib/game/player.svelte';
 	import { teacherToken } from '$lib/game/session';
-	import { play as t } from '$lib/i18n/cs/play';
+	import { common } from '$lib/i18n/cs/common';
 	import AskSheet from './AskSheet.svelte';
 	import FatalScreen from './FatalScreen.svelte';
 	import Lobby from './Lobby.svelte';
@@ -41,18 +41,17 @@
 		void import('./Ended.svelte').then((m) => (Ended = m.default));
 	}
 
-	/** Teacher link: /play/CODE#t=<token> (the fragment never reaches a server). Store it, strip it. */
+	/**
+	 * Teacher link: /play/CODE#t=<token>. Only the fragment is read: it never reaches a server or an
+	 * access log (a query string would). Store the token, then drop the fragment and settle on the
+	 * upper-case path (/play/k7m2qx#t=… must keep its token, so this isn't a server redirect).
+	 */
 	function takeTeacherToken(): URLSearchParams {
 		const params = new URLSearchParams(location.search);
-		const tok = new URLSearchParams(location.hash.replace(/^#/, '')).get('t') ?? params.get('t');
-		if (tok) {
-			teacherToken.set(game.code, tok);
-			const q = [...params]
-				.filter(([k]) => k !== 't')
-				.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
-				.join('&');
-			replaceState(location.pathname + (q ? `?${q}` : ''), {});
-		}
+		const tok = new URLSearchParams(location.hash.replace(/^#/, '')).get('t');
+		if (tok) teacherToken.set(game.code, tok);
+		const path = `/play/${game.code}`;
+		if (tok || location.pathname !== path) replaceState(path + location.search, {});
 		return params;
 	}
 
@@ -134,7 +133,7 @@
 			<div class="grid flex-1 place-items-center" role="status">
 				<div class="flex flex-col items-center gap-4">
 					<span class="spinner" aria-hidden="true"></span>
-					<p class="font-bold text-mute">{t.connecting}</p>
+					<p class="font-bold text-mute">{common.connection.connecting}</p>
 				</div>
 			</div>
 		{:else if screen === 'help'}

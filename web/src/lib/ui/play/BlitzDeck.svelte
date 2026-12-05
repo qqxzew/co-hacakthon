@@ -104,7 +104,7 @@
 				onpointerup={up}
 				onpointercancel={up}
 				role="group"
-				aria-roledescription="karta"
+				aria-roledescription={t.round.blitz.cardRole}
 				aria-label={t.round.blitz.card(index + 1, cards.length)}
 			>
 				<span class="stamp stamp-fake" style="opacity:{Math.min(1, Math.max(0, -dx / 90))}">

@@ -1,4 +1,4 @@
-<!-- Opens right after "Stalo se mi to / chci si promluvit" (the anonymous HelpRequest is already sent). -->
+<!-- Opens right after "Chci si promluvit" (the anonymous HelpRequest is already sent). -->
 <script lang="ts">
 	import type { PlayerGame } from '$lib/game/player.svelte';
 	import { play as t } from '$lib/i18n/cs/play';

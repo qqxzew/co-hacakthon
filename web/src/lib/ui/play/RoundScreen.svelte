@@ -7,7 +7,6 @@
 	import type { Id } from '$lib/api/types';
 	import { clock } from '$lib/game/clock.svelte';
 	import type { PlayerGame } from '$lib/game/player.svelte';
-	import { common } from '$lib/i18n/cs/common';
 	import { play as t } from '$lib/i18n/cs/play';
 	import Countdown from '$lib/ui/Countdown.svelte';
 	import Icon from '$lib/ui/Icon.svelte';
@@ -17,6 +16,8 @@
 	import MuteButton from './MuteButton.svelte';
 	import OptionList from './OptionList.svelte';
 	import { kindColor, teamColor } from './kinds';
+	import { glue } from './probes/text';
+	import { scrollFade } from './scrollFade';
 
 	let { game }: { game: PlayerGame } = $props();
 	/** Chaos notifications drop in under the header, so the countdown stays visible. */
@@ -54,17 +55,19 @@
 	const askResult = $derived(game.asked ? game.askResults[game.asked.askId] : undefined);
 	const verifyCostSec = $derived(Math.max(1, Math.round(game.verifyCostMs / 1000)));
 	const showVerify = $derived(r.canVerify && r.kind !== 'blitz' && r.kind !== 'domain');
+	const betReady = $derived(c.kind === 'bet' && !a && !final && !!betOption);
 	const verifyLeft = $derived(Math.max(0, game.verifyBusyUntil - clock.now));
 	const lockLeft = $derived(game.locked ? Math.max(0, clock.until(game.locked.until)) : 0);
 
-	const heading = $derived(c.kind === 'domain' ? c.prompt : t.round.instructions[r.kind]);
+	const heading = $derived(glue(c.kind === 'domain' ? c.prompt : t.round.instructions[r.kind]));
+	/** The server's card label may start with an emoji ("⚡ Těžká"); we draw our own icon instead. */
+	const cardLabel = $derived(r.card?.label.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '') ?? '');
 
 	const status = $derived.by(() => {
 		if (!unlocked) return t.round.reading;
 		if (!open) return final || a ? t.round.waitResult : t.round.timeUp;
 		if (game.answer?.pending) return '…';
-		if (final)
-			return game.answer?.value === null ? t.round.sentFinal : `${t.round.sentFinal} · ${t.round.waitResult}`;
+		if (final) return game.answer?.value === null ? t.round.sentFinal : t.round.sentWaiting;
 		if (a) return t.round.sent;
 		return null;
 	});
@@ -82,32 +85,25 @@
 
 <section class="relative flex flex-1 flex-col" style="--k:{accent}">
 	<header class="head" bind:clientHeight={headH}>
-		<div class="flex items-start gap-3">
-			<div class="min-w-0 flex-1">
-				<div class="flex flex-wrap items-center gap-1.5">
-					<span class="kind">{common.roundKinds[r.kind]}</span>
-					<span class="text-sm font-bold text-mute num">{t.round.of(r.index, r.total)}</span>
-					{#if r.secretLabel}<span class="secret">{t.round.secret}</span>{/if}
-					<span class="-my-2 ml-auto"><MuteButton {game} /></span>
-				</div>
-				<h1 class="mt-1.5 text-[1.35rem] leading-[1.1] font-black semiwide">{heading}</h1>
+		<div class="top">
+			<div class="tags">
+				<span class="count num">{t.round.of(r.index, r.total)}</span>
+				{#if r.secretLabel}<span class="secret">{t.round.secret}</span>{/if}
 			</div>
-			<div class="flex flex-col items-center gap-1">
-				<Countdown
-					endsAt={r.endsAt}
-					from={readFromIso}
-					size={60}
-					tick
-					paused={game.paused}
-					class="round-cd"
-				/>
+			<span class="mute-slot"><MuteButton {game} /></span>
+			<div class="cd">
+				<Countdown endsAt={r.endsAt} from={readFromIso} size={60} tick paused={game.paused} />
 			</div>
+			<h1 class="title">{heading}</h1>
 		</div>
 
 		{#if r.card || r.team || r.modifiers.length || game.inventory.shields || game.inventory.x2}
 			<div class="chips mt-2.5">
 				{#if r.card}
-					<span class="chip card-drop">{r.card.label} <b class="num">×{r.card.multiplier}</b></span>
+					<span class="chip card-drop">
+						<Icon name="bolt" size={14} stroke={2.6} />{cardLabel}
+						<b class="num">×{r.card.multiplier}</b>
+					</span>
 				{/if}
 				{#if r.team}
 					<span class="chip team"><span class="dot"></span>{t.round.team[r.team]}</span>
@@ -220,13 +216,15 @@
 					</div>
 				{/if}
 			{:else if c.kind === 'bet'}
-				<ScenarioView
-					scenario={c.scenario}
-					{fog}
-					unfogged={game.unfogged}
-					disabled={!interactive}
-					onUnfog={(z) => game.unfog(z)}
-				/>
+				<div class="cap cap-bet" use:scrollFade>
+					<ScenarioView
+						scenario={c.scenario}
+						{fog}
+						unfogged={game.unfogged}
+						disabled={!interactive}
+						onUnfog={(z) => game.unfog(z)}
+					/>
+				</div>
 				<div class="mt-4">
 					<OptionList
 						options={c.options}
@@ -252,7 +250,9 @@
 					{/each}
 				</div>
 			{:else if c.kind === 'team'}
-				<ScenarioView scenario={c.scenario} />
+				<div class="cap cap-team" use:scrollFade>
+					<ScenarioView scenario={c.scenario} />
+				</div>
 				<div class="mt-4">
 					<OptionList
 						options={c.options}
@@ -279,23 +279,18 @@
 			<p class="status" class:ok={!!a && open} aria-live="polite">{status}</p>
 		{/if}
 
-		{#if c.kind === 'bet' && !a && !final && betOption}
-			<button
-				type="button"
-				class="btn btn-lg w-full"
-				disabled={!interactive || !betOption}
-				onclick={placeBet}
-			>
-				{t.round.bet.place(stake)}
-			</button>
-		{/if}
-
-		{#if (showVerify || askable) && open}
-			<div class="mt-2.5 flex gap-2.5">
+		<!-- One row of actions; a third one wraps to its own line instead of squeezing the others. -->
+		{#if (betReady || showVerify || askable) && open}
+			<div class="actions">
+				{#if betReady}
+					<button type="button" class="btn" disabled={!interactive} onclick={placeBet}>
+						{t.round.bet.place(stake)}
+					</button>
+				{/if}
 				{#if showVerify}
 					<button
 						type="button"
-						class="btn btn-blaze flex-1"
+						class="btn btn-blaze"
 						disabled={!!game.verified || game.verifying || !unlocked || game.paused || final}
 						onclick={() => game.verify()}
 					>
@@ -319,7 +314,7 @@
 					{:else}
 						<button
 							type="button"
-							class="btn btn-ghost flex-1"
+							class="btn btn-ghost"
 							disabled={!unlocked || game.paused || final}
 							onclick={() => game.askFriend()}
 						>
@@ -346,11 +341,6 @@
 <ChaosLayer active={chaos && open && unlocked && !game.paused} top={headH} />
 
 <style>
-	/* "1:05" must fit inside the ring: condensed digits. */
-	.head :global(.round-cd > span) {
-		font-stretch: 75% !important;
-		letter-spacing: -0.02em;
-	}
 	.head {
 		position: sticky;
 		top: 0;
@@ -361,18 +351,55 @@
 		-webkit-backdrop-filter: blur(10px);
 		border-bottom: 1px solid color-mix(in oklab, var(--color-line) 60%, transparent);
 	}
-	.kind {
+	/* Fixed slots: counter + tags | mute | countdown, the task under them. Nothing wraps into the timer. */
+	.top {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto auto;
+		grid-template-areas:
+			'tags mute cd'
+			'title title cd';
+		align-items: center;
+		column-gap: 0.35rem;
+	}
+	.tags {
+		grid-area: tags;
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		min-width: 0;
+		min-height: 2.75rem;
+		white-space: nowrap;
+		overflow: hidden;
+	}
+	.mute-slot {
+		grid-area: mute;
+		align-self: start;
+	}
+	.cd {
+		grid-area: cd;
+		align-self: start;
+		margin-left: 0.4rem;
+	}
+	.title {
+		grid-area: title;
+		align-self: start;
+		margin-top: 0.1rem;
+		font-size: 1.35rem;
+		line-height: 1.1;
+		font-weight: 900;
+		font-stretch: 112%;
+		text-wrap: balance;
+	}
+	.count {
 		padding: 0.2rem 0.55rem;
 		border-radius: 0.45rem;
 		background: var(--k);
 		color: var(--color-ink);
-		font-size: 0.72rem;
+		font-size: 0.85rem;
 		font-weight: 900;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		font-stretch: 112%;
 	}
 	.secret {
+		flex-shrink: 0;
 		padding: 0.15rem 0.5rem;
 		border-radius: 0.45rem;
 		box-shadow: inset 0 0 0 1.5px var(--color-pop);
@@ -458,6 +485,27 @@
 		flex: 1;
 		padding: 1rem 1rem 1.25rem;
 		transition: opacity 0.2s;
+	}
+	/* Bet and team: the message scrolls inside its own box, so all four options and the bottom bar
+	   fit on a 780 px phone without scrolling the page. */
+	.cap {
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		border-radius: 1.6rem;
+		scrollbar-width: none;
+	}
+	.cap::-webkit-scrollbar {
+		display: none;
+	}
+	.cap-bet {
+		max-height: 27svh;
+	}
+	.cap-team {
+		max-height: 38svh;
+	}
+	.cap:global(.fade-b) {
+		mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
+		-webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
 	}
 	.body.dim {
 		opacity: 0.35;
@@ -564,6 +612,15 @@
 	.status.ok {
 		color: var(--color-ok);
 	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin-top: 0.6rem;
+	}
+	.actions > :global(*) {
+		flex: 1 1 9rem;
+	}
 	.bottom :global(.btn) {
 		white-space: nowrap;
 		padding-inline: 0.9rem;
@@ -632,7 +689,7 @@
 		gap: 0.9rem;
 		padding: 1.1rem 1.2rem;
 		border-radius: 1.4rem;
-		color: white;
+		color: var(--color-ink);
 		background:
 			repeating-linear-gradient(
 				-45deg,

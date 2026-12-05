@@ -8,7 +8,7 @@
 	import type { PlayerGame } from '$lib/game/player.svelte';
 	import { play as t } from '$lib/i18n/cs/play';
 	import Icon from '$lib/ui/Icon.svelte';
-	import { splitLinks } from './text';
+	import { linkChunks, splitLinks } from './text';
 
 	type P = Extract<Probe['payload'], { kind: 'supportRestore' }>;
 	let { game, probe, p }: { game: PlayerGame; probe: Probe; p: P } = $props();
@@ -45,7 +45,9 @@
 	</div>
 	<p class="msg">
 		{#each splitLinks(p.text) as part, i (i)}
-			{#if part.link}<span class="link">{part.text}</span>{:else}{part.text}{/if}
+			{#if part.link}<span class="link">
+					{#each linkChunks(part.text) as ch, j (j)}{#if j}<wbr />{/if}{ch}{/each}
+				</span>{:else}{part.text}{/if}
 		{/each}
 	</p>
 	<div class="mt-5 flex flex-col gap-2">
@@ -61,7 +63,10 @@
 		position: fixed;
 		inset: 0;
 		z-index: 60;
-		background: color-mix(in oklab, var(--color-ink) 72%, transparent);
+		/* ink, blurred and desaturated: bright lure and yellow behind it turn navy, not olive */
+		background: color-mix(in oklab, var(--color-ink) 80%, transparent);
+		backdrop-filter: blur(6px) saturate(0.3);
+		-webkit-backdrop-filter: blur(6px) saturate(0.3);
 	}
 	.panel {
 		position: fixed;
@@ -99,8 +104,8 @@
 		display: grid;
 		place-items: center;
 		align-self: flex-start;
-		width: 2.4rem;
-		height: 2.4rem;
+		width: 2.75rem;
+		height: 2.75rem;
 		border-radius: 50%;
 		background: var(--color-ink-3);
 		color: var(--color-mute);
@@ -116,6 +121,6 @@
 		color: var(--color-sky);
 		text-decoration: underline;
 		text-underline-offset: 2px;
-		word-break: break-all;
+		overflow-wrap: anywhere;
 	}
 </style>

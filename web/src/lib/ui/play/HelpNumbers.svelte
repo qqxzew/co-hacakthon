@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { common } from '$lib/i18n/cs/common';
 	import Icon from '$lib/ui/Icon.svelte';
+	import { glue } from './probes/text';
 
 	let { kidsFirst = false }: { kidsFirst?: boolean } = $props();
 
@@ -27,7 +28,7 @@
 				<span class="num-tag num">{n.number}</span>
 				<span class="min-w-0 flex-1">
 					<span class="block leading-tight font-bold">{n.label}</span>
-					{#if n.note}<span class="block text-sm leading-snug text-mute">{n.note}</span>{/if}
+					{#if n.note}<span class="block text-sm leading-snug text-mute">{glue(n.note)}</span>{/if}
 				</span>
 				<span class="call" aria-hidden="true"><Icon name="phone" size={18} /></span>
 			</a>

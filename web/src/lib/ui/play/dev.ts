@@ -7,7 +7,7 @@
  *   ?probe=smsCode | boost | supportRestore | accountRisk | gift | crowdBonus | lag
  *   ?round=liveChat | bet | domain | team | blitz | var | tapFlag   start a fixture round now
  *   ?ended=correct | wrong | timeout                     end that round right away with this result
- *   ?ask                                                 incoming "Posílal jsi to?"
+ *   ?ask                                                 incoming "Jsi to ty?"
  *   ?shop                                                open the shop break
  *   ?lock                                                5 s wrong-streak lock
  *   ?reveal=small | hero                                 swap in another RevealPlayer fixture

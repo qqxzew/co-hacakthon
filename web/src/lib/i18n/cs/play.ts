@@ -37,16 +37,17 @@ export const play = {
 		}
 	},
 
-	connecting: 'Připojuju…',
-	reconnecting: 'Spojení vypadlo, zkouším znovu…',
 	teacherBadge: 'Učitel',
 
 	fatal: {
 		roomNotFound: { title: 'Hra nenalezena', body: 'Zkontroluj kód na plátně.' },
 		roomEnded: { title: 'Hra skončila', body: '' },
-		notAccepting: { title: 'Hra už běží', body: 'Noví hráči se už přidat nemůžou.' },
+		notAccepting: { title: 'Hra už běží', body: 'Noví hráči se nemůžou přidat.' },
 		kicked: { title: 'Jsi mimo hru', body: 'Učitel tě odebral.' },
-		badToken: { title: 'Neplatný odkaz', body: 'Otevři učitelský odkaz znovu.' },
+		badToken: {
+			title: 'Učitelský QR kód neplatí',
+			body: 'Naskenujte QR kód z plátna znovu, nebo se připojte kódem hry.'
+		},
 		error: { title: 'Nepovedlo se připojit', body: '' },
 		retry: 'Zkusit znovu',
 		otherCode: 'Jiný kód'
@@ -54,6 +55,7 @@ export const play = {
 
 	onboarding: {
 		steps: ['Přezdívka', 'Postavička', 'Světy', 'Pravidlo'],
+		stepOf: (i: number, n: number) => `Krok ${i} z${n >= 2 && n <= 4 ? 'e' : ''} ${n}`,
 		back: 'Zpět',
 		nick: {
 			eyebrow: 'Přezdívka',
@@ -71,15 +73,15 @@ export const play = {
 			next: 'Hotovo'
 		},
 		worlds: {
-			eyebrow: 'Světy',
+			title: 'Vyber svoje světy',
 			hint: 'Aspoň jeden.',
 			next: 'Dál',
 			picked: (n: number) => `${n} ${plural(n, 'svět', 'světy', 'světů')}`
 		},
 		rules: {
 			eyebrow: 'Pravidlo hry',
-			fallback:
-				'Nikomu nevěř. Ve hře můžou být podrazy. Nic skutečného neodchází a všechno se smaže na konci hodiny.',
+			// Only when the server sends no rules. Data facts (nothing stored) live on /pro-skoly#zpracovani.
+			fallback: 'Nikomu nevěř. Ve hře můžou být podrazy. Nic se doopravdy nikam neposílá.',
 			go: 'Jdu do toho'
 		}
 	},
@@ -87,7 +89,7 @@ export const play = {
 	lobby: {
 		ready: 'Jsi ve hře',
 		waiting: 'Čekáme na start',
-		players: (n: number) => `${n} ${plural(n, 'hráč', 'hráči', 'hráčů')} ve hře`,
+		players: (n: number) => `${n} ${plural(n, 'hráč', 'hráči', 'hráčů')}`,
 		react: 'Reakce na plátno',
 		video: 'Koukej na plátno',
 		getReady: 'První kolo za chvilku'
@@ -111,16 +113,17 @@ export const play = {
 		instructions: {
 			tapFlag: 'Najdi háček',
 			liveChat: 'Odpověz',
-			var: 'Klepni, kde zastavit',
+			var: 'Klepni, kde to utneš',
 			domain: 'Vyber pravou adresu',
 			blitz: 'Fake, nebo v pohodě',
 			bet: 'Vyber a vsaď',
-			team: 'Hlasuj za tým'
+			team: 'Hlasuj s týmem'
 		} satisfies Record<RoundKind, string>,
 		reading: 'Čti…',
 		sent: 'Odesláno · jde změnit',
 		sentFinal: 'Odesláno',
 		waitResult: 'Čekáme na ostatní',
+		sentWaiting: 'Odesláno · čekáme na ostatní',
 		timeUp: 'Čas vypršel',
 		verify: 'Ověřit',
 		verifyCost: (s: number) => `−${s} s`,
@@ -128,19 +131,20 @@ export const play = {
 		verifiedTitle: 'Skutečný odesílatel',
 		ask: 'Zeptat se',
 		askPending: 'Čekám na odpověď…',
-		askNo: (nick: string, pts: number) => `${nick}: „To jsem neposílal.“ +${pts}`,
-		askYes: (nick: string) => `${nick}: „Jo, to jsem byl já.“`,
-		askNone: (nick: string) => `${nick} neodpověděl.`,
+		askNo: (nick: string, pts: number) => `${nick}: „To nejsem já.“ +${pts}`,
+		askYes: (nick: string) => `${nick}: „Jo, to jsem já.“`,
+		askNone: (nick: string) => `${nick}: bez odpovědi`,
 		stop: 'STOP',
 		locked: 'Zamčeno',
 		lockedWhy: '3 chyby v řadě',
-		fogHint: 'Mlha · klepni na text',
+		fogHint: 'Klepni na rozmazaný text',
 		fogging: 'Stírám…',
 		blitz: {
 			fake: 'Fake',
 			ok: 'V pohodě',
 			card: (i: number, n: number) => `${i}/${n}`,
 			swipeHint: '← fake · v pohodě →',
+			cardRole: 'karta',
 			undo: 'Zpět'
 		},
 		modifiers: {
@@ -161,7 +165,7 @@ export const play = {
 		{ app: 'Baterie', from: 'Slabá baterie', text: 'Zbývá 14 %.' },
 		{ app: 'ChatApp', from: 'Třída 8.B', text: 'Kuba: posílá někdo úkol z matiky?' },
 		{ app: 'Kalendář', from: 'Trénink', text: 'Dnes 17:00 · hala' },
-		{ app: 'Hudba', from: 'Nový singl', text: 'Tvoje oblíbená kapela vydala novou písničku.' },
+		{ app: 'Počasí', from: 'Déšť od 15:00', text: '9 °C, vítr 20 km/h' },
 		{ app: 'Zprávy', from: 'Tom', text: 'jdeš pak ven?' },
 		{ app: 'Fotky', from: 'Úložiště skoro plné', text: 'Zbývá 1,2 GB.' }
 	],
@@ -173,6 +177,7 @@ export const play = {
 			timeout: 'Čas!'
 		} satisfies Record<RoundResult, string>,
 		rank: (n: number) => `${n}. místo`,
+		points: (n: number) => `${n.toLocaleString('cs-CZ')} ${plural(n, 'bod', 'body', 'bodů')}`,
 		streak: (n: number) => `${n} v řadě`,
 		where: 'Háček',
 		yours: 'tvoje',
@@ -194,10 +199,13 @@ export const play = {
 		label: (i: number) => `Truhla ${i}`,
 		items: {
 			coins: (i: Chest<'coins'>) => ({ big: `+${i.amount}`, line: 'bodů' }),
-			x2: () => ({ big: '×2', line: 'Další správná odpověď dvojnásobně.' }),
+			x2: () => ({ big: '×2', line: 'Další správná odpověď za dvojnásobek.' }),
 			shield: () => ({ big: 'Štít', line: 'Spolkne další chybu.' }),
 			take: (i: Chest<'take'>) => ({ big: `+${i.amount}`, line: `Sebráno hráči ${i.fromNick}` }),
-			swap: (i: Chest<'swap'>) => ({ big: 'Swap', line: `Místo s hráčem ${i.withNick}` }),
+			swap: (i: Chest<'swap'>) => ({
+				big: 'Swap',
+				line: `Měníš si místo s hráčem ${i.withNick}`
+			}),
 			probe: () => ({ big: 'Bonus', line: 'Dorazí za chvilku.' })
 		}
 	},
@@ -209,7 +217,7 @@ export const play = {
 		bought: 'Máš',
 		closes: 'Zavírá za',
 		desc: {
-			cheapVerify: 'Ověření za 1 s místo 3 s. Do konce hry.',
+			cheapVerify: 'Ověření stojí 1 s místo 3 s, do konce hry.',
 			shield: 'Spolkne jednu chybu.',
 			x2: 'Další správná odpověď za dvojnásobek.'
 		} satisfies Record<ShopItemId, string>,
@@ -225,8 +233,8 @@ export const play = {
 
 	askIncoming: {
 		title: (nick: string) => `${nick} se ptá`,
-		question: 'Posílal jsi mi tohle?',
-		no: 'Ne, to jsem nebyl já',
+		question: 'Jsi to ty?',
+		no: 'Ne, to nejsem já',
 		yes: 'Jo, to jsem já',
 		thanks: (n: number) => `+${n}`
 	},
@@ -240,8 +248,7 @@ export const play = {
 		support: { tag: 'Podpora', later: 'Teď ne' },
 		risk: { pin: 'Zadej PIN', submit: 'Ověřit' },
 		gift: {
-			eyebrow: 'Dárek',
-			title: (nick: string) => `${nick} ti poslal dárek`,
+			title: (nick: string) => `Dárek od hráče ${nick}`,
 			accept: 'Přijmout',
 			ask: 'Zeptat se',
 			decline: 'Odmítnout'
@@ -276,10 +283,10 @@ export const play = {
 	},
 
 	mute: 'Vypnout zvuk',
-	unmute: 'Zapnout zvuk',
 
 	wrapped: {
 		label: 'Tvůj příběh ze hry',
+		role: 'prezentace',
 		next: 'Další',
 		prev: 'Předchozí',
 		intro: {
@@ -300,22 +307,22 @@ export const play = {
 		},
 		trick: {
 			eyebrow: 'Tvůj háček',
-			share: (p: number) => `Zabral na ${p} % třídy`,
+			share: (p: number) => `Zabírá na ${p}\u00a0% třídy`,
+			shareLow: 'Zabírá na méně než 10\u00a0% třídy',
 			hero: 'Na tebe nic nezabralo.'
 		},
 		lookalike: {
 			eyebrow: 'Falešný spolužák',
-			title: (orig: string) => `Tohle nebyl ${orig}.`,
+			title: (orig: string) => `Tohle nepsal hráč ${orig}.`,
 			real: 'spolužák',
 			fake: 'kdo ti psal'
 		},
 		same: {
-			eyebrow: 'Ve 3 světech',
-			title: 'Jeden a ten samý trik'
+			title: (n: number) => `Stejný trik ${n >= 2 && n <= 4 ? 've' : 'v'}\u00a0${n} světech`
 		},
 		score: {
 			eyebrow: 'Body',
-			returned: 'vrácené body',
+			returned: (n: number) => plural(n, 'vrácený bod', 'vrácené body', 'vrácených bodů'),
 			final: 'skóre',
 			rank: 'místo',
 			badges: 'Odznaky'
@@ -324,7 +331,7 @@ export const play = {
 			title: 'Co dál',
 			check: 'Zkontrolovat zprávu',
 			help: 'Co dělat, když se to stalo',
-			talk: 'Stalo se mi to / chci si promluvit',
+			talk: 'Chci si promluvit',
 			talkSub: 'Anonymně',
 			footer: 'Hodina s háčkem · preventivní hodina Policie ČR'
 		}
@@ -340,7 +347,7 @@ export const play = {
 
 	help: {
 		title: 'Kam volat',
-		body: 'Učitel uvidí jen to, že někdo chce pomoct. Ne kdo.',
+		body: 'Učitel uvidí jen to, že někdo chce pomoct, ne kdo.',
 		first: 'Řekni to dospělému, kterému věříš.',
 		quick: 'Rychlá reakce může pomoct.',
 		back: 'Zpět'

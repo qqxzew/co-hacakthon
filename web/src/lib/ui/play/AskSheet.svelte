@@ -1,4 +1,4 @@
-<!-- Incoming "Posílal jsi to?" from a classmate who got a message in your name. -->
+<!-- Incoming "Jsi to ty?" from a classmate who got a message in your name. -->
 <script lang="ts">
 	import { fade, fly } from 'svelte/transition';
 	import type { AskRequest } from '$lib/api/types';
@@ -53,7 +53,10 @@
 		position: fixed;
 		inset: 0;
 		z-index: 55;
-		background: color-mix(in oklab, var(--color-ink) 70%, transparent);
+		/* ink, blurred and desaturated: bright lure and yellow behind it turn navy, not olive */
+		background: color-mix(in oklab, var(--color-ink) 80%, transparent);
+		backdrop-filter: blur(6px) saturate(0.3);
+		-webkit-backdrop-filter: blur(6px) saturate(0.3);
 	}
 	.sheet {
 		position: fixed;

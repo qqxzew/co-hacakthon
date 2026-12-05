@@ -11,7 +11,7 @@
 		type="button"
 		class="mute"
 		aria-pressed={game.muted}
-		aria-label={game.muted ? t.unmute : t.mute}
+		aria-label={t.mute}
 		onclick={() => game.toggleMute()}
 	>
 		<Icon name="volume" size={20} />

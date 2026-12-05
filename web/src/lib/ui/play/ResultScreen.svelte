@@ -75,7 +75,6 @@
 					{#if rankDelta > 0}<span class="delta up">▲{rankDelta}</span>{/if}
 					{#if rankDelta < 0}<span class="delta down">▼{-rankDelta}</span>{/if}
 				</p>
-				<p class="text-sm font-semibold text-mute num">{res.total.toLocaleString('cs-CZ')}</p>
 			</div>
 		</div>
 		{#if game.streak >= 2}
@@ -139,15 +138,18 @@
 		{/if}
 	</div>
 
-	<div class="sticky bottom-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] bar">
-		{#if game.chest && !game.chest.item && !chestOpen}
+	<!-- The chest CTA sticks to the thumb. The reactions sit after the content, so they never cover it. -->
+	{#if game.chest && !game.chest.item && !chestOpen}
+		<div class="sticky bottom-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] bar">
 			<button type="button" class="btn btn-lg w-full chest-cta" onclick={() => (chestOpen = true)}>
 				<Icon name="chest" />{t.result.chestCta}
 			</button>
-		{:else}
+		</div>
+	{:else}
+		<div class="px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
 			<EmojiBar {game} label={false} />
-		{/if}
-	</div>
+		</div>
+	{/if}
 </section>
 
 {#if game.chest && chestOpen}
@@ -208,7 +210,7 @@
 	}
 	.delta.down {
 		background: var(--color-alarm);
-		color: white;
+		color: var(--color-ink);
 	}
 	.streak {
 		display: inline-flex;
@@ -251,7 +253,7 @@
 	}
 	.tag.fake {
 		background: var(--color-alarm);
-		color: white;
+		color: var(--color-ink);
 	}
 	.res-mark {
 		display: grid;
@@ -260,7 +262,7 @@
 		height: 1.8rem;
 		border-radius: 50%;
 		background: var(--color-alarm);
-		color: white;
+		color: var(--color-ink);
 	}
 	.res-mark.ok {
 		background: var(--color-ok);

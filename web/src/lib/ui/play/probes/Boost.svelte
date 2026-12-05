@@ -9,6 +9,7 @@
 	import type { PlayerGame } from '$lib/game/player.svelte';
 	import { play as t } from '$lib/i18n/cs/play';
 	import Icon from '$lib/ui/Icon.svelte';
+	import { glue } from './text';
 
 	type P = Extract<Probe['payload'], { kind: 'boost' }>;
 	let { game, probe, p }: { game: PlayerGame; probe: Probe; p: P } = $props();
@@ -55,7 +56,7 @@
 		<div class="body">
 			<div class="burst" aria-hidden="true"></div>
 			<h2 id="boost-title" class="relative text-center text-[1.9rem] leading-[1.05] font-black wide">
-				{p.title}
+				{glue(p.title)}
 			</h2>
 			<div class="relative mx-auto mt-5 grid size-24 place-items-center">
 				<svg viewBox="0 0 40 40" class="absolute inset-0 -rotate-90" aria-hidden="true">
@@ -95,7 +96,10 @@
 		position: fixed;
 		inset: 0;
 		z-index: 60;
-		background: color-mix(in oklab, var(--color-ink) 70%, transparent);
+		/* ink, blurred and desaturated: bright lure and yellow behind it turn navy, not olive */
+		background: color-mix(in oklab, var(--color-ink) 80%, transparent);
+		backdrop-filter: blur(6px) saturate(0.3);
+		-webkit-backdrop-filter: blur(6px) saturate(0.3);
 	}
 	.wrap {
 		position: fixed;
@@ -136,8 +140,8 @@
 	.x {
 		display: grid;
 		place-items: center;
-		width: 2.4rem;
-		height: 2.4rem;
+		width: 2.75rem;
+		height: 2.75rem;
 		border-radius: 0.6rem;
 		color: var(--color-print-2);
 	}

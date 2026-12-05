@@ -13,6 +13,7 @@
 	import Avatar from '$lib/ui/Avatar.svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import { worldColor } from './kinds';
+	import { glue } from './probes/text';
 
 	let { game }: { game: PlayerGame } = $props();
 
@@ -89,26 +90,30 @@
 
 <section class="flex flex-1 flex-col">
 	<header class="flex items-center gap-3 px-4 pt-[max(0.85rem,env(safe-area-inset-top))]">
+		<!-- Step 1 has no way back, so the progress bar takes the full width there. -->
 		{#if stepIndex > 0}
 			<button
 				type="button"
-				class="grid size-11 place-items-center rounded-xl text-mute active:bg-ink-2"
+				class="grid size-11 shrink-0 place-items-center rounded-xl text-mute active:bg-ink-2"
 				aria-label={t.onboarding.back}
 				onclick={() => go(STEPS[stepIndex - 1])}
 			>
 				<Icon name="arrow-left" />
 			</button>
-		{:else}
-			<span class="size-11"></span>
 		{/if}
-		<ol class="flex flex-1 gap-1.5" aria-label="Krok {stepIndex + 1} ze {STEPS.length}">
+		<ol
+			class="flex h-11 flex-1 items-center gap-1.5"
+			aria-label={t.onboarding.stepOf(stepIndex + 1, STEPS.length)}
+		>
 			{#each t.onboarding.steps as label, i (label)}
 				<li class="seg" class:done={i < stepIndex} class:now={i === stepIndex}>
 					<span class="sr-only">{label}</span>
 				</li>
 			{/each}
 		</ol>
-		<span class="w-11 text-right text-sm font-bold text-mute num">{stepIndex + 1}/4</span>
+		<span class="w-9 shrink-0 text-right text-sm font-bold text-mute num" aria-hidden="true">
+			{stepIndex + 1}/{STEPS.length}
+		</span>
 	</header>
 
 	{#key step}
@@ -217,8 +222,8 @@
 				</div>
 			{:else if step === 'worlds'}
 				<div class="px-5 pt-6">
-					<p class="eyebrow text-lure">{t.onboarding.worlds.eyebrow}</p>
-					<h1 class="mt-1 text-[2rem] leading-none font-black wide">{t.onboarding.worlds.hint}</h1>
+					<h1 class="text-[2rem] leading-none font-black wide">{t.onboarding.worlds.title}</h1>
+					<p class="mt-2 text-sm text-mute">{t.onboarding.worlds.hint}</p>
 				</div>
 				<div class="grid flex-1 grid-cols-2 content-start gap-2.5 px-5 pt-6 pb-4">
 					{#each ALL_WORLDS as w, i (w)}
@@ -235,8 +240,10 @@
 							<span class="check" aria-hidden="true">
 								{#if on}<Icon name="check" size={16} stroke={3} />{/if}
 							</span>
-							<span class="block text-[1.15rem] leading-tight font-black semiwide">{common.worlds[w]}</span>
-							<span class="mt-1 block text-[13px] leading-snug opacity-75">{common.worldHints[w]}</span>
+							<span class="block text-[1.15rem] leading-tight font-black semiwide">
+								{glue(common.worlds[w])}
+							</span>
+							<span class="mt-1 block text-[13px] leading-snug opacity-75">{glue(common.worldHints[w])}</span>
 						</button>
 					{/each}
 				</div>

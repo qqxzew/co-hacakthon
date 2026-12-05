@@ -42,7 +42,7 @@
 </script>
 
 <section class="flex flex-1 flex-col">
-	<TopBar {game} score={false} />
+	<TopBar {game} score={false} identity={mode === 'video'} />
 
 	{#if mode === 'video'}
 		<div class="flex flex-1 flex-col items-center justify-center px-8 text-center">
@@ -68,8 +68,14 @@
 					<Avatar avatar={game.me.avatar} cosmetics={game.me.cosmetics} size={148} title={game.me.nick} />
 				{/if}
 			</button>
-			<p class="eyebrow mt-9 text-lure">{mode === 'lobby' ? t.lobby.ready : game.me?.nick}</p>
-			<h1 class="mt-2 text-[2.3rem] leading-[0.95] font-black wide">
+			{#if mode === 'lobby'}
+				<p class="eyebrow mt-9 text-lure">{t.lobby.ready}</p>
+			{/if}
+			<h1
+				class="text-[2.3rem] leading-[0.95] font-black wide"
+				class:mt-2={mode === 'lobby'}
+				class:mt-9={mode !== 'lobby'}
+			>
 				{mode === 'lobby' ? game.me?.nick : t.lobby.getReady}
 			</h1>
 			<p class="mt-4 flex items-center gap-2 text-mute">

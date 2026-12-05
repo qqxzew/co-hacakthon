@@ -6,6 +6,7 @@
 	import type { Id, Option } from '$lib/api/types';
 	import { play as t } from '$lib/i18n/cs/play';
 	import Icon from '$lib/ui/Icon.svelte';
+	import { glue } from './probes/text';
 
 	interface Props {
 		options: Option[];
@@ -59,7 +60,7 @@
 				{:else if variant === 'card'}
 					<span class="letter num" aria-hidden="true">{letters[i]}</span>
 				{/if}
-				<span class="text" class:fogged>{o.text}</span>
+				<span class="text" class:fogged>{variant === 'url' ? o.text : glue(o.text)}</span>
 				{#if isRight}
 					<span class="tag tag-right">{t.result.right}</span>
 				{:else if isMine}
@@ -156,18 +157,34 @@
 	.list-url .opt.sel {
 		background: var(--k, var(--color-sky));
 	}
-	.opt.right {
+	/* After the round: the right one is solid ok, your wrong pick keeps its text with an alarm outline
+	   and a strike, the rest step back on ink-3. Nothing turns into a grey "disabled" slab. */
+	.list.reveal .opt {
+		background: var(--color-ink-3);
+		color: var(--color-bone);
+		box-shadow: none;
+		opacity: 1;
+	}
+	.list.reveal .opt.dim {
+		opacity: 0.6;
+	}
+	.list.reveal .opt.right {
 		background: var(--color-ok);
 		color: var(--color-ink);
 		box-shadow: 0 4px 0 0 var(--color-ok-deep);
 	}
-	.opt.wrong {
-		background: var(--color-alarm);
-		color: white;
-		box-shadow: 0 4px 0 0 var(--color-alarm-deep);
+	.list.reveal .opt.wrong {
+		background: var(--color-ink-2);
+		box-shadow: inset 0 0 0 2.5px var(--color-alarm);
 	}
-	.opt.dim {
-		opacity: 0.45;
+	.list.reveal .opt.wrong .text {
+		text-decoration: line-through;
+		text-decoration-color: var(--color-alarm);
+		text-decoration-thickness: 2px;
+	}
+	.list.reveal .opt.wrong .tag-mine {
+		background: var(--color-alarm);
+		color: var(--color-ink);
 	}
 	.tag {
 		flex-shrink: 0;

@@ -12,6 +12,7 @@
 	import Avatar from '$lib/ui/Avatar.svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import { outcomeColor, worldColor } from './kinds';
+	import { glue } from './probes/text';
 
 	let { game, reveal, onClose }: { game: PlayerGame; reveal: RevealPlayer; onClose?: () => void } = $props();
 
@@ -89,6 +90,17 @@
 	const lookFake = $derived(look ? diff(look.original, look.fake) : null);
 	const lookReal = $derived(look ? diff(look.fake, look.original) : null);
 	const cosmetics = $derived([...new Set([...(game.me?.cosmetics ?? []), ...reveal.badges])]);
+	const sameWorlds = $derived(new Set(reveal.sameTrick.map((s) => s.world)).size);
+	/** Hard rule 7: shares are shown in steps of 10 %, whatever the server sends. */
+	const share = $derived(
+		reveal.mainTrick?.classShare != null ? Math.round(reveal.mainTrick.classShare * 10) * 10 : null
+	);
+	/** The closing line: the first sentence in display type, the rest as body text. */
+	const closing = $derived.by(() => {
+		const line = glue(reveal.closingLine.trim());
+		const m = line.match(/^(.+?[.!?…])\s+(\S.*)$/s);
+		return m ? { lead: m[1], rest: m[2] } : { lead: line, rest: '' };
+	});
 
 	const bg: Record<Card, string> = {
 		intro: 'var(--color-ink)',
@@ -110,7 +122,7 @@
 	class="story"
 	class:light
 	style="--bg:{bgNow}"
-	aria-roledescription="carousel"
+	aria-roledescription={t.wrapped.role}
 	aria-label={t.wrapped.label}
 >
 	<div class="segs" aria-hidden="true">
@@ -152,9 +164,9 @@
 									<span class="font-mono text-mute num">{time(step.at)}</span>
 									<span class="chip">{t.wrapped.chain.outcome[step.outcome]}</span>
 								</p>
-								<p class="mt-1 text-[1.02rem] leading-snug font-semibold">{step.text}</p>
+								<p class="mt-1 text-[1.02rem] leading-snug font-semibold">{glue(step.text)}</p>
 								{#if step.context}
-									<p class="mt-0.5 text-sm text-mute">{step.context}</p>
+									<p class="mt-0.5 text-sm text-mute">{glue(step.context)}</p>
 								{/if}
 							</li>
 						{/each}
@@ -168,11 +180,11 @@
 								{word}
 							</p>
 							{#if !reveal.mainTrick.label.toLowerCase().includes(word.toLowerCase())}
-								<p class="mt-3 text-xl font-bold">{reveal.mainTrick.label}</p>
+								<p class="mt-3 text-xl font-bold">{glue(reveal.mainTrick.label)}</p>
 							{/if}
-							{#if reveal.mainTrick.classShare !== null}
+							{#if share !== null}
 								<p class="share num">
-									{t.wrapped.trick.share(Math.round(reveal.mainTrick.classShare * 100))}
+									{share > 0 ? t.wrapped.trick.share(share) : t.wrapped.trick.shareLow}
 								</p>
 							{/if}
 						</div>
@@ -200,16 +212,15 @@
 						</div>
 					</div>
 				{:else if card === 'same'}
-					<p class="eyebrow">{t.wrapped.same.eyebrow}</p>
-					<h2 class="mt-1 text-[2.2rem] leading-none font-black wide">{t.wrapped.same.title}</h2>
+					<h2 class="text-[2.2rem] leading-none font-black wide">{t.wrapped.same.title(sameWorlds)}</h2>
 					<div class="mt-6 flex flex-col gap-3">
 						{#each reveal.sameTrick as s, i (s.world + i)}
 							<div class="same" style="--c:{worldColor[s.world]}; --r:{[-1.5, 1, -0.5][i % 3]}deg; --i:{i}">
 								<p class="text-xs font-black tracking-wider text-[var(--c)] uppercase">
 									{common.worlds[s.world]}
 								</p>
-								<p class="mt-0.5 text-lg leading-tight font-black">{s.title}</p>
-								<p class="bubble">{s.preview}</p>
+								<p class="mt-0.5 text-lg leading-tight font-black">{glue(s.title)}</p>
+								<p class="bubble">{glue(s.preview)}</p>
 							</div>
 						{/each}
 					</div>
@@ -218,7 +229,7 @@
 					<p class="mt-4 text-[3.6rem] leading-none font-black wide num">
 						+{reveal.pointsReturned.toLocaleString('cs-CZ')}
 					</p>
-					<p class="text-lg font-bold">{t.wrapped.score.returned}</p>
+					<p class="text-lg font-bold">{t.wrapped.score.returned(reveal.pointsReturned)}</p>
 					<div class="mt-6 grid grid-cols-2 gap-3">
 						<div class="stat">
 							<p class="text-3xl font-black num">{reveal.finalScore.toLocaleString('cs-CZ')}</p>
@@ -243,7 +254,12 @@
 						</div>
 					{/if}
 				{:else if card === 'closing'}
-					<p class="closing m-auto">{reveal.closingLine}</p>
+					<div class="my-auto">
+						<p class="closing">{closing.lead}</p>
+						{#if closing.rest}<p class="mt-5 text-xl leading-snug font-semibold text-mute">
+								{closing.rest}
+							</p>{/if}
+					</div>
 				{:else if card === 'last'}
 					<h2 class="text-[2.4rem] leading-none font-black wide">{t.wrapped.last.title}</h2>
 					<div class="mt-6 flex flex-col gap-2.5">
@@ -291,17 +307,33 @@
 </section>
 
 <style>
+	/* Every card gets the lake's top glow: a navy-blue one on the dark cards, a white sheen on the
+	   bright ones, so no card is a flat slab. */
 	.story {
 		position: relative;
 		display: flex;
 		flex: 1;
 		flex-direction: column;
 		min-height: 100%;
-		background: var(--bg);
+		background-color: var(--bg);
+		background-image:
+			radial-gradient(120% 70% at 50% -10%, #1d2f86 0%, transparent 62%),
+			repeating-radial-gradient(
+				circle at 50% 120%,
+				transparent 0 38px,
+				color-mix(in oklab, var(--color-line) 22%, transparent) 38px 39px
+			);
 		color: var(--color-bone);
 		transition: background-color 0.35s;
 	}
 	.story.light {
+		background-image:
+			radial-gradient(120% 70% at 50% -10%, color-mix(in oklab, white 32%, transparent) 0%, transparent 62%),
+			repeating-radial-gradient(
+				circle at 50% 120%,
+				transparent 0 38px,
+				color-mix(in oklab, var(--color-ink) 7%, transparent) 38px 39px
+			);
 		color: var(--color-ink);
 	}
 	.segs {
@@ -327,8 +359,8 @@
 		right: 0.8rem;
 		display: grid;
 		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
+		width: 2.75rem;
+		height: 2.75rem;
 		border-radius: 50%;
 		background: color-mix(in oklab, currentColor 15%, transparent);
 	}

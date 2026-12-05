@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { fly, fade } from 'svelte/transition';
 	import type { PlayerGame } from '$lib/game/player.svelte';
+	import { common } from '$lib/i18n/cs/common';
 	import { play as t } from '$lib/i18n/cs/play';
 	import Icon from '$lib/ui/Icon.svelte';
 
@@ -18,7 +19,7 @@
 		transition:fly={{ y: -40, duration: 220 }}
 	>
 		<Icon name="wifi-off" size={18} />
-		{t.reconnecting}
+		{common.connection.reconnecting}
 	</div>
 {/if}
 
@@ -89,7 +90,7 @@
 	}
 	.toast-bad {
 		background: var(--color-alarm);
-		color: white;
+		color: var(--color-ink);
 		box-shadow: 0 5px 0 0 var(--color-alarm-deep);
 	}
 </style>

@@ -10,6 +10,7 @@
 	import { play as t } from '$lib/i18n/cs/play';
 	import Icon from '$lib/ui/Icon.svelte';
 	import Keypad from '$lib/ui/Keypad.svelte';
+	import { glue } from './text';
 
 	type P = Extract<Probe['payload'], { kind: 'smsCode' }>;
 	let { game, probe, p }: { game: PlayerGame; probe: Probe; p: P } = $props();
@@ -48,7 +49,7 @@
 		<span class="ml-auto normal-case">{t.probes.sms.now}</span>
 	</span>
 	<span class="mt-1 block text-[15px] font-semibold">{p.smsSender}</span>
-	<span class="block text-[15px] leading-snug" class:line-clamp-2={!bannerBig}>{p.smsText}</span>
+	<span class="block text-[15px] leading-snug" class:line-clamp-2={!bannerBig}>{glue(p.smsText)}</span>
 </button>
 
 <div
@@ -59,7 +60,7 @@
 	in:fly={{ y: 420, duration: 340, delay: 180 }}
 >
 	<div class="flex items-start gap-3">
-		<p id="sms-prompt" class="flex-1 text-[1.35rem] leading-tight font-black semiwide">{p.prompt}</p>
+		<p id="sms-prompt" class="flex-1 text-[1.35rem] leading-tight font-black semiwide">{glue(p.prompt)}</p>
 		<button
 			type="button"
 			class="close"
@@ -85,7 +86,10 @@
 		position: fixed;
 		inset: 0;
 		z-index: 60;
-		background: color-mix(in oklab, var(--color-ink) 72%, transparent);
+		/* ink, blurred and desaturated: bright lure and yellow behind it turn navy, not olive */
+		background: color-mix(in oklab, var(--color-ink) 80%, transparent);
+		backdrop-filter: blur(6px) saturate(0.3);
+		-webkit-backdrop-filter: blur(6px) saturate(0.3);
 	}
 	.banner {
 		position: fixed;
@@ -128,8 +132,8 @@
 		display: grid;
 		place-items: center;
 		flex-shrink: 0;
-		width: 2.6rem;
-		height: 2.6rem;
+		width: 2.75rem;
+		height: 2.75rem;
 		border-radius: 50%;
 		background: var(--color-ink-3);
 		color: var(--color-mute);

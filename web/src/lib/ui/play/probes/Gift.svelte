@@ -71,8 +71,7 @@
 				stroke-width="3.5"
 			/>
 		</svg>
-		<p class="eyebrow mt-2 text-center text-pop">{t.probes.gift.eyebrow}</p>
-		<h2 id="gift-title" class="mt-1 text-center text-[1.6rem] leading-tight font-black semiwide">
+		<h2 id="gift-title" class="mt-3 text-center text-[1.6rem] leading-tight font-black semiwide">
 			{t.probes.gift.title(p.fromNick)}
 		</h2>
 		<p class="mx-auto mt-3 w-fit rounded-full bg-ink-3 px-4 py-1.5 text-center font-bold">{p.giftName}</p>
@@ -101,7 +100,10 @@
 		position: fixed;
 		inset: 0;
 		z-index: 60;
-		background: color-mix(in oklab, var(--color-ink) 72%, transparent);
+		/* ink, blurred and desaturated: bright lure and yellow behind it turn navy, not olive */
+		background: color-mix(in oklab, var(--color-ink) 80%, transparent);
+		backdrop-filter: blur(6px) saturate(0.3);
+		-webkit-backdrop-filter: blur(6px) saturate(0.3);
 	}
 	.wrap {
 		position: fixed;
@@ -128,8 +130,8 @@
 		right: 0.7rem;
 		display: grid;
 		place-items: center;
-		width: 2.4rem;
-		height: 2.4rem;
+		width: 2.75rem;
+		height: 2.75rem;
 		border-radius: 50%;
 		background: var(--color-ink-3);
 		color: var(--color-mute);
