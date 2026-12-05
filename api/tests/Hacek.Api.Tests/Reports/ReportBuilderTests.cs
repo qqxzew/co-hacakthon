@@ -97,7 +97,8 @@ public sealed class ReportBuilderTests
         Assert.Equal([Trigger.LossFear, Trigger.Friend], report.Triggers.Take(2).Select(t => t.Trigger));
         Assert.Equal(["Zadali PIN kvůli hrozbě vyřazení ze hry", "Přijali dárek od falešného spolužáka"],
             report.TopActions.Select(a => a.Action));
-        Assert.StartsWith(ReportBuilder.SmallClassPrefix, report.Recommendation);
+        Assert.StartsWith("Třída nejvíc reaguje na strach ze ztráty", report.Recommendation);
+        Assert.DoesNotContain("10", report.Recommendation); // the page shows the small-class notice itself
     }
 
     [Fact]
@@ -119,8 +120,8 @@ public sealed class ReportBuilderTests
     [Fact]
     public void Recommendation_names_the_top_two_triggers()
     {
-        var two = ReportBuilder.Recommendation([Trigger.Authority, Trigger.Reward], numbersShown: true);
-        var one = ReportBuilder.Recommendation([Trigger.Friend], numbersShown: true);
+        var two = ReportBuilder.Recommendation([Trigger.Authority, Trigger.Reward]);
+        var one = ReportBuilder.Recommendation([Trigger.Friend]);
 
         Assert.StartsWith("Třída nejvíc reaguje na autoritu", two);
         Assert.Contains("a na odměnu", two);
@@ -129,7 +130,7 @@ public sealed class ReportBuilderTests
         Assert.StartsWith("Třída nejvíc reaguje na zprávy od „kamarádů“", one);
         Assert.DoesNotContain(" a na ", one);
         foreach (var trigger in Enum.GetValues<Trigger>())
-            Assert.EndsWith(".", ReportBuilder.Recommendation([trigger], numbersShown: false));
+            Assert.EndsWith(".", ReportBuilder.Recommendation([trigger]));
     }
 
     [Fact]

@@ -12,7 +12,6 @@ public static class ReportBuilder
     /// <summary>Report.topActions: at most this many probe kinds.</summary>
     public const int MaxActions = 3;
 
-    public const string SmallClassPrefix = "Hrálo méně než 10 žáků, proto zpráva ukazuje jen pořadí bez procent.";
 
     public const string NobodyFell =
         "Ve hře nikdo nenaletěl na žádný trik. Na navazující hodinu doporučujeme pravidlo Policie ČR Zastav – Zavěs – Zkontroluj (3Z).";
@@ -53,21 +52,23 @@ public static class ReportBuilder
             n >= Shares.MinPlayers,
             triggers,
             actions,
-            Recommendation(top, n >= Shares.MinPlayers),
+            Recommendation(top),
             state.HelpRequested,
             state.EndedAt ?? now);
     }
 
-    /// <summary>Fixed Czech template from the top (at most two) triggers that anyone fell for.</summary>
-    public static string Recommendation(IReadOnlyList<Trigger> top, bool numbersShown)
+    /// <summary>
+    /// Fixed Czech template from the top (at most two) triggers that anyone fell for. It starts with the
+    /// advice: the report page already shows the under-10-players notice on its own (Report.numbersShown).
+    /// </summary>
+    public static string Recommendation(IReadOnlyList<Trigger> top)
     {
         ArgumentNullException.ThrowIfNull(top);
-        var prefix = numbersShown ? "" : SmallClassPrefix + " ";
         return top.Count switch
         {
-            0 => prefix + NobodyFell,
-            1 => $"{prefix}Třída nejvíc reaguje na {ReactsTo(top[0])}. Doporučujeme navazující hodinu o {Topic(top[0])}.",
-            _ => $"{prefix}Třída nejvíc reaguje na {ReactsTo(top[0])} a na {ReactsTo(top[1])}. " +
+            0 => NobodyFell,
+            1 => $"Třída nejvíc reaguje na {ReactsTo(top[0])}. Doporučujeme navazující hodinu o {Topic(top[0])}.",
+            _ => $"Třída nejvíc reaguje na {ReactsTo(top[0])} a na {ReactsTo(top[1])}. " +
                  $"Doporučujeme navazující hodinu o {Topic(top[0])} a o {Topic(top[1])}.",
         };
     }
