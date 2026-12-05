@@ -4,7 +4,7 @@
  * Frontend imports from here via the `$contracts` alias. Never redefine locally.
  *
  * Hub URL: /hub/game   Protocol: JSON   Transport: WebSockets only (skipNegotiation)
- * Change policy: see CHANGELOG.md. Version: v1.3
+ * Change policy: see CHANGELOG.md. Version: v1.3.1
  *
  * ── Conventions ──
  * - Times (`Iso`): UTC, always with milliseconds: "2026-12-05T09:15:40.000Z".
@@ -170,11 +170,12 @@ export interface RoundEndedHost {
   optionCounts: Record<Id, Int> | null;         // common option rounds: optionId → count
   teamScores: Partial<Record<TeamColor, Int>> | null;  // team rounds
   breakdown: Breakdown | null;
-  /** v1.3. Blitz rounds only (the key is omitted on every other kind): cardId → how many players marked
-   *  that card fake / real in their final swipe (a swipe marks every card, so fake + real = answered).
-   *  null on a blitz round when `players` < 10 (the class-numbers privacy rule of RevealHost and Report;
-   *  stricter than heatmap/stopCounts/optionCounts, which are always sent), and on personal blitz rounds
-   *  (see Semantics). */
+  /** v1.3. Blitz rounds only (the key is omitted on every other kind): cardId → how many students marked
+   *  that card fake / real in their final swipe (a swipe marks every card, so fake + real = students who
+   *  answered). The teacher (joined with teacherToken) is never counted (v1.3.1).
+   *  null on a blitz round when fewer than 10 students took part (the class-numbers privacy rule of RevealHost
+   *  and Report, same base: students only; stricter than heatmap/stopCounts/optionCounts, which are always
+   *  sent), and on personal blitz rounds (see Semantics). */
   blitzCounts?: Record<Id, { fake: Int; real: Int }> | null;
 }
 

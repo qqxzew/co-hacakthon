@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Hodina s háčkem REST API
-  version: v1.3
+  version: v1.3.1
   description: |
     REST part of the contract. Realtime game traffic is in realtime.ts (SignalR /hub/game).
     Shared types (Scenario, Trigger, World, Option, Breakdown) mirror realtime.ts exactly.
