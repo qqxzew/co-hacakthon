@@ -1,6 +1,6 @@
 <!--
   The reveal on the projector, advanced by the teacher (Space / →):
-  black 3 s → messages count → class counters → stats → teacher caught → points returned →
+  3 s dark (a lure drops in on its line, so the frame never reads as a dead screen) → messages count → class counters → stats → teacher caught → points returned →
   podium → heroes → closing mark. Steps without data are skipped (see revealSteps()).
 -->
 <script lang="ts">
@@ -10,7 +10,9 @@
 	import Logo from '$lib/ui/Logo.svelte';
 	import { cosmeticLabel } from '$lib/content/catalog';
 	import { host as t } from '$lib/i18n/cs/host';
+	import { nbsp } from '$lib/ui/portal/nbsp';
 	import CountUp from './CountUp.svelte';
+	import Lure from './Lure.svelte';
 	import PoliceMark from './PoliceMark.svelte';
 	import { vp } from './viewport.svelte';
 
@@ -42,12 +44,17 @@
 				]
 			: []
 	);
-	const host = (url: string) => {
+	// Name the publisher, not the domain; unknown hosts fall back to the hostname.
+	const publisher = (url: string) => {
+		let h: string;
 		try {
-			return new URL(url).hostname.replace(/^www\./, '');
+			h = new URL(url).hostname.replace(/^www\./, '');
 		} catch {
 			return url;
 		}
+		const pubs: Record<string, string> = t.reveal.publishers;
+		const key = Object.keys(pubs).find((d) => h === d || h.endsWith(`.${d}`));
+		return key ? pubs[key] : h;
 	};
 	const avatarOf = (nick: string) => game.players.find((p) => p.nick === nick) ?? null;
 	const pct = (share: number) => `${Math.round(share * 10) * 10} %`;
@@ -56,11 +63,14 @@
 {#key step}
 	<section
 		class="absolute inset-0"
-		class:bg-black={step === 'black'}
+		class:dark={step === 'black'}
 		in:fade={{ duration: 450 }}
 		out:fade={{ duration: 200 }}
 	>
 		{#if step === 'black' || !r}
+			<div class="cue" aria-hidden="true">
+				<div class="cue-lure"><Lure badge class="w-full" /></div>
+			</div>
 			<span class="sr-only">…</span>
 		{:else if step === 'messages' && msg}
 			<div class="relative grid h-full grid-cols-12 items-center px-[calc(var(--u)*5)]">
@@ -91,7 +101,8 @@
 								<span class="col-span-5 h-[calc(var(--u)*2.6)] overflow-hidden rounded-full bg-ink-3">
 									<span
 										class="host-grow block h-full rounded-full bg-blaze"
-										style="width:{Math.max(4, c.share * 100)}%; animation-delay:{i * 450 + 200}ms"
+										style="width:{Math.max(4, Math.round(c.share * 10) * 10)}%; animation-delay:{i * 450 +
+											200}ms"
 									></span>
 								</span>
 								<span class="t-lg num col-span-2 font-black wide">{pct(c.share)}</span>
@@ -123,9 +134,9 @@
 							{s.value}
 						</p>
 						<figcaption class="col-span-6">
-							<span class="{i === 0 ? 't-md' : 't-sm'} block max-w-[30ch] font-bold">{s.label}</span>
+							<span class="{i === 0 ? 't-md' : 't-sm'} block max-w-[30ch] font-bold">{nbsp(s.label)}</span>
 							<span class="t-xs mt-[calc(var(--u)*0.6)] block text-mute">
-								{t.reveal.source}: {host(s.sourceUrl)}
+								{t.reveal.source}: {publisher(s.sourceUrl)}
 							</span>
 						</figcaption>
 					</figure>
@@ -160,10 +171,6 @@
 						<CountUp value={r.pointsReturned} prefix="+" delay={400} duration={2000} />
 					</p>
 					<p class="t-md mt-[calc(var(--u)*0.8)] font-bold text-mute">{t.reveal.pointsClass}</p>
-				{:else}
-					<p class="t-xl mt-[calc(var(--u)*2)] max-w-[22ch] font-black wide text-lure">
-						{t.reveal.pointsSmall}
-					</p>
 				{/if}
 				<p
 					class="t-md mt-[calc(var(--u)*3)] font-extrabold semiwide text-blaze animate-rise"
@@ -173,7 +180,9 @@
 				</p>
 			</div>
 		{:else if step === 'podium'}
-			<div class="flex h-full flex-col px-[calc(var(--u)*6)] pt-[calc(var(--u)*3)]">
+			<div
+				class="flex h-full flex-col px-[calc(var(--u)*6)] pt-[calc(var(--u)*3)] pb-[max(calc(var(--u)*3),5.5rem)]"
+			>
 				<h2 class="t-xl font-black wide">{t.reveal.podiumTitle}</h2>
 				<div class="mt-auto grid grid-cols-3 items-end gap-[calc(var(--u)*2.4)]">
 					{#each podium as p, i (i)}
@@ -253,6 +262,51 @@
 {/key}
 
 <style>
+	.dark {
+		background: radial-gradient(ellipse at 50% 115%, var(--color-ink) 0%, #02040f 62%);
+	}
+	/* The line hangs from the top edge; the lure's nose (20 % / 47 % of its box) sits on its end. */
+	.cue {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		width: 2px;
+		height: 40%;
+		background: linear-gradient(
+			to bottom,
+			transparent,
+			color-mix(in oklab, var(--color-bone) 50%, transparent)
+		);
+		transform-origin: top center;
+		animation:
+			cue-drop 1.6s var(--ease-out-quint) 0.3s both,
+			cue-sway 5s ease-in-out 1.9s infinite;
+	}
+	.cue-lure {
+		position: absolute;
+		top: calc(100% - var(--u) * 3.56);
+		left: calc(var(--u) * -2.8);
+		width: calc(var(--u) * 14);
+	}
+	@keyframes cue-drop {
+		from {
+			opacity: 0;
+			translate: 0 -60%;
+		}
+		to {
+			opacity: 0.8;
+			translate: 0 0;
+		}
+	}
+	@keyframes cue-sway {
+		0%,
+		100% {
+			rotate: 1.2deg;
+		}
+		50% {
+			rotate: -1.2deg;
+		}
+	}
 	.hatch {
 		background: repeating-linear-gradient(
 			-45deg,

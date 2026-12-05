@@ -16,6 +16,7 @@
 	import { host } from '$lib/i18n/cs/host';
 	import Icon from '$lib/ui/Icon.svelte';
 	import Logo from '$lib/ui/Logo.svelte';
+	import { nbsp } from '$lib/ui/portal/nbsp';
 
 	const t = host.report;
 	const code = $derived(page.params.code!.toUpperCase());
@@ -53,8 +54,9 @@
 		load();
 	});
 
-	/** Shares arrive rounded to 0.1; round again so a stray 0.33 never prints as 33 %. */
-	const pct = (share: number) => `${Math.round(share * 10) * 10} %`;
+	/** Shares arrive rounded to 0.1; round again so a stray 0.33 never prints (or draws) as 33 %. */
+	const tenth = (share: number) => Math.round(share * 10) * 10;
+	const pct = (share: number) => `${tenth(share)}\u00a0%`;
 	const numbers = [common.help.police, common.help.emergency, common.help.linka, common.help.bilyKruh];
 	const sectionH = 'text-[1.15rem] font-semibold tracking-[-0.01em]';
 </script>
@@ -117,26 +119,26 @@
 					<p
 						class="mt-5 border-l-4 border-signal bg-paper-2 px-4 py-3 text-[15px] leading-relaxed text-print-2"
 					>
-						{t.smallClass}
+						{nbsp(t.smallClass)}
 					</p>
 				{/if}
 
 				<section class="mt-7 break-inside-avoid" aria-labelledby="r-triggers">
 					<h2 id="r-triggers" class={sectionH}>{t.triggersTitle}</h2>
-					{#if r.numbersShown}<p class="mt-1 text-[14px] text-print-3">{t.triggersHint}</p>{/if}
+					{#if r.numbersShown}<p class="mt-1 text-[14px] text-print-3">{nbsp(t.triggersHint)}</p>{/if}
 					<ol class="mt-4 space-y-2.5">
 						{#each r.triggers as tr (tr.trigger)}
 							<li
 								class="grid grid-cols-[1.5rem_8rem_1fr_auto] items-center sm:grid-cols-[1.5rem_11rem_1fr_auto] gap-x-3 text-[15px]"
 							>
 								<span class="num text-right font-semibold text-print-3">{tr.rank}.</span>
-								<span class="font-medium">{tr.label}</span>
-								{#if tr.share !== null}
+								<span class="font-medium">{common.triggers[tr.trigger] ?? tr.label}</span>
+								{#if r.numbersShown && tr.share !== null}
 									<span class="h-2.5 overflow-hidden rounded-full bg-paper-3" aria-hidden="true">
-										<span class="block h-full rounded-full bg-signal" style="width:{tr.share * 100}%"></span>
+										<span class="block h-full rounded-full bg-signal" style="width:{tenth(tr.share)}%"></span>
 									</span>
 									<span class="num w-[4.5ch] text-right font-semibold">{pct(tr.share)}</span>
-								{:else}
+								{:else if r.numbersShown}
 									<span class="h-px bg-rule" aria-hidden="true"></span>
 									<span class="text-[13px] text-print-3">{t.noData}</span>
 								{/if}
@@ -148,13 +150,17 @@
 				<section class="mt-8 break-inside-avoid" aria-labelledby="r-actions">
 					<h2 id="r-actions" class={sectionH}>{t.actionsTitle}</h2>
 					<ol class="mt-3 divide-y divide-rule border-y border-rule">
+						<!-- Under 10 players the notice above explains the missing numbers once. -->
 						{#each r.topActions as a (a.rank)}
+							{@const share = r.numbersShown ? a.share : null}
 							<li class="flex items-baseline gap-3 py-2.5 text-[15px]">
 								<span class="num w-6 shrink-0 text-right font-semibold text-print-3">{a.rank}.</span>
-								<span class="min-w-0 flex-1">{a.action}</span>
-								<span class="num shrink-0 {a.share === null ? 'text-[13px] text-print-3' : 'font-semibold'}">
-									{a.share === null ? t.noData : pct(a.share)}
-								</span>
+								<span class="min-w-0 flex-1">{nbsp(a.action)}</span>
+								{#if share !== null}
+									<span class="num shrink-0 font-semibold">{pct(share)}</span>
+								{:else if r.numbersShown}
+									<span class="shrink-0 text-[13px] text-print-3">{t.noData}</span>
+								{/if}
 							</li>
 						{/each}
 					</ol>
@@ -162,7 +168,7 @@
 
 				<section class="mt-8 break-inside-avoid" aria-labelledby="r-rec">
 					<h2 id="r-rec" class={sectionH}>{t.recommendation}</h2>
-					<p class="mt-2 max-w-[68ch] text-[16px]/[1.6] text-print-2">{r.recommendation}</p>
+					<p class="mt-2 max-w-[68ch] text-[16px]/[1.6] text-print-2">{nbsp(r.recommendation)}</p>
 				</section>
 
 				<section
@@ -176,11 +182,11 @@
 								<Icon name={r.helpRequested ? 'hand' : 'check'} size={18} />
 							</span>
 							<span class={r.helpRequested ? 'font-semibold text-print' : 'text-print-2'}>
-								{r.helpRequested ? t.helpYes : t.helpNo}
+								{nbsp(r.helpRequested ? t.helpYes : t.helpNo)}
 							</span>
 						</p>
 						{#if r.helpRequested}
-							<p class="mt-2 pl-[26px] text-[14px] leading-relaxed text-print-2">{t.helpYesHint}</p>
+							<p class="mt-2 pl-[26px] text-[14px] leading-relaxed text-print-2">{nbsp(t.helpYesHint)}</p>
 						{/if}
 					</div>
 					<div>
@@ -189,7 +195,7 @@
 							{#each numbers as n (n.number)}
 								<dt class="num text-[15px] font-semibold whitespace-nowrap">{n.number}</dt>
 								<dd class="text-print-2">
-									{n.label}{#if 'note' in n}<span class="text-print-3">, {n.note}</span>{/if}
+									{n.label}{#if 'note' in n}<span class="text-print-3">, {nbsp(String(n.note))}</span>{/if}
 								</dd>
 							{/each}
 						</dl>
@@ -197,19 +203,12 @@
 				</section>
 
 				<footer
-					class="mt-8 flex flex-wrap items-end justify-between gap-3 border-t border-rule pt-4 text-[13px] text-print-3"
+					class="mt-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t border-rule pt-4 text-[13px] text-print-3"
 				>
-					<p class="max-w-[52ch]">{t.keep}</p>
-					<p class="font-semibold tracking-[0.08em] uppercase">{host.reveal.brandLine}</p>
+					<p class="max-w-[52ch]">{nbsp(t.keep)}</p>
+					<p>{host.reveal.brandLine}</p>
 				</footer>
 			</article>
-
-			<div class="mt-5 flex flex-wrap gap-3 print:hidden">
-				<button type="button" class="pbtn" onclick={() => window.print()}>
-					<Icon name="printer" size={18} />{t.print}
-				</button>
-				<a class="pbtn pbtn-outline" href="/host/{code}">{t.back}</a>
-			</div>
 		{:else}
 			{@const c =
 				st.kind === 'badToken'
@@ -220,9 +219,10 @@
 							? t.notFinished
 							: t.error}
 			<div class="card max-w-2xl p-6 md:p-10">
-				<p class="eyebrow text-signal">{t.title} · <span class="font-mono tracking-widest">{code}</span></p>
-				<h1 class="mt-3 text-[clamp(1.5rem,3.2vw,2.1rem)] leading-tight font-bold text-balance">{c.title}</h1>
-				<p class="mt-3 max-w-[60ch] text-[17px]/[1.6] text-print-2">{c.body}</p>
+				<h1 class="text-[1.75rem] leading-tight font-semibold text-balance md:text-[2rem]">
+					{nbsp(c.title)}
+				</h1>
+				<p class="mt-3 max-w-[60ch] text-[17px]/[1.6] text-print-2">{nbsp(c.body)}</p>
 				<div class="mt-7 flex flex-wrap gap-3">
 					{#if st.kind === 'notFinished' || st.kind === 'error'}
 						<button type="button" class="pbtn" onclick={load}>
@@ -230,7 +230,6 @@
 								? t.notFinished.retry
 								: t.error.retry}
 						</button>
-						<a class="pbtn pbtn-outline" href="/host/{code}">{t.back}</a>
 					{:else}
 						<a class="pbtn" href="/start">{host.fatal.noToken.cta}<Icon name="arrow-right" size={18} /></a>
 					{/if}

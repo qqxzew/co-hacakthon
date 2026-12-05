@@ -103,8 +103,10 @@
 >
 	{#if game.error}
 		<p
-			class="max-w-sm rounded-xl border border-alarm/40 bg-alarm-deep/90 px-4 py-2.5 text-sm font-semibold text-white"
-			role="alert"
+			class="max-w-sm rounded-xl border px-4 py-2.5 text-sm font-semibold {game.errorTone === 'hint'
+				? 'border-line bg-ink-2 text-bone'
+				: 'border-alarm/40 bg-alarm-deep/90 text-white'}"
+			role={game.errorTone === 'hint' ? 'status' : 'alert'}
 		>
 			{game.error}
 		</p>
@@ -115,18 +117,16 @@
 		</p>
 	{/if}
 
-	<div
-		class="flex items-center gap-1 rounded-2xl border border-line/70 bg-ink-2/92 p-1.5 shadow-[0_10px_40px_-12px_rgb(0_0_0/0.8)] backdrop-blur-sm"
-	>
+	<div class="bar flex items-center gap-1 rounded-2xl border p-1.5">
 		<span
-			class="mx-1.5 size-2.5 shrink-0 rounded-full {statusTone}"
+			class="dot mx-1.5 size-2.5 shrink-0 rounded-full {statusTone}"
 			title={t.dock.status[game.status]}
 			aria-label={t.dock.status[game.status]}
 			role="img"
 		></span>
 		{#if quizLeft !== null && Number.isFinite(quizLeft)}
-			<span class="num mr-1 hidden text-xs text-mute sm:inline" title={t.dock.quizLeft}>
-				{formatClock(quizLeft)} <span class="opacity-70">{t.dock.quizLeft}</span>
+			<span class="num mr-1 hidden text-xs text-bone sm:inline" title={t.dock.quizLeft}>
+				{formatClock(quizLeft)} <span class="text-mute">{t.dock.quizLeft}</span>
 			</span>
 		{/if}
 		{#if stepLabel}
@@ -163,11 +163,33 @@
 </div>
 
 <style>
-	.dock {
-		transition: opacity 0.6s ease;
+	/* Idle: the strip's background and the secondary tools fade back; the clock and the primary
+	   button stay at full strength so the teacher can still read and hit them. */
+	.bar {
+		border-color: color-mix(in oklab, var(--color-line) 70%, transparent);
+		background: color-mix(in oklab, var(--color-ink-2) 92%, transparent);
+		box-shadow: 0 10px 40px -12px rgb(0 0 0 / 0.8);
+		backdrop-filter: blur(4px);
+		transition:
+			background 0.6s ease,
+			border-color 0.6s ease,
+			box-shadow 0.6s ease;
 	}
-	.dock.dim {
-		opacity: 0.28;
+	.dim .bar {
+		border-color: transparent;
+		background: color-mix(in oklab, var(--color-ink-2) 35%, transparent);
+		box-shadow: none;
+	}
+	.tool,
+	.dot {
+		transition:
+			opacity 0.6s ease,
+			background 0.15s,
+			color 0.15s;
+	}
+	.dim .tool,
+	.dim .dot {
+		opacity: 0.5;
 	}
 	.tool {
 		display: grid;
@@ -176,9 +198,6 @@
 		height: 2.75rem;
 		border-radius: 0.8rem;
 		color: var(--color-mute);
-		transition:
-			background 0.15s,
-			color 0.15s;
 	}
 	.tool:hover:not(:disabled) {
 		background: var(--color-ink-3);

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { fade, scale } from 'svelte/transition';
+	import Icon from '$lib/ui/Icon.svelte';
 	import { host as t } from '$lib/i18n/cs/host';
 
 	let { onClose }: { onClose: () => void } = $props();
@@ -30,7 +31,7 @@
 				aria-label={t.shortcuts.close}
 				onclick={onClose}
 			>
-				✕
+				<Icon name="close" size={20} />
 			</button>
 		</div>
 		<dl class="mt-5 divide-y divide-line">

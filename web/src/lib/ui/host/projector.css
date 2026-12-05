@@ -129,21 +129,39 @@
 	animation: host-up 0.9s var(--ease-out-quint) both;
 }
 
-/* ScenarioView on the projector: size the phone text from the projector unit, not the viewport. */
+/*
+ * ScenarioView on the projector: size the phone text from the projector unit, not the viewport.
+ * Message text is read from 8 m too, so it never drops below 1.5u (about 29 px at 1080p).
+ */
 .projector .scn .sv-projector {
-	--fs: calc(var(--u) * 1.62);
-}
-.projector .scn.scn-sm .sv-projector {
-	--fs: calc(var(--u) * 1.36);
+	--fs: calc(var(--u) * 1.7);
 }
 .projector .scn .sv-compact {
-	--fs: calc(var(--u) * 1.18);
+	--fs: calc(var(--u) * 1.5);
 }
 
-/* Clipped scenario column: fade the cut edge instead of a hard crop. */
-.projector .scn.fade-b {
+/* A scenario in a fixed-height box: the phone keeps its header, only the message list is clipped. */
+.projector .scn-fit {
+	min-height: 0;
+	overflow: hidden;
+}
+.projector .scn-fit > .sv {
+	max-height: 100%;
+}
+.projector .scn-fit > .sv > header {
+	flex-shrink: 0;
+	/* The phone header (avatar, sender) is smaller than the messages, which carry the round. */
+	font-size: 0.85em;
+}
+.projector .scn-fit > .sv > :not(header) {
+	min-height: 0;
+	overflow: hidden;
+}
+
+/* Clipped edge (see overflowFade): fade it instead of a hard crop. */
+.projector .fade-b {
 	mask-image: linear-gradient(to bottom, black calc(100% - var(--u) * 6), transparent);
 }
-.projector .scn.fade-t {
+.projector .fade-t {
 	mask-image: linear-gradient(to top, black calc(100% - var(--u) * 6), transparent);
 }

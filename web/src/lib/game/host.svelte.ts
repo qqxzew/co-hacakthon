@@ -79,6 +79,8 @@ export class HostGame {
 	joined = $state(false);
 	busy = $state(false);
 	error = $state<string | null>(null);
+	/** 'hint' explains why a key did nothing; 'error' is a failed command. */
+	errorTone = $state<'hint' | 'error'>('error');
 
 	settings = $state<HostState['settings'] | null>(null);
 	phase = $state<Phase>('lobby');
@@ -265,8 +267,9 @@ export class HostGame {
 	}
 
 	/** A short message next to the dock (errors and hints). */
-	flash(text: string) {
+	flash(text: string, tone: 'hint' | 'error' = 'error') {
 		this.error = text;
+		this.errorTone = tone;
 		if (this.errorTimer) clearTimeout(this.errorTimer);
 		this.errorTimer = setTimeout(() => (this.error = null), 5000);
 	}

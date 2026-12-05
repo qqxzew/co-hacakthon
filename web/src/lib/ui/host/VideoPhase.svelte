@@ -1,6 +1,7 @@
 <!--
   Video phase: the room's video file if it has one, else the built-in cinematic. A file that 404s
   or never starts falls back to the cinematic too. When it ends, the quiz starts (onDone).
+  Only same-origin paths ("/media/…") are played: the projector never pulls a third-party file.
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
@@ -17,7 +18,9 @@
 	let failed = $state(false);
 	let started = false;
 	let fired = false;
-	const useVideo = $derived(!!videoUrl && !failed);
+	const sameOrigin = (url: string | null): url is string =>
+		!!url && url.startsWith('/') && !url.startsWith('//');
+	const useVideo = $derived(sameOrigin(videoUrl) && !failed);
 
 	function finish() {
 		if (fired) return;
@@ -26,7 +29,7 @@
 	}
 
 	onMount(() => {
-		if (!videoUrl) return;
+		if (!sameOrigin(videoUrl)) return;
 		// Nothing playing after 4 s (blocked autoplay, slow school network): use the cinematic.
 		const t = setTimeout(() => {
 			if (!started) failed = true;

@@ -18,14 +18,13 @@
 <main class="paper flex min-h-dvh flex-col bg-paper-2">
 	<header class="border-b border-rule bg-paper">
 		<div class="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-4">
-			<a href="/" class="text-xl" aria-label="Hodina s háčkem"><Logo tone="paper" /></a>
+			<a href="/" class="text-xl"><Logo tone="paper" /></a>
 			<span class="font-mono text-sm tracking-widest text-print-3">{code}</span>
 		</div>
 	</header>
 	<section class="mx-auto w-full max-w-5xl flex-1 px-6 py-12 md:py-20">
 		<div class="card max-w-2xl p-6 md:p-10">
-			<p class="eyebrow text-signal">{c.eyebrow}</p>
-			<h1 class="mt-3 text-[clamp(1.6rem,3.4vw,2.4rem)] leading-tight font-bold text-balance">{c.title}</h1>
+			<h1 class="text-[1.75rem] leading-tight font-semibold text-balance md:text-[2rem]">{c.title}</h1>
 			<p class="mt-4 max-w-[60ch] text-[17px]/[1.6] text-print-2">{c.body}</p>
 			<div class="mt-8 flex flex-wrap gap-3">
 				{#if kind === 'error'}

@@ -16,32 +16,27 @@ export const host = {
 
 	fatal: {
 		noToken: {
-			eyebrow: 'Řízení hodiny',
-			title: 'Tuhle hodinu můžete řídit jen z prohlížeče, kde jste ji založili.',
-			body: 'Klíč k hodině je uložený jen v tom okně prohlížeče. Po zavření okna je potřeba založit hodinu znovu.',
+			title: 'Hodinu lze řídit jen z okna, ve kterém jste ji založili.',
+			body: 'Klíč k hodině zůstává jen v tom okně. Když se zavře, hodinu je potřeba založit znovu.',
 			cta: 'Založit hodinu'
 		},
 		badToken: {
-			eyebrow: 'Řízení hodiny',
-			title: 'Klíč k hodině nesedí.',
-			body: 'Tento prohlížeč má uložený klíč k jiné hodině.',
+			title: 'V tomto okně je klíč k jiné hodině.',
+			body: 'Otevřete projektor v okně, ve kterém jste hodinu založili, nebo založte novou.',
 			cta: 'Založit hodinu'
 		},
 		roomNotFound: {
-			eyebrow: 'Hodina nenalezena',
 			title: 'Hodina s tímto kódem neexistuje.',
-			body: 'Zkontrolujte kód v adrese. Skončené hodiny server maže.',
+			body: 'Zkontrolujte kód v adrese. Ukončené hodiny server maže.',
 			cta: 'Založit hodinu'
 		},
 		roomEnded: {
-			eyebrow: 'Konec',
 			title: 'Hodina skončila.',
-			body: 'Report je k dispozici jen krátce po konci hodiny.',
+			body: 'Report je dostupný jen krátce po konci hodiny.',
 			cta: 'Otevřít report',
 			secondary: 'Založit hodinu'
 		},
 		error: {
-			eyebrow: 'Bez spojení',
 			title: 'Projektor se nepřipojil.',
 			body: 'Zkontrolujte připojení k internetu. Hodina na serveru běží dál.',
 			cta: 'Zkusit znovu'
@@ -56,13 +51,14 @@ export const host = {
 		players: (n: number) => plural(n, 'hráč', 'hráči', 'hráčů'),
 		inLobby: 've hře',
 		empty: 'Zatím nikdo',
+		qrLabel: (url: string) => `QR kód s adresou ${url}`,
 		kick: 'Odebrat',
 		kickTitle: (nick: string) => `Odebrat hráče ${nick}?`,
 		kickBody: 'Do této hodiny se už nepřipojí.',
 		kickConfirm: 'Odebrat',
 		cancel: 'Zpět',
 		teacherJoin: 'Připojit se jako hráč',
-		teacherTitle: 'Váš hráčský kód',
+		teacherTitle: 'Váš QR kód do hry',
 		teacherBody: 'Naskenujte mobilem. Pak kód skryjte.',
 		teacherMissing: 'Učitelský klíč tu chybí. Připojte se kódem jako žáci.',
 		teacherHide: 'Skrýt',
@@ -77,16 +73,21 @@ export const host = {
 
 	video: {
 		start: 'Hra začíná',
+		now: 'teď',
 		// Lock-screen notifications in the intro. Fake brands only (content/brands.json).
 		notifications: [
-			{ app: 'Vapor', title: 'Vapor', text: 'Někdo se přihlásil k tvému účtu. Ověř se do 15 minut.' },
+			{
+				app: 'Vapor',
+				title: 'Nové přihlášení',
+				text: 'Někdo se přihlásil k tvému účtu. Ověř se do 15 minut.'
+			},
 			{ app: 'ChatApp', title: '+420 7XX XXX 214', text: 'Ahoj, tady máma 🙂 rozbil se mi mobil' },
-			{ app: 'DPX', title: 'DPX', text: 'Zásilku nelze doručit. Doplňte adresu.' },
+			{ app: 'DPX', title: 'Zásilka', text: 'Zásilku nelze doručit. Doplňte adresu.' },
 			{ app: 'Instaglam', title: 'instaglam.help', text: 'Tvůj účet bude do 24 h smazán.' },
 			{ app: 'Bloxy', title: 'Bloxy Rewards', text: '10 000 Bloxbucks zdarma, jen dnes!' },
-			{ app: 'Wearly', title: 'Wearly', text: 'Kupující zaplatil. Potvrď platbu kartou.' },
+			{ app: 'Wearly', title: 'Objednávka', text: 'Kupující zaplatil. Potvrď platbu kartou.' },
 			{ app: 'Disko', title: 'kuba_07', text: 'hej mrkni, jsi to ty na tý fotce? 😂' },
-			{ app: 'KPB banka', title: 'KPB banka', text: 'Podezřelá platba 4 990 Kč. Zavolejte nám.' }
+			{ app: 'KPB banka', title: 'Upozornění', text: 'Podezřelá platba 4 990 Kč. Zavolejte nám.' }
 		]
 	},
 
@@ -94,7 +95,7 @@ export const host = {
 		round: 'Kolo',
 		of: 'z',
 		answered: 'odpovědělo',
-		reading: 'Čtěte',
+		reading: 'Čtení',
 		secret: 'Tajné kolo',
 		starting: 'Kvíz začíná',
 		between: 'Další kolo',
@@ -106,21 +107,20 @@ export const host = {
 		} satisfies Record<Modifier, string>,
 		/** What the class does in this round. */
 		ask: {
-			tapFlag: 'Klepni na háček.',
+			tapFlag: 'Klepni na podezřelé místo.',
 			liveChat: 'Vyber odpověď.',
-			var: 'Kde jsi měl zastavit?',
-			domain: 'Která adresa je pravá?',
+			var: 'Zastav ve správnou chvíli.',
+			domain: 'Jen jedna je pravá.',
 			blitz: 'Falešná, nebo pravá?',
 			bet: 'Vsaď body na odpověď.',
 			team: 'Odpovídá celý tým.'
 		} satisfies Record<RoundKind, string>,
 		personalTitle: 'Každý má jinou zprávu.',
 		taps: 'klepnutí',
-		correct: 'Správně',
+		correct: 'správně',
 		fake: 'Falešná',
 		real: 'Pravá',
 		trick: 'Trik',
-		personalDone: (a: number, p: number) => `${a} z ${p}`,
 		personalDoneHint: 'Výsledek má každý na mobilu.',
 		teams: {
 			red: 'Červení',
@@ -128,7 +128,8 @@ export const host = {
 			green: 'Zelení',
 			yellow: 'Žlutí'
 		} satisfies Record<TeamColor, string>,
-		teamMembers: (n: number) => `${n} ${plural(n, 'hráč', 'hráči', 'hráčů')}`
+		teamMembers: (n: number) => `${n} ${plural(n, 'hráč', 'hráči', 'hráčů')}`,
+		leads: 'vede'
 	},
 
 	leaderboard: {
@@ -136,7 +137,9 @@ export const host = {
 		teamsTitle: 'Týmy',
 		flipTitle: 'Převrat',
 		flipHint: 'Pořadí odspodu',
-		empty: 'Zatím bez bodů'
+		empty: 'Zatím bez bodů',
+		up: (n: number) => `o ${n} výš`,
+		down: (n: number) => `o ${n} níž`
 	},
 
 	shop: {
@@ -152,7 +155,8 @@ export const host = {
 
 	reveal: {
 		messages: (n: number) => ({
-			pre: 'Během hry vám přišlo',
+			pre:
+				n === 1 ? 'Během hry vám přišla' : n >= 2 && n <= 4 ? 'Během hry vám přišly' : 'Během hry vám přišlo',
 			n: n.toLocaleString('cs-CZ'),
 			post: `${plural(n, 'zpráva', 'zprávy', 'zpráv')}, ${n === 1 ? 'která nebyla' : 'které nebyly'} součástí kvízu.`
 		}),
@@ -160,28 +164,37 @@ export const host = {
 		countersHidden: 'Při méně než 10 hráčích čísla neukazujeme.',
 		statsTitle: 'Mimo hru',
 		source: 'Zdroj',
+		/** Source domain → publisher name shown under a stat. */
+		publishers: {
+			'policie.gov.cz': 'Policie ČR',
+			'ceskenoviny.cz': 'ČTK',
+			'ct24.ceskatelevize.cz': 'ČT24',
+			'seznamzpravy.cz': 'Seznam Zprávy',
+			'e15.cz': 'E15',
+			'linkabezpeci.cz': 'Linka bezpečí',
+			'nukib.gov.cz': 'NÚKIB'
+		},
 		teacherKicker: 'Učitelský účet',
 		teacherFell: (n: number) => (n === 1 ? 'Podraz zabral 1×.' : `Podrazy zabraly ${n}×.`),
 		pointsTitle: 'Body ztracené kvůli podrazům vracíme.',
-		pointsClass: 'bodů zpátky pro třídu',
+		pointsClass: 'bodů pro třídu',
 		pointsBonus: (n: number) => `+${n} za každý prokouknutý podraz`,
-		pointsSmall: 'Každý dostane zpátky body, o které přišel.',
 		podiumTitle: 'Konečné pořadí',
-		heroesTitle: 'Žádný podraz nezabral',
-		brandLine: 'Preventivní program pro Policii ČR',
-		brandPhones: 'Podívej se do mobilu.'
+		heroesTitle: 'Bez jediného naletění',
+		// nbsp keeps "Policii ČR" on one line
+		brandLine: 'Preventivní program pro Policii\u00a0ČR',
+		brandPhones: 'Podívejte se do mobilu.'
 	},
 
 	warm: {
 		title: 'Pravidlo 3Z',
 		numbersTitle: 'Kam volat',
 		helpQr: 'Postup a kontakty',
-		after: 'Když už se to stalo, řekni to dospělému. Rychlá reakce může pomoct.'
+		after: 'Když naletíte, řekněte to hned dospělému. Rychlá reakce může pomoct.'
 	},
 
 	ended: {
 		title: 'Hodina skončila.',
-		body: 'Report pro vás je připravený.',
 		report: 'Report',
 		newLesson: 'Nová hodina'
 	},
@@ -193,15 +206,15 @@ export const host = {
 		pause: 'Pauza',
 		resume: 'Pokračovat',
 		skip: 'Přeskočit kolo',
-		revealNow: 'Odhalit hned',
+		revealNow: 'Ukončit kvíz',
 		next: 'Další',
 		toWarm: 'Závěr',
-		end: 'Ukončit',
+		end: 'Ukončit hodinu',
 		fullscreen: 'Celá obrazovka',
 		mute: 'Vypnout zvuk',
 		unmute: 'Zapnout zvuk',
 		help: 'Zkratky',
-		quizLeft: 'do odhalení',
+		quizLeft: 'do konce kvízu',
 		status: {
 			idle: 'Připojuji…',
 			connecting: 'Připojuji…',
@@ -212,9 +225,9 @@ export const host = {
 	},
 
 	confirm: {
-		revealTitle: 'Ukončit kvíz a přejít k odhalení?',
+		revealTitle: 'Ukončit kvíz teď?',
 		revealBody: 'Zbylá kola se nehrají.',
-		reveal: 'Odhalit',
+		reveal: 'Ukončit kvíz',
 		endTitle: 'Ukončit hodinu?',
 		endBody: 'Hra se hráčům zavře. Report zůstane.',
 		end: 'Ukončit',
@@ -229,7 +242,7 @@ export const host = {
 		rateLimited: 'Zkuste to za chvíli.',
 		kick: 'Hráče se nepodařilo odebrat.',
 		generic: 'Nepovedlo se. Zkuste to znovu.',
-		quizIdle: 'Pauza je na klávese P.'
+		quizIdle: 'Kvíz běží sám. Pozastavíte ho klávesou P.'
 	},
 
 	shortcuts: {
@@ -239,7 +252,7 @@ export const host = {
 			{ keys: ['←'], label: 'Krok zpět (odhalení)' },
 			{ keys: ['P'], label: 'Pauza' },
 			{ keys: ['S'], label: 'Přeskočit kolo' },
-			{ keys: ['R'], label: 'Odhalit hned' },
+			{ keys: ['R'], label: 'Ukončit kvíz' },
 			{ keys: ['F'], label: 'Celá obrazovka' },
 			{ keys: ['M'], label: 'Zvuk' },
 			{ keys: ['Esc'], label: 'Zavřít' }
@@ -251,7 +264,7 @@ export const host = {
 		pageTitle: 'Report z hodiny',
 		title: 'Report z hodiny',
 		lessonCode: 'Kód hry',
-		playersLabel: 'Hráčů',
+		playersLabel: 'Počet hráčů',
 		date: 'Datum',
 		triggersTitle: 'Triky, které zabraly',
 		triggersHint: 'Podíl žáků, na které trik aspoň jednou zabral. Zaokrouhleno na 10 %.',
@@ -261,8 +274,7 @@ export const host = {
 		recommendation: 'Doporučení',
 		helpTitle: 'Žádost o pomoc',
 		helpYes: 'Ano. Někdo ze třídy během hodiny anonymně stiskl tlačítko pomoci.',
-		helpYesHint:
-			'Řekněte třídě, že se může ozvat vám nebo Lince bezpečí na 116 111 (do 26 let, nonstop, anonymně).',
+		helpYesHint: 'Řekněte žákům, že se mohou ozvat vám nebo Lince bezpečí na 116 111.',
 		helpNo: 'Ne. Tlačítko pomoci nikdo nestiskl.',
 		numbersTitle: 'Kam volat',
 		keep: 'Server report po konci hodiny smaže. Pokud ho chcete mít, vytiskněte si ho.',
@@ -279,8 +291,8 @@ export const host = {
 			body: 'Server reporty po konci hodiny maže.'
 		},
 		badToken: {
-			title: 'Report otevřete jen v prohlížeči, kde jste hodinu založili.',
-			body: 'Klíč k hodině je uložený jen v tom okně.'
+			title: 'Report otevřete v okně, ve kterém jste hodinu založili.',
+			body: 'Klíč k hodině je uložený jen tam.'
 		},
 		error: {
 			title: 'Report se nepodařilo načíst.',

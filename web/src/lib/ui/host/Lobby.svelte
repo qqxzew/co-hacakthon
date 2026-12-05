@@ -81,8 +81,8 @@
 	<!-- Join: code + QR -->
 	<div class="grid grid-cols-[1fr_auto] items-end gap-[calc(var(--u)*4)]">
 		<div class="min-w-0 pb-[calc(var(--u)*1)]">
-			<p class="t-eyebrow text-lure">{t.lobby.join}</p>
-			<p class="t-sm mt-[calc(var(--u)*1.6)] text-mute">{t.lobby.openOn}</p>
+			<h1 class="t-md font-extrabold semiwide text-lure">{t.lobby.join}</h1>
+			<p class="t-sm mt-[calc(var(--u)*1.2)] text-mute">{t.lobby.openOn}</p>
 			<p class="t-lg font-extrabold semiwide break-all text-bone">
 				{displayUrl}
 			</p>
@@ -104,7 +104,11 @@
 		</div>
 		<figure class="relative mr-[calc(var(--u)*2)] mb-[calc(var(--u)*0.6)]">
 			<div class="qr-card bg-bone p-[calc(var(--u)*1.3)]">
-				<QrCode text={joinUrl} label="QR kód: {displayUrl}/{game.code}" class="size-[calc(var(--u)*23)]" />
+				<QrCode
+					text={joinUrl}
+					label={t.lobby.qrLabel(`${displayUrl}/${game.code}`)}
+					class="size-[calc(var(--u)*23)]"
+				/>
 			</div>
 			<figcaption
 				class="t-sm absolute -bottom-[calc(var(--u)*4.4)] -left-[calc(var(--u)*13)] flex items-center gap-2 font-semibold text-mute"
@@ -233,7 +237,7 @@
 		background: var(--color-ink-3);
 		box-shadow:
 			0 0.07em 0 0 color-mix(in oklab, var(--color-ink) 60%, black),
-			inset 0 -0.03em 0 0 color-mix(in oklab, var(--color-lure) 60%, transparent);
+			inset 0 -0.035em 0 0 var(--color-lure);
 		animation: rise 0.5s var(--ease-out-quint) both;
 	}
 	.qr-card {

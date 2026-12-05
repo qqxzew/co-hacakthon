@@ -5,7 +5,7 @@
 	import ScenarioView from '$lib/ui/ScenarioView.svelte';
 	import { host as t } from '$lib/i18n/cs/host';
 	import OptionList from './OptionList.svelte';
-	import { overflowFade } from './overflowFade';
+	import { overflowFade, SCENARIO_BODY } from './overflowFade';
 	import TeamBars from './TeamBars.svelte';
 	import { vp } from './viewport.svelte';
 
@@ -13,9 +13,20 @@
 
 	const content = $derived(round.content!);
 	const unlock = $derived(Date.parse(round.unlockAt));
+	// Chats that type themselves in stick to the newest message; VAR gets the wide column (long chat).
+	const live = $derived(content.kind === 'liveChat' || content.kind === 'var');
+	const wide = $derived(content.kind === 'var');
+	// tapFlag needs the whole message visible (the signal can be in the last line).
+	const split = $derived(
+		content.kind === 'tapFlag'
+			? ['col-span-6', 'col-span-6']
+			: wide
+				? ['col-span-7', 'col-span-5']
+				: ['col-span-5', 'col-span-7']
+	);
 </script>
 
-<div class="min-h-0 flex-1 px-[calc(var(--u)*4)] pt-[calc(var(--u)*2.2)] pb-[calc(var(--u)*3)]">
+<div class="min-h-0 flex-1 px-[calc(var(--u)*4)] pt-[calc(var(--u)*2.2)] pb-[max(calc(var(--u)*3),5.5rem)]">
 	{#if content.kind === 'domain'}
 		<div class="mx-auto flex h-full max-w-[calc(var(--u)*80)] flex-col justify-center">
 			<p class="t-lg font-extrabold semiwide">{content.prompt}</p>
@@ -25,13 +36,16 @@
 	{:else if content.kind === 'blitz'}
 		<div class="flex h-full flex-col">
 			<p class="t-lg font-extrabold semiwide">{t.quiz.ask.blitz}</p>
-			<div
-				class="scn mt-[calc(var(--u)*2)] grid min-h-0 flex-1 grid-cols-3 items-start gap-[calc(var(--u)*2.2)]"
-			>
+			<div class="mt-[calc(var(--u)*1.6)] grid min-h-0 flex-1 grid-cols-3 gap-[calc(var(--u)*2.2)]">
 				{#each content.cards as card, i (card.cardId)}
-					<div class="animate-rise" style="animation-delay:{i * 120}ms">
-						<p class="t-md num mb-[calc(var(--u)*0.8)] font-black wide text-mute">{i + 1}</p>
-						<ScenarioView scenario={card.scenario} size="compact" />
+					<div
+						class="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] animate-rise"
+						style="animation-delay:{i * 120}ms"
+					>
+						<p class="t-md num mb-[calc(var(--u)*0.6)] font-black wide text-mute">{i + 1}</p>
+						<div class="scn scn-fit" use:overflowFade={{ target: SCENARIO_BODY }}>
+							<ScenarioView scenario={card.scenario} size="compact" />
+						</div>
 					</div>
 				{/each}
 			</div>
@@ -39,18 +53,13 @@
 	{:else}
 		<div class="grid h-full grid-cols-12 gap-[calc(var(--u)*3.4)]">
 			<div
-				class="scn col-span-5 min-h-0 overflow-hidden"
-				class:scn-sm={content.kind !== 'tapFlag'}
-				use:overflowFade={{ stick: content.kind === 'liveChat' || content.kind === 'var' ? 'bottom' : 'top' }}
+				class="scn scn-fit {split[0]}"
+				use:overflowFade={{ stick: live ? 'bottom' : 'top', target: SCENARIO_BODY }}
 			>
-				<ScenarioView
-					scenario={content.scenario}
-					size="projector"
-					revealFrom={content.kind === 'liveChat' || content.kind === 'var' ? unlock : null}
-				/>
+				<ScenarioView scenario={content.scenario} size="projector" revealFrom={live ? unlock : null} />
 			</div>
-			<div class="col-span-7 flex min-h-0 flex-col justify-center">
-				<p class="{content.kind === 'tapFlag' || content.kind === 'var' ? 't-xl' : 't-lg'} font-black wide">
+			<div class="{split[1]} flex min-h-0 flex-col justify-center">
+				<p class="t-lg font-black wide">
 					{t.quiz.ask[content.kind]}
 				</p>
 				{#if content.kind === 'liveChat'}
@@ -62,39 +71,10 @@
 					{/if}
 				{:else if content.kind === 'var'}
 					<div class="mt-[calc(var(--u)*3)] text-alarm" aria-hidden="true">
-						<Icon name="stop" size={vp.px(12)} stroke={1.6} />
-					</div>
-				{:else}
-					<!-- tap motif: a fingertip ripple -->
-					<div
-						class="tap relative mt-[calc(var(--u)*4)] ml-[calc(var(--u)*4)] size-[calc(var(--u)*4)]"
-						aria-hidden="true"
-					>
-						<span class="ring"></span><span class="ring [animation-delay:0.9s]"></span>
-						<span class="absolute inset-0 rounded-full bg-lure"></span>
+						<Icon name="stop" size={vp.px(10)} stroke={1.6} />
 					</div>
 				{/if}
 			</div>
 		</div>
 	{/if}
 </div>
-
-<style>
-	.tap .ring {
-		position: absolute;
-		inset: 0;
-		border-radius: 999px;
-		border: calc(var(--u) * 0.35) solid var(--color-lure);
-		animation: tap-ring 1.8s ease-out infinite;
-	}
-	@keyframes tap-ring {
-		from {
-			transform: scale(1);
-			opacity: 0.9;
-		}
-		to {
-			transform: scale(3.4);
-			opacity: 0;
-		}
-	}
-</style>

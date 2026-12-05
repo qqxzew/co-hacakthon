@@ -2,6 +2,7 @@
 <script lang="ts">
 	import type { Id, Option } from '$lib/api/types';
 	import Icon from '$lib/ui/Icon.svelte';
+	import { host as t } from '$lib/i18n/cs/host';
 
 	interface Props {
 		options: Option[];
@@ -23,7 +24,7 @@
 		{@const result = counts !== null || correctId !== null}
 		<li
 			class="relative flex items-center gap-[calc(var(--u)*1.4)] overflow-hidden rounded-[calc(var(--u)*1.1)] border-2 px-[calc(var(--u)*1.4)] animate-rise {compact
-				? 'py-[calc(var(--u)*0.8)]'
+				? 'py-[calc(var(--u)*0.55)]'
 				: 'py-[calc(var(--u)*1.1)]'}"
 			class:border-lure={right}
 			class:border-line={!right}
@@ -39,10 +40,10 @@
 			{/if}
 			<span
 				class="relative grid shrink-0 place-items-center rounded-[calc(var(--u)*0.7)] font-black wide {compact
-					? 't-sm size-[calc(var(--u)*3.2)]'
+					? 't-sm size-[calc(var(--u)*2.8)]'
 					: 't-md size-[calc(var(--u)*4)]'} {right ? 'bg-lure text-ink' : 'bg-ink-3 text-bone'}"
 			>
-				{#if right}<Icon name="check" size="60%" stroke={3} label="správně" />{:else}{letters[i]}{/if}
+				{#if right}<Icon name="check" size="60%" stroke={3} label={t.quiz.correct} />{:else}{letters[i]}{/if}
 			</span>
 			<span
 				class="relative min-w-0 flex-1 font-bold {compact ? 't-sm' : 't-md'}"

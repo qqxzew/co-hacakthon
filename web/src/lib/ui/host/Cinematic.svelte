@@ -18,6 +18,7 @@
 	let { speed = 1, onDone }: Props = $props();
 
 	const TOTAL = 62;
+	const lockDate = new Date().toLocaleDateString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long' });
 	const PUSH = [4, 6.6, 8.8, 10.6, 12, 13.1, 14, 14.7];
 
 	let s = $state(0);
@@ -83,7 +84,7 @@
 				{#key pushed}<span class="buzzer"></span>{/key}
 				<div class="screen">
 					<p class="lock-time num">21:47</p>
-					<p class="lock-date">pátek 4. prosince</p>
+					<p class="lock-date">{lockDate}</p>
 					<ul class="stack">
 						{#each notes as n, i (n.text)}
 							<li
@@ -94,7 +95,7 @@
 							>
 								<span class="note-icon" style="--h:{hue(n.app)}">{n.app.slice(0, 1)}</span>
 								<span class="min-w-0 flex-1">
-									<span class="note-top"><b>{n.app}</b><i>teď</i></span>
+									<span class="note-top"><b>{n.app}</b><i>{t.video.now}</i></span>
 									<span class="note-title">{n.title}</span>
 									<span class="note-text">{n.text}</span>
 								</span>

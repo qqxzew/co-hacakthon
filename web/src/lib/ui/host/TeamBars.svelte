@@ -44,23 +44,24 @@
 		{#each teams as c, i (c)}
 			{@const v = values[c] ?? 0}
 			<li
-				class="flex items-center gap-[calc(var(--u)*0.8)] rounded-[calc(var(--u)*1)] border-2 bg-ink-2 px-[calc(var(--u)*1)] py-[calc(var(--u)*0.7)] animate-rise {c ===
+				class="flex items-center gap-[calc(var(--u)*0.8)] rounded-[calc(var(--u)*1)] border-2 bg-ink-2 px-[calc(var(--u)*1)] py-[calc(var(--u)*0.6)] animate-rise {c ===
 				best
 					? 'border-lure'
 					: 'border-transparent'}"
 				style="animation-delay:{i * 120}ms"
 			>
 				<span class="size-[calc(var(--u)*1.6)] shrink-0 rounded-full {bg[c]}"></span>
+				<!-- Name over score: four chips are too narrow for both on one line, so both lines run tight. -->
 				<span class="min-w-0 flex-1">
-					<span class="t-xs flex items-center gap-[calc(var(--u)*0.4)] font-bold text-mute">
+					<span class="t-xs flex items-center gap-[calc(var(--u)*0.4)] leading-none font-bold text-mute">
 						<span class="truncate">{t.quiz.teams[c]}</span>
 						{#if c === best}
 							<span class="shrink-0 text-lure">
-								<Icon name="trophy" size={vp.px(1.4)} stroke={2.4} label="vede" />
+								<Icon name="trophy" size={vp.px(1.2)} stroke={2.4} label={t.quiz.leads} />
 							</span>
 						{/if}
 					</span>
-					<span class="t-md num block font-black whitespace-nowrap semiwide">
+					<span class="t-md num block leading-none font-black whitespace-nowrap semiwide">
 						<CountUp value={v} delay={200 + i * 120} />
 					</span>
 				</span>
@@ -84,7 +85,7 @@
 				>
 					{#if c === best}
 						<span class="absolute top-[calc(var(--u)*0.6)] left-1/2 -translate-x-1/2 text-ink">
-							<Icon name="trophy" size={vp.px(2.4)} stroke={2.4} label="vede" />
+							<Icon name="trophy" size={vp.px(2.4)} stroke={2.4} label={t.quiz.leads} />
 						</span>
 					{/if}
 				</div>

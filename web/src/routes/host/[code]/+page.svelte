@@ -97,7 +97,7 @@
 				break;
 			case 'quiz':
 				if (game.paused) void game.command('Resume');
-				else game.flash(t.errors.quizIdle);
+				else game.flash(t.errors.quizIdle, 'hint');
 				break;
 			case 'reveal':
 				if (!game.nextRevealStep()) void game.command('StartWarm');

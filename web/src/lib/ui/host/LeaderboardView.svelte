@@ -104,17 +104,21 @@
 						class="size-[calc(var(--u)*1.2)] shrink-0 rounded-full {dot[e.team]}"
 						aria-label={t.quiz.teams[e.team]}
 					></span>{/if}
-				<span class="t-md min-w-0 flex-1 truncate font-extrabold semiwide">{e.nick}</span>
+				<!-- The team board has a narrower list column: normal width keeps nicknames whole at 720p. -->
+				<span class="t-md min-w-0 flex-1 truncate font-extrabold" class:semiwide={!teams}>{e.nick}</span>
 				{#if delta > 0}
-					<span class="t-sm num flex items-center font-black text-lure" aria-label="o {delta} výš">
+					<span class="t-sm num flex items-center font-black text-lure" aria-label={t.leaderboard.up(delta)}>
 						▲{delta}
 					</span>
 				{:else if delta < 0}
-					<span class="t-sm num flex items-center font-black text-alarm" aria-label="o {-delta} níž">
+					<span
+						class="t-sm num flex items-center font-black text-alarm"
+						aria-label={t.leaderboard.down(-delta)}
+					>
 						▼{-delta}
 					</span>
 				{/if}
-				<span class="t-md w-[5ch] shrink-0 text-right font-black semiwide">
+				<span class="t-md shrink-0 text-right font-black semiwide {teams ? 'min-w-[4ch]' : 'w-[5ch]'}">
 					<CountUp value={e.score} from={p?.score ?? 0} delay={flip ? i * 260 + 300 : 200 + i * 70} />
 				</span>
 			</li>

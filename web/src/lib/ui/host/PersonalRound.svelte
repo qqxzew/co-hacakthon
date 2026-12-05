@@ -39,11 +39,7 @@
 >
 	<div class="col-span-5">
 		{#if ended}
-			<p class="t-huge num font-black whitespace-nowrap semiwide text-lure host-pop">
-				{t.quiz.personalDone(answered, players)}
-			</p>
-			<p class="t-lg mt-[calc(var(--u)*1)] font-extrabold semiwide">{t.quiz.answered}</p>
-			<p class="t-md mt-[calc(var(--u)*2)] text-mute">{t.quiz.personalDoneHint}</p>
+			<p class="t-xl font-black wide host-pop">{t.quiz.personalDoneHint}</p>
 		{:else}
 			<p class="t-xl font-black wide">{t.quiz.personalTitle}</p>
 		{/if}
@@ -55,15 +51,16 @@
 			aria-label="{answered} / {players} {t.quiz.answered}"
 		>
 			{#each Array.from({ length: n }, (_, i) => i) as i (i)}
-				{@const on = order[i] < answered || ended}
+				{@const on = order[i] < answered}
 				<li
 					class="phone grid place-items-center"
 					class:on
+					class:off={ended && !on}
 					style="width:{vp.px(phone)}px; height:{vp.px(phone * 1.7)}px; animation-delay:{(i % 7) * -0.45}s"
 				>
 					{#if on}
 						<span class="host-pop text-ink"><Icon name="check" size={vp.px(phone * 0.55)} stroke={3} /></span>
-					{:else}
+					{:else if !ended}
 						<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
 					{/if}
 				</li>
@@ -89,6 +86,10 @@
 		animation: none;
 		transform: translateY(-4%);
 		box-shadow: 0 0.4em 0 0 var(--color-lure-deep);
+	}
+	.phone.off {
+		opacity: 0.35;
+		animation: none;
 	}
 	@keyframes idle {
 		0%,
