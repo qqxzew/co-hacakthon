@@ -1,0 +1,8 @@
+{
+  "type": "https://tools.ietf.org/html/rfc6585#section-4",
+  "title": "Příliš mnoho požadavků",
+  "status": 429,
+  "detail": "Teď to zkouší moc lidí naráz. Zkus to znovu za chvíli.",
+  "code": "rateLimited",
+  "retryAfter": 20
+}

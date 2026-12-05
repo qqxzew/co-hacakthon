@@ -461,6 +461,10 @@ components:
         errors:
           type: object
           additionalProperties: { type: array, items: { type: string } }
+        retryAfter:
+          type: integer
+          minimum: 1
+          description: 'Only on 429 rateLimited: seconds until a retry can succeed (same value as the Retry-After header).'
 
     # ───── Scenario (mirror of realtime.ts) ─────
     Zone:
