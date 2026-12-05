@@ -7,6 +7,8 @@ CLAUDE.local.md
 # .NET
 **/bin/
 **/obj/
+# Cargo's src/bin holds Rust sources (the simulator), not .NET build output
+!engine/src/bin/
 *.user
 
 # node / svelte
