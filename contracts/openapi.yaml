@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Hodina s háčkem REST API
-  version: v1
+  version: v1.3
   description: |
     REST part of the contract. Realtime game traffic is in realtime.ts (SignalR /hub/game).
     Shared types (Scenario, Trigger, World, Option, Breakdown) mirror realtime.ts exactly.
@@ -38,6 +38,12 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/RoomCreated' }
         '400': { $ref: '#/components/responses/ValidationError' }
+        '429':
+          description: 'too many new rooms from this client; code rateLimited with retryAfter (and the Retry-After header)'
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+        '503':
+          description: 'server room cap reached; code unavailable, retry later'
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
 
   /api/rooms/{code}:
     get:
@@ -457,14 +463,14 @@ components:
         detail: { type: string }
         code:
           type: string
-          description: 'machine code, e.g. invalid, dpaRequired, notFound, badToken, notFinished, duplicate, realBrand, unknownZone, tooLarge, unsupportedMedia, rateLimited, aiUnavailable'
+          description: 'machine code, e.g. invalid, dpaRequired, notFound, badToken, notFinished, duplicate, realBrand, unknownZone, tooLarge, unsupportedMedia, rateLimited, aiUnavailable, unavailable'
         errors:
           type: object
           additionalProperties: { type: array, items: { type: string } }
         retryAfter:
           type: integer
           minimum: 1
-          description: 'Only on 429 rateLimited: seconds until a retry can succeed (same value as the Retry-After header).'
+          description: 'Only on 429 rateLimited (/api/check, /api/check/ask, POST /api/rooms): seconds until a retry can succeed (same value as the Retry-After header).'
 
     # ───── Scenario (mirror of realtime.ts) ─────
     Zone:
@@ -543,7 +549,7 @@ components:
 
     Report:
       type: object
-      required: [playerCount, numbersShown, triggers, topActions, recommendation, helpRequested]
+      required: [playerCount, numbersShown, triggers, topActions, recommendation, helpRequested, endedAt]
       properties:
         playerCount: { type: integer }
         numbersShown: { type: boolean, description: 'false when < 10 players; every share is then null' }
@@ -570,6 +576,9 @@ components:
               share: { type: [number, 'null'], minimum: 0, maximum: 1, description: 'fraction of players, rounded to 0.1' }
         recommendation: { type: string }
         helpRequested: { type: boolean }
+        endedAt:
+          $ref: '#/components/schemas/Iso'
+          description: 'v1.3. When the lesson ended (EndLesson). A report fetched in reveal/warm, before EndLesson, carries the time it was built.'
 
     # ───── Content ─────
     ScenarioInput:

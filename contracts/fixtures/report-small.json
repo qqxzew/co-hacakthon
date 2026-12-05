@@ -14,5 +14,6 @@
     { "action": "Přijali dárek od falešného spolužáka", "rank": 2, "share": null }
   ],
   "recommendation": "Hrálo méně než 10 hráčů, proto zpráva ukazuje jen pořadí bez čísel. Nejvíc zabíral strach ze ztráty účtu a zprávy od „kamarádů“.",
-  "helpRequested": false
+  "helpRequested": false,
+  "endedAt": "2026-12-05T09:48:10.000Z"
 }

@@ -2,6 +2,12 @@
 
 Newest first. Every contract PR adds an entry: date, what changed, who must act.
 
+## v1.3 — 2026-12-05 (additive)
+- `openapi.yaml`: `Report.endedAt` (required `Iso`): when the lesson ended (EndLesson); a report fetched in reveal/warm before EndLesson carries the time it was built. `POST /api/rooms` documents **429** (`rateLimited` + `retryAfter`, per-client create limit) and **503** (`unavailable`, server room cap reached). `Problem.code` lists `unavailable`.
+- `realtime.ts`: `RoundEndedHost.blitzCounts?: Record<Id, { fake: Int; real: Int }> | null`: blitz rounds only (key omitted on other kinds), cardId → players who marked the card fake/real; `null` when `players` < 10 (privacy rule) and on personal blitz rounds. Resync header: `paused` also rejects `StartVideo`, `StartQuiz`, `StartWarm` (matches `hub-errors.json` and the server; doc fix only). Version header → v1.3.
+- Fixtures: `report.json`, `report-small.json` + `endedAt`; `round-ended-host-blitz.json` + `blitzCounts`; new `round-ended-host-blitz-small.json` (6 players, `blitzCounts: null`); `mock-lesson.json` blitz round r4 + `blitzCounts`.
+- **Frontend:** show `endedAt` on the teacher report; draw per-card fake/real bars on the host blitz result when `blitzCounts` is an object (hide them when null or absent); on POST /api/rooms 429 show a countdown from `retryAfter`, on 503 a "server is full, try later" message. **Backend:** emit `endedAt`, `blitzCounts`, and `retryAfter` on the room-create 429.
+
 ## v1.2 — 2026-12-05 (additive)
 - `openapi.yaml`: `Problem.retryAfter?` (integer seconds), sent only with 429 `rateLimited` (`/api/check`, `/api/check/ask`), mirroring the `Retry-After` header.
 - Fixture: `problem-rate-limited.json`.

@@ -1,0 +1,30 @@
+{
+  "roundId": "r7",
+  "answered": 6,
+  "players": 6,
+  "flagZoneIds": [
+    "dpx-z2",
+    "dpx-z3",
+    "blx-z2",
+    "blx-z4"
+  ],
+  "correctOptionId": null,
+  "correctItemId": null,
+  "fakeCardIds": [
+    "c1",
+    "c3"
+  ],
+  "heatmap": null,
+  "stopCounts": null,
+  "optionCounts": null,
+  "teamScores": null,
+  "breakdown": {
+    "trick": "urgency",
+    "lines": [
+      "dpx-doruceni.cz a free-bloxbucks.net nejsou dpx.cz a bloxy.com.",
+      "„Do 24 h“ a „jen 10 minut“ tě mají uspěchat.",
+      "SMS od KPB banky je pravá, nemá odkaz a posílá tě na číslo ze zadní strany karty."
+    ]
+  },
+  "blitzCounts": null
+}

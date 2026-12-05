@@ -15,7 +15,7 @@ Example payloads that match `../realtime.ts` and `../openapi.yaml` (contract v1)
 - **Unions:** the discriminator key (`kind`, `item`) comes first.
 - **`mock-lesson.json` responses:** keys are hub method names; `"Method.variant"` (e.g. `"SetAvatar.photo"`) is the response for one specific input. An array means successive calls get successive values.
 - **Comments:** only `mock-lesson.json` and `hub-errors.json` may have a top-level `"comment"` key.
-- **Shares** are 0..1 rounded to 0.1. With fewer than 10 players every numeric aggregate is `null` (`RevealHost` counter shares and `pointsReturned`, `Report` shares, `mainTrick.classShare`).
+- **Shares** are 0..1 rounded to 0.1. With fewer than 10 players every numeric aggregate is `null` (`RevealHost` counter shares and `pointsReturned`, `Report` shares, `mainTrick.classShare`, `RoundEndedHost.blitzCounts`).
 
 ## File name → type
 A file whose name matches a pattern holds exactly one value of that type. Suffixes (`-small`, `-legit`, `-none`, …) are variants of the same type.

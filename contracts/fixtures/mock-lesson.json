@@ -1443,6 +1443,11 @@
             "dpx-doruceni.cz ani instaglam-verify.com nejsou pravé adresy.",
             "Zpráva od Vaporu po tobě nic nechce, ta je pravá."
           ]
+        },
+        "blitzCounts": {
+          "k1": { "fake": 19, "real": 5 },
+          "k2": { "fake": 6, "real": 18 },
+          "k3": { "fake": 15, "real": 9 }
         }
       }
     },
