@@ -24,7 +24,7 @@ public sealed class EngineIntegrationTests
     [InlineData("thompson", "managed:thompson")]
     [InlineData("rule", "managed:rule")]
     [InlineData("classBandit", "managed:classBandit")]
-    [InlineData("", "managed:thompson")]
+    [InlineData("", "managed:rule")]
     public void Selector_falls_back_to_the_managed_engine(string policy, string name)
     {
         // Native=true is harmless without the library; if a libhacek_engine.so sits next to the test assembly the

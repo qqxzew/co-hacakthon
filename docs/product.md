@@ -64,7 +64,7 @@ Read only the section you need. This describes behavior; `contracts/` defines th
 **Lag:** hits 2–3 players at a time. Spinner 4–6 s, then "Relace vypršela, přihlas se znovu" with a custom keypad. Waiting 10 s resumes the game; that's the right behavior.
 
 ## 5. Engine (summary; full spec in `api/CLAUDE.md`)
-- Thompson sampling: 6 arms (triggers) per kid with Beta(α, β), discrete outcomes only.
+- 6 arms (triggers) per kid with Beta(α, β), discrete outcomes only. Default policy = Rule: warm-up, then the trick with the highest observed fall rate (beat Thompson sampling in the simulator at 13 events).
 - Probes weigh 1.0, quiz 0.5. Warm-up first, then argmax of sampled θ; no arm 3× in a row.
 - It chooses the next personal round and the next probe.
 - Output: the kid's main trick (for the reveal), and class shares (for the report).

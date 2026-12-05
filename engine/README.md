@@ -299,5 +299,7 @@ Reading, honestly:
   greedy exploitation. Tuning does not close the gap.
 - **At 30 events Thompson finds more weak tricks than the rule** (78.6 % vs 72.3 %; random 70.3 %), while the rule keeps
   more hits (40.4 % vs 29.2 %) because it stops exploring.
-- Open for the team: what `/jak-to-funguje` shows by default (Thompson vs random, the rule shown honestly, or a 30-event
-  default), and whether Thompson stays the default `Engine__Policy` over the rule.
+- Decided 2026-12-05: the rule is the default `Engine__Policy`. A richer synthetic world (context, subtlety, channel,
+  spoilers, in-lesson learning; 500 classes × 30 kids, 4 seeds) gave the same ranking in every setting: rule 59.9 vs
+  Thompson 54.0 on the lesson score (0.5·weak found + 0.3·fell on own weak trick + 0.2·calibration), and less
+  sampling noise always scored higher. Thompson stays available for the comparison on `/jak-to-funguje`.
