@@ -11,8 +11,8 @@
 #![allow(clippy::missing_safety_doc)]
 
 use crate::{
-    allowed, argmax_allowed, level_from_mean, sample_theta, warmup_arm, ArmState, Outcome, PlayerArms, Policy, Prior,
-    Rng, ARM_COUNT, DEFAULT_CLASS_MEAN,
+    allowed, argmax_allowed, level_from_mean, main_arm, rule_pick, sample_theta, warmup_arm, ArmState, Outcome,
+    PlayerArms, Policy, Prior, Rng, ARM_COUNT, DEFAULT_CLASS_MEAN,
 };
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
@@ -88,6 +88,32 @@ fn player(alpha: &[f64; ARM_COUNT], beta: &[f64; ARM_COUNT], touched: Option<&[u
             touched: touched.is_some_and(|t| t[i] != 0),
         }),
     }
+}
+
+/// `last_picks[last_len]` (oldest → newest, negative = padding) → arm indices in `buf`; returns the count.
+unsafe fn read_last(last_picks: *const i32, last_len: i32, buf: &mut [usize; HACEK_MAX_LAST as usize]) -> Result<usize, i32> {
+    if !(0..=HACEK_MAX_LAST).contains(&last_len) {
+        return Err(HACEK_ERR_ARG);
+    }
+    let mut n = 0usize;
+    if last_len > 0 {
+        if last_picks.is_null() {
+            return Err(HACEK_ERR_NULL);
+        }
+        // SAFETY: caller guarantees last_len readable i32s.
+        let lp = unsafe { core::slice::from_raw_parts(last_picks, last_len as usize) };
+        for &x in lp {
+            if x < 0 {
+                continue;
+            }
+            if x as usize >= ARM_COUNT {
+                return Err(HACEK_ERR_ARG);
+            }
+            buf[n] = x as usize;
+            n += 1;
+        }
+    }
+    Ok(n)
 }
 
 /// ABI version. Bumped on any breaking change of the functions below.
@@ -196,28 +222,8 @@ pub unsafe extern "C" fn hacek_pick(
         let t: &[u8; ARM_COUNT] = unsafe { arr(touched)? };
         let th: &[f64; ARM_COUNT] = unsafe { arr(theta)? };
         let policy = Policy::from_code(policy).ok_or(HACEK_ERR_ARG)?;
-        if !(0..=HACEK_MAX_LAST).contains(&last_len) {
-            return Err(HACEK_ERR_ARG);
-        }
         let mut buf = [0usize; HACEK_MAX_LAST as usize];
-        let mut n = 0usize;
-        if last_len > 0 {
-            if last_picks.is_null() {
-                return Err(HACEK_ERR_NULL);
-            }
-            // SAFETY: caller guarantees last_len readable i32s.
-            let lp = unsafe { core::slice::from_raw_parts(last_picks, last_len as usize) };
-            for &x in lp {
-                if x < 0 {
-                    continue;
-                }
-                if x as usize >= ARM_COUNT {
-                    return Err(HACEK_ERR_ARG);
-                }
-                buf[n] = x as usize;
-                n += 1;
-            }
-        }
+        let n = unsafe { read_last(last_picks, last_len, &mut buf)? };
         let touched: [bool; ARM_COUNT] = core::array::from_fn(|i| t[i] != 0);
         let ok = allowed(&buf[..n]);
         let arm = warmup_arm(policy, &touched, &ok).unwrap_or_else(|| argmax_allowed(th, &ok));
@@ -302,6 +308,66 @@ pub unsafe extern "C" fn hacek_class_mean(
             }
         }
         *out = core::array::from_fn(|i| if cnt[i] == 0 { DEFAULT_CLASS_MEAN } else { sum[i] / cnt[i] as f64 });
+        Ok(HACEK_OK)
+    })
+}
+
+/// The rule policy (exact tree, deterministic, no randomness), same as `RulePolicy.Pick` in `Hacek.Engine`:
+/// warm-up = first allowed arm with touched == 0; else the allowed arm with the highest observed fall rate
+/// (α−1)/((α−1)+(β−1)) (0 without evidence); exact ties → higher class mean (0.5 if `class_mean` is NULL)
+/// → lower index. Prefer this over `hacek_sample(2)` + `hacek_pick(2)`, whose ε tie-break is approximate.
+/// `alpha`, `beta`: double[6] (> 0); `touched`: uint8[6]; `class_mean`: double[6] in [0,1] or NULL;
+/// `last_picks`/`last_len` as in `hacek_pick`. Returns the arm index 0..5, or < 0 on error.
+#[no_mangle]
+pub unsafe extern "C" fn hacek_rule_pick(
+    alpha: *const f64,
+    beta: *const f64,
+    touched: *const u8,
+    class_mean: *const f64,
+    last_picks: *const i32,
+    last_len: i32,
+) -> i32 {
+    guard(|| {
+        let a = unsafe { arr(alpha)? };
+        let b = unsafe { arr(beta)? };
+        check_ab(a, b)?;
+        let t: &[u8; ARM_COUNT] = unsafe { arr(touched)? };
+        let prior = unsafe { read_prior(class_mean)? };
+        let mut buf = [0usize; HACEK_MAX_LAST as usize];
+        let n = unsafe { read_last(last_picks, last_len, &mut buf)? };
+        Ok(rule_pick(&player(a, b, Some(t)), prior.as_ref(), &buf[..n]) as i32)
+    })
+}
+
+/// The main trick (reveal `mainTrick`), same as `ManagedEngine.MainArm`: argmax of the posterior mean
+/// (with the class prior if `class_mean` is non-NULL) over all arms, ties → lower index; reported only if
+/// that arm has `events >= 2`. `events`: int32[6] (non-timeout updates per arm, ≥ 0).
+/// `arm_out`: int32, written: the arm index 0..5, or -1 for none. Returns 0 or < 0 on error.
+#[no_mangle]
+pub unsafe extern "C" fn hacek_main_arm(
+    alpha: *const f64,
+    beta: *const f64,
+    class_mean: *const f64,
+    events: *const i32,
+    arm_out: *mut i32,
+) -> i32 {
+    guard(|| {
+        let a = unsafe { arr(alpha)? };
+        let b = unsafe { arr(beta)? };
+        check_ab(a, b)?;
+        let prior = unsafe { read_prior(class_mean)? };
+        let ev: &[i32; ARM_COUNT] = unsafe { arr(events)? };
+        if ev.iter().any(|&e| e < 0) {
+            return Err(HACEK_ERR_ARG);
+        }
+        if arm_out.is_null() {
+            return Err(HACEK_ERR_NULL);
+        }
+        let means = player(a, b, None).posterior_means(prior.as_ref());
+        let events: [u32; ARM_COUNT] = ev.map(|e| e as u32);
+        let arm = main_arm(&means, &events).map_or(-1, |i| i as i32);
+        // SAFETY: checked non-null; the caller guarantees one writable i32.
+        unsafe { *arm_out = arm };
         Ok(HACEK_OK)
     })
 }

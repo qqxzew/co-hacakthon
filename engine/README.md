@@ -82,11 +82,15 @@ after `--features` is passed to cargo, so `--out-dir` must come first, as above.
 - **Sampling** (θ for all 6 arms at once):
   - Thompson: `θ_i ~ Beta(α_eff, β_eff)`;
   - Random: `θ_i ~ U(0,1)`, and **no warm-up** (baseline only);
-  - Rule (human-defined tree, AI-Act fallback, deterministic): `θ_i = (α−1)/((α−1)+(β−1))` = observed weighted fall rate
-    (0 without evidence) `+ 1e-9·m_i`, so ties go to the higher class mean, then the lower index.
+  - Rule (human-defined tree, AI-Act fallback, deterministic, `rule_pick` / `hacek_rule_pick`): warm-up, then the allowed
+    arm with the highest observed weighted fall rate `(α−1)/((α−1)+(β−1))` (0 without evidence); exact ties → higher class
+    mean m (0.5 without a class) → lower index, compared lexicographically like `RulePolicy`. `sample_theta`/`hacek_sample`
+    with policy 2 still return `rate + 1e-9·m` for callers that want a θ vector; that ε tie-break is approximate.
 - **Level** from `p̄` = mean over arms of the posterior mean (with class prior if given): `p̄ ≥ 0.6 → 1`, `p̄ < 0.4 → 3`, else 2.
-- **Main trick** (reveal `mainTrick`, `main_arm`): argmax of the posterior mean among arms with ≥ 2 non-timeout events;
-  none if no arm qualifies; ties → lower index (same as `IEngine.MainArm`).
+  A non-finite posterior mean (corrupt state) counts as 0.5, like `ManagedEngine.PosteriorMean`.
+- **Main trick** (reveal `mainTrick`, `main_arm`): argmax of the posterior mean over **all** arms (ties → lower index),
+  named only if that arm has ≥ 2 non-timeout events, else none (same as `ManagedEngine.MainArm`; a weaker but
+  better-supported arm is never named instead).
 - ClassBandit (one Beta set per class) is managed-only: it is Thompson over pooled class evidence. The same
   `hacek_sample`(policy 0)/`hacek_pick`(policy 0) calls work on the pooled α/β, but `hacek_pick` applies per-player
   warm-up from `touched`, and ClassBandit has none: pass **all-ones `touched`** (and the player's own `last_picks`).
@@ -105,20 +109,29 @@ after `--features` is passed to cargo, so `--out-dir` must come first, as above.
 | rule tie-break ε | 1e-9 | `RULE_TIE_EPS` | (rule: ties → class mean → index) |
 | main trick min events | 2 | `MAIN_TRICK_MIN_EVENTS` | `EngineConfig.MainTrickMinEvents` |
 
-### Alignment with `Hacek.Engine` (open points; C# is not implemented yet)
+### Alignment with `Hacek.Engine` (the managed engine is the source of truth)
 
-`tests/fixtures/engine-golden-proposed.json` holds cases for a contract PR to `contracts/fixtures/engine-golden.json`
-(new key `rulePicks`; `tests/golden.rs` already runs `rulePicks` from the contract fixture once it exists):
+The managed engine (`api/src/Hacek.Engine`) defines game behaviour; this crate matches it bit for bit on every
+deterministic result. `api/tests/Hacek.Engine.Tests/NativeParityTests.cs` checks that through the C ABI (update, class
+mean and pooled stats, posterior mean, level, main arm, Thompson pick for a given θ, whole rule-policy games, warm-up,
+fixtures) when `HACEK_NATIVE_LIB` points at the `.so`. Differences found and how they were resolved:
 
-1. **Warm-up vs no-3×.** The `IPolicy` doc says warm-up takes "the first untouched arm in arm order". Rust takes the first
-   untouched *allowed* arm. They differ only after two timeouts in a row on that arm, where C# would pick it a third time.
-   Case: touched `[F,F,T,T,T,T]`, lastPicks `[urgency, urgency]` → `reward`.
-2. **Rule fall rate.** The `RulePolicy` doc says `(α−α0)/events` (α0 ambiguous: 1 or 1+2m). Rust uses the weighted rate
-   `(α−1)/((α−1)+(β−1))` = Σw·s / Σw, because the C ABI carries no event counts. They pick different arms when probe and
-   quiz weights mix. Case: urgency α 2, β 1.5 (two quiz FELL, one quiz RESISTED) vs reward α 2, β 2 (probe FELL, probe
-   RESISTED) → weighted picks `urgency` (0.67 vs 0.5), per-event picks `reward` (0.33 vs 0.5). Prefer the weighted form in C#.
-3. **Main trick wording.** `api/CLAUDE.md` says "argmax of the posterior mean, only if that arm has ≥ 2 events";
-   `IEngine.MainArm` says "argmax among arms with ≥ 2 events". Rust (`main_arm`, simulator metric) follows `IEngine.MainArm`.
+| # | Topic | Before | Resolution |
+|---|---|---|---|
+| 1 | `main_arm` | Rust skipped arms with < 2 events, then took the argmax | Rust now takes the argmax over all arms, then requires ≥ 2 events (managed `MainArm`) |
+| 2 | Rule tie-break | Rust added `1e-9·m` to the rate, so tiny class-mean gaps were lost to rounding | new `rule_pick` / `hacek_rule_pick`: lexicographic (rate, m, index) like `RulePolicy.Pick` |
+| 3 | Rule fall rate | managed doc once said `(α−α0)/events` | both use the weighted rate `(α−1)/((α−1)+(β−1))`, NaN → 0 (no change needed) |
+| 4 | Warm-up | managed doc once said "first untouched arm" | both take the first untouched **allowed** arm (no change needed) |
+| 5 | Posterior mean of corrupt state | Rust could return NaN | non-finite → 0.5, like `ManagedEngine.PosteriorMean` |
+| 6 | Class blend without a class | C ABI `class_mean = NULL` means *no* blend; managed always blends (m = 0.5 when missing) | the .NET adapter always passes m (clamped, 0.5 for missing/NaN), so the blend matches |
+| 7 | Main arm over the ABI | not exposed | new `hacek_main_arm` |
+| 8 | Prior, levels, weights, class mean, pooled stats, no-3× | — | already identical (constants table above) |
+
+Randomness is the one intended difference: θ draws come from xoshiro256** seeded per pick from the room RNG (see
+`RustEngine` in `api/src/Hacek.Engine/Native`), so native and managed Thompson picks follow the same distribution but not
+the same stream. `tests/fixtures/engine-golden-proposed.json` holds cases for a contract PR to
+`contracts/fixtures/engine-golden.json` (`picks` warm-up vs no-3×, `rulePicks`, `mainArms`); both this crate and
+`Hacek.Engine.Tests` run them.
 
 ## C ABI (feature `ffi`, `libhacek_engine.so`)
 
@@ -170,23 +183,29 @@ int32_t hacek_level(const double *alpha, const double *beta, const double *class
    pointers may be NULL iff n_players == 0.  mean_out: double[6]. */
 int32_t hacek_class_mean(const double *alpha, const double *beta, const uint8_t *touched,
                          int32_t n_players, double *mean_out);
+
+/* Rule policy, exact tree (= RulePolicy.Pick): warm-up (first allowed arm with touched == 0), else the allowed arm with
+   the highest (α−1)/((α−1)+(β−1)); exact ties → higher class mean (0.5 if class_mean is NULL) → lower index.
+   last_picks/last_len as in hacek_pick.  Returns arm 0..5, or < 0 on error.  No randomness. */
+int32_t hacek_rule_pick(const double *alpha, const double *beta, const uint8_t *touched, const double *class_mean,
+                        const int32_t *last_picks, int32_t last_len);
+
+/* Main trick (= ManagedEngine.MainArm): argmax posterior mean over all arms (ties → lower index), reported only if that
+   arm has events ≥ 2.  events: int32[6] (≥ 0).  arm_out: written, 0..5 or -1 = none.  Returns 0 or < 0. */
+int32_t hacek_main_arm(const double *alpha, const double *beta, const double *class_mean,
+                       const int32_t *events, int32_t *arm_out);
 ```
 
-Typical server call sequence per pick: `hacek_class_mean` (once per round) → `hacek_sample(policy)` → `hacek_pick(policy)`;
-after the outcome: `hacek_update`. C# sketch:
+ABI v1 exports these 10 symbols (`hacek_rule_pick` and `hacek_main_arm` were added without breaking the others; the .NET
+loader requires all 10 and otherwise falls back to the managed engine).
 
-```csharp
-[DllImport("hacek_engine")] static extern uint hacek_abi_version();
-[DllImport("hacek_engine")] static extern int hacek_seed(ulong seed, ulong[] rngState /*4*/);
-[DllImport("hacek_engine")] static extern int hacek_update(double[] alpha, double[] beta, byte[] touched, int arm, int outcome, double weight);
-[DllImport("hacek_engine")] static extern int hacek_sample(double[] alpha, double[] beta, double[]? classMean, int policy, ulong[] rngState, double[] thetaOut);
-[DllImport("hacek_engine")] static extern int hacek_pick(byte[] touched, double[] theta, int[]? lastPicks, int lastLen, int policy);
-[DllImport("hacek_engine")] static extern int hacek_posterior_mean(double[] alpha, double[] beta, double[]? classMean, double[] meanOut);
-[DllImport("hacek_engine")] static extern int hacek_level(double[] alpha, double[] beta, double[]? classMean);
-[DllImport("hacek_engine")] static extern int hacek_class_mean(double[] alpha, double[] beta, byte[] touched, int nPlayers, double[] meanOut);
-```
-
-Blittable arrays are pinned by the marshaller for the call; `double[]?` = null passes NULL. Use `CallingConvention.Cdecl` (default on Linux x64).
+**.NET side:** `api/src/Hacek.Engine/Native/RustLibrary.cs` loads the library (by name next to `Hacek.Engine.dll`, as in
+the API image, or from an explicit path), checks `hacek_abi_version() == 1`, resolves all symbols as unmanaged cdecl
+function pointers and returns null on any problem. `RustEngine` implements `IEngine` per pick:
+Thompson = `hacek_seed(seed from 2 room-RNG uniforms)` → `hacek_sample(0)` → `hacek_pick(0)`; ClassBandit = the same on the
+pooled α/β with all-ones `touched`; Rule = `hacek_rule_pick`; reveal = `hacek_main_arm`; level = `hacek_level`; class =
+`hacek_class_mean` (+ pooled stats in C#); update = `hacek_update` (+ `Events++` in C#). Any negative return code runs that
+call on the managed engine. `EngineSelector` uses it when `Engine:Native=true` and the library loads.
 
 ## WASM API (feature `wasm`, `engine/pkg/`)
 
@@ -247,37 +266,38 @@ the WASM build reproduces the same numbers):
 
 | policy | weak trick found @ 13 | hits on weakest arm (cumulative) |
 |---|---|---|
-| rule | 63.0 % | 30.7 % |
-| thompson | 57.7 % | 21.4 % |
-| random | 46.1 % | 16.6 % (= 1/6) |
+| rule | 61.9 % | 30.7 % |
+| thompson | 55.3 % | 21.4 % |
+| random | 40.6 % | 16.6 % (= 1/6) |
 
-"Found" uses the reveal's `mainTrick` rule (≥ 2 events on the arm). An earlier version only asked for the strictly
-highest posterior mean, so an untested arm could "win" on the class mean alone; that inflated every policy (random most:
-55.7 → 46.1) and made the class prior look useful.
+"Found" uses the reveal's `mainTrick` rule exactly as the managed engine computes it: the overall top posterior mean,
+named only with ≥ 2 events on that arm. The first version ignored the event check (an untested arm could "win" on the
+class mean alone: random 55.7 %); the second skipped thin arms before taking the argmax (random 46.1 %, Thompson 57.7 %),
+which named a weaker arm the reveal would not.
 
 `--tune` (S in α0 = 1 + S·m, Thompson, 100k kids, seed 42):
 
 | S | found @ 13 (m posterior / pooled) | hits @ 13 | found @ 30 | hits @ 30 |
 |---|---|---|---|---|
-| 0 (no class prior) | 59.6 / 59.6 | 23.0 | 79.0 | 31.2 |
-| 0.5 | 58.8 / 59.1 | 22.5 | 78.9 | 30.6 |
-| 1 | 58.5 / 59.1 | 22.0 | 78.7 | 30.1 |
-| **2 (spec)** | **57.7 / 58.2** | **21.4** | **78.6** | **29.2** |
-| 4 | 56.7 / 57.2 | 20.7 | 78.5 | 28.0 |
-| 8 | 55.1 / 55.4 | 19.9 | 77.8 | 26.2 |
+| 0 (no class prior) | 57.6 / 57.6 | 23.0 | 79.0 | 31.2 |
+| 0.5 | 56.8 / 57.2 | 22.5 | 78.9 | 30.6 |
+| 1 | 56.3 / 57.1 | 22.0 | 78.6 | 30.1 |
+| **2 (spec)** | **55.3 / 56.1** | **21.4** | **78.6** | **29.2** |
+| 4 | 54.2 / 55.1 | 20.7 | 78.5 | 28.0 |
+| 8 | 52.2 / 53.2 | 19.9 | 77.8 | 26.2 |
 
 Reading, honestly:
 
-- **The class prior does not help in this simulator; it costs Thompson ≈ 1.8 points at S = 2** (≈ 0.4 at 30 events).
+- **The class prior does not help in this simulator; it costs Thompson ≈ 2.3 points at S = 2** (≈ 0.4 at 30 events).
   Synthetic kids differ mostly in *which* arm is weakest, and the class skew (`WEAKEST_DIST`) is mild, so shrinking each
   kid toward the class mean only delays telling their arms apart. The pooled class mean shrinks the cost a little but
   does not remove it. `PRIOR_STRENGTH` stays 2 because it is the spec value shared with `Hacek.Engine`; the simulator
   argues for S = 0–0.5. That is a team decision (change the spec and `EngineConfig.PriorStrength` together).
-- **Thompson beats random clearly** (found +11.6 points, hits +4.8 at 13 events).
+- **Thompson beats random clearly** (found +14.7 points, hits +4.8 at 13 events).
 - **At 13 events the greedy rule beats Thompson on every metric.** The horizon is short (6 warm-up events), quiz evidence
   counts half, and the synthetic kids' weakest arm is far from the rest (P(fall) ≥ 0.55 vs ≤ 0.40), all of which favour
   greedy exploitation. Tuning does not close the gap.
-- **At 30 events Thompson finds more weak tricks than the rule** (78.6 % vs 72.9 %; random 70.9 %), while the rule keeps
+- **At 30 events Thompson finds more weak tricks than the rule** (78.6 % vs 72.3 %; random 70.3 %), while the rule keeps
   more hits (40.4 % vs 29.2 %) because it stops exploring.
 - Open for the team: what `/jak-to-funguje` shows by default (Thompson vs random, the rule shown honestly, or a 30-event
   default), and whether Thompson stays the default `Engine__Policy` over the rule.

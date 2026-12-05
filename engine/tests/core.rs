@@ -226,13 +226,45 @@ fn simulator_speed_10k() {
 }
 
 #[test]
-fn main_arm_needs_two_events() {
+fn main_arm_is_the_overall_argmax_and_needs_two_events() {
+    // Same rule as ManagedEngine.MainArm: argmax over ALL arms first, then the ≥ 2 events check.
     let means = [0.9, 0.6, 0.7, 0.2, 0.7, 0.1];
-    assert_eq!(main_arm(&means, &[1, 2, 3, 2, 2, 0]), Some(2), "arm 0 has the top mean but only 1 event");
+    assert_eq!(main_arm(&means, &[1, 2, 3, 2, 2, 0]), None, "arm 0 has the top mean but only 1 event: nobody is named");
     assert_eq!(main_arm(&means, &[2, 2, 3, 2, 2, 0]), Some(0));
-    assert_eq!(main_arm(&means, &[0, 0, 0, 1, 2, 0]), Some(4));
+    assert_eq!(main_arm(&means, &[0, 0, 0, 1, 2, 0]), None);
     assert_eq!(main_arm(&means, &[1; ARM_COUNT]), None);
     assert_eq!(main_arm(&[0.5; ARM_COUNT], &[2; ARM_COUNT]), Some(0), "ties → lower index");
+    assert_eq!(main_arm(&[0.7, 0.7, 0.1, 0.1, 0.1, 0.1], &[1, 5, 0, 0, 0, 0]), None, "tie → arm 0, which has 1 event");
+    assert_eq!(main_arm(&[f64::NAN, 0.4, 0.1, 0.1, 0.1, 0.1], &[2, 2, 0, 0, 0, 0]), Some(1), "NaN never wins");
+}
+
+#[test]
+fn corrupt_state_posterior_mean_is_neutral() {
+    let s = ArmState { alpha: f64::INFINITY, beta: f64::INFINITY, touched: true };
+    assert_eq!(s.mean(None), DEFAULT_CLASS_MEAN);
+}
+
+#[test]
+fn rule_pick_tie_break_is_exact() {
+    // equal rates; class means differ by far less than RULE_TIE_EPS can resolve next to a rate of 0.5
+    let mut p = PlayerArms::new();
+    for a in Arm::ALL {
+        p.update(a, Outcome::Resisted, 1.0);
+    }
+    p.update(Arm::Urgency, Outcome::Fell, 1.0);
+    p.update(Arm::Crowd, Outcome::Fell, 1.0);
+    let prior = Prior::new([0.5, 0.5, 0.5, 0.5, 0.5, 0.5 + 1e-12]);
+    assert_eq!(rule_pick(&p, Some(&prior), &[]), Arm::Crowd.index());
+    assert_eq!(rule_pick(&p, None, &[]), Arm::Urgency.index());
+    assert_eq!(rule_pick(&p, Some(&prior), &[5, 5]), Arm::Urgency.index());
+    let mut rng = Rng::seed_from_u64(0);
+    let before = rng.state();
+    assert_eq!(choose(Policy::Rule, &p, Some(&prior), &[], &mut rng), Arm::Crowd.index());
+    assert_eq!(rng.state(), before);
+    // warm-up first
+    let mut q = p;
+    q.arms[3] = ArmState::default();
+    assert_eq!(rule_pick(&q, Some(&prior), &[]), 3);
 }
 
 #[test]

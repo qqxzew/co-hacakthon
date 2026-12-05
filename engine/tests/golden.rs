@@ -2,7 +2,8 @@
 //! proposed additions in tests/fixtures/engine-golden-proposed.json (warm-up vs no-3×, rule policy).
 
 use hacek_engine::{
-    pick, sample_theta, Arm, ArmState, Outcome, PlayerArms, Policy, Prior, Rng, ARM_COUNT, ARM_NAMES,
+    main_arm, pick, rule_pick, sample_theta, Arm, ArmState, Outcome, PlayerArms, Policy, Prior, Rng, ARM_COUNT,
+    ARM_NAMES,
 };
 use serde_json::Value;
 
@@ -100,6 +101,28 @@ fn rule_picks() {
             let theta = sample_theta(Policy::Rule, &p, prior.as_ref(), &mut Rng::seed_from_u64(0));
             let got = pick(Policy::Rule, &t, &theta, &last_picks(case));
             assert_eq!(ARM_NAMES[got], case["expected"].as_str().unwrap(), "case: {name}");
+            let exact = rule_pick(&p, prior.as_ref(), &last_picks(case));
+            assert_eq!(ARM_NAMES[exact], case["expected"].as_str().unwrap(), "rule_pick case: {name}");
+        }
+    }
+}
+
+fn i6(v: &Value) -> [u32; ARM_COUNT] {
+    core::array::from_fn(|i| v[i].as_u64().unwrap() as u32)
+}
+
+/// `mainArms` cases (proposed): reveal mainTrick from alpha/beta/events and the class mean (null = neutral 0.5,
+/// which is what the managed engine applies when there is no class).
+#[test]
+fn main_arms() {
+    for f in all_fixtures() {
+        for case in cases(&f, "mainArms") {
+            let name = case["name"].as_str().unwrap();
+            let (a, b) = (f6(&case["alpha"]), f6(&case["beta"]));
+            let p = PlayerArms { arms: core::array::from_fn(|i| ArmState { alpha: a[i], beta: b[i], touched: true }) };
+            let m = case["classMean"].as_array().map_or([0.5; ARM_COUNT], |_| f6(&case["classMean"]));
+            let got = main_arm(&p.posterior_means(Some(&Prior::new(m))), &i6(&case["events"]));
+            assert_eq!(got.map(|i| ARM_NAMES[i]), case["expected"].as_str(), "case: {name}");
         }
     }
 }
@@ -107,7 +130,7 @@ fn rule_picks() {
 #[cfg(feature = "ffi")]
 #[test]
 fn picks_via_ffi() {
-    use hacek_engine::ffi::{hacek_pick, hacek_sample, HACEK_OK};
+    use hacek_engine::ffi::{hacek_pick, hacek_rule_pick, hacek_sample, HACEK_OK};
     let to_i32 = |case: &Value| -> Vec<i32> { last_picks(case).iter().map(|&i| i as i32).collect() };
     let to_u8 = |case: &Value| -> [u8; ARM_COUNT] { b6(&case["touched"]).map(u8::from) };
     for f in all_fixtures() {
@@ -127,6 +150,10 @@ fn picks_via_ffi() {
             assert_eq!(rc, HACEK_OK, "case: {name}");
             let got = unsafe { hacek_pick(touched.as_ptr(), theta.as_ptr(), last.as_ptr(), last.len() as i32, 2) };
             assert_eq!(ARM_NAMES[got as usize], case["expected"].as_str().unwrap(), "case: {name}");
+            let exact = unsafe {
+                hacek_rule_pick(a.as_ptr(), b.as_ptr(), touched.as_ptr(), m_ptr, last.as_ptr(), last.len() as i32)
+            };
+            assert_eq!(ARM_NAMES[exact as usize], case["expected"].as_str().unwrap(), "rule_pick case: {name}");
         }
     }
 }

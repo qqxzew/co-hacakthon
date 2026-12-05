@@ -24,6 +24,33 @@ public static class ClassMath
         return (arms.Alpha[arm] + config.PriorStrength * m, arms.Beta[arm] + config.PriorStrength * (1.0 - m));
     }
 
+    /// <summary>Pooled class evidence (<see cref="ClassStats.Pooled"/>): the start values plus Σ(α−α0), Σ(β−β0) and
+    /// Σ events over the players, each arm floored at the start values so it stays a valid Beta even for corrupt
+    /// (below-start) inputs. Shared by the managed and the native engine.</summary>
+    public static PlayerArms Pool(IReadOnlyCollection<PlayerArms> players, EngineConfig config)
+    {
+        ArgumentNullException.ThrowIfNull(players);
+        ArgumentNullException.ThrowIfNull(config);
+        var pooled = PlayerArms.Fresh(config);
+        foreach (var p in players)
+        {
+            EnsureShape(p);
+            for (var i = 0; i < EngineConstants.ArmCount; i++)
+            {
+                pooled.Alpha[i] += p.Alpha[i] - config.PriorAlpha;
+                pooled.Beta[i] += p.Beta[i] - config.PriorBeta;
+                pooled.Events[i] += Math.Max(0, p.Events[i]);
+            }
+        }
+
+        for (var i = 0; i < EngineConstants.ArmCount; i++)
+        {
+            pooled.Alpha[i] = Math.Max(pooled.Alpha[i], config.PriorAlpha);
+            pooled.Beta[i] = Math.Max(pooled.Beta[i], config.PriorBeta);
+        }
+        return pooled;
+    }
+
     /// <summary>Throws when the per-arm arrays don't have <see cref="EngineConstants.ArmCount"/> entries
     /// (e.g. a corrupt snapshot).</summary>
     public static void EnsureShape(PlayerArms arms)

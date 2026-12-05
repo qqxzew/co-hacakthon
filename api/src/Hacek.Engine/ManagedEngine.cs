@@ -67,16 +67,12 @@ public sealed class ManagedEngine : IEngine
         ArgumentNullException.ThrowIfNull(players);
         var sum = new double[EngineConstants.ArmCount];
         var touched = new int[EngineConstants.ArmCount];
-        var pooled = PlayerArms.Fresh(_config);
 
         foreach (var p in players)
         {
             ClassMath.EnsureShape(p);
             for (var i = 0; i < EngineConstants.ArmCount; i++)
             {
-                pooled.Alpha[i] += p.Alpha[i] - _config.PriorAlpha;
-                pooled.Beta[i] += p.Beta[i] - _config.PriorBeta;
-                pooled.Events[i] += Math.Max(0, p.Events[i]);
                 if (p.Events[i] > 0)
                 {
                     sum[i] += p.Alpha[i] / (p.Alpha[i] + p.Beta[i]);
@@ -87,14 +83,9 @@ public sealed class ManagedEngine : IEngine
 
         var mean = new double[EngineConstants.ArmCount];
         for (var i = 0; i < EngineConstants.ArmCount; i++)
-        {
             mean[i] = touched[i] == 0 ? ClassMath.NeutralMean : sum[i] / touched[i];
-            // Guard the pooled Beta against corrupt (below-start) inputs: it must stay a valid distribution.
-            pooled.Alpha[i] = Math.Max(pooled.Alpha[i], _config.PriorAlpha);
-            pooled.Beta[i] = Math.Max(pooled.Beta[i], _config.PriorBeta);
-        }
 
-        return new ClassStats(mean, pooled, players.Count);
+        return new ClassStats(mean, ClassMath.Pool(players, _config), players.Count);
     }
 
     public Arm Pick(PlayerArms arms, ClassStats cls, IUniformSource rng)

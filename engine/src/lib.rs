@@ -172,7 +172,7 @@ impl EventKind {
 /// - `Rule`: the human-readable tree (AI-Act fallback, deterministic, ignores randomness):
 ///   1. an untouched arm → test it (arm order);
 ///   2. else the arm with the highest observed fall rate so far,
-///      (α−1) / ((α−1) + (β−1)) = Σw·s / Σw; ties → higher class mean → lower index;
+///      (α−1) / ((α−1) + (β−1)) = Σw·s / Σw; exact ties → higher class mean → lower index (`rule_pick`);
 ///   3. never the same arm 3× in a row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(u8)]
@@ -265,10 +265,17 @@ impl ArmState {
         }
     }
 
+    /// Posterior mean α_eff/(α_eff+β_eff); `DEFAULT_CLASS_MEAN` if that is not finite (corrupt state),
+    /// like `ManagedEngine.PosteriorMean`.
     #[inline]
     pub fn mean(&self, prior: Option<(f64, f64)>) -> f64 {
         let (a, b) = self.effective(prior);
-        a / (a + b)
+        let m = a / (a + b);
+        if m.is_finite() {
+            m
+        } else {
+            DEFAULT_CLASS_MEAN
+        }
     }
 }
 
@@ -340,20 +347,20 @@ impl PlayerArms {
     }
 }
 
-/// The kid's main trick (reveal `mainTrick`): argmax of the posterior mean among arms with
-/// `events[i] >= MAIN_TRICK_MIN_EVENTS`; `None` if no arm qualifies. Ties and NaN → lower index.
-/// Same rule as `IEngine.MainArm` in `Hacek.Engine`.
+/// The kid's main trick (reveal `mainTrick`): the argmax of the posterior mean over **all** arms
+/// (ties → lower index, NaN never wins), and only if that arm has `events[i] >= MAIN_TRICK_MIN_EVENTS`;
+/// otherwise `None` (a better-supported but weaker arm is not named). Same rule as
+/// `ManagedEngine.MainArm` in `Hacek.Engine` (the source of truth).
 pub fn main_arm(means: &[f64; ARM_COUNT], events: &[u32; ARM_COUNT]) -> Option<usize> {
-    let mut best: Option<usize> = None;
-    for i in 0..ARM_COUNT {
-        if events[i] < MAIN_TRICK_MIN_EVENTS || means[i].is_nan() {
-            continue;
-        }
-        if best.map_or(true, |b| means[i] > means[b]) {
-            best = Some(i);
+    let mut best = 0usize;
+    let mut best_v = f64::NEG_INFINITY;
+    for (i, &m) in means.iter().enumerate() {
+        if m > best_v {
+            best = i;
+            best_v = m;
         }
     }
-    best
+    (events[best] >= MAIN_TRICK_MIN_EVENTS).then_some(best)
 }
 
 pub fn level_from_mean(mean: f64) -> u8 {
@@ -458,23 +465,64 @@ pub fn sample_theta(policy: Policy, arms: &PlayerArms, prior: Option<&Prior>, rn
     }
 }
 
-/// Rule policy score per arm: observed fall rate Σw·s / Σw = (α−1)/((α−1)+(β−1)),
-/// 0 for an arm without evidence (Σw = 0), plus `RULE_TIE_EPS · m` so ties go to the higher class mean.
+/// Observed weighted fall rate of one arm, Σw·s / Σw = (α−1)/((α−1)+(β−1)); 0 without evidence (or NaN).
+/// Same as `RulePolicy.FallRate` in `Hacek.Engine`.
+#[inline]
+pub fn fall_rate(a: &ArmState) -> f64 {
+    let ws = a.alpha - START_ALPHA;
+    let w = ws + (a.beta - START_BETA);
+    let rate = if w > 0.0 { ws / w } else { 0.0 };
+    if rate.is_nan() {
+        0.0
+    } else {
+        rate
+    }
+}
+
+/// Rule policy score per arm for `sample_theta`/`hacek_sample`: `fall_rate + RULE_TIE_EPS · m`.
+/// An approximation of the exact tree (an ε-sized class-mean difference can be lost to rounding);
+/// the game uses `rule_pick` / `hacek_rule_pick`, which compares lexicographically.
 pub fn rule_scores(arms: &PlayerArms, prior: Option<&Prior>) -> [f64; ARM_COUNT] {
     core::array::from_fn(|i| {
-        let a = &arms.arms[i];
-        let ws = a.alpha - START_ALPHA;
-        let w = ws + (a.beta - START_BETA);
-        let rate = if w > 0.0 { ws / w } else { 0.0 };
         let m = prior.map_or(DEFAULT_CLASS_MEAN, |p| clamp01(p.class_mean[i]));
-        rate + RULE_TIE_EPS * m
+        fall_rate(&arms.arms[i]) + RULE_TIE_EPS * m
     })
+}
+
+/// The rule policy, exactly as `RulePolicy.Pick` in `Hacek.Engine`:
+/// 1. warm-up: first untouched allowed arm;
+/// 2. else the allowed arm with the highest `fall_rate`; exact ties → higher class mean
+///    (m = 0.5 without a prior) → lower index. Deterministic, no randomness.
+pub fn rule_pick(arms: &PlayerArms, prior: Option<&Prior>, last_picks: &[usize]) -> usize {
+    let ok = allowed(last_picks);
+    if let Some(i) = warmup_arm(Policy::Rule, &arms.touched(), &ok) {
+        return i;
+    }
+    let mut best = usize::MAX;
+    let (mut best_rate, mut best_m) = (f64::NEG_INFINITY, f64::NEG_INFINITY);
+    for i in 0..ARM_COUNT {
+        if !ok[i] {
+            continue;
+        }
+        let rate = fall_rate(&arms.arms[i]);
+        let m = prior.map_or(DEFAULT_CLASS_MEAN, |p| clamp01(p.class_mean[i]));
+        if best == usize::MAX || rate > best_rate || (rate == best_rate && m > best_m) {
+            best = i;
+            best_rate = rate;
+            best_m = m;
+        }
+    }
+    best
 }
 
 /// Convenience: warm-up short-circuit, else sample then pick.
 /// Equivalent to `pick(policy, touched, sample_theta(...), last)` except that no
 /// randomness is consumed when the warm-up decides.
+/// The rule policy goes through `rule_pick` (exact tie-break, no randomness).
 pub fn choose(policy: Policy, arms: &PlayerArms, prior: Option<&Prior>, last_picks: &[usize], rng: &mut Rng) -> usize {
+    if policy == Policy::Rule {
+        return rule_pick(arms, prior, last_picks);
+    }
     let ok = allowed(last_picks);
     let touched = arms.touched();
     if let Some(i) = warmup_arm(policy, &touched, &ok) {

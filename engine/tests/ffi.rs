@@ -140,3 +140,49 @@ fn rule_sample_via_ffi() {
         assert_eq!(hacek_pick(touched.as_ptr(), theta.as_ptr(), ptr::null(), 0, 2), 3, "tie → higher class mean");
     }
 }
+
+#[test]
+fn rule_pick_via_ffi() {
+    let a = [2.0, 3.0, 1.0, 1.0, 1.0, 1.0];
+    let b = [1.0, 2.0, 1.0, 1.0, 1.0, 1.0];
+    let m = [0.1, 0.1, 0.2, 0.9, 0.3, 0.3];
+    let all = [1u8; 6];
+    let last = [0i32, 0];
+    unsafe {
+        assert_eq!(hacek_rule_pick(a.as_ptr(), b.as_ptr(), all.as_ptr(), m.as_ptr(), ptr::null(), 0), 0);
+        assert_eq!(hacek_rule_pick(a.as_ptr(), b.as_ptr(), all.as_ptr(), m.as_ptr(), last.as_ptr(), 2), 1);
+        let t = [1u8, 1, 1, 0, 1, 1];
+        assert_eq!(hacek_rule_pick(a.as_ptr(), b.as_ptr(), t.as_ptr(), ptr::null(), ptr::null(), 0), 3, "warm-up");
+        let a0 = [1.0f64; 6];
+        assert_eq!(hacek_rule_pick(a0.as_ptr(), a0.as_ptr(), all.as_ptr(), m.as_ptr(), ptr::null(), 0), 3, "tie → class mean");
+        assert_eq!(hacek_rule_pick(a0.as_ptr(), a0.as_ptr(), all.as_ptr(), ptr::null(), ptr::null(), 0), 0, "tie → index");
+        assert_eq!(hacek_rule_pick(ptr::null(), b.as_ptr(), all.as_ptr(), m.as_ptr(), ptr::null(), 0), HACEK_ERR_NULL);
+        let bad = [0.0f64; 6];
+        assert_eq!(hacek_rule_pick(bad.as_ptr(), b.as_ptr(), all.as_ptr(), m.as_ptr(), ptr::null(), 0), HACEK_ERR_ARG);
+        assert_eq!(hacek_rule_pick(a.as_ptr(), b.as_ptr(), all.as_ptr(), m.as_ptr(), last.as_ptr(), 65), HACEK_ERR_ARG);
+    }
+}
+
+#[test]
+fn main_arm_via_ffi() {
+    let a = [3.0, 2.0, 1.0, 1.0, 1.0, 1.0];
+    let b = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0];
+    let mut out = 42i32;
+    unsafe {
+        let ev = [2i32, 1, 0, 0, 0, 0];
+        assert_eq!(hacek_main_arm(a.as_ptr(), b.as_ptr(), ptr::null(), ev.as_ptr(), &mut out), HACEK_OK);
+        assert_eq!(out, 0);
+        let ev = [1i32, 5, 0, 0, 0, 0];
+        assert_eq!(hacek_main_arm(a.as_ptr(), b.as_ptr(), ptr::null(), ev.as_ptr(), &mut out), HACEK_OK);
+        assert_eq!(out, -1, "top arm has 1 event: none, even though arm 1 has 5");
+        let m = [0.5f64; 6];
+        let ev = [2i32, 2, 0, 0, 0, 0];
+        assert_eq!(hacek_main_arm(a.as_ptr(), b.as_ptr(), m.as_ptr(), ev.as_ptr(), &mut out), HACEK_OK);
+        assert_eq!(out, 0);
+        let neg = [-1i32, 0, 0, 0, 0, 0];
+        out = 42;
+        assert_eq!(hacek_main_arm(a.as_ptr(), b.as_ptr(), ptr::null(), neg.as_ptr(), &mut out), HACEK_ERR_ARG);
+        assert_eq!(out, 42, "nothing written on error");
+        assert_eq!(hacek_main_arm(a.as_ptr(), b.as_ptr(), ptr::null(), ev.as_ptr(), ptr::null_mut()), HACEK_ERR_NULL);
+    }
+}

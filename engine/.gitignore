@@ -1,0 +1,2 @@
+# Native build output copied here for local API runs/tests; never commit binaries.
+out/*.so

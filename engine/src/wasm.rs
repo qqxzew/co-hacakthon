@@ -47,7 +47,7 @@ export interface SimSnapshot {
   /** round >= eventsPerKid; further step() calls are no-ops. */
   done: boolean;
   eventsPerKid: number;
-  /** 0–100: kids whose mainTrick (argmax posterior mean among arms with ≥ 2 events) is their true weakest trick. */
+  /** 0–100: kids whose mainTrick (argmax posterior mean over all arms, named only if it has ≥ 2 events) is their true weakest trick. */
   weakFoundPct: number;
   /** 0–100: picks in the latest round that hit the kid's true weakest trick. */
   hitWeakestPct: number;

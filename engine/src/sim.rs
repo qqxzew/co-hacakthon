@@ -307,9 +307,9 @@ impl Simulation {
     }
 
     /// Share of kids whose reveal would name their true weakest arm: `main_arm` (argmax of the
-    /// posterior mean among arms with ≥ `MAIN_TRICK_MIN_EVENTS` events, the same rule as the
-    /// reveal's `mainTrick`) equals the true weakest arm. An untested arm never counts, so the
-    /// class prior alone cannot score; round 0 is 0 %.
+    /// posterior mean over all arms, named only if that arm has ≥ `MAIN_TRICK_MIN_EVENTS` events,
+    /// the same rule as the reveal's `mainTrick`) equals the true weakest arm. An untested arm never
+    /// counts, so the class prior alone cannot score; round 0 is 0 %.
     fn weak_found_pct(&self) -> f64 {
         let prior = self.prior();
         let prior = prior.as_ref();
