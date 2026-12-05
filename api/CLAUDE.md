@@ -125,7 +125,7 @@ api/Hacek.sln
 - **Level 1–3** from the mean posterior across arms.
 - **World:** from the player's picks, plus rotation; 1 in 4 personal rounds uses an unpicked world.
 - **Interface:** `IPolicy { int Pick(PlayerArms, ReadOnlySpan<double> theta, PickContext) }` with sampling separate from picking. This makes it testable: the golden fixture `contracts/fixtures/engine-golden.json` (updates + picks given θ) must pass for both Rust and managed.
-- **Policies:** `ThompsonPolicy` (default), `RulePolicy` (human-defined tree; AI-Act fallback), `ClassBanditPolicy` (one Beta set per class, no per-child profile). Selected by config.
+- **Policies:** `RulePolicy` (default; human-defined tree, wins the simulator at 13 events), `ThompsonPolicy` (kept for the simulator comparison), `ClassBanditPolicy` (one Beta set per class, no per-child profile). Selected by config.
 - **Input rule:** discrete outcomes only. No timing, no coordinates.
 
 ## Scoring

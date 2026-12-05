@@ -1,6 +1,6 @@
 namespace Hacek.Engine.Policies;
 
-/// <summary>Default policy: warm-up (first untouched allowed arm), else argmax θ among allowed arms
+/// <summary>Thompson policy (not the default; see RulePolicy): warm-up (first untouched allowed arm), else argmax θ among allowed arms
 /// (see <see cref="IPolicy"/>). θ comes from the player's own arms with the class blend.
 /// Must pass engine-golden.json picks.</summary>
 public sealed class ThompsonPolicy : IPolicy

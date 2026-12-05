@@ -467,8 +467,8 @@ Resisted→resisted, Verified→verified, Timeout→ignored.
 - `Pick`: `IThetaSampler.Sample` θ for **all** arms (Beta via two Gammas, seeded `IUniformSource` = room RNG), then
   `IPolicy.Pick(arms, θ, ctx)`: warm-up (first untouched arm in arm order) → argmax θ among allowed (not the arm
   that filled the last 2 picks), ties → lowest index; appends to `LastPicks`.
-- Policies (config `Engine:Policy`): `thompson` (default), `rule` (θ ignored: warm-up, then highest observed fall
-  rate), `classBandit` (θ from the pooled class arms; no per-child targeting). `EngineSelector.Select`: native
+- Policies (config `Engine:Policy`): `rule` (default; θ ignored: warm-up, then highest observed fall
+  rate), `thompson`, `classBandit` (θ from the pooled class arms; no per-child targeting). `EngineSelector.Select`: native
   (`NativeEngine.TryLoad`: `libhacek_engine.so` next to `Hacek.Engine.dll`, shipped in the API image; `Engine:Native`
   default true) when the library loads, else the managed fallback `ManagedEngine.Create(policy)`. The two draw θ
   differently, so a seeded room replays the same picks only on the same engine.

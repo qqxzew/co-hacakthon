@@ -24,3 +24,4 @@ Format: date — decision — why. Change a decision by adding a new line, never
 - 2026-12-04 — RevealHost counters are shares rounded to 10 %, never exact counts; per-player "points before return" is never shown — it would reveal who fell.
 - 2026-12-04 — Any admin edit resets `approved` — content shown to kids is always the reviewed version.
 - 2026-12-04 — Answers can be changed until the round ends for tapFlag/liveChat/var/team (last one scores; the history gives the engine PARTIAL); domain/bet/blitz are final at once.
+- 2026-12-05 — Default engine policy = Rule (warm-up, then the highest observed fall rate), Thompson kept as an option — at the 13-event lesson horizon the rule beat Thompson in every simulated setting (lesson score 59.9 vs 54.0); exploration has no time to pay off, and a deterministic rule is easier to explain under the AI Act.

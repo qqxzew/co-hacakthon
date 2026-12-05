@@ -7,11 +7,11 @@ namespace Hacek.Api.Infrastructure.Engine;
 
 /// <summary>Engine:Native and the native library loads → native engine (<see cref="NativeEngine"/>, same rules as the
 /// managed one); else the managed engine for Engine:Policy. Logs once which one was chosen (name only, e.g.
-/// "native:thompson"). Registered as the IEngine singleton, so Select runs once per process.
+/// "native:rule"). Registered as the IEngine singleton, so Select runs once per process.
 /// An unknown Engine:Policy fails at startup (ArgumentException): a misconfigured engine must be visible.</summary>
 public static class EngineSelector
 {
-    public const string DefaultPolicy = "thompson";
+    public const string DefaultPolicy = "rule";
 
     /// <param name="nativeLibraryPath">Explicit path to libhacek_engine.so (tests); null = probe by name.</param>
     public static IEngine Select(EngineOptions options, ILogger logger, string? nativeLibraryPath = null)

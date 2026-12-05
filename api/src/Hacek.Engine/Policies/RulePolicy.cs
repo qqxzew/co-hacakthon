@@ -11,6 +11,7 @@ namespace Hacek.Engine.Policies;
 /// <item>ties → higher class mean (<see cref="PickContext.Class"/>, 0.5 when absent) → lower arm index;</item>
 /// <item>never the same arm 3× in a row.</item>
 /// </list>
+/// The default policy (Engine:Policy = rule): beats Thompson at the game's 13-event horizon in the simulator.
 /// Same tree as the Rust crate's rule policy (<c>engine/src/lib.rs</c> <c>rule_pick</c>, FFI <c>hacek_rule_pick</c>;
 /// <c>rule_scores</c> there is only an approximate score view).
 /// </summary>

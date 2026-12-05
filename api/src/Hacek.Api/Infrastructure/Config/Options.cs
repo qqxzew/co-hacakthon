@@ -17,8 +17,8 @@ public sealed class LlmOptions
 public sealed class EngineOptions
 {
     public const string Section = "Engine";
-    /// <summary>thompson | rule | classBandit.</summary>
-    public string Policy { get; set; } = "thompson";
+    /// <summary>rule (default) | thompson | classBandit.</summary>
+    public string Policy { get; set; } = "rule";
     /// <summary>Try the native Rust library first; falls back to the managed policy if it can't load.</summary>
     public bool Native { get; set; } = true;
 }
