@@ -29,9 +29,12 @@ FROM node:24-alpine AS build
 ENV CI=true
 RUN corepack enable
 WORKDIR /src/web
-COPY web/package.json web/pnpm-lock.yaml ./
+# pnpm-workspace.yaml carries install policy (minimumReleaseAgeExclude); without it pnpm rejects the lockfile.
+COPY web/package.json web/pnpm-lock.yaml web/pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY contracts/ /src/contracts/
+# $content alias (../content): avatars and brands catalogs used at build time.
+COPY content/ /src/content/
 COPY --from=engine-wasm /engine-pkg/ /src/engine/pkg/
 COPY web/ ./
 # Public values may be read via $env/static/public at build time.
