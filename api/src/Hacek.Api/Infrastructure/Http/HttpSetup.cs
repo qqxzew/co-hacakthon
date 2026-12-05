@@ -13,12 +13,16 @@ public static class HttpSetup
     /// hub messages have their own cap (RealtimeSetup).</summary>
     public const long MaxRequestBodyBytes = 64 * 1024;
 
+    /// <summary>Global cap of open WebSockets per replica (MaxRooms 200 × a full class fits several times over).</summary>
+    public const long MaxUpgradedConnections = 20_000;
+
     public static IServiceCollection AddHacekHttp(this IServiceCollection services)
     {
         services.Configure<KestrelServerOptions>(o =>
         {
             o.AddServerHeader = false;   // no "Server: Kestrel"
             o.Limits.MaxRequestBodySize = MaxRequestBodyBytes;
+            o.Limits.MaxConcurrentUpgradedConnections = MaxUpgradedConnections;
         });
         services.ConfigureHttpJsonOptions(o => HacekJson.Apply(o.SerializerOptions));
         services.AddProblemDetails(o => o.CustomizeProblemDetails = Problems.Shape);

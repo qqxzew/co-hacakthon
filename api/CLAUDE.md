@@ -82,7 +82,7 @@ api/Hacek.sln
 - Hub methods only validate and route commands. The room pushes events through `IHubContext`; the Redis backplane delivers them to every replica.
 - Groups: `room:{code}:host`, `room:{code}:players`, and one per connection for personal events.
 - Player identity is `sessionId` (UUID from the client). Mapped to `playerId` in RAM; reconnect = same sessionId → same player.
-- Lifetime: `EndLesson`, or 3 h TTL, or 30 min after `ended` → dispose the room and **delete its Redis keys**. The report is built from room state and disappears with the room.
+- Lifetime: `EndLesson`, or 3 h TTL, or 30 min after `ended` → dispose the room and **delete its Redis keys**. The report is built from room state; after `EndLesson` only that class-aggregate report (no names, no ids, process memory only) stays fetchable for 30 min, then it is gone too.
 - **Player data lives only in process memory and Redis (no persistence, TTL).** Never in Postgres, logs or files (root `CLAUDE.md`, rules 1, 5, 6).
 
 ## Lesson schedule (server is the clock)
@@ -99,10 +99,10 @@ api/Hacek.sln
 - **Trigger mapping:** reward → smsCode (via a chest "Swap s TOP 1"); urgency → boost; authority → supportRestore (only right after that player's lag); lossFear → accountRisk; friend → gift (lookalike of a real player's nick, one letter changed, never the real nick); crowd → crowdBonus.
 - **Scheduling constraints:**
   - At most 5 probes per player.
-  - At most 20 % of players inside a probe at any moment.
+  - At most 20 % of players inside a probe at any moment, but at least 1 (`max(1, ⌊0.2·N⌋)`): a class under 10 still gets one probe at a time instead of none.
   - Never two probes for the same player within 45 s, except `supportRestore` right after that player's `lag` (one episode).
   - Prefer the moment right after the player's rank improved.
-  - `lag` hits 2–3 players at a time; `autoResumeAfterMs = 10000`.
+  - `lag` hits 2–3 players at a time; `autoResumeAfterMs = 10000`. Exceptions: a lone lag candidate is batched with another eligible player after 20 s (recorded as that player's authority pick), or lagged alone after 60 s with nobody to batch with; in classes under 10 (where 2 never fit the 20 % cap) lag goes out alone.
 - **`trapsEnabled = false`:** no probes, everything else the same.
 - **Outcome mapping:**
   - `comply` / `typed` → FELL
@@ -137,7 +137,7 @@ api/Hacek.sln
 ## Reveal and report builders
 - **`RevealPlayer`:**
   - `chain` = Czech sentences built from the event log.
-  - `mainTrick` = argmax of the posterior mean, only if that arm has ≥ 2 events. Labelled as a trick, not an emotion ("Nachytal tě trik: strach ze ztráty").
+  - `mainTrick` = argmax of the posterior mean, only if that arm has ≥ 2 events, and only if the player fell at least once (probe, photo tile or quiz): a kid who resisted everything is never told a trick caught them. Labelled as a trick, not an emotion ("Nachytal tě trik: strach ze ztráty").
   - `sameTrick` = 3 scenarios with the same trigger from 3 different worlds.
   - `closingLine` = "Věděl jsi, že tu jsou podrazy. A stejně jsi to udělal. Venku tě nikdo neupozorní." If nothing was FELL, use a hero line instead.
 - **`RevealHost` / `Report`:**

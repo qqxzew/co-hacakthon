@@ -1,6 +1,8 @@
 using Hacek.Api.Features.Check;
+using Hacek.Api.Features.Game;
 using Hacek.Api.Infrastructure.Admin;
 using Hacek.Api.Infrastructure.Config;
+using Hacek.Api.Infrastructure.Content;
 using Hacek.Api.Infrastructure.Endpoints;
 using Hacek.Api.Infrastructure.Health;
 using Hacek.Api.Infrastructure.Http;
@@ -17,8 +19,10 @@ builder.Services
     .AddHacekRealtime()
     .AddHacekRedis()
     .AddHacekDatabase()
+    .AddHacekContent()
     .AddHacekReadiness()
     .AddSingleton<IClock, SystemClock>();
+builder.Services.AddHacekGame();
 builder.Services.AddHacekCheck(builder.Configuration);
 builder.Services.AddAdmin(builder.Configuration);
 
@@ -26,6 +30,6 @@ var app = builder.Build();
 
 app.UseHacekHttp();
 app.MapFeatures();
-// Build step 3 (Rooms): app.MapGameHub<GameHub>();
+app.MapHacekGame();
 
 app.Run();
