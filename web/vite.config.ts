@@ -39,6 +39,10 @@ export default defineConfig({
 			}
 		})
 	],
+	build: {
+		// CSP font-src is 'self' only, so never inline fonts as data: URIs.
+		assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined)
+	},
 	server: {
 		port: 5173,
 		strictPort: false,

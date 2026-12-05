@@ -88,8 +88,12 @@ function connect(methods: readonly string[]) {
 
 	const client: Record<string, unknown> = {
 		on(event: string, handler: (...args: unknown[]) => void) {
-			conn.on(event, handler);
-			return () => conn.off(event, handler);
+			// The SignalR client logs an error when a server-event handler returns a value, so drop it.
+			const wrapped = (...args: unknown[]) => {
+				handler(...args);
+			};
+			conn.on(event, wrapped);
+			return () => conn.off(event, wrapped);
 		},
 		onStatus(cb: (s: ConnectionStatus, reconnected: boolean) => void) {
 			statusListeners.add(cb);
