@@ -9,6 +9,7 @@
 	import type { CheckAskRequest, CheckResult } from '$lib/api/types';
 	import { check } from '$lib/i18n/cs/check';
 	import Icon from '$lib/ui/Icon.svelte';
+	import { nbsp } from '$lib/ui/portal/nbsp';
 
 	type ErrKey = keyof typeof check.chat.errors;
 	interface Msg {
@@ -112,7 +113,7 @@
 
 <section aria-labelledby="kontrola-chat" class="border-t border-rule pt-8">
 	<h2 id="kontrola-chat" class="text-2xl leading-tight font-semibold">{check.chat.title}</h2>
-	<p class="mt-1.5 max-w-[60ch] text-[15px] text-print-2">{check.chat.lead}</p>
+	<p class="mt-1.5 max-w-[60ch] text-[15px] text-print-2">{nbsp(check.chat.lead)}</p>
 
 	{#if messages.length}
 		<ol class="mt-6 space-y-4" role="log" aria-busy={streaming} aria-label={check.chat.title}>
@@ -135,7 +136,7 @@
 									{m.content}
 								</span>{/if}{#if m.status === 'streaming'}<span class="caret" aria-hidden="true"></span>{/if}
 							{#if m.status === 'stopped'}
-								<span class="mt-1 block text-sm text-print-3 italic">{check.chat.stopped}</span>
+								<span class="mt-1 block text-sm text-print-3">{check.chat.stopped}</span>
 							{/if}
 							{#if m.status === 'error' && m.error}
 								<span
@@ -171,6 +172,10 @@
 				{/if}
 			{/each}
 		</ol>
+		<p class="mt-3 flex items-center gap-1.5 text-[13px] font-medium text-print-3">
+			<Icon name="question" size={16} />
+			{check.result.disclaimer}
+		</p>
 	{/if}
 
 	{#if suggestions.length}

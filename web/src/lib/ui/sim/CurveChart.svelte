@@ -74,8 +74,9 @@
 
 	/** End labels, pushed apart top to bottom so they never overlap. */
 	const ends = $derived.by(() => {
+		// A 0 % end sits on the axis, which already reads 0 %: no label, so they don't pile up there.
 		const items = series
-			.filter((s) => s.values.length)
+			.filter((s) => s.values.length && s.values[s.values.length - 1] > 0)
 			.map((s) => {
 				const v = s.values[s.values.length - 1];
 				return { s, v, cx: x(s.start + s.values.length - 1), cy: y(v), ly: y(v) };
@@ -202,6 +203,18 @@
 			{/if}
 		{/each}
 
+		{#each series as s (s.id)}
+			{#if s.values.length && s.values[s.values.length - 1] <= 0}
+				<circle
+					cx={x(s.start + s.values.length - 1)}
+					cy={y(0)}
+					r="4"
+					style="fill: {s.color}"
+					class="stroke-paper"
+					stroke-width="2"
+				/>
+			{/if}
+		{/each}
 		{#each ends as it (it.s.id)}
 			<circle cx={it.cx} cy={it.cy} r="4" style="fill: {it.s.color}" class="stroke-paper" stroke-width="2" />
 			{#if narrow}

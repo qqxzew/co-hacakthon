@@ -84,7 +84,7 @@
 	class="composer card relative transition-shadow"
 	class:dragging
 	role="group"
-	aria-label={check.input.textLabel}
+	aria-label={check.input.composerLabel}
 	ondragover={onDragOver}
 	ondragleave={() => (dragging = false)}
 	ondrop={onDrop}

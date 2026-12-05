@@ -15,6 +15,7 @@
 	import HelpBlock from '$lib/ui/check/HelpBlock.svelte';
 	import MarkedMessage from '$lib/ui/check/MarkedMessage.svelte';
 	import Reading from '$lib/ui/check/Reading.svelte';
+	import { nbsp } from '$lib/ui/portal/nbsp';
 	import { toCheckError, type CheckErrorState } from '$lib/ui/check/check';
 	import { tick } from 'svelte';
 
@@ -83,29 +84,37 @@
 	);
 </script>
 
+{#snippet againButton(extra: string)}
+	<button type="button" class="pbtn pbtn-outline w-full {extra}" onclick={again}>
+		<Icon name="refresh" size={18} />
+		{check.result.again}
+	</button>
+{/snippet}
+
 <svelte:head>
 	<title>{check.meta.title}</title>
 	<meta name="description" content={check.meta.description} />
 </svelte:head>
 
-<div bind:this={topEl} class="mx-auto max-w-7xl scroll-mt-28 px-5 pt-8 md:px-8 md:pt-12">
-	<div class="grid gap-x-10 gap-y-8 lg:grid-cols-12">
-		<div class="lg:col-span-8">
-			<h1 class="text-[2.1rem] leading-tight font-semibold tracking-[-0.01em] md:text-[2.75rem]">
-				{check.hero.title}
-			</h1>
-			<p class="mt-3 max-w-[60ch] text-[17px] leading-relaxed text-print-2">{check.hero.lead}</p>
+<div bind:this={topEl} class="mx-auto max-w-7xl scroll-mt-28 px-5 pt-8 md:px-8 md:pt-10">
+	<h1 class="text-[2rem] leading-tight font-semibold tracking-[-0.015em] md:text-[2.5rem]">
+		{check.hero.title}
+	</h1>
+	<p class="mt-3 max-w-[60ch] text-[17px] leading-relaxed text-print-2">{nbsp(check.hero.lead)}</p>
 
-			<div class="mt-7">
-				<Composer bind:text bind:image busy={view.kind === 'loading'} onsubmit={submit} />
-			</div>
-			<p class="mt-3 flex items-center gap-2 text-sm text-print-3">
-				<Icon name="lock" size={16} />
-				{check.privacy}
+	<div class="mt-7 grid gap-x-10 gap-y-8 lg:grid-cols-12">
+		<div class="min-w-0 lg:col-span-8">
+			<Composer bind:text bind:image busy={view.kind === 'loading'} onsubmit={submit} />
+			<p class="mt-3 flex max-w-[68ch] gap-2 text-sm leading-relaxed text-print-2">
+				<Icon name="eye" size={16} class="mt-0.5 shrink-0 text-print-3" />
+				<span>
+					{nbsp(check.notice.text)}
+					<a href="/pro-skoly#zpracovani" class="plink whitespace-nowrap">{check.notice.link}</a>
+				</span>
 			</p>
 		</div>
 
-		<aside class="lg:col-span-4 lg:pt-[7.25rem]">
+		<aside class="lg:col-span-4">
 			<h2 class="text-sm font-semibold text-print-2">{check.input.samplesTitle}</h2>
 			<ul class="mt-2 space-y-2">
 				{#each check.input.samples as s (s.label)}
@@ -138,6 +147,7 @@
 			</div>
 		{:else if view.kind === 'result'}
 			{@const r = view.result}
+			{@const hasFindings = r.findings.length > 0 && !r.noneFound}
 			{#if r.helpAlert}
 				<div class="mb-10"><HelpBlock /></div>
 			{/if}
@@ -157,7 +167,7 @@
 						<div class="mt-2"><MarkedMessage text={shownText} findings={r.findings} /></div>
 					{/if}
 
-					{#if r.findings.length && !r.noneFound}
+					{#if hasFindings}
 						<h2 class="mt-10 text-2xl font-semibold md:text-[1.75rem]">
 							{check.result.findingsTitle}
 							<span class="num ml-1 font-normal text-print-3">{r.findings.length}</span>
@@ -167,35 +177,32 @@
 						<div class="card mt-8 border-l-4 border-l-signal p-5 md:p-6">
 							<h2 class="text-2xl font-semibold">{check.result.noneTitle}</h2>
 							<p class="mt-2 max-w-[62ch] text-[17px] leading-relaxed text-print-2">
-								{check.result.noneText}
+								{nbsp(check.result.noneText)}
 							</p>
 						</div>
 					{/if}
 				</div>
 
 				<aside class="lg:col-span-4">
-					<div class="card p-5 lg:sticky lg:top-28">
-						<h2 class="text-lg font-semibold">{check.result.nextTitle}</h2>
-						<ol class="mt-3 space-y-3">
-							{#each check.result.next as step, i (i)}
-								<li class="flex gap-3 text-[15px] leading-snug text-print-2">
-									<span
-										class="num flex size-6 shrink-0 items-center justify-center rounded-full bg-paper-3 text-[13px] font-bold text-print"
-									>
-										{i + 1}
-									</span>{step}
-								</li>
-							{/each}
-						</ol>
-						<a href="/pomoc" class="plink mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">
-							{check.result.helpLink}
-							<Icon name="arrow-right" size={16} />
-						</a>
-						<button type="button" class="pbtn pbtn-outline mt-5 w-full" onclick={again}>
-							<Icon name="refresh" size={18} />
-							{check.result.again}
-						</button>
-					</div>
+					{#if hasFindings}
+						<div class="card p-5 lg:sticky lg:top-28">
+							<h2 class="text-lg font-semibold">{check.result.nextTitle}</h2>
+							<ol class="mt-3 space-y-3">
+								{#each check.result.next as step, i (i)}
+									<li class="grid grid-cols-[1.5rem_1fr] text-[15.5px] leading-snug text-print-2">
+										<span class="num font-semibold text-signal">{i + 1}.</span>{nbsp(step)}
+									</li>
+								{/each}
+							</ol>
+							<a href="/pomoc" class="plink mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">
+								{check.result.helpLink}
+								<Icon name="arrow-right" size={16} />
+							</a>
+							{@render againButton('mt-5')}
+						</div>
+					{:else}
+						<div class="lg:sticky lg:top-28 lg:pt-7">{@render againButton('')}</div>
+					{/if}
 				</aside>
 
 				<div class="min-w-0 lg:col-span-8">

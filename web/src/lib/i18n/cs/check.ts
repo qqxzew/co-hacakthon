@@ -7,20 +7,24 @@ import type { CheckFinding } from '$lib/api/types';
 export const check = {
 	meta: {
 		title: 'Kontrola zprávy · Hodina s háčkem',
-		description:
-			'Vlož text nebo snímek podezřelé zprávy. AI označí věty, které na tebe tlačí, a napíše, jak je ověřit.'
+		description: 'AI označí v podezřelé zprávě triky podvodníků a napíše, jak si zprávu ověřit.'
 	},
 	hero: {
 		title: 'Kontrola zprávy',
-		lead: 'Vlož text nebo snímek obrazovky. AI označí věty, které na tebe tlačí, a napíše, jak si je ověřit.'
+		lead: 'Vlož text nebo snímek obrazovky. AI označí podezřelé věty, třeba žádost o kód nebo cizí odkaz, a napíše, jak si zprávu ověřit.'
 	},
-	privacy: 'Snímek zpracujeme jen v paměti a hned ho zahodíme.',
+	/** The model operator logs requests (CLAUDE.md rule 11): say so where kids paste, once. */
+	notice: {
+		text: 'Zprávu čte jazykový model a jeho provozovatel dotazy zaznamenává. Nevkládej jména, čísla účtů ani hesla.',
+		link: 'Podmínky zpracování'
+	},
 	input: {
+		composerLabel: 'Zpráva ke kontrole',
 		textLabel: 'Text zprávy',
-		textPlaceholder: 'Vlož text zprávy',
+		textPlaceholder: 'Vlož sem celou zprávu i s odkazy',
 		counter: (n: number, max: number) => `${n} / ${max}`,
 		imageLabel: 'Snímek obrazovky',
-		drop: 'Můžeš ho sem i přetáhnout nebo vložit přes Ctrl+V.',
+		drop: 'Snímek sem můžeš i přetáhnout nebo vložit přes Ctrl+V.',
 		pick: 'Vybrat snímek',
 		dropActive: 'Pusť obrázek sem',
 		limits: 'PNG nebo JPEG, nejvýš 5 MB',
@@ -36,7 +40,7 @@ export const check = {
 			},
 			{
 				label: 'Zpráva od trenéra',
-				text: 'Ahoj, zítřejší trénink začíná až v 17:00, hala je do půl páté zavřená. Vezměte si láhev s vodou. Díky, trenér'
+				text: 'Ahoj, zítra je trénink až od 17:00, hala je do půl páté zavřená. Vemte si pití. Trenér'
 			}
 		]
 	},
@@ -51,27 +55,28 @@ export const check = {
 			number: '116 111',
 			tel: '116111',
 			label: 'Linka bezpečí',
-			note: 'do 26 let, nonstop, anonymně, i chat'
+			note: 'do 26 let, telefon zdarma a nonstop, chat denně 9–13 a 15–19 h'
 		},
 		police: { number: '158', tel: '158', label: 'Policie ČR', note: '' },
-		more: 'Další postup'
+		more: 'Když ti někdo vyhrožuje'
 	},
 	result: {
 		messageTitle: 'Zpráva',
 		messageFromImage: 'Text ze snímku',
 		findingsTitle: 'Nalezené triky',
 		quote: 'Věta',
+		markLabel: (n: number) => `trik ${n}`,
 		trick: 'Trik',
 		verify: 'Jak ověřit',
 		article: 'Článek o tomto triku',
-		noneTitle: 'Žádný známý trik jsme nenašli',
+		noneTitle: 'AI ve zprávě nenašla žádný známý trik',
 		noneText:
-			'Zpráva přesto může být podvod. Pokud po tobě něco chce, třeba kód, peníze nebo kliknutí, ověř si to jinou cestou: zavolej na číslo, které znáš, nebo otevři appku sám.',
+			'I tak to může být podvod. Pokud zpráva po tobě něco chce, ověř si to u odesílatele jinou cestou.',
 		disclaimer: 'Odpovídá AI, může se mýlit.',
 		again: 'Zkontrolovat jinou zprávu',
 		nextTitle: 'Co dělat',
 		next: [
-			'Na nic ve zprávě neklikej a nic neposílej. Ověř si to jinou cestou, třeba v appce nebo na čísle, které znáš.',
+			'Na odkaz neklikej a nic neposílej. Otevři appku sám nebo zavolej odesílateli na číslo, které znáš.',
 			'Pokud už jsi zadal kód nebo číslo karty, řekni to dospělému a zavolejte do banky.'
 		],
 		helpLink: 'Postup, když už se to stalo'
@@ -90,7 +95,7 @@ export const check = {
 	} satisfies Record<CheckFinding['trick'], string>,
 	chat: {
 		title: 'Otázky ke zprávě',
-		lead: 'AI odpovídá jen z článků na tomto webu. Nepiš sem osobní údaje.',
+		lead: 'AI odpovídá z článků na tomto webu.',
 		suggestions: [
 			'Co když jsem na odkaz už klikl?',
 			'Jak to mám ověřit?',
@@ -111,7 +116,7 @@ export const check = {
 			aiUnavailable: 'AI teď neodpovídá. Zkus to později.',
 			rateLimited: 'Příliš mnoho otázek za sebou. Zkus to za chvíli.',
 			network: 'Nepodařilo se spojit se serverem.',
-			generic: 'Odpověď se nepodařila.'
+			generic: 'Odpověď se nepodařilo načíst.'
 		}
 	},
 	errors: {
@@ -123,11 +128,11 @@ export const check = {
 		},
 		aiUnavailable: {
 			title: 'Kontrola pomocí AI teď nefunguje',
-			text: 'Projdi zprávu podle seznamu. Pokud sedí aspoň jeden bod, ověř si ji jinou cestou.'
+			text: 'Projdi zprávu podle seznamu.'
 		},
-		network: { title: 'Nepodařilo se spojit se serverem', text: 'Zkontroluj připojení a zkus to znovu.' },
+		network: { title: 'Nepodařilo se spojit se serverem', text: 'Zkontroluj připojení k internetu.' },
 		invalid: { title: 'Chybí zpráva', text: 'Vlož text nebo přidej snímek.' },
-		generic: { title: 'Kontrola se nepodařila', text: 'Zkus to znovu.' },
+		generic: { title: 'Kontrola se nepodařila', text: 'Server vrátil chybu.' },
 		retry: 'Zkusit znovu'
 	},
 	/** Red flags from docs/research.md, for the fallback when the AI is down. */
@@ -138,8 +143,9 @@ export const check = {
 		'Chce, abys pokračoval v jiné appce nebo chatu.',
 		'Slibuje výhru, věci zdarma nebo snadný výdělek.',
 		'Píše z nového čísla nebo z přezdívky, která se liší o písmeno.',
-		'„Banka“, „úřad“ nebo „policie“ chce, abys jednal hned, třeba „Účet může být zmrazen“ nebo „Nikomu nevolejte“.',
-		'Chce zaplatit předem.'
+		'„Banka“ nebo „policie“ tě straší a chce, abys nikomu nic neříkal, třeba „Účet může být zmrazen“ nebo „Nikomu nevolejte“.',
+		'Chce, abys zaplatil předem a zboží dostal až potom.'
 	],
-	rule3z: 'Zastav – Zavěs – Zkontroluj. Ověř si to jinou cestou, než kterou zpráva přišla.'
+	rule3z:
+		'Pokud sedí aspoň jeden bod, ověř si zprávu jinou cestou, než kterou přišla. Zastav – Zavěs – Zkontroluj.'
 };

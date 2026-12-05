@@ -21,6 +21,7 @@
 	import { sim as copy } from '$lib/i18n/cs/sim';
 	import type { Trigger } from '$lib/api/types';
 	import Icon from '$lib/ui/Icon.svelte';
+	import { nbsp } from '$lib/ui/portal/nbsp';
 	import BetaPanel from './BetaPanel.svelte';
 	import ClassGrid from './ClassGrid.svelte';
 	import CurveChart, { type ChartSeries } from './CurveChart.svelte';
@@ -52,7 +53,7 @@
 
 	let horizon = $state(LESSON);
 	let kids = $state(30);
-	let seed = $state(42);
+	let seed = $state(7);
 	let speed = $state(2);
 	let playing = $state(false);
 	let metric = $state<Metric>('found');
@@ -96,7 +97,7 @@
 		playing = false;
 		freeAll();
 		kids = clampInt(kids, 10, 60, 30);
-		seed = clampInt(seed, 0, 99999, 42);
+		seed = clampInt(seed, 0, 99999, 7);
 		const base = { seed, eventsPerKid: MAX_EVENTS };
 		const E = engine.Simulator;
 		crowd = {
@@ -244,7 +245,12 @@
 	>
 		<div class="flex flex-wrap items-end gap-x-6 gap-y-4">
 			<div class="flex flex-wrap items-center gap-2">
-				<button type="button" class="pbtn min-w-40" disabled={!crowdSnap} onclick={toggle}>
+				<button
+					type="button"
+					class="pbtn max-sm:basis-full sm:min-w-40"
+					disabled={!crowdSnap}
+					onclick={toggle}
+				>
 					<Icon name={playing ? 'pause' : done ? 'refresh' : 'play'} size={18} />
 					{playing
 						? t.controls.pause
@@ -256,7 +262,7 @@
 				</button>
 				<button
 					type="button"
-					class="pbtn pbtn-outline"
+					class="pbtn pbtn-outline max-sm:flex-1"
 					disabled={!crowdSnap || playing || done}
 					onclick={() => advance(1)}
 				>
@@ -320,7 +326,7 @@
 			</p>
 			<p class="flex items-center gap-1.5 text-print-3" title={engine?.version || undefined}>
 				<span class="size-2 rounded-full {engine ? 'bg-ok-deep' : 'bg-print-3'}" aria-hidden="true"></span>
-				{loadError ? '–' : engine ? t.badge[engine.backend] : t.badge.loading}
+				{loadError ? t.loadError : engine ? t.badge[engine.backend] : t.badge.loading}
 			</p>
 		</div>
 	</div>
@@ -344,7 +350,7 @@
 						</button>
 					{/each}
 				</div>
-				<h4 class="mt-4 mb-2 text-[15px] font-semibold">{t.metrics[metric].title}</h4>
+				<p class="mt-4 mb-2 text-[15px] font-semibold">{t.metrics[metric].title}</p>
 				<CurveChart
 					{series}
 					{horizon}
@@ -357,7 +363,9 @@
 					cap={metric === 'hit' ? 2 / 3 : null}
 					capLabel={t.chart.cap}
 				/>
-				<p class="mt-1 max-w-[70ch] text-[13px] leading-relaxed text-print-3">{t.metrics[metric].note}</p>
+				<p class="mt-1 max-w-[70ch] text-[13px] leading-relaxed text-print-3">
+					{nbsp(t.metrics[metric].note)}
+				</p>
 			</div>
 
 			<div class="min-w-0 space-y-4 lg:col-span-4">
@@ -368,7 +376,7 @@
 							{t.crowd.size(CROWD)} · {t.engineTag[engine.backend]}
 						</span>
 					</h3>
-					<p class="mt-1 text-[14px] leading-relaxed text-print-2">{t.crowd.lead}</p>
+					<p class="mt-1 text-[14px] leading-relaxed text-print-2">{nbsp(t.crowd.lead)}</p>
 				</div>
 				<table class="w-full text-left text-[14px]">
 					<caption class="pb-1.5 text-left text-[13px] font-semibold text-print-2">
@@ -415,7 +423,7 @@
 				</label>
 				{#if showRule}
 					<p class="border-l-2 border-(--sim-rule) pl-3 text-[14px] leading-relaxed text-print-2">
-						{t.rule.text}
+						{nbsp(t.rule.text)}
 					</p>
 				{/if}
 			</div>
@@ -430,7 +438,7 @@
 				</span>
 			</h3>
 			{#if engine.backend === 'wasm'}
-				<p class="mt-1 max-w-[80ch] text-[14px] leading-relaxed text-print-2">{t.class.note}</p>
+				<p class="mt-1 max-w-[80ch] text-[14px] leading-relaxed text-print-2">{nbsp(t.class.note)}</p>
 			{/if}
 
 			<div class="mt-5 grid gap-x-8 gap-y-6 md:grid-cols-2">
@@ -527,16 +535,16 @@
 					<div class="min-w-0 lg:col-span-4">
 						<h4 class="text-[15px] font-semibold">{t.kid.log}</h4>
 						{#if kid.log.length}
-							<ol class="mt-3 divide-y divide-rule rounded-md border border-rule font-mono text-[13px]">
+							<ol class="mt-3 divide-y divide-rule rounded-md border border-rule text-[13px]">
 								{#each kid.log as e (e.event)}
 									<li class="flex items-center gap-3 px-3 py-2">
 										<span class="num w-6 text-right text-print-3">{e.event}</span>
 										<span class="w-14 text-print-2">{t.kid.kinds[e.kind]}</span>
-										<span class="min-w-0 flex-1 font-sans leading-snug font-medium">
+										<span class="min-w-0 flex-1 leading-snug font-medium">
 											{common.triggers[ARMS[e.arm] as Trigger] ?? ARMS[e.arm]}
 										</span>
 										<span
-											class="max-w-[45%] text-right font-sans leading-snug {OUTCOMES[e.outcome] === 'fell'
+											class="max-w-[45%] text-right leading-snug {OUTCOMES[e.outcome] === 'fell'
 												? 'font-semibold text-print'
 												: OUTCOMES[e.outcome] === 'timeout'
 													? 'text-print-3'
@@ -557,7 +565,9 @@
 			{/if}
 		</section>
 	{:else}
-		<div class="px-6 py-16 text-center text-print-3">{loadError ? '–' : t.badge.loading}</div>
+		<p class="px-6 py-16 text-center text-print-2" role={loadError ? 'alert' : undefined}>
+			{loadError ? t.loadError : t.badge.loading}
+		</p>
 	{/if}
 </div>
 

@@ -38,10 +38,11 @@
 		<p class="text-[13px] text-print-2">
 			<strong class="text-lg font-semibold text-print">{found}</strong>
 			<span class="num">/ {kids}</span>
-			{copy.lab.grid.found}
+			{copy.lab.grid.count}
 		</p>
 	</div>
-	<div class="mt-2 grid grid-cols-10 gap-1">
+	<!-- 6 columns on phones keep every dot a 44 px target; 10 per row once there is room -->
+	<div class="mt-2 grid max-w-80 grid-cols-6 gap-1 sm:max-w-none sm:grid-cols-10">
 		{#each idx as k (k)}
 			{@const state = estimate[k] < 0 ? 'none' : estimate[k] === weakest[k] ? 'found' : 'wrong'}
 			<button

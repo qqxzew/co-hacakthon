@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { check } from '$lib/i18n/cs/check';
 	import Icon from '$lib/ui/Icon.svelte';
+	import { nbsp } from '$lib/ui/portal/nbsp';
 
 	const lines = [check.help.linka, check.help.police];
 </script>
@@ -17,7 +18,7 @@
 				{check.help.title}
 			</h2>
 			<p class="mt-3 text-lg leading-snug font-medium">{check.help.text}</p>
-			<a href="/pomoc" class="plink mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">
+			<a href="/pomoc#vyhruzky" class="plink mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium">
 				{check.help.more}
 				<Icon name="arrow-right" size={16} />
 			</a>
@@ -33,7 +34,7 @@
 						<span class="min-w-0">
 							<span class="num block text-2xl font-bold text-print">{l.number}</span>
 							<span class="block text-[15px] font-semibold">{l.label}</span>
-							{#if l.note}<span class="block text-[13px] leading-snug text-print-3">{l.note}</span>{/if}
+							{#if l.note}<span class="block text-[13px] leading-snug text-print-3">{nbsp(l.note)}</span>{/if}
 						</span>
 					</a>
 				</li>

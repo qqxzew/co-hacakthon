@@ -5,6 +5,7 @@
 <script lang="ts">
 	import { check } from '$lib/i18n/cs/check';
 	import Icon from '$lib/ui/Icon.svelte';
+	import { nbsp } from '$lib/ui/portal/nbsp';
 	import type { CheckErrorState } from './check';
 
 	interface Props {
@@ -48,7 +49,7 @@
 			<Icon name={error.kind === 'network' ? 'wifi-off' : 'cross'} size={26} class="mt-0.5 text-warn" />
 			{copy.title}
 		</h2>
-		<p class="mt-2 max-w-[60ch] text-[17px] leading-relaxed text-print-2">{copy.text}</p>
+		<p class="mt-2 max-w-[60ch] text-[17px] leading-relaxed text-print-2">{nbsp(copy.text)}</p>
 		{#if retryable && onretry}
 			<button type="button" class="pbtn pbtn-outline mt-5" disabled={waiting} onclick={onretry}>
 				<Icon name="refresh" size={18} />
@@ -77,7 +78,7 @@
 						>
 							{#if ticked[i]}<Icon name="check" size={14} stroke={3} />{/if}
 						</span>
-						<span>{flag}</span>
+						<span>{nbsp(flag)}</span>
 					</button>
 				</li>
 			{/each}
@@ -88,7 +89,7 @@
 				: 'text-print-2'}"
 			aria-live="polite"
 		>
-			{check.rule3z}
+			{nbsp(check.rule3z)}
 		</p>
 	{/if}
 </section>
