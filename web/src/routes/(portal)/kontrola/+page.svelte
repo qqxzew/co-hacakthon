@@ -100,7 +100,7 @@
 	<h1 class="text-[2rem] leading-tight font-semibold tracking-[-0.015em] md:text-[2.5rem]">
 		{check.hero.title}
 	</h1>
-	<p class="mt-3 max-w-[60ch] text-[17px] leading-relaxed text-print-2">{nbsp(check.hero.lead)}</p>
+	<p class="mt-3 max-w-[64ch] text-[19px] leading-relaxed text-print-2">{nbsp(check.hero.lead)}</p>
 
 	<div class="mt-7 grid gap-x-10 gap-y-8 lg:grid-cols-12">
 		<div class="min-w-0 lg:col-span-8">

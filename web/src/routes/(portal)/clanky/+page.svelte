@@ -34,8 +34,8 @@
 	<h1 id="clanky-h" class="text-[2rem] leading-tight font-semibold tracking-[-0.015em] md:text-[2.5rem]">
 		{t.h1}
 	</h1>
-	<p class="mt-3 max-w-[64ch] text-[17px] leading-relaxed text-print-2">{typo(t.lead)}</p>
-	<p class="mt-2 max-w-[64ch] text-[15px] leading-relaxed text-print-3">{typo(t.note)}</p>
+	<p class="mt-3 max-w-[64ch] text-[19px] leading-relaxed text-print-2">{typo(t.lead)}</p>
+	<p class="mt-2 max-w-[64ch] text-[17px] leading-relaxed text-print-3">{typo(t.note)}</p>
 
 	{#if !data.failed}
 		<nav aria-label={t.filterLabel} class="mt-6">
@@ -148,14 +148,14 @@
 	</div>
 
 	<section class="-mb-16 border-y border-rule bg-paper-2 md:-mb-20" aria-labelledby="tricks-h">
-		<div class="mx-auto grid max-w-7xl gap-6 px-5 py-12 md:px-8 md:py-16 lg:grid-cols-12 lg:gap-10">
-			<div class="lg:col-span-4">
+		<div class="mx-auto grid max-w-7xl gap-6 px-5 py-12 md:px-8 md:py-16">
+			<div class="text-center">
 				<h2 id="tricks-h" class="text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem]">
 					{t.tricks.title}
 				</h2>
-				<p class="mt-3 max-w-[48ch] text-[15.5px] leading-relaxed text-print-2">{typo(t.tricks.lead)}</p>
+				<p class="mx-auto mt-3 max-w-[68ch] text-[17px] leading-relaxed text-print-2">{typo(t.tricks.lead)}</p>
 			</div>
-			<dl class="card divide-y divide-rule lg:col-span-8">
+			<dl class="card divide-y divide-rule">
 				{#each triggers as tr (tr)}
 					<div class="grid gap-x-6 gap-y-1 px-5 py-4 sm:grid-cols-[10rem_1fr]">
 						<dt class="font-semibold">{common.triggers[tr]}</dt>

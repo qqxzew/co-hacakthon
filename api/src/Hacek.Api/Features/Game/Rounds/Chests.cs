@@ -45,7 +45,9 @@ public static class Chests
             PlayerId = player.PlayerId,
             RoundId = round.RoundId,
             OfferedAt = ctx.Now,
-            ExpiresAt = ctx.Now.AddMilliseconds(ctx.Options.GapMs),
+            ExpiresAt = ctx.Options.WaitForHostAfterRound
+                ? DateTimeOffset.MaxValue
+                : ctx.Now.AddMilliseconds(ctx.Options.GapMs),
             ProbeArmed = armed,
         };
         ctx.State.Chests.Add(chest);

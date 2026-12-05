@@ -32,6 +32,7 @@ export default defineConfig({
 					'font-src': ['self'],
 					'media-src': ['self', 'blob:'],
 					'connect-src': ['self', 'ws:', 'wss:'],
+					'frame-src': ['self', 'https://www.youtube-nocookie.com', 'https://www.youtube.com'],
 					'frame-ancestors': ['none'],
 					'base-uri': ['self'],
 					'form-action': ['self']

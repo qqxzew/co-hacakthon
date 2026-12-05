@@ -129,7 +129,7 @@ export const sim = {
 		steps: [
 			'Na začátku vychází odhad z průměru třídy.',
 			'Každá událost skončí jednou z pěti značek výsledku a čísla se upraví podle vzorce níže. Vypršení se nezapočítá.',
-			'Dokud některý trik nebyl vyzkoušen, engine vybere ten. Potom pro každý trik vylosuje číslo z jeho rozdělení (Thompson sampling) a vybere nejvyšší. Stejný trik nepošle třikrát za sebou.',
+			'Dokud některý trik nebyl vyzkoušen, engine vybere ten. Potom ve hře běží pravidlo: vybere trik, na který žák zatím naletěl nejčastěji. Stejný trik nepošle třikrát za sebou.',
 			'Výstupem je hlavní trik každého žáka pro jeho karty při odhalení a podíly za třídu pro zprávu učiteli.'
 		],
 		formula: {
@@ -138,15 +138,15 @@ export const sim = {
 			legendW: 'w = 1 podraz · 0,5 kvízové kolo'
 		},
 		why: {
-			title: 'Losování',
-			text: 'Trik, o kterém hra ví málo, má široké rozdělení, a proto občas vylosuje vysoké číslo a dostane se na řadu. Trik, na který žák opakovaně naletěl, vylosuje vysoké číslo skoro vždy. Engine tak střídá zkoušení a cílení bez ručně psaných pravidel.'
+			title: 'Proč pravidlo místo losování',
+			text: 'Ve hře běží pravidlo: nejdřív vyzkouší každý trik, pak míří na ten nejslabší. Ve 13 kolech (délka jedné hodiny) porazí Thompsonův sampling — průzkum se na tak krátkém úseku nestihne vyplatit a deterministické pravidlo je navíc snáz vysvětlitelné podle AI Actu. Od 30 událostí výš už Thompson pravidlo předčí.'
 		},
 		stealth: 'Žák rozhodnutí enginu nevidí. Ve hře vypadají jako náhoda, třeba jako obsah truhly.',
 		rust: 'Engine je napsaný v Rustu. Na serveru běží jako nativní knihovna, pro prohlížeč se překládá do WebAssembly. Štítek u simulace ukazuje, jestli právě běží Rust/WASM, nebo přepis v TypeScriptu. Obě verze musí projít stejným testovacím souborem.'
 	},
 	lab: {
 		title: 'Simulace enginu',
-		lead: 'Simulace pracuje s vymyšlenými žáky, z nichž každý má jeden nejslabší trik. Grafy porovnávají, jak spolehlivě ho najde Thompson sampling a jak náhodný výběr.',
+		lead: 'Simulace pracuje s vymyšlenými žáky, z nichž každý má jeden nejslabší trik. Grafy porovnávají výchozí pravidlo ze hry, Thompson sampling a náhodný výběr.',
 		badge: {
 			wasm: 'běží v prohlížeči · Rust/WASM',
 			ts: 'běží v prohlížeči · TypeScript',
@@ -166,6 +166,8 @@ export const sim = {
 			speedUnit: 'událostí/s',
 			events: 'Událostí na žáka',
 			lesson: 'jedna hodina',
+			preset13: '13 (hodina)',
+			preset30: '30 (delší běh)',
 			kids: 'Žáků ve třídě',
 			seed: 'Semínko',
 			newClass: 'Jiná třída'
@@ -176,8 +178,8 @@ export const sim = {
 				: round >= horizon
 					? `Hotovo: ${horizon} událostí na žáka`
 					: `Událost ${round} z ${horizon} na žáka`,
-		policies: { thompson: 'Thompson sampling', random: 'Náhodný výběr', rule: 'Pevná pravidla' },
-		policiesShort: { thompson: 'Thompson', random: 'Náhodně', rule: 'Pravidla' },
+		policies: { rule: 'Pravidlo (ve hře)', thompson: 'Thompson sampling', random: 'Náhodný výběr' },
+		policiesShort: { rule: 'Pravidlo', thompson: 'Thompson', random: 'Náhodně' },
 		crowd: {
 			title: 'Velká skupina',
 			size: (n: number) => `${n.toLocaleString('cs-CZ')} žáků`,
@@ -201,8 +203,7 @@ export const sim = {
 			}
 		},
 		rule: {
-			toggle: 'Ukázat i pevná pravidla',
-			text: 'Pevná pravidla vyberou vždy trik, na který žák zatím naletěl nejčastěji. Na nejslabší trik míří častěji než Thompson. Při 13 událostech na žáka ho také o něco častěji určí správně. Při 30 a více událostech ho častěji určí Thompson.'
+			text: 'Ve hře běží pravidlo: nejdřív vyzkouší každý trik, pak míří na ten nejslabší. Ve 13 kolech porazí Thompsonův sampling — přepnutím na 30 událostí uvidíte, kdy ho Thompson předčí.'
 		},
 		chart: {
 			lessonEnd: 'konec hodiny',
@@ -234,7 +235,7 @@ export const sim = {
 			now: 'teď',
 			tries: (n: number) => (n === 1 ? '1 pokus' : n >= 2 && n <= 4 ? `${n} pokusy` : `${n} pokusů`),
 			axis: 'pravděpodobnost, že naletí',
-			log: 'Co engine dostane (Thompson)',
+			log: 'Co engine dostane (pravidlo)',
 			logEmpty: 'Zatím žádná událost.',
 			kinds: { quiz: 'kolo', probe: 'podraz' },
 			outcomes: {
@@ -257,7 +258,7 @@ export const sim = {
 		],
 		points: [
 			'Karta při odhalení uvádí, který trik na žáka zabral. Nepopisuje jeho povahu ani pocity.',
-			'Engine lze v nastavení serveru přepnout na pevná pravidla, nebo na jednu sadu čísel pro celou třídu. S jednou sadou pro třídu hra žádný odhad pro jednotlivé žáky nevede. Hra vypadá stejně.'
+			'Engine lze v nastavení serveru přepnout z výchozího pravidla na Thompson sampling, nebo na jednu sadu čísel pro celou třídu. S jednou sadou pro třídu hra žádný odhad pro jednotlivé žáky nevede. Hra vypadá stejně.'
 		],
 		more: 'Podmínky zpracování'
 	},

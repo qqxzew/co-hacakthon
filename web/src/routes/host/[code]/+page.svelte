@@ -65,12 +65,22 @@
 	const joinUrl = $derived(`${origin}/play/${code}`);
 	const displayUrl = $derived(`${origin.replace(/^https?:\/\//, '')}/play`);
 
+	const quizCanAdvance = $derived(
+		game.phase === 'quiz' &&
+			(game.stage === 'leaderboard' ||
+				(game.round !== null &&
+					game.roundEnded?.roundId === game.round.roundId &&
+					game.stage !== 'shop'))
+	);
+
 	const next = $derived.by((): { label: string; icon: IconName; primary?: boolean } | null => {
 		switch (game.phase) {
 			case 'lobby':
 				return { label: t.dock.start, icon: 'play', primary: true };
 			case 'video':
 				return { label: t.dock.toQuiz, icon: 'skip' };
+			case 'quiz':
+				return quizCanAdvance ? { label: t.dock.next, icon: 'arrow-right', primary: true } : null;
 			case 'reveal': {
 				const last = game.reveal !== null && game.revealIndex >= game.steps.length - 1;
 				return last
@@ -97,6 +107,7 @@
 				break;
 			case 'quiz':
 				if (game.paused) void game.command('Resume');
+				else if (quizCanAdvance) void game.command('SkipRound');
 				else game.flash(t.errors.quizIdle, 'hint');
 				break;
 			case 'reveal':
@@ -143,6 +154,11 @@
 		}
 		const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
 		switch (k) {
+			case 'Enter':
+				if (e.target instanceof HTMLButtonElement || e.target instanceof HTMLAnchorElement) return;
+				e.preventDefault();
+				advance();
+				break;
 			case ' ':
 			case 'ArrowRight':
 			case 'PageDown':

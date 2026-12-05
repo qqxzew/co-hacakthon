@@ -17,6 +17,10 @@ public sealed class GameOptions
     public int IntroMs { get; set; } = 1000;
     /// <summary>RoundEnded* → Leaderboard.</summary>
     public int ResultsMs { get; set; } = 4000;
+    /// <summary>When true, the Results screen stays up until the teacher presses Next/Space/Enter (SkipRound).</summary>
+    public bool WaitForHostAfterRound { get; set; } = false;
+    /// <summary>When true, an open round closes immediately once every participant has answered.</summary>
+    public bool CloseRoundWhenAllAnswered { get; set; } = false;
     /// <summary>RoundEnded* → next RoundStarted (includes ResultsMs). Chests expire at the next round start.</summary>
     public int GapMs { get; set; } = 7000;
     public int ShopSeconds { get; set; } = 30;
@@ -53,9 +57,13 @@ public sealed class GameOptions
     public double ChestChance { get; set; } = 0.35;
     /// <summary>Comeback chest chance for the bottom 30 % after a correct answer.</summary>
     public double ComebackChestChance { get; set; } = 0.6;
-    public int PriceCheapVerify { get; set; } = 200;
-    public int PriceShield { get; set; } = 300;
-    public int PriceX2 { get; set; } = 400;
+    public int PriceCheapVerify { get; set; } = 1200;
+    public int PriceShield { get; set; } = 1500;
+    public int PriceX2 { get; set; } = 2000;
+    /// <summary>Max shields a player can hold from the shop.</summary>
+    public int MaxShields { get; set; } = 2;
+    /// <summary>Max x2 boosts a player can hold from the shop.</summary>
+    public int MaxX2 { get; set; } = 2;
 
     // ── Probes ──
     public int MaxProbesPerPlayer { get; set; } = 5;

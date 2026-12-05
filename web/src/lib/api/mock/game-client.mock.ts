@@ -208,6 +208,8 @@ function playerClient(code: string): PlayerClient {
 			if (!item) throw new HubError('invalid');
 			if (total < item.price) throw new HubError('notEnoughPoints');
 			if (itemId === 'cheapVerify' && inventory.cheapVerify) throw new HubError('invalid');
+			if (itemId === 'shield' && inventory.shields >= 2) throw new HubError('invalid');
+			if (itemId === 'x2' && inventory.x2 >= 2) throw new HubError('invalid');
 			total -= item.price;
 			if (itemId === 'shield') inventory.shields++;
 			if (itemId === 'x2') inventory.x2++;

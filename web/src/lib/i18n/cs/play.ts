@@ -90,6 +90,8 @@ export const play = {
 		ready: 'Jsi ve hře',
 		waiting: 'Čekáme na start',
 		players: (n: number) => `${n} ${plural(n, 'hráč', 'hráči', 'hráčů')}`,
+		fictionalNote:
+			'Ve hře používáme vymyšlené aplikace (Instaglam, Wearly, Disko…) — podvod poznáš podle toho, že adresa nesedí s názvem aplikace.',
 		react: 'Reakce na plátno',
 		video: 'Koukej na plátno',
 		getReady: 'První kolo za chvilku'
@@ -120,6 +122,7 @@ export const play = {
 			team: 'Hlasuj s týmem'
 		} satisfies Record<RoundKind, string>,
 		reading: 'Čti…',
+		submit: 'Odevzdat',
 		sent: 'Odesláno · jde změnit',
 		sentFinal: 'Odesláno',
 		waitResult: 'Čekáme na ostatní',

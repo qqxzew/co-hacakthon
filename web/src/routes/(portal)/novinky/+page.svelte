@@ -32,11 +32,11 @@
 	<meta name="description" content={t.description} />
 </svelte:head>
 
-<section class="mx-auto max-w-7xl px-5 pt-8 md:px-8 md:pt-10" aria-labelledby="novinky-h">
+<section class="mx-auto max-w-7xl px-5 pt-8 text-center md:px-8 md:pt-10" aria-labelledby="novinky-h">
 	<h1 id="novinky-h" class="text-[2rem] leading-tight font-semibold tracking-[-0.015em] md:text-[2.5rem]">
 		{t.h1}
 	</h1>
-	<p class="mt-3 max-w-[64ch] text-[17px] leading-relaxed text-print-2">{typo(t.lead)}</p>
+	<p class="mx-auto mt-3 max-w-[64ch] text-[17px] leading-relaxed text-print-2">{typo(t.lead)}</p>
 </section>
 
 <div class="mx-auto mt-8 max-w-7xl px-5 md:px-8">
@@ -46,17 +46,14 @@
 		<p class="card p-5 text-[16px] text-print-2">{t.empty}</p>
 	{:else}
 		{#each groups as g (g.year)}
-			<section
-				class="grid gap-4 border-t border-rule py-8 lg:grid-cols-12 lg:gap-10"
-				aria-labelledby="y-{g.year}"
-			>
+			<section class="grid gap-5 border-t border-rule py-8" aria-labelledby="y-{g.year}">
 				<h2
 					id="y-{g.year}"
-					class="num text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem] lg:col-span-4"
+					class="num text-center text-2xl font-semibold tracking-[-0.01em] md:text-[1.75rem]"
 				>
 					{g.year}
 				</h2>
-				<ol class="divide-y divide-rule lg:col-span-8">
+				<ol class="divide-y divide-rule">
 					{#each g.items as item (item.id)}
 						<li class="py-5 first:pt-0 last:pb-0 md:py-6">
 							<article class="max-w-[68ch]">

@@ -171,7 +171,22 @@ public sealed partial class Room
     {
         var player = GameplayPlayer(ctx, c.PlayerId);
         EnsurePhase(ctx, Phase.Quiz);
-        return RoundFlow.Answer(ctx, player, c.RoundId, c.Answer);
+        var ack = RoundFlow.Answer(ctx, player, c.RoundId, c.Answer);
+        CloseIfAllAnswered(ctx);
+        return ack;
+    }
+
+    private static void CloseIfAllAnswered(RoomContext ctx)
+    {
+        if (!ctx.Options.CloseRoundWhenAllAnswered)
+            return;
+        if (ctx.State.Quiz is { Step: QuizStep.RoundOpen, Current: { Ended: false } round }
+            && round.Players.Count > 0
+            && RoundFlow.AnsweredCount(round) >= round.Players.Count)
+        {
+            round.EndsAt = ctx.Now;
+            RunSteps(ctx);
+        }
     }
 
     private static VerifyResult HandleVerify(RoomContext ctx, VerifyCmd c)
@@ -334,7 +349,7 @@ public sealed partial class Room
         var q = s.Quiz;
         if (q is { Step: QuizStep.RoundOpen, Current: { Ended: false } round })
             round.EndsAt = ctx.Now;
-        else if (q.StepEndsAt is not null)
+        else if (q.Step is QuizStep.Results or QuizStep.Gap || q.StepEndsAt is not null)
             q.StepEndsAt = ctx.Now;
         RunSteps(ctx);
         return Unit.Value;
@@ -389,7 +404,10 @@ public sealed partial class Room
         ctx.Out.DetachPlayer(id);
         ctx.Out.ToHost(HostEvent.PlayerLeft(new PlayerLeft(id)));
         if (openRound is not null)
+        {
             ctx.Out.ToHost(HostEvent.AnswerCount(new AnswerCount(openRound.RoundId, RoundFlow.AnsweredCount(openRound), openRound.Players.Count)));
+            CloseIfAllAnswered(ctx);
+        }
         return Unit.Value;
     }
 
@@ -680,7 +698,7 @@ public sealed partial class Room
         var close = RoundFlow.Close(ctx, round);
         SendRoundEnded(ctx, round);
         q.Step = QuizStep.Results;
-        q.StepEndsAt = ctx.Now.AddMilliseconds(ctx.Options.ResultsMs);
+        q.StepEndsAt = ctx.Options.WaitForHostAfterRound ? null : ctx.Now.AddMilliseconds(ctx.Options.ResultsMs);
         ProbeFlow.OnRanksImproved(ctx, close.RankImprovedPlayerIds);
     }
 

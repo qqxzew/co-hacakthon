@@ -15,7 +15,7 @@
 	} from '$lib/content/real';
 	import { portal } from '$lib/i18n/cs';
 	import Icon from '$lib/ui/Icon.svelte';
-	import { h2, section } from '$lib/ui/portal/classes';
+	import { h2, section1 } from '$lib/ui/portal/classes';
 	import { nbsp } from '$lib/ui/portal/nbsp';
 	import PageHead from '$lib/ui/portal/PageHead.svelte';
 
@@ -125,7 +125,7 @@
 					aria-label="{t.call} {h.number}, {h.name}"
 				>
 					<span class="min-w-0">
-						<span class="block font-semibold">{h.name}</span>
+						<span class="block text-[19px] leading-snug font-semibold">{h.name}</span>
 						<span class="num mt-1 block text-[2.5rem] leading-none font-semibold tracking-[-0.02em]">
 							{h.number}
 						</span>
@@ -173,9 +173,9 @@
 </PageHead>
 
 <section aria-labelledby="kroky-h">
-	<div class={section}>
-		<h2 id="kroky-h" class="{h2} lg:col-span-4">{t.steps.title}</h2>
-		<div class="space-y-6 lg:col-span-8">
+	<div class={section1}>
+		<h2 id="kroky-h" class="{h2} text-center">{t.steps.title}</h2>
+		<div class="space-y-6">
 			<ol class="card divide-y divide-rule">
 				{#each steps as s, i (s.title)}
 					<li class="grid grid-cols-[2rem_1fr] gap-x-2 px-5 py-4">
@@ -204,9 +204,9 @@
 </section>
 
 <section class="border-t border-rule" aria-labelledby="nahlasit-h">
-	<div class={section}>
-		<h2 id="nahlasit-h" class="{h2} lg:col-span-4">{t.report.title}</h2>
-		<div class="card overflow-hidden lg:col-span-8">
+	<div class={section1}>
+		<h2 id="nahlasit-h" class="{h2} text-center">{t.report.title}</h2>
+		<div class="card overflow-hidden">
 			<table class="w-full text-left text-[15px] leading-snug">
 				<thead class="border-b border-rule bg-paper-2 text-[13px] text-print-3">
 					<tr>
@@ -228,15 +228,15 @@
 </section>
 
 <section class="border-t border-rule" aria-labelledby="znaky-h">
-	<div class={section}>
-		<div class="lg:col-span-4">
+	<div class={section1}>
+		<div class="text-center">
 			<h2 id="znaky-h" class={h2}>{t.flags.title}</h2>
 			<a href="/kontrola" class="plink mt-2 inline-flex min-h-11 items-center gap-1.5 font-medium">
 				{t.flags.check}
 				<Icon name="arrow-right" size={16} />
 			</a>
 		</div>
-		<dl class="divide-y divide-rule border-y border-rule lg:col-span-8">
+		<dl class="divide-y divide-rule border-y border-rule">
 			{#each flags as f (f.text)}
 				<div class="grid gap-1 py-3.5 sm:grid-cols-[11rem_1fr] sm:gap-6">
 					<dt class="font-semibold">{f.term}</dt>
@@ -248,9 +248,9 @@
 </section>
 
 <section class="border-y border-rule bg-paper-2" aria-labelledby="rodice-h">
-	<div class={section}>
-		<h2 id="rodice-h" class="{h2} lg:col-span-4">{t.parents.title}</h2>
-		<div class="max-w-[65ch] space-y-3 text-[16px] leading-relaxed text-print-2 lg:col-span-8">
+	<div class={section1}>
+		<h2 id="rodice-h" class="{h2} text-center">{t.parents.title}</h2>
+		<div class="mx-auto max-w-[65ch] space-y-3 text-center text-[16px] leading-relaxed text-print-2">
 			{#each parents as p (p.text)}
 				<p>{nbsp(p.text)}</p>
 			{/each}
@@ -258,7 +258,7 @@
 	</div>
 </section>
 
-<section class="mx-auto max-w-7xl px-5 pt-12 md:px-8" aria-labelledby="zdroje-h">
+<section class="mx-auto max-w-7xl px-5 pt-12 text-center md:px-8" aria-labelledby="zdroje-h">
 	<h2 id="zdroje-h" class="text-base font-semibold">
 		{t.sources.title}
 		{#if sameDate}<span class="font-normal text-print-3">
@@ -266,7 +266,7 @@
 				{fmtDate(sameDate)})
 			</span>{/if}
 	</h2>
-	<ul class="mt-3 gap-x-10 text-sm sm:columns-2">
+	<ul class="mx-auto mt-3 max-w-3xl gap-x-10 text-sm sm:columns-2">
 		{#each sources as s (s.url)}
 			<li class="mb-1.5 break-inside-avoid leading-snug">
 				<a class="plink" href={s.url} target="_blank" rel="noopener noreferrer">

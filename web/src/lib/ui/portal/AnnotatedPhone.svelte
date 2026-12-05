@@ -1,7 +1,7 @@
 <!--
   An explanatory figure: a real scam message with a small numbered marker after each signal and a
-  numbered list of short labels. Wide containers put the list beside the phone, narrow ones under it.
-  The markers are a CSS counter, so they follow the message's own reading order.
+  numbered list of short labels underneath. The markers are a CSS counter, so they follow the
+  message's own reading order.
 -->
 <script lang="ts">
 	import type { Id, Scenario } from '$lib/api/types';
@@ -37,27 +37,30 @@
 </script>
 
 <figure class="fig @container {klass}">
-	<div class="grid gap-6 @xl:grid-cols-[1fr_320px] @xl:items-start @xl:gap-10">
+	{#if caption}
+		<figcaption class="mx-auto mb-4 max-w-[46ch] text-center text-[15.5px] leading-snug font-medium text-print">
+			{nbsp(caption)}
+		</figcaption>
+	{/if}
+
+	<div
+		class="grid justify-items-center gap-5 @lg:grid-cols-[300px_1fr] @lg:items-center @lg:justify-items-start @lg:gap-6"
+	>
 		<div
 			bind:this={phone}
-			class="screen mx-auto w-full max-w-[320px] overflow-hidden rounded-xl border border-rule bg-paper shadow-sm @xl:col-start-2 @xl:row-start-1"
+			class="screen w-full max-w-[300px] overflow-hidden rounded-xl border border-rule bg-paper shadow-sm"
 		>
-			<ScenarioView {scenario} mode="reveal" flagZoneIds={notes.map((n) => n.zone)} />
+			<ScenarioView {scenario} size="compact" mode="reveal" flagZoneIds={notes.map((n) => n.zone)} />
 		</div>
-		<ol class="mx-auto w-full max-w-[320px] space-y-3 @xl:col-start-1 @xl:row-start-1 @xl:max-w-none">
+
+		<ol class="w-full max-w-[300px] space-y-3 @lg:max-w-none">
 			{#each ordered as n, i (n.zone)}
-				<li class="flex items-start gap-2.5 text-[15px] leading-snug font-medium text-print">
+				<li class="flex items-start gap-2.5 text-[14.5px] leading-snug font-medium text-print">
 					<span class="pin num mt-px shrink-0">{i + 1}</span>{nbsp(n.note)}
 				</li>
 			{/each}
 		</ol>
 	</div>
-
-	{#if caption}
-		<figcaption class="mx-auto mt-4 max-w-[320px] text-[13px] leading-snug text-print-3 @xl:mr-0">
-			{nbsp(caption)}
-		</figcaption>
-	{/if}
 </figure>
 
 <style>
